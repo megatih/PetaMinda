@@ -9,7 +9,9 @@ import XCUIAutomation
 struct PetaMindaUITests {
     private func launched() -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-ApplePersistenceIgnoreState", "YES"]
+        app.launchArguments = [
+            "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
+        ]
         if let path = ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"] {
             app.launchArguments += ["-LastMapFolder", path, "-NSNavLastRootDirectory", path]
         }
@@ -963,6 +965,352 @@ struct PetaMindaUITests {
         app.typeKey(.rightArrow, modifierFlags: [])
         #expect(canvas(app).value as? String == "Tide patterns")
         try checkOnDisk()
+    }
+
+    @Test func guidedMap() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let start = app.buttons["welcome-library"].firstMatch
+        try #require(start.waitForExistence(timeout: 5))
+        start.click()
+        let topic = app.buttons["guide-topic"].firstMatch
+        try #require(topic.waitForExistence(timeout: 5))
+        if app.sheets.firstMatch.exists {
+            Attachment.record(app.sheets.firstMatch.screenshot().pngRepresentation, named: "Map Library.png")
+        } else {
+            capture(app, "Map Library")
+        }
+        topic.click()
+        let field = app.textFields["guide-title"].firstMatch
+        try #require(field.waitForExistence(timeout: 4))
+        field.click()
+        app.typeText("Urban gardens")
+        app.buttons["guide-next"].firstMatch.click()
+        let lines = app.textViews["guide-lines"].firstMatch
+        try #require(lines.waitForExistence(timeout: 5))
+        lines.click()
+        app.typeText("Soil\nRaised beds\nPlants")
+        let create = app.buttons["guide-finish"].firstMatch
+        try #require(create.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        if app.sheets.firstMatch.exists {
+            Attachment.record(app.sheets.firstMatch.screenshot().pngRepresentation, named: "Guided Map.png")
+        } else {
+            capture(app, "Guided Map")
+        }
+        create.click()
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 5))
+        #expect(view.value as? String == "Urban gardens")
+        app.typeKey(.rightArrow, modifierFlags: [])
+        #expect(view.value as? String != "Urban gardens")
+    }
+
+    @Test func personalLibrary() throws {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
+        ]
+        app.launch()
+        defer { app.terminate() }
+        let sample = app.buttons["welcome-sample"].firstMatch
+        try #require(sample.waitForExistence(timeout: 5))
+        sample.click()
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 5))
+        app.typeKey(.rightArrow, modifierFlags: [])
+        let title = try #require(view.value as? String)
+        app.menuBars.menuBarItems["File"].click()
+        let part = app.menuItems["Save Map Part…"].firstMatch
+        try #require(part.waitForExistence(timeout: 3))
+        part.click()
+        let save = app.buttons["save-to-library"].firstMatch
+        try #require(save.waitForExistence(timeout: 5))
+        try #require(save.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        save.click()
+        try #require(save.waitForNonExistence(timeout: 5))
+        app.typeKey(.leftArrow, modifierFlags: [])
+        app.typeKey("n", modifierFlags: [.shift, .command])
+        let item = app.staticTexts[title].firstMatch
+        try #require(item.waitForExistence(timeout: 5))
+        item.click()
+        let insert = app.buttons["use-library-item"].firstMatch
+        try #require(insert.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        capture(app, "Saved Part")
+        insert.click()
+        try #require(insert.waitForNonExistence(timeout: 5))
+        #expect(view.value as? String == title)
+        app.typeKey("z", modifierFlags: .command)
+        #expect(view.exists)
+    }
+
+    @Test func protectedTemplate() throws {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
+        ]
+        app.launch()
+        defer { app.terminate() }
+        let start = app.buttons["welcome-new"].firstMatch
+        try #require(start.waitForExistence(timeout: 5))
+        start.click()
+        let surface = canvas(app)
+        try #require(surface.waitForExistence(timeout: 5))
+        surface.doubleClick()
+        try edit(app, title: "First draft")
+        func fileAction(_ title: String) throws {
+            app.menuBars.menuBarItems["File"].click()
+            let action = app.menuItems[title].firstMatch
+            try #require(action.waitForExistence(timeout: 4))
+            action.click()
+        }
+        let phrase = "map library example phrase"
+        func password(_ id: String) throws {
+            let input = app.secureTextFields[id].firstMatch
+            try #require(input.waitForExistence(timeout: 5))
+            input.click()
+            app.typeText(phrase)
+        }
+        try fileAction("Set Password…")
+        try password("new-map-password")
+        try password("confirm-map-password")
+        let confirm = app.buttons["apply-password"].firstMatch
+        try #require(confirm.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        confirm.click()
+        try #require(confirm.waitForNonExistence(timeout: 5))
+        try fileAction("Save as Template…")
+        let name = app.textFields["library-name"].firstMatch
+        try #require(name.waitForExistence(timeout: 5))
+        #expect(name.value as? String == "Template")
+        name.click()
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText("Shared plan")
+        let save = app.buttons["save-to-library"].firstMatch
+        save.click()
+        try #require(save.waitForNonExistence(timeout: 6))
+        surface.doubleClick()
+        try edit(app, title: "Second draft")
+        app.typeKey("n", modifierFlags: [.command, .shift])
+        let favorite = app.buttons["library-favorite"].firstMatch
+        try #require(favorite.waitForExistence(timeout: 6))
+        favorite.click()
+        let trash = app.buttons["library-trash"].firstMatch
+        try #require(trash.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        trash.click()
+        try #require(trash.waitForNonExistence(timeout: 5))
+        app.staticTexts["Trash"].firstMatch.click()
+        let restore = app.buttons["Restore"].firstMatch
+        try #require(restore.waitForExistence(timeout: 5))
+        restore.click()
+        try #require(restore.waitForNonExistence(timeout: 5))
+        app.staticTexts["Favorites"].firstMatch.click()
+        let open = app.buttons["use-library-item"].firstMatch
+        try #require(open.waitForExistence(timeout: 5))
+        #expect(!open.isEnabled)
+        capture(app, "Protected Template")
+        try password("library-password")
+        try #require(open.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        open.click()
+        try #require(open.waitForNonExistence(timeout: 6))
+        let copy = canvas(app)
+        let deadline = Date().addingTimeInterval(6)
+        while Date() < deadline && (!copy.exists || copy.value as? String != "First draft") {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        try #require(copy.exists && copy.value as? String == "First draft")
+        try fileAction("Lock Map")
+        try #require(app.secureTextFields["unlock-password"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    @Test func themeChooser() throws {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
+        ]
+        app.launch()
+        defer { app.terminate() }
+        let sample = app.buttons["welcome-sample"].firstMatch
+        try #require(sample.waitForExistence(timeout: 6))
+        sample.click()
+        let surface = canvas(app)
+        try #require(surface.waitForExistence(timeout: 5))
+        let title = try #require(surface.value as? String)
+        func open() throws {
+            app.typeKey("y", modifierFlags: [.command, .control])
+            try #require(app.buttons["apply-theme"].firstMatch.waitForExistence(timeout: 6))
+        }
+        try open()
+        let field = app.textFields["theme-search"].firstMatch
+        field.click()
+        app.typeText("Cobalt")
+        let item = app.staticTexts["Cobalt"].firstMatch
+        try #require(item.waitForExistence(timeout: 4))
+        item.click()
+        let apply = app.buttons["apply-theme"].firstMatch
+        try #require(apply.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        capture(app, "Theme Preview")
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(apply.waitForNonExistence(timeout: 5))
+        try open()
+        let option = app.staticTexts["Harbor"].firstMatch
+        try #require(option.waitForExistence(timeout: 6))
+        option.click()
+        try #require(apply.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        apply.click()
+        try #require(apply.waitForNonExistence(timeout: 5))
+        #expect(surface.value as? String == title)
+        app.menuBars.menuBarItems["Edit"].click()
+        let undo = app.menuBars.menuBarItems["Edit"].menuItems.element(boundBy: 0)
+        try #require(undo.waitForExistence(timeout: 3))
+        try #require(undo.title.hasPrefix("Undo"))
+        try #require(undo.isEnabled)
+        undo.click()
+        try open()
+        let current = app.staticTexts["preview-theme-name"].firstMatch
+        try #require(current.waitForExistence(timeout: 4))
+        #expect(current.label == "Lagoon" || current.value as? String == "Lagoon")
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(apply.waitForNonExistence(timeout: 5))
+        #expect(surface.value as? String == title)
+    }
+
+    @Test func preferences() throws {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
+        ]
+        app.launch()
+        defer { app.terminate() }
+        let welcome = app.buttons["welcome-new"].firstMatch
+        try #require(welcome.waitForExistence(timeout: 6))
+        let launch = app.popUpButtons["startup-choice"].firstMatch
+        func show() throws {
+            app.typeKey(",", modifierFlags: .command)
+            try #require(launch.waitForExistence(timeout: 6))
+        }
+        try show()
+        capture(app, "General Settings")
+        launch.click()
+        app.menuItems["New Mind Map"].firstMatch.click()
+        app.typeKey("w", modifierFlags: .command)
+        try #require(launch.waitForNonExistence(timeout: 4))
+        app.terminate()
+        app.launch()
+        try #require(canvas(app).waitForExistence(timeout: 6))
+        #expect(!welcome.exists)
+        try show()
+        let reset = app.buttons["reset-options"].firstMatch
+        reset.click()
+        let apply = app.buttons["Restore Defaults"].firstMatch
+        try #require(apply.waitForExistence(timeout: 5))
+        apply.click()
+        try #require(apply.waitForNonExistence(timeout: 5))
+        app.typeKey("w", modifierFlags: .command)
+        try #require(launch.waitForNonExistence(timeout: 5))
+        app.terminate()
+        app.launch()
+        try #require(welcome.waitForExistence(timeout: 6))
+    }
+
+    @Test func versionCopy() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let base = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let begin = app.buttons["welcome-new"].firstMatch
+        try #require(begin.waitForExistence(timeout: 6))
+        begin.click()
+        let surface = canvas(app)
+        try #require(surface.waitForExistence(timeout: 4))
+        surface.doubleClick()
+        try edit(app, title: "First draft")
+        app.typeKey("s", modifierFlags: .command)
+        try #require(app.buttons["OKButton"].firstMatch.waitForExistence(timeout: 5))
+        choosePath(base, app: app)
+        let name = "Dunes-\(UUID().uuidString.prefix(6))"
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(name)
+        app.typeKey(.return, modifierFlags: [])
+        let target = base.appending(path: name + ".petaminda")
+        let end = Date().addingTimeInterval(6)
+        while Date() < end && (try? NativePackage.open(target)) == nil {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        let first = try NativePackage.open(target)
+        let menu = app.menuBars.menuBarItems["File"]
+        menu.click()
+        for command in ["Open Recent", "Save As…", "Duplicate", "Revert To"] {
+            #expect(app.menuItems[command].firstMatch.exists)
+        }
+        let recent = app.menuItems["Recent Maps…"].firstMatch
+        try #require(recent.waitForExistence(timeout: 4))
+        recent.click()
+        let entry = app.descendants(matching: .any)["recent-" + name + ".petaminda"].firstMatch
+        try #require(entry.waitForExistence(timeout: 6))
+        app.typeKey("w", modifierFlags: .command)
+        try #require(entry.waitForNonExistence(timeout: 5))
+        let versions = app.menuItems["Saved Versions…"].firstMatch
+        menu.click()
+        try #require(versions.isEnabled)
+        versions.click()
+        let open = app.buttons["open-version-copy"].firstMatch
+        try #require(open.waitForExistence(timeout: 5))
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(open.waitForNonExistence(timeout: 4))
+        menu.click()
+        versions.click()
+        try #require(open.waitForExistence(timeout: 5))
+        capture(app, "Local Versions")
+        open.click()
+        try #require(open.waitForNonExistence(timeout: 5))
+        try #require(app.windows.element(boundBy: 1).waitForExistence(timeout: 4))
+        #expect(surface.value as? String == "First draft")
+        surface.doubleClick()
+        try edit(app, title: "Separate draft")
+        #expect(surface.value as? String == "Separate draft")
+        #expect(try NativePackage.open(target) == first)
+    }
+
+    @Test func offlineHelp() throws {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
+        ]
+        app.launch()
+        defer { app.terminate() }
+        let welcome = app.buttons["welcome-new"].firstMatch
+        try #require(welcome.waitForExistence(timeout: 5))
+        app.menuBars.menuBarItems["Help"].click()
+        let help = app.menuBars.menuBarItems["Help"].menuItems["PetaMinda Help"].firstMatch
+        try #require(help.waitForExistence(timeout: 4))
+        help.click()
+        let pane = app.windows["PetaMinda Help"].firstMatch
+        try #require(pane.waitForExistence(timeout: 6))
+        Attachment.record(pane.screenshot().pngRepresentation, named: "Help Topics.png")
+        let field = pane.searchFields.firstMatch
+        try #require(field.waitForExistence(timeout: 5))
+        app.typeKey("f", modifierFlags: .command)
+        app.typeText("imtx")
+        let topic = pane.descendants(matching: .any)["help-page-exchange"].firstMatch
+        try #require(topic.waitForExistence(timeout: 5))
+        Attachment.record(pane.screenshot().pngRepresentation, named: "Help Search.png")
+        app.typeKey(.return, modifierFlags: [])
+        let related = pane.links["related-print"].firstMatch
+        try #require(related.waitForExistence(timeout: 5))
+        related.click()
+        try #require(pane.descendants(matching: .any)["help-page-print"].firstMatch.waitForExistence(timeout: 5))
+        pane.buttons["help-back"].firstMatch.click()
+        try #require(topic.waitForExistence(timeout: 5))
+        app.typeKey("w", modifierFlags: .command)
+        try #require(pane.waitForNonExistence(timeout: 4))
+        welcome.click()
+        try #require(canvas(app).waitForExistence(timeout: 5))
+        app.typeKey("/", modifierFlags: [.shift, .command])
+        if app.menuBars.menuBarItems["Help"].isSelected {
+            app.typeKey(.downArrow, modifierFlags: [])
+            app.typeKey(.return, modifierFlags: [])
+        }
+        try #require(pane.waitForExistence(timeout: 5))
     }
 
     @Test func independentWindows() throws {

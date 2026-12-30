@@ -8,12 +8,33 @@ public struct Branch: Sendable {
     public let end: CGFloat
     public let visibleStart: CGFloat
     public let obstruction: CGRect?
+    /// Native elbow styles place text on the final horizontal run. Imported
+    /// paths keep their original baseline until the style is changed.
+    let horizontalStart: CGPoint?
+    public internal(set) var forkInset: CGFloat = 0
+
+    /// At distance s from the fork, the space below the adjacent ray is
+    /// s * sin(angle). Keep the cap height, padding and stroke inside it.
+    mutating func reserveRoom(above: Branch, angle: CGFloat, font: CGFloat) {
+        guard angle > 0, angle < CGFloat.pi / 2 else { return }
+        let height = font + 8 + max(start, end) * 0.5
+        let radius = max(above.start, above.end) * 0.5 + 1.5
+        let needed = (height * cos(angle) + radius) / sin(angle)
+        forkInset = min(needed, curve.length * 0.65)
+    }
     public var reversed: Bool { curve.points[0].x > curve.points[curve.points.count - 1].x }
     public func width(at fraction: CGFloat) -> CGFloat { start + (end - start) * fraction }
 
     /// Work in reading order. First find the upper edge of the taper, then
     /// follow that edge's normal. Reusing the center tangent shears steep labels.
     public func labelCurve(clearance: CGFloat = 8) -> Curve {
+        if let anchor = horizontalStart, let endPoint = curve.points.last {
+            let y = endPoint.y - clearance - max(start, end) * 0.5
+            return Curve(
+                points: [
+                    CGPoint(x: min(anchor.x, endPoint.x), y: y), CGPoint(x: max(anchor.x, endPoint.x), y: y),
+                ], smooth: false)
+        }
         let n = curve.points.count
         guard n > 1 else { return curve }
         let rim: [CGPoint]
@@ -51,7 +72,8 @@ public struct Branch: Sendable {
         let minimum = 1 / max(factor, 0.001)
         return Branch(
             curve: curve, start: start > 0 ? max(minimum, start) : 0,
-            end: end > 0 ? max(minimum, end) : 0, visibleStart: visibleStart, obstruction: obstruction)
+            end: end > 0 ? max(minimum, end) : 0, visibleStart: visibleStart, obstruction: obstruction,
+            horizontalStart: horizontalStart, forkInset: forkInset)
     }
 }
 
@@ -63,6 +85,7 @@ public struct BranchLayout: Sendable {
         let index = try map.index()
         self.index = index
         var paths: [IdeaID: Branch] = [:]
+        var fans = [IdeaID: [(id: IdeaID, left: Bool, angle: CGFloat, font: CGFloat)]]()
         let widths = map.theme.widths
         let middle = widths[min(1, widths.count - 1)]
         let last = widths[widths.count - 1]
@@ -109,10 +132,36 @@ public struct BranchLayout: Sendable {
             // The incoming serialized stroke can be a stale rendering cache.
             // Interchange maps derive both endpoints from the current topology.
             let inherit = legacy && tip.attributes["manualStroke"] != "true"
+            var horizontalStart: CGPoint?
+            if (profile == 4 || profile == 5), tip.guides.isEmpty,
+                !legacy || map.theme.rules?.graphics != nil || tip.attributes["manualStroke"] == "true",
+                let last = anchors.last
+            {
+                for point in anchors.dropLast().reversed() {
+                    if abs(point.y - last.y) > 0.01 { break }
+                    if abs(point.x - last.x) > 24 { horizontalStart = point }
+                }
+            }
+            if profile == 6, tip.guides.isEmpty,
+                (!legacy || map.theme.rules?.graphics != nil || tip.attributes["manualStroke"] == "true")
+            {
+                let angle = atan2(to.y - from.y, abs(to.x - from.x))
+                fans[parentID, default: []].append((id, sign < 0, angle, tip.style.fontSize))
+            }
             paths[id] = Branch(
                 curve: curve, start: inherit ? baseWidth : (tip.style.startWidth ?? baseWidth),
                 end: inherit ? tipWidth : (tip.style.endWidth ?? tipWidth), visibleStart: fraction,
-                obstruction: primary ? CGRect(center: parent.position, size: parent.size) : nil)
+                obstruction: primary ? CGRect(center: parent.position, size: parent.size) : nil,
+                horizontalStart: horizontalStart)
+        }
+        for group in fans.values where group.count > 1 {
+            let rays = group.sorted { $0.left == $1.left ? $0.angle < $1.angle : $0.left }
+            for (prior, current) in zip(rays, rays.dropFirst()) where prior.left == current.left {
+                if let above = paths[prior.id] {
+                    paths[current.id]?.reserveRoom(
+                        above: above, angle: current.angle - prior.angle, font: current.font)
+                }
+            }
         }
         branches = paths
     }

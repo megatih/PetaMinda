@@ -38,6 +38,7 @@ public struct MapTheme: Codable, Equatable, Sendable {
     public var organic = 2
     public var shadows = false
     public var showIcons = true
+    public internal(set) var rules: DesignRules?
     public init() {}
 }
 

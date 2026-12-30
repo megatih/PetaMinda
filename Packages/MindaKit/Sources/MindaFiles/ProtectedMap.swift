@@ -54,6 +54,10 @@ public struct ProtectedMap: Sendable {
         self.purpose = purpose
     }
 
+    public init(document bytes: Data) throws {
+        try self.init(bytes: bytes, purpose: .native)
+    }
+
     public static func native(in package: FileWrapper) throws -> Self? {
         guard package.isDirectory, let members = package.fileWrappers else { throw MapError.invalidFile }
         guard let entry = members[member] else { return nil }

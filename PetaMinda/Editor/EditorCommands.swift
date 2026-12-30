@@ -1,17 +1,45 @@
 import MindaCore
+import MindaFiles
 import MindaGeometry
 import AppKit
 import SwiftUI
 import UniformTypeIdentifiers
 
 struct EditorCommands: Commands {
+    @FocusedValue(\.libraryPanel) private var library
     @FocusedBinding(\.importOutline) private var outline
+    @FocusedValue(\.findHelp) private var findHelp
     @FocusedValue(EditorSession.self) private var editor
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openDocument) private var openDocument
 
     var body: some Commands {
+        CommandGroup(replacing: .help) {
+            Button("PetaMinda Help", systemImage: "questionmark.circle") { openWindow(id: "help") }
+                .keyboardShortcut("?")
+        }
         CommandGroup(after: .newItem) {
+            Group {
+                Button("Map Library…", systemImage: "books.vertical") { library?.wrappedValue = .browse }
+                    .keyboardShortcut("n", modifiers: [.command, .shift])
+                Button("Guided Map…", systemImage: "sparkles") { library?.wrappedValue = .guides }
+                Button("Save as Template…", systemImage: "doc.on.doc") {
+                    library?.wrappedValue = .capture(.template)
+                }
+                .disabled(editor == nil)
+                Button("Save Map Part…", systemImage: "square.stack") { library?.wrappedValue = .capture(.part) }
+                    .disabled(editor?.ready != true)
+                Button("Save Image to Library…", systemImage: "photo") { library?.wrappedValue = .capture(.image) }
+                    .disabled(editor?.selectedPicture == nil)
+            }.disabled(
+                library == nil || library?.wrappedValue != nil || editor?.draft != nil || editor?.locking == true)
+            Divider()
+            Button("Recent Maps…", systemImage: "clock") { openWindow(id: "recent") }
+            Button("Saved Versions…", systemImage: "clock.arrow.circlepath") { editor?.browsingVersions = true }
+                .disabled(
+                    editor?.sourceURL?.pathExtension.lowercased() != "petaminda"
+                        || editor?.browsingVersions == true || editor?.draft != nil || editor?.locking == true)
+            Divider()
             Button("Import Map or Collection…", systemImage: "square.and.arrow.down") {
                 ImportPanel.choose(openDocument)
             }
@@ -64,21 +92,33 @@ struct EditorCommands: Commands {
         CommandGroup(after: .textEditing) {
             Group {
                 Menu("Find") {
-                    Button("Find in Map…", systemImage: "magnifyingglass") { editor?.openFind() }.keyboardShortcut(
+                    Button(findHelp == nil ? "Find in Map…" : "Search Help", systemImage: "magnifyingglass") {
+                        if let findHelp { findHelp.wrappedValue = true } else { editor?.openFind() }
+                    }.keyboardShortcut(
                         "f")
-                    Button("Find and Replace…") { editor?.openFind(replace: true) }.keyboardShortcut(
-                        "f", modifiers: [.command, .option])
-                    Button("Find Next") { editor?.stepHit(1) }.keyboardShortcut("g")
-                    Button("Find Previous") { editor?.stepHit(-1) }.keyboardShortcut(
-                        "g", modifiers: [.command, .shift])
-                    Button("Select Matches") { editor?.selectMatches() }.disabled(
-                        editor?.find.hits.isEmpty != false)
+                    if findHelp == nil {
+                        Button("Find and Replace…") { editor?.openFind(replace: true) }.keyboardShortcut(
+                            "f", modifiers: [.command, .option])
+                        Button("Find Next") { editor?.stepHit(1) }.keyboardShortcut("g")
+                        Button("Find Previous") { editor?.stepHit(-1) }.keyboardShortcut(
+                            "g", modifiers: [.command, .shift])
+                        Button("Select Matches") { editor?.selectMatches() }.disabled(
+                            editor?.find.hits.isEmpty != false)
+                    }
                 }
-                Button("Check Spelling in Titles…") { editor?.checkSpelling() }
+                Button("Check Spelling in Titles…") { editor?.checkSpelling() }.disabled(editor == nil)
             }.disabled(
-                editor == nil || editor?.draft != nil || editor?.contentTool != nil || editor?.spelling != nil)
+                (editor == nil && findHelp == nil) || editor?.draft != nil || editor?.contentTool != nil
+                    || editor?.spelling != nil)
         }
         CommandMenu("Map") {
+            Button("Themes…", systemImage: "paintpalette") {
+                if let editor { editor.designSession = DesignSession(editor) }
+            }.keyboardShortcut("y", modifiers: [.control, .command])
+                .disabled(
+                    editor == nil || editor?.draft != nil || editor?.designSession != nil
+                        || editor?.locking == true)
+            Divider()
             Group {
                 Button("Add Branch", systemImage: "plus") { editor?.insert() }
                     .keyboardShortcut("b", modifiers: [.command, .shift])
@@ -98,6 +138,10 @@ struct EditorCommands: Commands {
             .disabled(editor?.hasSelection != true || editor?.draft != nil)
             Divider()
             Group {
+                Menu("Insert from Library") {
+                    Button("Map Part…") { library?.wrappedValue = .parts }
+                    Button("Image…") { library?.wrappedValue = .images }
+                }.disabled(library == nil || library?.wrappedValue != nil || editor?.draft != nil)
                 InsertMenu(editor: editor)
                 StructureMenu(editor: editor)
                 SelectionMenu(editor: editor)
@@ -148,6 +192,7 @@ enum ImportPanel {
         if let folder = UserDefaults.standard.string(forKey: "LastMapFolder"), folder.hasPrefix("/") {
             panel.directoryURL = URL(filePath: folder, directoryHint: .isDirectory)
         }
+        Preferences.shared.folder.apply(panel)
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.prompt = allowNative ? "Open" : "Import"

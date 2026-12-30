@@ -114,6 +114,10 @@ struct AudioNotesView: View {
         .frame(minWidth: 540, idealWidth: 600, minHeight: 350, idealHeight: 425)
         .interactiveDismissDisabled(occupied)
         .onDisappear { session.cancel() }
+        .task {
+            guard !Task.isCancelled, editor.takeRecordRequest(for: idea.id) else { return }
+            await session.begin()
+        }
         .task(id: session.state == .recording || session.playing != nil) {
             while session.state == .recording || session.playing != nil {
                 try? await Task.sleep(for: .milliseconds(125))

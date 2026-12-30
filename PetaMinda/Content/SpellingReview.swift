@@ -26,16 +26,18 @@ import SwiftUI
         let tag = NSSpellChecker.uniqueSpellDocumentTag()
         self.tag = tag
         order = (try? editor.document.file.map.index().traversal) ?? []
+        let language = Preferences.shared.spellingLanguage
         self.check =
             check ?? { title, start in
                 let checker = NSSpellChecker.shared
                 let range = checker.checkSpelling(
-                    of: title, startingAt: start, language: nil, wrap: false, inSpellDocumentWithTag: tag,
+                    of: title, startingAt: start, language: language, wrap: false, inSpellDocumentWithTag: tag,
                     wordCount: nil)
                 guard range.location != NSNotFound, range.length > 0 else { return nil }
                 return (
                     range,
-                    checker.guesses(forWordRange: range, in: title, language: nil, inSpellDocumentWithTag: tag)
+                    checker.guesses(
+                        forWordRange: range, in: title, language: language, inSpellDocumentWithTag: tag)
                         ?? []
                 )
             }

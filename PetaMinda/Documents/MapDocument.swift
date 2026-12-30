@@ -53,6 +53,7 @@ final class MapDocument: SwiftUI.Document {
     private(set) var awaitingRead: Bool
     private(set) var key: DocumentKey?
     private var locked: ProtectedMap?
+    private var copyOnUnlock = false
     var isLocked: Bool { locked != nil }
     var hasPassword: Bool { locked != nil || key != nil }
     /// Transient overwrite protection only. Never serialized into a native package.
@@ -65,6 +66,12 @@ final class MapDocument: SwiftUI.Document {
         self._key = key
         self.importedFrom = importedFrom
         self._file = file
+    }
+
+    convenience init(protectedVersion: ProtectedMap, source: URL) {
+        self.init(importedFrom: source)
+        locked = protectedVersion
+        copyOnUnlock = true
     }
 
     nonisolated func reader(configuration: sending ReadConfiguration)
@@ -122,6 +129,7 @@ final class MapDocument: SwiftUI.Document {
         guard before == revision else { throw LocalIssue.stale }
         key = result.key
         file = result.file
+        if copyOnUnlock { file.map.id = UUID(); copyOnUnlock = false }
         self.locked = nil
         revision += 1
     }

@@ -37,6 +37,7 @@ final class EditorSession {
     var spelling: SpellingReview?
     var revealed = Set<IdeaID>()
     var presentedMap: MindMap { scene?.map ?? displayFile.map }
+    var browsingVersions = false
     var sourceURL: URL?
     var exportingMap = false
     var printChoices: PrintRequest?
@@ -44,7 +45,8 @@ final class EditorSession {
     var quickPrinting = false
     var changingPassword = false
     var locking = false
-    var contentTool: ContentTool?
+    var contentTool: ContentTool? { didSet { if contentTool != .audio { recordRequest = nil } } }
+    var recordRequest: IdeaID?
     var pictureID: String?
     var sketch: SketchSession?
     var table: TableSession?
@@ -64,8 +66,17 @@ final class EditorSession {
     @ObservationIgnored weak var undo: UndoManager?
     @ObservationIgnored weak var canvas: MapCanvas?
 
-    init(document: MapDocument) {
+    let options: AuthoringOptions
+    init(document: MapDocument, options: AuthoringOptions = Preferences.shared.value) {
         self.document = document
+        self.options = options
+        columns = options.showOutline ? .all : .detailOnly
+        inspector = options.showInspector
+        overview = options.showOverview
+        showFolds = options.showFolds
+        showOrder = options.showOrder
+        showPins = options.showPins
+        gridVisible = options.showGrid
         synchronize()
     }
 
@@ -164,6 +175,8 @@ final class EditorSession {
         }
         if let id = best?.id { select(id, extending: extending, reveal: true) }
     }
+
+    var designSession: DesignSession?
 
     @discardableResult
     func edit(_ name: String, reflow: Bool = false, _ mutation: (inout MapFile) throws -> Void) -> Bool {
@@ -359,7 +372,9 @@ final class EditorSession {
         guard let primary, let rect = scene?.regions[primary], viewport != .zero else { return }
         let visible = CGRect(origin: .zero, size: viewport).insetBy(dx: 38, dy: 52)
         let bounds = camera.view(rect)
-        guard !visible.contains(bounds) || bounds.intersects(overviewFrame) else { return }
+        guard options.centerSelection || !visible.contains(bounds) || bounds.intersects(overviewFrame) else {
+            return
+        }
         pan(CGSize(width: visible.midX - bounds.midX, height: visible.midY - bounds.midY))
     }
 

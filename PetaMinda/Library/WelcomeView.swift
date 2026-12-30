@@ -7,6 +7,7 @@ struct WelcomeView: View {
     @Environment(\.newDocument) private var newDocument
     @Environment(\.openDocument) private var openDocument
     @Environment(\.dismissWindow) private var dismissWindow
+    @State private var libraryPanel: LibraryRoute?
     @State private var choosingOutline = false
     @State private var starter: MapFile?
     @State private var preview: CGImage?
@@ -29,7 +30,7 @@ struct WelcomeView: View {
                 Spacer().frame(height: 8)
                 VStack(spacing: 10) {
                     Button {
-                        newDocument(MapDocument())
+                        newDocument(MapDocument(Preferences.newMap()))
                         dismissWindow()
                     } label: {
                         Label("New Mind Map", systemImage: "plus")
@@ -38,6 +39,12 @@ struct WelcomeView: View {
                     .buttonStyle(.borderedProminent)
                     .accessibilityIdentifier("welcome-new")
                     .keyboardShortcut(.defaultAction)
+                    Button {
+                        libraryPanel = .guides
+                    } label: {
+                        Label("Map Library…", systemImage: "books.vertical").frame(maxWidth: .infinity)
+                    }.accessibilityIdentifier("welcome-library")
+                        .help("Start with a guide or reuse a saved template")
                     Button {
                         ImportPanel.choose(openDocument, allowNative: true) { dismissWindow() }
                     } label: {
@@ -92,6 +99,7 @@ struct WelcomeView: View {
             .background(.background.secondary)
         }
         .frame(height: 492)
+        .modifier(LibraryFlow(panel: $libraryPanel, editor: nil, complete: { dismissWindow() }))
         .modifier(OutlineImportFlow(choosing: $choosingOutline) { dismissWindow() })
         .task {
             do {

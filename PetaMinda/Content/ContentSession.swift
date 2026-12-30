@@ -30,8 +30,20 @@ enum ContentTool: String, Identifiable, CaseIterable {
 }
 
 extension EditorSession {
+    func recordNote() {
+        guard draft == nil, let id = primary, contentTool == nil else { return }
+        recordRequest = id
+        contentTool = .audio
+    }
+
+    func takeRecordRequest(for id: IdeaID) -> Bool {
+        defer { recordRequest = nil }
+        return recordRequest == id && primary == id && contentTool == .audio && !document.isLocked
+    }
+
     func showContent(_ tool: ContentTool) {
         guard draft == nil, primary != nil else { return }
+        recordRequest = nil
         contentTool = tool
     }
 

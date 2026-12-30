@@ -84,6 +84,7 @@ extension MindMap {
         var paint = LinkAppearance()
         if origin.kind == .flow || target.kind == .flow { paint.route = .orthogonal }
         link.appearance = paint
+        theme.rules?.style(&link, paper: theme.paper)
         connections.append(link)
         return link.id
     }
@@ -97,6 +98,7 @@ extension MindMap {
             item.ink = first.style.ink
             item.fill = first.style.ink
         }
+        theme.rules?.style(&item, ink: item.ink, paper: theme.paper)
         boundaries.append(item)
         return item.id
     }

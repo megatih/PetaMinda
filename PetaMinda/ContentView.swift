@@ -5,6 +5,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ContentView: View {
+    @State private var libraryPanel: LibraryRoute?
     @State private var choosingOutline = false
     @State private var editor: EditorSession
     @Environment(\.documentConfiguration) private var documentConfiguration
@@ -44,8 +45,15 @@ struct ContentView: View {
         .frame(minWidth: 650, minHeight: 425)
         .disabled(editor.locking)
         .focusedSceneValue(editor)
+        .modifier(LibraryFlow(panel: $libraryPanel, editor: editor))
         .modifier(OutlineImportFlow(choosing: $choosingOutline))
         .modifier(PlanDialogs(editor: editor))
+        .sheet(isPresented: $editor.browsingVersions) {
+            if let source = editor.sourceURL { VersionsSheet(source: source).presentationSizing(.fitted) }
+        }
+        .sheet(item: $editor.designSession) { session in
+            DesignSheet(editor: editor, session: session).presentationSizing(.fitted)
+        }
         .sheet(isPresented: $editor.changingPassword) { PasswordSheet(editor: editor) }
         .sheet(isPresented: $editor.printSetup) { PrintSheet(editor: editor).presentationSizing(.fitted) }
         .sheet(isPresented: $editor.exportingMap) { MapExportSheet(editor: editor) }
@@ -105,8 +113,12 @@ struct ContentView: View {
                     let point = editor.camera.world(location)
                     let target = editor.scene?.hit(point)
                     Task {
-                        await editor.addImage(
-                            url, as: target.map(PicturePlacement.attached) ?? .floating(point))
+                        let revision = editor.document.revision
+                        do {
+                            let data = try await LocalFiles.read(url)
+                            guard revision == editor.document.revision else { throw LocalIssue.stale }
+                            try editor.dropImage(data, at: point, target: target)
+                        } catch is CancellationError {} catch { editor.issue = error.localizedDescription }
                     }
                 } else {
                     Task { await open(url) }
@@ -201,6 +213,11 @@ private struct EditorTools: CustomizableToolbarContent {
                 .accessibilityIdentifier("content-tools")
                 .help("Notes, links, media and tags")
                 .disabled(editor.draft != nil)
+        }
+        ToolbarItem(id: "themes", placement: .primaryAction) {
+            Button("Themes", systemImage: "paintpalette") { editor.designSession = DesignSession(editor) }
+                .disabled(editor.draft != nil || editor.designSession != nil)
+                .help("Themes (Control-Command-Y)").accessibilityIdentifier("map-themes")
         }
         ToolbarItem(id: "edit", placement: .primaryAction) {
             Button(editor.activeSchedule == nil ? "Edit Idea" : "Task Details…", systemImage: "pencil") {

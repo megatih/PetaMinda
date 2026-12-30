@@ -58,6 +58,11 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
         Task { @MainActor [weak self, weak input] in
             guard let self, let input, field === input else { return }
             input.selectText(nil)
+            if let view = input.currentEditor() as? NSTextView {
+                let settings = Preferences.shared.value
+                view.isContinuousSpellCheckingEnabled = settings.proofread
+                view.isAutomaticSpellingCorrectionEnabled = settings.proofread && settings.correct
+            }
             if draft.replacesText {
                 let end = (input.stringValue as NSString).length
                 input.currentEditor()?.selectedRange = NSRange(location: end, length: 0)

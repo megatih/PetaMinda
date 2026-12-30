@@ -43,6 +43,8 @@ extension MindMap {
         item.style.ink = isPrimary ? theme.palette[siblings.count % theme.palette.count] : parent.style.ink
         item.style.fontSize = isPrimary ? 20 : 16
         item.style.bold = isPrimary
+        theme.rules?.style(
+            &item, depth: (index.depth[parentID] ?? 0) + 1, ink: item.style.ink, paper: theme.paper, local: false)
         ideas.append(item)
         return item.id
     }

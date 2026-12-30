@@ -41,7 +41,7 @@ public struct GraphIndex: Sendable {
 
     fileprivate init(_ map: MindMap) throws {
         guard map.space.valid, map.diagrams.valid, map.filtersValid, map.backdrop?.isValid != false,
-            map.arrangement.isValid,
+            map.arrangement.isValid, map.theme.rules?.valid != false,
             !map.ideas.isEmpty,
             !map.theme.palette.isEmpty, !map.theme.widths.isEmpty,
             map.theme.widths.allSatisfy({ (0...1000).contains($0) })

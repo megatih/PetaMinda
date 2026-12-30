@@ -42,6 +42,7 @@ extension MindMap {
         guard [.central, .floating, .flow].contains(kind), point.isMapPoint else { throw MapError.invalidGraph }
         var item = Idea(kind: kind, title: title, position: point)
         item.order = ideas.count
+        theme.rules?.style(&item, depth: 0, ink: theme.palette[0], paper: theme.paper, local: false)
         ideas.append(item)
         return item.id
     }

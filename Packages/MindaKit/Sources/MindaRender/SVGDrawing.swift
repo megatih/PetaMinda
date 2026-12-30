@@ -20,7 +20,10 @@ extension Artwork {
         switch content {
         case .map(let scene):
             if !options.transparent { try writer.fill(page, ink: scene.paper) }
-            try writer.open(camera, shadows: scene.map.theme.shadows)
+            try writer.open(
+                camera,
+                shadows: scene.map.theme.shadows
+                    || scene.map.ideas.contains(where: { $0.attributes["displayShadow"] == "true" }))
             if !options.transparent, let backdrop = scene.backdrop {
                 try writer.background(backdrop, in: scene.bounds.insetBy(dx: -32, dy: -32))
             }

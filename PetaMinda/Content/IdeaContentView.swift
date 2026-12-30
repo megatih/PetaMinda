@@ -75,6 +75,7 @@ struct ContentMenu: View {
             item(.tags).keyboardShortcut("t", modifiers: [.command, .option, .shift])
             item(.icons).keyboardShortcut("6", modifiers: [.command, .option])
             item(.audio).keyboardShortcut("9", modifiers: [.command, .option])
+            Button("Record Audio Note…", systemImage: "mic") { editor?.recordNote() }
         }.disabled(editor?.hasSelection != true)
         Divider()
         ImageMenu(editor: editor)
@@ -152,7 +153,7 @@ struct DetailsInspector: View {
 private struct CommentsView: View {
     let editor: EditorSession
     let idea: Idea
-    @State private var author = ""
+    @State private var author = Preferences.shared.value.author
     @State private var message = ""
     @State private var confirm = false
 

@@ -341,7 +341,7 @@ final class TypeLayout {
             return CurvedLabel(path: result, extent: .null, baseline: baseline)
         }
         let margin = min(baseline.length * 0.35, desired)
-        var lead = path.labelObstruction(on: baseline) + margin
+        var lead = max(path.forkInset, path.labelObstruction(on: baseline) + margin)
         if path.obstruction != nil, style.alignment == "labelSpaced" { lead += margin }
         var trail = margin + iconSpace
         let room = max(style.fontSize, baseline.length - lead - trail)

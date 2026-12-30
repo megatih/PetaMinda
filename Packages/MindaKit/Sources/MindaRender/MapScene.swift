@@ -85,10 +85,12 @@ public struct MapScene {
     public static func measuredLabels(_ map: MindMap) throws -> [IdeaID: CGSize] {
         let text = TypeLayout()
         var result = [IdeaID: CGSize]()
+        let ranks = map.branchRanks(in: try map.index())
         for idea in map.ideas where idea.kind == .branch {
             try Task.checkCancellation()
             let title = idea.style.variant == "upper_case" ? idea.title.uppercased() : idea.title
-            result[idea.id] = text.measured(title, style: idea.style)
+            let prefix = ranks[idea.id].map { String($0) + ". " } ?? ""
+            result[idea.id] = text.measured(prefix + title, style: idea.style)
         }
         return result
     }
@@ -177,8 +179,17 @@ final class SceneBuilder {
         self.layout = layout
     }
 
+    var shadowPreference: Bool {
+        if owners.count == 1, let id = owners.first, let i = layout.index.positions[id],
+            let flag = file.map.ideas[i].attributes["displayShadow"].flatMap(Bool.init)
+        {
+            return flag
+        }
+        return file.map.theme.shadows
+    }
+
     func add(_ graphic: Graphic, at order: Int, shadow: Bool = false, title: Bool = false) {
-        let shade = shadow && file.map.theme.shadows
+        let shade = shadow && shadowPreference
         var range = graphic.bounds
         guard !range.isNull else { return }
         if shade { range = range.union(range.offsetBy(dx: 4, dy: 5)) }
@@ -208,6 +219,7 @@ final class SceneBuilder {
             return rect
         }
         func layer(_ value: Int) -> Int { min(1_000_000, max(-1_000_000, value)) * 16 }
+        let ranks = map.branchRanks(in: layout.index)
         for id in layout.index.visible {
             try Task.checkCancellation()
             guard let slot = layout.index.positions[id] else { continue }
@@ -229,7 +241,7 @@ final class SceneBuilder {
             }
             if let branch {
                 let ink = CGColor.mapColor(style.ink)
-                if imported && map.theme.shadows {
+                if imported && shadowPreference {
                     let shade = BranchShade(branch, resolution: resolution ?? 1)
                     add(.shape(shade.path, .mapColor("#C0C0C0")), at: -2)
                 }
@@ -252,7 +264,8 @@ final class SceneBuilder {
             ideaLayers[id] = z
             let label: CGPath
             var colored = [String: CGPath]()
-            let icons = map.theme.showIcons ? idea.icons : []
+            let show = idea.attributes["displayIcons"].flatMap(Bool.init) ?? map.theme.showIcons
+            let icons = show ? idea.icons : []
             var frame = CGRect(center: idea.position, size: idea.size)
             if idea.kind == .branch, let branch {
                 let classic = measure.classic
@@ -261,8 +274,9 @@ final class SceneBuilder {
                 let gap = CGFloat(icons.count) * stride
                 let margin: CGFloat = classic ? ceil(idea.style.fontSize * 4 / 3) : 15
                 let suffix = title.isEmpty ? "" : idea.attributes["labelSuffix"] ?? ""
+                let prefix = ranks[id].map { String($0) + ". " } ?? ""
                 let run = text.branch(
-                    title + suffix, style: style, path: branch, iconSpace: gap, resolution: resolution,
+                    prefix + title + suffix, style: style, path: branch, iconSpace: gap, resolution: resolution,
                     margin: margin)
                 if let delta = idea.labelOffset {
                     var transform = CGAffineTransform(translationX: delta.x, y: delta.y)
@@ -330,7 +344,13 @@ final class SceneBuilder {
                 var area = box.labelArea(for: idea, legacy: imported)
                 area.origin.x += indent
                 area.size.width = max(0, area.width - indent)
-                if let runs = idea.styledTitle {
+                if var runs = idea.styledTitle {
+                    if idea.attributes["caseOverride"] == "true" {
+                        for i in runs.indices {
+                            if style.variant == "upper_case" { runs[i].text = runs[i].text.uppercased() }
+                            if style.variant == "lower_case" { runs[i].text = runs[i].text.lowercased() }
+                        }
+                    }
                     colored = text.styledBox(runs, style: style, rect: area, resolution: resolution)
                     let footprint = CGMutablePath()
                     for key in colored.keys.sorted() {

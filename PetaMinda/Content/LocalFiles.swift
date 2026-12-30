@@ -101,6 +101,7 @@ enum LocalFiles {
     }
 
     private static func present(_ panel: NSSavePanel) async -> NSApplication.ModalResponse {
+        Preferences.shared.folder.apply(panel)
         if let window = NSApp.keyWindow { return await panel.beginSheetModal(for: window) }
         return await panel.begin()
     }

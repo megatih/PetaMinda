@@ -44,6 +44,25 @@ extension EditorSession {
         }
     }
 
+    func dropImage(_ data: Data, at point: CGPoint, target: IdeaID?) throws {
+        if let target { return try placeImage(data, as: .attached(target)) }
+        guard options.imageAsIdea else { return try placeImage(data, as: .floating(point)) }
+        guard let image = MapImage.decode(data) else { throw LocalIssue.invalidMedia }
+        var id: IdeaID?
+        if edit(
+            "Insert Picture Idea",
+            { file in
+                let root = try file.map.addRoot(at: point)
+                try file.insertPicture(
+                    data, size: CGSize(width: image.width, height: image.height), placement: .idea(root))
+                id = root
+            })
+        {
+            if focusID != nil { showMap() }
+            select(id)
+        }
+    }
+
     func addImage(_ url: URL, as placement: PicturePlacement) async {
         do {
             let data = try await LocalFiles.read(url)

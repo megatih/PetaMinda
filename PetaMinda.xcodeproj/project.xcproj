@@ -19,6 +19,9 @@
   "files": [
     { "kind": "folder", "path": "PetaMinda", "target-membership": [ "PetaMinda" ] },
     { "path": "Packages/MindaKit/Sources/MindaRender/Shaders/Space.metal", "type": "sourcecode.metal", "target-membership": [ "PetaMinda/compile-sources" ] },
+    { "path": "LICENSE", "type": "text", "target-membership": [ "PetaMinda/resources" ] },
+    { "path": "LICENSES/CC-BY-SA-4.0.txt", "type": "text", "target-membership": [ "PetaMinda/resources" ] },
+    { "path": "LICENSES/ZIPFoundation.txt", "type": "text", "target-membership": [ "PetaMinda/resources" ] },
     { "kind": "folder", "path": "PetaMindaTests", "target-membership": [ "PetaMindaTests" ] },
     { "kind": "folder", "path": "PetaMindaUITests", "target-membership": [ "PetaMindaUITests" ] },
     {

@@ -1,4 +1,5 @@
 """Catch collisions between literal shortcuts in the main menus before UI testing."""
+import json
 import re
 from pathlib import Path
 
@@ -10,7 +11,12 @@ def key_bindings(source):
         if key in {".cancelAction", ".defaultAction"}:
             continue
         modifiers = sorted(re.findall(r'\.(\w+)', flags or ".command"))
-        yield ("+".join(modifiers + [key]), 1 + source.count("\n", 0, match.start()))
+        prefix = "".join(symbol for flag, symbol in [
+            ("control", "⌃"), ("option", "⌥"), ("shift", "⇧"), ("command", "⌘")
+        ] if flag in modifiers)
+        special = {".return": "Return", ".upArrow": "↑", ".downArrow": "↓"}
+        character = special[key] if key.startswith(".") else json.loads(key).upper()
+        yield (prefix + character, 1 + source.count("\n", 0, match.start()))
 
 
 def check():
@@ -25,7 +31,11 @@ def check():
             bindings[key] = location
     if not bindings:
         raise SystemExit("No menu shortcuts found")
-    print(f"Checked {len(bindings)} distinct literal menu shortcuts.")
+    help_sources = "\n".join(p.read_text() for p in Path("PetaMinda/Help").glob("*.swift"))
+    missing = [key for key in bindings if json.dumps(key, ensure_ascii=False) not in help_sources]
+    if missing:
+        raise SystemExit(f"Missing shortcut documentation in Help for {', '.join(missing)}")
+    print(f"Checked {len(bindings)} distinct literal menu shortcuts and their Help entries.")
 
 
 if __name__ == "__main__":

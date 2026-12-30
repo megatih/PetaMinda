@@ -151,7 +151,9 @@ extension EditorSession {
                     position: line.curve.at(link.title.isEmpty ? 0.5 : 0.32).position, edit: .link(link.id))
             ]
         }
-        guard tool == .reshape, selection.count == 1, let idea = current else { return [] }
+        guard tool == .reshape || (tool == .select && options.showControls), selection.count == 1,
+            let idea = current
+        else { return [] }
         var result: [CanvasHandle] = []
         if idea.parent != nil {
             result.append(CanvasHandle(position: idea.position, edit: .tip(idea.id)))

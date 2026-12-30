@@ -52,6 +52,8 @@ struct IdeaInspector: View {
                 TaskInspector(editor: editor, idea: idea)
                 DetailsInspector(editor: editor, idea: idea)
                 Section("Text") {
+                    FamilyChoice(name: "Family", family: style(\.fontFamily, default: "", name: "Font Family"))
+                        .accessibilityIdentifier("idea-font")
                     ColorPicker("Color", selection: swatch(\.text, name: "Text Color"), supportsOpacity: false)
                     Stepper(value: style(\.fontSize, default: 17, name: "Text Size"), in: 6...240) {
                         LabeledContent("Size", value: "\(Int(idea.style.fontSize)) pt")
@@ -67,6 +69,7 @@ struct IdeaInspector: View {
                     .toggleStyle(.button)
                     .labelStyle(.iconOnly)
                 }
+                TextFormatControls(editor: editor, idea: idea)
                 PrecisionInspector(editor: editor, idea: idea).id(idea.id)
                 if editor.canFold {
                     Button(idea.collapsed ? "Expand Branch" : "Collapse Branch") { editor.fold() }
@@ -76,7 +79,12 @@ struct IdeaInspector: View {
             Section("Map") {
                 LabeledContent("Ideas", value: editor.displayFile.map.ideas.count.formatted())
                 LabeledContent("Pictures", value: editor.displayFile.map.pictures.count.formatted())
-                LabeledContent("Theme", value: editor.displayFile.map.theme.name)
+                LabeledContent("Theme") {
+                    Button(editor.displayFile.map.theme.name + "…") {
+                        editor.designSession = DesignSession(editor)
+                    }
+                    .lineLimit(1).help("Choose a theme or customize the current design")
+                }
                 if let version = editor.displayFile.map.metadata["model"] {
                     LabeledContent("Imported from", value: "IMX \(version)")
                 }
@@ -99,7 +107,7 @@ struct IdeaInspector: View {
         Binding(
             get: { editor.current?.style[keyPath: key] ?? fallback },
             set: { value in
-                editor.editSelection(name) { $0.style[keyPath: key] = value }
+                editor.editSelection(name) { idea in idea.formatTitle { $0[keyPath: key] = value } }
             })
     }
 
@@ -111,7 +119,13 @@ struct IdeaInspector: View {
                 let code = String(
                     format: "#%02X%02X%02X", Int(round(rgb.redComponent * 255)),
                     Int(round(rgb.greenComponent * 255)), Int(round(rgb.blueComponent * 255)))
-                editor.editSelection(name) { $0.style[keyPath: key] = code }
+                editor.editSelection(name) { idea in
+                    if key == \IdeaStyle.text {
+                        idea.formatTitle { $0.text = code }
+                    } else {
+                        idea.style[keyPath: key] = code
+                    }
+                }
             })
     }
 }

@@ -4,7 +4,7 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, ten workspaces, illustrated 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX copies, local publishing, printing and optional password protection are included. The full example library remains in development. Windows interoperability is unverified. Keep the originals of important files.
+This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, ten workspaces, illustrated 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search a local template library, five guided starts, 44 original themes, searchable Help and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX copies, local publishing, printing and optional password protection are included. The full example library remains in development. Windows interoperability is unverified. Keep the originals of important files.
 
 ## Build and run
 
@@ -46,6 +46,14 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 | Command-G, Shift-Command-G | Next or previous match |
 | Command-Z, Shift-Command-Z | Undo or redo |
 
+### Creating and reusing maps
+
+* **File → Map Library…** (Shift-Command-N) offers five guided starts. Answer the prompts, check the preview, then edit the new map. Save templates, parts and images using the File menu. **Map → Insert from Library** adds saved parts and images to an existing map.
+* Personal items live in the app’s local Application Support folder. Protected templates and parts require a password. Their names and descriptions remain visible. An item removed from the library stays in Trash until permanently deleted.
+* **Map → Themes…** (Control-Command-Y) previews colors, type, graphics and layout. Mix components, pick a scope and decide whether to arrange the map. Save custom choices and set a theme for new documents.
+* Open **PetaMinda → Settings** for launch, blank-map, editor and proofing choices. **File → Recent Maps…** searches the Mac’s recent list. **File → Saved Versions…** opens local snapshots of a saved native document as independent copies.
+* Choose **Help → PetaMinda Help** for an offline guide to each workspace, a searchable shortcut list and complete license texts. Press Command-F in Help to find a topic.
+
 ### Working with a larger map
 
 * Open **Map** for selection, visibility and structure commands. Drag an outline row onto another to move the branch underneath it. Use **Focus on Branch** to temporarily hide unrelated work.
@@ -86,7 +94,7 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 
 * Select an idea and open **Content**. Add a picture, comment or colored tag. Use the inspector to change image size, caption and rotation. Sketches and tables keep editable sources and a rendered image. Table arithmetic supports a subset of spreadsheet formulas.
 * **Links and Files** lets you attach a copy or link to a local file. Attached copies travel inside the map. Linked files may need to be reconnected on another Mac. Opening a web or email address is an explicit action in an external app.
-* Import an audio file or press Record to request microphone access. When recording is unavailable, importing still works.
+* Import an audio file or use **Record Audio Note…** to request microphone access. When recording is unavailable, importing still works.
 * Use **Edit → Find** to search the entire map, including folded ideas. Choose Find Options for multiple rules, regular expressions, saved searches and filtering. Closing Find restores visibility. Replacing text in titles resets rich formatting on changed titles.
 * To move part of a saved map into its own document, select a branch with children and choose **Content → Move Branch to Child Map…**. Choose a new filename. Both documents get links. Undo in the parent restores the branch and leaves the child file on disk.
 

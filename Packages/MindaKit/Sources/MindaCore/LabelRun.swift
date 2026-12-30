@@ -36,3 +36,22 @@ public struct LabelRun: Codable, Sendable, Equatable {
             && italic == other.italic && underline == other.underline
     }
 }
+
+extension Idea {
+    /// Apply the requested attributes across mixed runs while preserving
+    /// unrelated emphasis and text boundaries in the imported title.
+    public mutating func formatTitle(_ change: (inout IdeaStyle) -> Void) {
+        let original = style
+        change(&style)
+        if var segments = labelRuns {
+            for i in segments.indices {
+                var style = original
+                segments[i].apply(to: &style)
+                change(&style)
+                segments[i] = LabelRun(segments[i].text, style: style)
+            }
+            labelRuns = segments
+        }
+        richTitle = nil
+    }
+}

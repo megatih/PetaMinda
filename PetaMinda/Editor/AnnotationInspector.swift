@@ -101,9 +101,7 @@ struct AnnotationInspector: View {
         stroke(
             color: group(\.ink, b), weight: group(\.width, b), pattern: group(\.pattern, b),
             layer: group(\.layer, b))
-        labelStyle(
-            color: group(\.labelStyle.text, b), fill: group(\.labelStyle.fill, b),
-            size: group(\.labelStyle.fontSize, b))
+        labelStyle(group(\.labelStyle, b))
     }
 
     @ViewBuilder private func membership(_ b: Boundary) -> some View {
@@ -148,9 +146,7 @@ struct AnnotationInspector: View {
         Stepper(
             "Opacity \(Int((link.paint.opacity*100).rounded()))%", value: line(\.paint.opacity, link),
             in: 0.05...1, step: 0.05)
-        labelStyle(
-            color: line(\.paint.labelStyle.text, link), fill: line(\.paint.labelStyle.fill, link),
-            size: line(\.paint.labelStyle.fontSize, link))
+        labelStyle(line(\.paint.labelStyle, link))
         if link.paint.route == .curved {
             Button("Reset Bend") {
                 editor.changeConnection("Reset Bend") {
@@ -202,11 +198,22 @@ struct AnnotationInspector: View {
         Stepper("Layer \(layer.wrappedValue)", value: layer, in: -100...100)
     }
 
-    private func labelStyle(color: Binding<String>, fill: Binding<String>, size: Binding<CGFloat>) -> some View {
+    private func labelStyle(_ style: Binding<IdeaStyle>) -> some View {
         DisclosureGroup("Label Style") {
-            ColorPicker("Text", selection: color.swatch, supportsOpacity: false)
-            ColorPicker("Background", selection: fill.swatch, supportsOpacity: false)
-            Stepper("Size \(Int(size.wrappedValue)) pt", value: size, in: 6...240)
+            FamilyChoice(name: "Family", family: style.fontFamily)
+            ColorPicker("Text", selection: style.text.swatch, supportsOpacity: false)
+            ColorPicker("Background", selection: style.fill.swatch, supportsOpacity: false)
+            Stepper("Size \(Int(style.wrappedValue.fontSize)) pt", value: style.fontSize, in: 6...240)
+            HStack {
+                Toggle("Bold", systemImage: "bold", isOn: style.bold)
+                Toggle("Italic", systemImage: "italic", isOn: style.italic)
+                Toggle("Underline", systemImage: "underline", isOn: style.underline)
+            }.toggleStyle(.button).labelStyle(.iconOnly)
+            Picker("Alignment", selection: style.alignment) {
+                Text("Left").tag("left")
+                Text("Center").tag("center")
+                Text("Right").tag("right")
+            }
         }
     }
 }

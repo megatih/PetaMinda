@@ -48,6 +48,7 @@ struct IdeaInspector: View {
                 if let pane = editor.activeDiagram {
                     DiagramInspector(editor: editor, idea: idea, pane: pane).id(idea.id)
                 }
+                TaskInspector(editor: editor, idea: idea)
                 DetailsInspector(editor: editor, idea: idea)
                 Section("Text") {
                     ColorPicker("Color", selection: swatch(\.text, name: "Text Color"), supportsOpacity: false)

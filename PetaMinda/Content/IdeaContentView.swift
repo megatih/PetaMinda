@@ -67,6 +67,8 @@ struct ContentMenu: View {
     let editor: EditorSession?
     var body: some View {
         Group {
+            Button("Task Details…", systemImage: "checklist") { editor?.openTask() }.keyboardShortcut(
+                "t", modifiers: [.command, .control])
             item(.notes).keyboardShortcut("n", modifiers: [.command, .option])
             item(.comments).keyboardShortcut("c", modifiers: [.command, .option, .shift])
             item(.files).keyboardShortcut("k", modifiers: [.command, .shift])

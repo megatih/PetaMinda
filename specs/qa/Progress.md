@@ -178,3 +178,26 @@ Review of the six screenshots found a partially covered control inside the radia
 ### M07 publication gate
 
 Passed on 30 December 2026. After the visual corrections the full working tree run of `script/verify.sh --ui` passed 136 package tests, 49 application tests and 16 window scenarios. Model coverage was 97.91%, geometry 96.31%, files 96.43%, aggregate 97.15% and rendering 96.48%. Both follow-up window captures showed the entire radial control and the unbroken group title. A fresh 229-file snapshot passed the package suite, Debug test build, Release build and signing checks. All 60 Release Mind Map images matched M06 byte for byte and the 300 derived diagrams passed identity checks. Private assets remain outside the product. The native views have no Windows runtime comparison.
+
+### M08 implementation and independent validation
+
+30 December 2026 on the same Mac. [M07 source](https://github.com/megatih/PetaMinda/commit/7c9519976eb7cb9622fa1c54022ec9521f26ed99) was published and confirmed on main. See [the scheduling contract](../Scheduling.md) for test scope. The private inventory has 43 planning action candidates covering schedule details, workspaces, editing, status, timing, links and reports, including overlapping controller and view operations.
+
+* **M08a.** A fresh XML census found 2,732 task records on 2,694 distinct ideas. There were 38 repeated records on the edges of boxes. Both copies agreed on timing. The incoming copy left the description empty. The importer prefers the box, retains the original XML, and resolves a dependency through either ID. The independent check compared identifiers, dates, progress, priorities, descriptions, management flags and notes on all 60 files. Five tasks had positive duration and one reported progress. All records matched. Tests also cover the four constraint types, cycle refusal, rollback on overflow, 2,000 linked tasks, media-free native round trips, filtering, fragment remapping and child-map boundaries.
+* **M08b.** Added Time Map and scheduling controls shared by all workspaces. Geometry tests check dates, leap day, movement, handles, simultaneous milestones on 1,200 tracks and dependency routes. Direct pointer tests verified movement, resize, Escape, editor opening and arrow navigation. Reviewed light and dark views, both split directions, an empty project, settings and task details. Narrow layouts exposed truncated captions and sparse date labels. Label widths now use Core Text measurements. The date ruler retains endpoints on small plots and distinguishes times on different days.
+* **M08c.** The first Gantt alignment check failed by 28 points at the top. macOS overlays a table header on the first 28 points of scroll content. The corrected origin yielded exact centers at the top, after scrolling to a selected task, and after hiding and restoring the chart. Initial Xcode builds also caught missing explicit imports and a table query that needed a row element type. An actual menu accessibility query found a stack overflow caused by assigning the split view as its own delegate. A separate delegate fixed it. The repeated live window scenario passed after 29 seconds, including task entry, milestone creation, split selection, cancellation, Undo and Redo.
+* **M08d.** Planning export tests cover field escaping and formula prefixes, selections, cancellation, output limits and pagination. An independent CSV reader and PDF tools checked 2,733 idea rows, 2,694 schedule assignments, 240 pages across 60 files and the headers of 120 PNG outputs. Inspected sample pages and both chart types. Removed duplicate summary text and redundant matching start and finish times. The Release CLI also produced 300 other workspace diagrams, 60 main images identical to M07 and two matching workbook comparisons. Minimum F1 0.9623 and minimum structural similarity 0.9517. Windows interoperability remains unverified.
+
+### M08 publication gate
+
+Passed on 30 December 2026. The final `script/verify.sh --ui` run passed 156 package tests (51 model, 34 geometry, 24 files and 47 rendering), 55 application tests, 17 isolated window scenarios and all 52 literal shortcut checks. Debug and Release built. Local signature, sandbox, runtime, debugger exclusion and scoped file and audio entitlement checks passed. A clean 257-file public snapshot passed the package suite and both builds including signing checks. Reviewed the final Xcode captures after shortening the overnight ruler labels and sizing the split to show whole initial columns.
+
+| Module | Lines | Coverage |
+| --- | --- | --- |
+| Model | 3,108/3,186 | 97.55% |
+| Geometry | 1,864/1,938 | 96.18% |
+| Files | 1,179/1,228 | 96.01% |
+| Aggregate | 6,151/6,352 | 96.84% |
+| Rendering | 3,463/3,593 | 96.38% |
+
+Planning views use the shared scheduling model, with wall-clock dates and explicit snap increments. The visual references for the original examples cover Mind Map only. The time and project workspaces were tested against fresh local cases and structural data.

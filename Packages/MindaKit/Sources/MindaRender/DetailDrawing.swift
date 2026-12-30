@@ -16,8 +16,10 @@ extension MapScene {
 
 extension SceneBuilder {
     func showContent(for idea: Idea, in frame: CGRect, at layer: Int) {
-        guard idea.content.hasDetails else { return }
-        let visible = idea.content.indicators.filter { !file.map.hiddenDetails.contains($0) }
+        guard idea.content.hasDetails || idea.task != nil else { return }
+        let visible = (idea.content.indicators + (idea.task == nil ? [] : [.tasks])).filter {
+            !file.map.hiddenDetails.contains($0)
+        }
         guard !visible.isEmpty else { return }
         let pitch: CGFloat = 23
         let start = frame.midX - CGFloat(visible.count) * pitch / 2 + 1.5
@@ -27,6 +29,7 @@ extension SceneBuilder {
             let tag = idea.content.tagIDs.first.flatMap { id in file.map.tags.first { $0.id == id } }
             let ink: String =
                 switch kind {
+                case .tasks: "#136B62"
                 case .notes: "#AD630C"
                 case .comments: "#255AB6"
                 case .links: "#106B98"
@@ -45,6 +48,8 @@ extension SceneBuilder {
                 }
             }
             switch kind {
+            case .tasks:
+                line([4, 5, 12, 5]); line([8, 10, 16, 10]); line([6, 15, 13, 15])
             case .notes:
                 line([5, 6, 15, 6]); line([5, 10, 15, 10]); line([5, 14, 11, 14])
             case .comments:

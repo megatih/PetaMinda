@@ -40,6 +40,7 @@ struct ContentView: View {
         }
         .frame(minWidth: 650, minHeight: 425)
         .focusedSceneValue(editor)
+        .modifier(PlanDialogs(editor: editor))
         .sheet(item: $editor.spelling) { review in SpellingSheet(review: review) }
         .sheet(item: $editor.table) { grid in TableSheet(editor: editor, grid: grid) }
         .sheet(item: $editor.sketch) { pad in SketchSheet(editor: editor, pad: pad) }
@@ -124,18 +125,32 @@ private struct EditorTools: CustomizableToolbarContent {
             WorkspacePicker(editor: editor, mode: editor.spaces.active)
         }
         ToolbarItem(id: "branch", placement: .primaryAction) {
-            Button("Add Branch", systemImage: "plus") { editor.insert() }
-                .help("Add a child branch (Tab)")
-                .accessibilityIdentifier("add-branch")
-                .disabled(!editor.canStructure)
+            if editor.activeSchedule != nil {
+                Button("Add Task…", systemImage: "plus") { editor.newPlan(.task) }
+                    .help("Add a scheduled idea").accessibilityIdentifier("add-task")
+                    .disabled(editor.draft != nil)
+            } else {
+                Button("Add Branch", systemImage: "plus") { editor.insert() }
+                    .help("Add a child branch (Tab)")
+                    .accessibilityIdentifier("add-branch")
+                    .disabled(!editor.canStructure)
+            }
         }
         ToolbarItem(id: "box", placement: .primaryAction) {
-            Button("Add Box", systemImage: "plus.rectangle") { editor.insert(kind: .box) }
-                .help("Add a box (Option-Tab)")
-                .disabled(!editor.canStructure)
+            if editor.activeSchedule != nil {
+                Button("Add Milestone…", systemImage: "diamond") { editor.newPlan(.milestone) }
+                    .help("Add a milestone").accessibilityIdentifier("add-milestone").disabled(editor.draft != nil)
+            } else {
+                Button("Add Box", systemImage: "plus.rectangle") { editor.insert(kind: .box) }
+                    .help("Add a box (Option-Tab)")
+                    .disabled(!editor.canStructure)
+            }
         }
         ToolbarItem(id: "drawing", placement: .primaryAction) {
-            if let pane = editor.activeDiagram {
+            if let pane = editor.activeSchedule {
+                Menu("Planning", systemImage: "slider.horizontal.3") { PlanningMenu(editor: editor, pane: pane) }
+                    .help("Timeline settings, columns and task actions")
+            } else if let pane = editor.activeDiagram {
                 Menu(pane.workspace.name + " Options", systemImage: "slider.horizontal.3") {
                     DiagramActions(editor: editor, pane: pane)
                 }.help("Change layout and appearance")
@@ -161,9 +176,11 @@ private struct EditorTools: CustomizableToolbarContent {
                 .disabled(editor.draft != nil)
         }
         ToolbarItem(id: "edit", placement: .primaryAction) {
-            Button("Edit Idea", systemImage: "pencil") { editor.rename() }
-                .help("Edit the selected idea (Space)")
-                .disabled(!editor.hasSelection || editor.draft != nil)
+            Button(editor.activeSchedule == nil ? "Edit Idea" : "Task Details…", systemImage: "pencil") {
+                if editor.activeSchedule == nil { editor.rename() } else { editor.openTask() }
+            }
+            .help(editor.activeSchedule == nil ? "Edit the selected idea (Space)" : "Open task details (Space)")
+            .disabled(!editor.hasSelection || editor.draft != nil)
         }
         ToolbarItem(id: "fold", placement: .primaryAction) {
             Button(

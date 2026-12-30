@@ -412,6 +412,66 @@ struct PetaMindaUITests {
         #expect(map.value as? String == "Olive grove")
     }
 
+    @Test func timeAndProject() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey("7", modifierFlags: [.control, .command])
+        let time = app.windows.firstMatch.descendants(matching: .any)["time-canvas"].firstMatch
+        try #require(time.waitForExistence(timeout: 4))
+        let add = app.buttons["empty-timeline-add"].firstMatch
+        try #require(add.waitForExistence(timeout: 3))
+        add.click()
+        let title = app.textFields["plan-title"].firstMatch
+        let save = app.buttons["save-plan"].firstMatch
+        try #require(title.waitForExistence(timeout: 4))
+        title.click()
+        title.typeKey("a", modifierFlags: .command)
+        title.typeText("Stage design")
+        capture(app, "Task Details")
+        save.click()
+        try #require(title.waitForNonExistence(timeout: 4))
+        try #require((time.value as? String)?.contains("Stage design") == true)
+        let task = app.buttons["add-milestone"].firstMatch
+        try #require(task.waitForExistence(timeout: 3))
+        task.click()
+        try #require(title.waitForExistence(timeout: 3))
+        title.click()
+        title.typeText("Sound check")
+        save.click()
+        try #require(title.waitForNonExistence(timeout: 4))
+        #expect((time.value as? String)?.contains("Sound check") == true)
+        capture(app, "Time Map")
+        app.typeKey("\\", modifierFlags: [.control, .command])
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        #expect(canvas(app).value as? String == "Sound check")
+        app.typeKey("8", modifierFlags: [.control, .command])
+        let project = app.windows.firstMatch.descendants(matching: .any)["project-canvas"].firstMatch
+        try #require(project.waitForExistence(timeout: 4))
+        let table = app.tables["project-table"].firstMatch
+        try #require(table.waitForExistence(timeout: 3))
+        #expect(table.descendants(matching: .tableRow).count == 2)
+        capture(app, "Project split")
+        app.typeKey("t", modifierFlags: [.control, .command])
+        try #require(title.waitForExistence(timeout: 4))
+        title.click()
+        title.typeKey("a", modifierFlags: .command)
+        title.typeText("Opening night")
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(title.waitForNonExistence(timeout: 3))
+        #expect(canvas(app).value as? String == "Sound check")
+        app.typeKey("z", modifierFlags: .command)
+        #expect(table.descendants(matching: .tableRow).count == 1)
+        app.typeKey("z", modifierFlags: [.shift, .command])
+        #expect(table.descendants(matching: .tableRow).count == 2)
+        app.buttons["close-map-pane"].firstMatch.click()
+        try #require(canvas(app).waitForNonExistence(timeout: 3))
+        capture(app, "Project Management")
+    }
+
     @Test func independentWindows() throws {
         let app = launched()
         defer { app.terminate() }

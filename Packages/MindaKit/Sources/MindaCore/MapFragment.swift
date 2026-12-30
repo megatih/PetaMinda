@@ -47,6 +47,7 @@ public struct MapFragment: Equatable, Sendable {
                 rank += 1
                 idea.order = rank
             }
+            idea.task?.predecessors.removeAll { !keep.contains($0.source) }
             portion.ideas.append(idea)
         }
         let referencedTags = Set(portion.ideas.flatMap { $0.content.tagIDs })
@@ -163,6 +164,15 @@ extension MapFile {
             }
             var item = fragment.map.ideas[index]
             item.id = id
+            if var task = item.task {
+                for index in task.predecessors.indices {
+                    guard let replacement = ids[task.predecessors[index].source] else {
+                        throw ScheduleError.invalidDependency
+                    }
+                    task.predecessors[index].source = replacement
+                }
+                item.task = task
+            }
             item.position = item.position.offset(by: delta)
             item.sourcePoint = item.sourcePoint?.offset(by: delta)
             item.targetPoint = item.targetPoint?.offset(by: delta)

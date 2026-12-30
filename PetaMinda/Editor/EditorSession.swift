@@ -40,6 +40,8 @@ final class EditorSession {
     var pictureID: String?
     var sketch: SketchSession?
     var table: TableSession?
+    var plan: PlanDraft?
+    var planSettings = false
     var focusID: IdeaID?
     var tool = CanvasTool.select
     var annotation: MapAnnotation?
@@ -343,6 +345,7 @@ final class EditorSession {
     }
 
     func revealSelection() {
+        if let primary { for pane in spaces.planning { pane.reveal(primary) } }
         if let primary { for pane in spaces.visible { pane.reveal(primary) } }
         guard let primary, let rect = scene?.regions[primary], viewport != .zero else { return }
         let visible = CGRect(origin: .zero, size: viewport).insetBy(dx: 38, dy: 52)

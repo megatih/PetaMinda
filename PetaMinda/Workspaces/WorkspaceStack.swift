@@ -64,7 +64,9 @@ struct WorkspaceStack<MapSurface: View>: View {
 
     @ViewBuilder private func surface(_ mode: Workspace) -> some View {
         Group {
-            if let pane = editor.spaces.pane(mode) {
+            if let pane = editor.spaces.schedule(mode) {
+                PlanningSurface(editor: editor, pane: pane)
+            } else if let pane = editor.spaces.pane(mode) {
                 DiagramSurface(editor: editor, pane: pane)
             } else {
                 mapSurface()

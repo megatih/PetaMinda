@@ -90,6 +90,7 @@ public enum IMXReader {
                 default: throw MapError.unsupportedVersion
                 }
             }
+            IMXPlan.resolve(in: &map, metadata)
             return map
         }
 
@@ -110,6 +111,10 @@ public enum IMXReader {
                 title: title, position: kind == .branch ? frame.origin : center)
             result.size = frame.size
             result.content = content.read(values.fields)
+            result.task = try IMXPlan.read(values.fields)
+            if result.task == nil, kind == .box, let edge {
+                result.task = try IMXPlan.read(Properties(edge).fields)
+            }
             result.incomingID = edge?["id"]
             result.richTitle = values.fields.compactMap { $0.child("HTMLLabel")?.text }.first
             result.order = values.text("com.thinkbuzan.gaia.cell.order").flatMap(Int.init) ?? 0

@@ -4,7 +4,7 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, six workspaces, split editing, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export, scheduling, presentation, 3D and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
+This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, eight workspaces, task scheduling, split editing, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export, presentation, 3D and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
 
 ## Build and run
 
@@ -61,6 +61,14 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 * In Bubble Web, Bubble Groups and Radial Map, use Left or Right for a parent or child, Up or Down for a sibling. Choose **Focus Here** in the context menu to isolate a subtree. Escape restores the full view.
 * In Bubble Groups and Organisational Chart, drag onto another idea to change its parent. Open the inspector on a manager to add a subtitle or arrange reports. Use **Connect Ideas** for a dotted relationship that leaves reporting lines intact.
 * In Radial Map, drag a sector onto a sibling to change order, or drag the handle to change its share of the ring. For small sectors, use the outline and the importance control.
+
+### Planning a project
+
+* Use **Control-Command-T** to schedule an idea or open its task details. Set its dates, progress, priority, assignee, notes, resources and predecessors. Select **Content → Show on Map → Tasks** to change badge visibility independently.
+* Open **Time Map** with Control-Command-7. Add a swimlane, then add tasks or milestones below it. Drag a bar or diamond to move it, or drag a bar’s ends to resize. Option-drag for one-second precision. Escape cancels a drag. Option-Left or Right shifts by one day. Add Shift to move by one hour.
+* Use **Project Management** with Control-Command-8. Scroll the table horizontally or drag the divider. Double-click an editable cell to change its value. Dates use `YYYY-MM-DD HH:MM:SS`. Enter durations like `2d 3h 15m`. Press Space for full task details. Delete removes the schedule from a selected task and retains its idea.
+* Open **Workspace → Planning** for chart visibility, columns, timeline settings and automatic scheduling. Dependencies are independent of parentage. Automatic scheduling shifts successors forward to meet constraints. Times follow the local project clock with 24-hour days, independent of time-zone changes.
+* **Export** saves a PDF report, a chart or table image, or a CSV. The report and table show visible managed rows. Time Map shows visible scheduled work, including tasks omitted from Project Management. CSV includes all ideas and preserves full text. For a subset, use **Selection Only**. Cost entries remain in their original units and currencies.
 
 ### Working with content
 

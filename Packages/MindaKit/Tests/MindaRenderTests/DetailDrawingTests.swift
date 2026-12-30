@@ -37,3 +37,18 @@ struct DetailDrawingTests {
         #expect(file.map.ideas[0].content.hasDetails)
     }
 }
+
+extension DetailDrawingTests {
+    @Test func taskTimelineVisibility() throws {
+        var file = MapFile(map: MindMap(title: "Calendar", id: "r"))
+        let baseline = try MapScene(file).png()
+        try file.map.schedule(
+            PlanItem(start: ScheduleTime(seconds: 0), finish: ScheduleTime(seconds: 50)), on: "r")
+        let scene = try MapScene(file)
+        #expect(scene.details.map(\.kind) == [.tasks])
+        #expect(try scene.png() != baseline)
+        file.map.hiddenDetails.insert(.tasks)
+        #expect(try MapScene(file).png() == baseline)
+        #expect(file.map.ideas.first?.task != nil)
+    }
+}

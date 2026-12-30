@@ -201,15 +201,16 @@ final class MapCanvas: NSView {
         let position = editor.camera.world(location)
         if editor.tool == .select, let detail = editor.scene?.detail(at: position) {
             editor.select(detail.owner)
-            let tool: ContentTool =
+            let tool: ContentTool? =
                 switch detail.kind {
                 case .notes: .notes
                 case .comments: .comments
                 case .links, .attachments: .files
                 case .audio: .audio
                 case .tags: .tags
+                case .tasks: nil
                 }
-            editor.showContent(tool)
+            if let tool { editor.showContent(tool) } else { editor.openTask() }
             return
         }
         if event.clickCount == 2, editor.tool == .select, let image = editor.scene?.picture(at: position),

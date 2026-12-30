@@ -5,7 +5,7 @@ import MindaRender
 import SwiftUI
 
 enum Workspace: String, CaseIterable, Identifiable {
-    case map, brainstorm, web, groups, organization, radial
+    case map, brainstorm, web, groups, organization, radial, time, project
     var id: Self { self }
     var diagram: DiagramKind? { DiagramKind(rawValue: rawValue) }
     var name: String {
@@ -16,6 +16,8 @@ enum Workspace: String, CaseIterable, Identifiable {
         case .groups: "Bubble Groups"
         case .organization: "Organisational Chart"
         case .radial: "Radial Map"
+        case .time: "Time Map"
+        case .project: "Project Management"
         }
     }
     var symbol: String {
@@ -26,6 +28,8 @@ enum Workspace: String, CaseIterable, Identifiable {
         case .groups: "circle.circle"
         case .organization: "building.2"
         case .radial: "chart.pie"
+        case .time: "calendar.day.timeline.left"
+        case .project: "chart.bar.xaxis"
         }
     }
 }
@@ -38,10 +42,16 @@ enum SplitDirection { case beside, below }
     var axis = SplitDirection.beside
     private let diagrams = Dictionary(
         uniqueKeysWithValues: DiagramKind.allCases.map { ($0, DiagramPane(kind: $0)) })
+    private let schedules: [Workspace: SchedulePane] = [
+        .time: SchedulePane(.time), .project: SchedulePane(.gantt),
+    ]
+    func schedule(_ workspace: Workspace) -> SchedulePane? { schedules[workspace] }
+    var planning: [SchedulePane] { displayed.compactMap(schedule) }
     var displayed: [Workspace] { [first] + [second].compactMap { $0 } }
     func pane(_ workspace: Workspace) -> DiagramPane? { workspace.diagram.flatMap { diagrams[$0] } }
     var visible: [DiagramPane] { displayed.compactMap(pane) }
     func discardHiddenScenes() {
+        for (mode, pane) in schedules where !displayed.contains(mode) { pane.discard() }
         for (kind, pane) in diagrams where !displayed.contains(where: { $0.diagram == kind }) {
             pane.scene = nil
             pane.connecting = false
@@ -118,7 +128,7 @@ enum SplitDirection { case beside, below }
 
 extension EditorSession {
     var activeDiagram: DiagramPane? { spaces.pane(spaces.active) }
-    var activeScale: CGFloat { activeDiagram?.camera.scale ?? camera.scale }
+    var activeScale: CGFloat { activeSchedule?.scale ?? activeDiagram?.camera.scale ?? camera.scale }
 
     func changeWorkspace(_ value: Workspace, replacing old: Workspace? = nil) {
         guard draft == nil else { return }
@@ -163,7 +173,13 @@ extension EditorSession {
         if value != .map && tool != .select { tool = .select }
     }
     func focusActive() {
-        if let activeDiagram { activeDiagram.takeFocus() } else { canvas?.focus() }
+        if let activeSchedule {
+            activeSchedule.surface?.takeFocus()
+        } else if let activeDiagram {
+            activeDiagram.takeFocus()
+        } else {
+            canvas?.focus()
+        }
     }
     func nextWorkspace(reverse: Bool = false) {
         let all = Workspace.allCases
@@ -184,13 +200,15 @@ extension EditorSession {
         focusActive()
     }
     func refreshDiagrams() {
-        guard spaces.displayed.contains(where: { $0.diagram != nil }) else { return }
+        for pane in spaces.planning { pane.update(presentedMap) }
+        guard !spaces.visible.isEmpty || !spaces.planning.isEmpty else { return }
         let view = MapFile(map: presentedMap, resources: displayFile.resources)
         for pane in spaces.visible { pane.update(view) }
         synchronizePanes()
     }
     func synchronizePanes() {
         guard let primary else { return }
+        for pane in spaces.planning where pane !== activeSchedule { pane.reveal(primary) }
         for pane in spaces.visible {
             if pane.focus != nil, pane.scene?.layout.nodes[primary] == nil, scene?.regions[primary] != nil {
                 pane.focus = nil
@@ -202,10 +220,16 @@ extension EditorSession {
     }
 
     func zoomActive(_ factor: CGFloat) {
-        if let pane = activeDiagram { pane.zoom(factor) } else { zoom(factor) }
+        if let pane = activeSchedule {
+            pane.zoom(factor)
+        } else if let pane = activeDiagram {
+            pane.zoom(factor)
+        } else {
+            zoom(factor)
+        }
     }
     func fitActive() {
-        if let pane = activeDiagram { pane.fit() } else { fit() }
+        if let pane = activeSchedule { pane.fit() } else if let pane = activeDiagram { pane.fit() } else { fit() }
     }
     func focusDiagram(on id: IdeaID?, in pane: DiagramPane) {
         guard draft == nil, id.map({ scene?.regions[$0] != nil }) != false else { return }

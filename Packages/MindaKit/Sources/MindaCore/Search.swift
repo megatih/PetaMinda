@@ -2,10 +2,14 @@ import Foundation
 
 public enum SearchField: String, CaseIterable, Codable, Sendable {
     case all, title, notes, comments, links, web, email, files, attachments, audio, tags, icons, pictures
+    case tasks, assignee, priority, completion, status, startDate, dueDate, resources
+    public var dateField: Bool { self == .startDate || self == .dueDate }
+    public var comparable: Bool { self == .priority || self == .completion || dateField }
 }
 
 public enum SearchOperation: String, CaseIterable, Codable, Sendable {
-    case contains, startsWith, equals, notEqual, present, absent
+    case contains, startsWith, equals, notEqual, present, absent, atLeast, atMost
+    public var ordered: Bool { self == .atLeast || self == .atMost }
 }
 
 public struct SearchRule: Identifiable, Equatable, Codable, Sendable {
@@ -57,11 +61,12 @@ public struct SearchHit: Identifiable, Equatable, Sendable {
 }
 
 public enum SearchError: LocalizedError, Equatable {
-    case invalidPattern, tooComplex, noResults
+    case invalidPattern, tooComplex, noResults, invalidComparison
     public var errorDescription: String? {
         switch self {
         case .invalidPattern: "Enter a valid regular expression up to 512 bytes long."
         case .tooComplex: "This search took too long. Try a simpler pattern or fewer rules."
+        case .invalidComparison: "Enter a number or a date in YYYY-MM-DD format for this rule."
         case .noResults: "No ideas match this filter."
         }
     }
@@ -71,8 +76,23 @@ private struct Pattern {
     let query: MapSearch
     let regex: NSRegularExpression?
     let options: String.CompareOptions
+    let thresholds: [UUID: Double]
     init(_ query: MapSearch) throws {
         self.query = query
+        var limits = [UUID: Double]()
+        for rule in query.rules where rule.operation.ordered {
+            guard rule.field.comparable else { throw SearchError.invalidComparison }
+            if rule.field.dateField {
+                let suffix = rule.operation == .atLeast ? " 00:00:00" : " 23:59:59"
+                let stamp = rule.value.count == 10 ? rule.value + suffix : rule.value
+                guard let time = ScheduleTime(stamp: stamp) else { throw SearchError.invalidComparison }
+                limits[rule.id] = Double(time.seconds)
+            } else {
+                guard let limit = Double(rule.value), limit.isFinite else { throw SearchError.invalidComparison }
+                limits[rule.id] = limit
+            }
+        }
+        thresholds = limits
         options = query.matchCase ? [] : [.caseInsensitive, .diacriticInsensitive]
         if !query.text.isEmpty && (query.regex || query.wholeWord) {
             guard query.text.utf8.count <= 512 else { throw SearchError.invalidPattern }
@@ -107,6 +127,14 @@ private struct Pattern {
     }
     func rule(_ clause: SearchRule, values: [String]) -> Bool {
         switch clause.operation {
+        case .atMost, .atLeast:
+            guard let limit = thresholds[clause.id] else { return false }
+            return values.contains { value in
+                let amount =
+                    clause.field.dateField ? ScheduleTime(stamp: value).map { Double($0.seconds) } : Double(value)
+                guard let amount else { return false }
+                return clause.operation == .atMost ? amount <= limit : amount >= limit
+            }
         case .absent: return values.isEmpty
         case .present: return !values.isEmpty
         case .contains: return values.contains { $0.range(of: clause.value, options: options) != nil }
@@ -148,6 +176,18 @@ extension MindMap {
                 case .comments: values = content.comments.flatMap { [$0.text, $0.author] }
                 case .tags: values = content.tagIDs.compactMap { tags[$0] }.flatMap { [$0.name, $0.group] }
                 case .icons: values = idea.icons.map { $0.hasPrefix("emoji:") ? String($0.dropFirst(6)) : $0 }
+                case .tasks, .assignee, .priority, .completion, .status, .startDate, .dueDate, .resources:
+                    guard let task = idea.task else { return [] }
+                    switch field {
+                    case .assignee: values = [task.assignee]
+                    case .priority: values = [String(task.priority)]
+                    case .completion: values = [String(format: "%g", task.progress)]
+                    case .status: values = [task.status.name]
+                    case .startDate: values = [task.start.stamp]
+                    case .dueDate: values = [task.finish.stamp]
+                    case .resources: values = task.resources.flatMap { [$0.name, $0.cost] }
+                    default: values = [task.kind.rawValue, task.summary, task.notes]
+                    }
                 case .pictures:
                     values =
                         (idea.imageKey == nil ? [] : ["Image"])

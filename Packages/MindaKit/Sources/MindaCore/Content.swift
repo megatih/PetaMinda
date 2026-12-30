@@ -129,7 +129,7 @@ public struct MapTag: Identifiable, Codable, Equatable, Sendable {
 }
 
 public enum DetailKind: String, Codable, CaseIterable, Sendable {
-    case notes, comments, links, attachments, audio, tags
+    case notes, comments, links, attachments, audio, tags, tasks
 }
 
 public struct IdeaContent: Codable, Equatable, Sendable {

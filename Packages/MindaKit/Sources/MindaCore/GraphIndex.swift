@@ -137,6 +137,8 @@ public struct GraphIndex: Sendable {
                 picture.offset.isMapPoint, (0...1000).contains(picture.strokeWidth ?? 0)
             else { throw MapError.invalidGraph }
         }
+        guard map.scheduleOptions.valid else { throw ScheduleError.invalidTime }
+        if map.ideas.contains(where: { $0.task != nil }) { _ = try ScheduleNetwork(map) }
         positions = slots
         children = descendants
         roots = first

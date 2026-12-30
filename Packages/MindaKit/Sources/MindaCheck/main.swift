@@ -18,6 +18,7 @@ struct Record: Codable {
     var assets: Int
     var links: Int
     var pictures: Int
+    var tasks: [String: PlanItem]?
     var icons: Int
     var frame: CGRect
     var projectedSize: CGSize?
@@ -114,6 +115,25 @@ func verify(_ original: Data, path: String, output: URL?, serial: Int) throws ->
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try drawing.png().write(to: folder.appending(path: name), options: .atomic)
         }
+        let planning = output.appending(path: "planning")
+        for gantt in [false, true] {
+            let folder = planning.appending(path: gantt ? "gantt" : "time")
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            let schedule = try ScheduleScene(stripped.map, mode: gantt ? .gantt : .time, width: 930)
+            let expected = index.visible.filter { key in
+                guard let slot = index.positions[key], let item = map.ideas[slot].task else { return false }
+                return item.kind != .lane && (!gantt || item.managed)
+            }
+            guard Set(schedule.layout.bars.keys) == Set(expected) else {
+                throw CheckFailure("Missing planned items")
+            }
+            try schedule.png().write(to: folder.appending(path: name), options: .atomic)
+        }
+        let report = try ScheduleScene(stripped.map, mode: .gantt, width: ScheduleScene.pageChartWidth)
+        let page = planning.appending(path: name).deletingPathExtension()
+        try report.report(title: map.idea(root)?.title ?? "Project").write(
+            to: page.appendingPathExtension("pdf"), options: .atomic)
+        try ScheduleReport.csv(stripped.map).write(to: page.appendingPathExtension("csv"), options: .atomic)
         render = name
     }
     let labels = preview.map { p in p.scene.labelBounds.mapValues { p.camera.view($0) } }
@@ -131,6 +151,7 @@ func verify(_ original: Data, path: String, output: URL?, serial: Int) throws ->
         cells: map.ideas.count + edges + map.containerIDs.count + map.connections.count + map.pictures.count,
         branches: edges, assets: members.keys.filter { $0.hasPrefix("data/") }.count,
         links: map.connections.count, pictures: map.pictures.count,
+        tasks: Dictionary(uniqueKeysWithValues: map.ideas.compactMap { idea in idea.task.map { (idea.id, $0) } }),
         icons: map.ideas.reduce(0) { $0 + $1.icons.count }, frame: scene.bounds, projectedSize: preview?.size,
         projection: preview?.unscaledBounds, previewScale: preview?.camera.scale,
         paperOrigin: preview?.camera.offset, upperItem: preview?.scene.upperItem,

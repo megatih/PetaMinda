@@ -13,6 +13,8 @@ struct WorkspaceCommands: Commands {
                 choice(.groups).keyboardShortcut("4", modifiers: [.command, .control])
                 choice(.organization).keyboardShortcut("5", modifiers: [.command, .control])
                 choice(.radial).keyboardShortcut("6", modifiers: [.command, .control])
+                choice(.time).keyboardShortcut("7", modifiers: [.command, .control])
+                choice(.project).keyboardShortcut("8", modifiers: [.command, .control])
                 Divider()
                 Button("Next Workspace") { editor?.nextWorkspace() }
                 Button("Previous Workspace") { editor?.nextWorkspace(reverse: true) }
@@ -33,6 +35,10 @@ struct WorkspaceCommands: Commands {
                     editor.focusActive()
                 }.disabled(editor?.spaces.second == nil)
                 Button("Keep Active Pane") { editor?.endSplit() }.disabled(editor?.spaces.second == nil)
+                if let editor, let pane = editor.activeSchedule {
+                    Divider()
+                    Menu("Planning") { PlanningMenu(editor: editor, pane: pane) }
+                }
                 if let editor, let pane = editor.activeDiagram {
                     Divider()
                     Menu(pane.workspace.name + " Options") { DiagramActions(editor: editor, pane: pane) }

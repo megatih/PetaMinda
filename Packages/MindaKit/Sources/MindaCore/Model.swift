@@ -59,6 +59,7 @@ public struct Idea: Codable, Equatable, Identifiable, Sendable {
     public var imageKey: String?
     public var icons: [String] = []
     public var iconSize: CGFloat?
+    public var task: PlanItem?
     private var diagramHints: IdeaDiagram?
     public var diagram: IdeaDiagram {
         get { diagramHints ?? IdeaDiagram() }
@@ -172,6 +173,11 @@ public struct MindMap: Codable, Equatable, Sendable {
     public var arrangement: MapArrangement {
         get { arrangementSettings ?? MapArrangement() }
         set { arrangementSettings = newValue == MapArrangement() ? nil : newValue }
+    }
+    private var project: ScheduleOptions?
+    public var scheduleOptions: ScheduleOptions {
+        get { project ?? ScheduleOptions() }
+        set { project = newValue == ScheduleOptions() ? nil : newValue }
     }
     private var filters: [SavedFilter]?
     public var savedFilters: [SavedFilter] {

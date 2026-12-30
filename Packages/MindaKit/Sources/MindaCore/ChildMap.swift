@@ -7,7 +7,7 @@ public enum ChildMapError: LocalizedError, Equatable {
         case .chooseBranch: "Select one branch with ideas beneath it."
         case .saveFirst: "Save the current map before moving a branch to a linked map."
         case .crossing:
-            "A relationship or boundary spans the two maps. Move its endpoints onto the same map first."
+            "A relationship, dependency or boundary spans the two maps. Move its endpoints onto the same map first."
         }
     }
 }
@@ -29,6 +29,9 @@ public struct ChildMap: Sendable {
             !moved.isDisjoint(with: ids) && ids.contains { !subtree.contains($0) }
         }
         guard !file.map.connections.contains(where: { spans([$0.from, $0.to]) }),
+            !file.map.ideas.contains(where: { item in
+                item.task?.predecessors.contains(where: { spans([item.id, $0.source]) }) == true
+            }),
             !file.map.boundaries.contains(where: { spans($0.members) })
         else { throw ChildMapError.crossing }
 
@@ -38,6 +41,7 @@ public struct ChildMap: Sendable {
         let fragment = try MapFragment(file, ids: [branch])
         var next = MapFile(map: fragment.map, resources: fragment.resources)
         next.map.theme = file.map.theme
+        next.map.scheduleOptions = file.map.scheduleOptions
         next.map.arrangement = file.map.arrangement
         next.map.hiddenDetails = file.map.hiddenDetails
         try next.map.modify(branch) { idea in

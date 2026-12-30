@@ -176,12 +176,20 @@ private struct FilterOptions: View {
                                     ForEach(SearchField.allCases, id: \.self) { Text($0.title).tag($0) }
                                 }.labelsHidden().frame(width: 115)
                                 Picker("Condition", selection: $rule.operation) {
-                                    ForEach(SearchOperation.allCases, id: \.self) { Text($0.title).tag($0) }
+                                    ForEach(
+                                        SearchOperation.allCases.filter { !$0.ordered || rule.field.comparable },
+                                        id: \.self
+                                    ) { Text($0.title).tag($0) }
                                 }.labelsHidden().frame(width: 120)
+                                    .onChange(of: rule.field) { _, field in
+                                        if !field.comparable && rule.operation.ordered {
+                                            rule.operation = .contains
+                                        }
+                                    }
                                 if rule.operation == .absent || rule.operation == .present {
                                     Spacer()
                                 } else {
-                                    TextField("Value", text: $rule.value)
+                                    TextField(rule.field.dateField ? "YYYY-MM-DD" : "Value", text: $rule.value)
                                 }
                                 Button("Remove Rule", systemImage: "minus.circle") {
                                     state.query.rules.removeAll { $0.id == rule.id }
@@ -229,6 +237,8 @@ extension SearchField {
         case .title: "Titles"
         case .web: "Web links"
         case .email: "Email"
+        case .startDate: "Start Date"
+        case .dueDate: "Finish Date"
         default: rawValue.capitalized
         }
     }
@@ -241,6 +251,8 @@ extension SearchOperation {
         case .equals: "equals"
         case .notEqual: "doesn’t equal"
         case .present: "is present"
+        case .atMost: "at most"
+        case .atLeast: "at least"
         case .absent: "is absent"
         }
     }

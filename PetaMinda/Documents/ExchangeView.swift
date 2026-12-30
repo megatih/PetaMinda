@@ -95,8 +95,8 @@ struct CatalogPreview: View {
             }
     }
 
-    @concurrent private static func preview(_ data: Data) async throws -> CGImage {
+    @concurrent static func preview(_ data: Data) async throws -> CGImage {
         let file = try IMXReader.read(data)
-        return try MapScene(file).image(size: CGSize(width: 660, height: 440), padding: 20)
+        return try MapPreview(file).image()
     }
 }

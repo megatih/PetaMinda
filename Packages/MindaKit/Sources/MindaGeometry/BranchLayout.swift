@@ -7,15 +7,59 @@ public struct Branch: Sendable {
     public let start: CGFloat
     public let end: CGFloat
     public let visibleStart: CGFloat
+    public let obstruction: CGRect?
     public var reversed: Bool { curve.points[0].x > curve.points[curve.points.count - 1].x }
     public func width(at fraction: CGFloat) -> CGFloat { start + (end - start) * fraction }
+
+    /// Work in reading order. First find the upper edge of the taper, then
+    /// follow that edge's normal. Reusing the center tangent shears steep labels.
+    public func labelCurve(clearance: CGFloat = 8) -> Curve {
+        let n = curve.points.count
+        guard n > 1 else { return curve }
+        let rim: [CGPoint]
+        if start == end {
+            rim = reversed ? curve.points.reversed() : curve.points
+        } else {
+            let border = curve.outline(start: start, end: end)
+            rim = reversed ? Array(border.suffix(n)) : Array(border.prefix(n))
+        }
+        let gap = clearance + (start == end ? end / 2 : 0)
+        var points = [CGPoint]()
+        for i in 1..<n {
+            let a = rim[i - 1], b = rim[i]
+            let tangent = a.direction(to: b)
+            func offset(_ p: CGPoint) -> CGPoint { CurveSample(position: p, tangent: tangent).offset(gap) }
+            if i == 1 { points.append(offset(a)) }
+            points.append(offset(a.interpolate(to: b, fraction: 0.5)))
+            if i == n - 1 { points.append(offset(b)) }
+        }
+        return Curve(points: points, smooth: false)
+    }
+
+    /// Amount of the label path obscured by the central idea.
+    public func labelObstruction(on label: Curve) -> CGFloat {
+        guard let obstruction else { return 0 }
+        var low: CGFloat = 0, high: CGFloat = 1
+        for _ in 0..<18 {
+            let mid = (low + high) / 2
+            if obstruction.contains(label.at(reversed ? 1 - mid : mid).position) { low = mid } else { high = mid }
+        }
+        return low * label.length
+    }
+
+    public func atScale(_ factor: CGFloat) -> Branch {
+        let minimum = 1 / max(factor, 0.001)
+        return Branch(
+            curve: curve, start: start > 0 ? max(minimum, start) : 0,
+            end: end > 0 ? max(minimum, end) : 0, visibleStart: visibleStart, obstruction: obstruction)
+    }
 }
 
 public struct BranchLayout: Sendable {
     public let index: GraphIndex
     public let branches: [IdeaID: Branch]
 
-    public init(_ map: MindMap) throws {
+    public init(_ map: MindMap, resolution: CGFloat? = nil) throws {
         let index = try map.index()
         self.index = index
         var paths: [IdeaID: Branch] = [:]
@@ -33,8 +77,10 @@ public struct BranchLayout: Sendable {
             var from = parent.position
             var to = tip.position
             let sign: CGFloat = to.x >= from.x ? 1 : -1
-            if parent.kind == .box || parent.kind == .flow { from.x += sign * parent.size.width / 2 }
-            if tip.kind == .box || tip.kind == .flow { to.x -= sign * tip.size.width / 2 }
+            if parent.kind == .box || parent.kind == .flow {
+                from.x += sign * BoxGeometry(parent).attachment.width / 2
+            }
+            if tip.kind == .box || tip.kind == .flow { to.x -= sign * BoxGeometry(tip).attachment.width / 2 }
             let profile = tip.attributes["organic"].flatMap(Int.init) ?? map.theme.organic
             let anchors: [CGPoint]
             if tip.guides.isEmpty {
@@ -44,9 +90,9 @@ public struct BranchLayout: Sendable {
                 let handles = relative ? tip.guides.map { Self.resolve($0, from: from, to: to) } : tip.guides
                 anchors = [from] + handles + [to]
             }
-            let curve = Curve(points: anchors, smooth: profile != 4)
+            let curve = Curve(points: anchors, smooth: profile != 4, pixelScale: legacy ? resolution : nil)
             let level = index.depth[id] ?? 1
-            let continues = index.children[id] != nil || tip.kind == .box
+            let continues = (index.children[id] != nil && !tip.collapsed) || (!legacy && tip.kind == .box)
             let baseWidth = legacy ? (primary ? widths[0] : middle) : widths[min(level - 1, widths.count - 1)]
             let tipWidth =
                 legacy ? (continues ? middle : last) : (continues ? widths[min(level, widths.count - 1)] : last)
@@ -60,9 +106,13 @@ public struct BranchLayout: Sendable {
                 }
                 fraction = low
             }
+            // The incoming serialized stroke can be a stale rendering cache.
+            // Interchange maps derive both endpoints from the current topology.
+            let inherit = legacy && tip.attributes["manualStroke"] != "true"
             paths[id] = Branch(
-                curve: curve, start: tip.style.startWidth ?? baseWidth,
-                end: tip.style.endWidth ?? tipWidth, visibleStart: fraction)
+                curve: curve, start: inherit ? baseWidth : (tip.style.startWidth ?? baseWidth),
+                end: inherit ? tipWidth : (tip.style.endWidth ?? tipWidth), visibleStart: fraction,
+                obstruction: primary ? CGRect(center: parent.position, size: parent.size) : nil)
         }
         branches = paths
     }
@@ -72,12 +122,15 @@ public struct BranchLayout: Sendable {
         let idea = map.ideas[slot]
         let delta = CGSize(width: picture.offset.x, height: picture.offset.y)
         if picture.relative, let branch = branches[owner] {
-            let sample = branch.curve.at(picture.frame.origin.x)
+            let sample =
+                map.metadata["model"] == nil
+                ? branch.curve.at(picture.frame.origin.x) : branch.curve.onChord(picture.frame.origin.x)
             let center = sample.offset(picture.frame.origin.y * (branch.reversed ? -1 : 1))
             return CGRect(center: center.offset(by: delta), size: picture.frame.size)
         }
         let origin = CGRect(center: idea.position, size: idea.size).origin
-        return picture.frame.offsetBy(dx: origin.x + delta.width, dy: origin.y + delta.height)
+        // A nonrelative offset belongs to the label, not to the child rectangle.
+        return picture.frame.offsetBy(dx: origin.x, dy: origin.y)
     }
 
     /// An interchange guide uses distance along the chord and a signed normal displacement.

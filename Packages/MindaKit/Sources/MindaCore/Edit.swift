@@ -4,7 +4,12 @@ import Foundation
 extension MindMap {
     public mutating func modify(_ id: IdeaID, _ body: (inout Idea) throws -> Void) throws {
         guard let slot = ideas.firstIndex(where: { $0.id == id }) else { throw MapError.missingIdea }
+        let original = ideas[slot]
         try body(&ideas[slot])
+        if original.title != ideas[slot].title {
+            if ideas[slot].labelRuns == original.labelRuns { ideas[slot].labelRuns = nil }
+            if ideas[slot].richTitle == original.richTitle { ideas[slot].richTitle = nil }
+        }
     }
 
     @discardableResult

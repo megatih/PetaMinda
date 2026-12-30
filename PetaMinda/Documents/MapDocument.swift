@@ -33,9 +33,18 @@ final class MapDocument: SwiftUI.Document {
         -> sending FileWrapperDocumentWriter<MapFile>
     {
         FileWrapperDocumentWriter(configuration) { value, _ in
-            let preview = try MapScene(value).png()
-            return try NativePackage.encode(value, preview: preview)
+            try Self.package(value)
         }
+    }
+
+    nonisolated static func package(_ value: MapFile) throws -> FileWrapper {
+        let preview: Data?
+        do {
+            preview = try value.map.metadata["model"] == nil ? MapScene(value).png() : MapPreview(value).png()
+        } catch MapError.limitExceeded {
+            preview = nil
+        }
+        return try NativePackage.encode(value, preview: preview)
     }
 
     func snapshot(contentType: UTType) async throws -> sending MapFile {

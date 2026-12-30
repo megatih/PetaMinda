@@ -60,6 +60,9 @@ public struct GraphIndex: Sendable {
                 [idea.style.startWidth, idea.style.endWidth].compactMap({ $0 }).allSatisfy({
                     (0...1000).contains($0)
                 }),
+                (idea.labelRuns?.count ?? 0) <= 4096,
+                idea.labelRuns?.allSatisfy({ (1...4096).contains($0.size) && $0.family.utf8.count <= 1024 })
+                    != false,
                 idea.guides.allSatisfy(\.isMapPoint), idea.guides.count <= 4096,
                 idea.sourcePoint?.isMapPoint != false, idea.targetPoint?.isMapPoint != false
             else { throw MapError.invalidGraph }
@@ -85,8 +88,10 @@ public struct GraphIndex: Sendable {
         var pending = first.reversed().map { ($0, 0, true) }
         while let (id, level, showing) = pending.popLast() {
             levels[id] = level
-            if showing { shown.append(id) }
-            let expose = showing && !map.ideas[slots[id]!].collapsed
+            let node = map.ideas[slots[id]!]
+            let visible = showing && !node.isHidden
+            if visible { shown.append(id) }
+            let expose = visible && !node.collapsed
             for child in (descendants[id] ?? []).reversed() {
                 pending.append((child, level + 1, expose))
             }
@@ -104,7 +109,7 @@ public struct GraphIndex: Sendable {
             try reserve(picture.id)
             guard picture.owner.map({ slots[$0] != nil }) != false,
                 picture.frame.origin.isMapPoint, picture.frame.size.isMapSize, picture.rotation.isFinite,
-                picture.offset.isMapPoint
+                picture.offset.isMapPoint, (0...1000).contains(picture.strokeWidth ?? 0)
             else { throw MapError.invalidGraph }
         }
         positions = slots

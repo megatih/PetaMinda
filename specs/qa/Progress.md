@@ -18,7 +18,7 @@ A separate inventory hashed 571 installation files before and after extraction w
 
 `script/verify.sh --ui` passed 12 package tests, four app tests and one automated multiwindow scenario. LLVM reported 293/299 executable core lines and 93/95 file lines, 97.97% combined. The package tests include disk replacement, refusing a failed save, malformed contents, checksums and version rejection. A 10,000-idea chain indexed without recursive traversal. Application tests confirmed named undo, redo and snapshot replacement. The UI test renamed an idea, opened another document and returned to the first one. Native save-panel interaction remains to be checked with the editor. No rendering claims at this point.
 
-## M03 · Editable import
+## M03 · Passed for editable import
 
 ### Input and drawing
 
@@ -36,6 +36,37 @@ On 30 December 2026, `script/verify.sh --ui` passed Debug, Release, 21 package t
 
 The source audit checked the 76-file candidate and the 12-file Release application against 12,977 distinct private resource hashes, rejected legacy archive and executable formats and checked the selected source paths. Only original artwork, the dependency's resource bundle and compiled assets appear in Resources.
 
+### Independent build and publication
+
+The sanitized 76-file tree passed the same 33 tests with the same coverage in a new directory. The Release signature, sandbox and bundle audit passed there as well. A byte comparison confirmed the build left every selected source unchanged. The public history and author were audited independently of local project metadata. [M03 source](https://github.com/megatih/PetaMinda/commit/b9fab481cf3735333907371e6d469b516f208638) was published on 30 December 2026. The public branch contains no earlier private commits.
+
 ## M04 · Initial measurement, open
 
 The first 60-map comparison produced a median foreground F1 of 0.8699 and RGB structural similarity of 0.8032. No map passed both release limits. The first review found differences in edge framing, text placement, wrapping, system typefaces, badges and shape styles. This is an engineering baseline. Visual acceptance remains outstanding and is independent of M03's structural gate.
+
+### M04a–b · First visual comparisons
+
+On 30 December the preview gained a two-pass camera, legacy framing, on-curve glyphs, Word and CJK line breaks, tapered strokes, rich style import, local picture offsets and original markers. One legacy connection omitted a relative-coordinate flag. Its absolute drawing had pushed most of the map off the comparison surface. The style now identifies the coordinate convention. Additional regression tests cover this case and eight-digit ARGB text colors.
+
+The first full marker pass on 60 maps resolved all 391 occurrences and all embedded image keys with unchanged structure and identical intact and stripped outputs. Median foreground F1 reached 0.9727 and median RGB structural similarity reached 0.9072. Three maps passed both limits. The visual gate remains open.
+
+### M04a–b · Second geometry and media review
+
+On 30 December 2026 the 46 package tests passed. All 60 maps were again reconstructed independently of their embedded preview. The median foreground score reached 0.9935 (minimum 0.9509) and median structural similarity reached 0.9511 (minimum 0.8761). 31 maps passed both numerical limits. All 60 measured widths matched. The second dimension still differs by up to five pixels.
+
+This pass corrected relative art anchors, legacy line clearances, profile selection, hidden branches, box contact, four-channel embedded JPEG interpretation, and mixed title sizes and colors. The four negative-control and identity metric tests passed. Dense captions, older typography, shape decoration and picture sampling need more work. The visual gate remains open.
+
+## M04 · Passed for the reference collections
+
+On 30 December 2026 on the baseline Mac, the Release build of `minda-check` regenerated 60 previews with and without stored thumbnails. Every stripped pair was identical. Independent counts matched all 5,818 cells, 2,673 branches, 348 embedded entries, six links and 391 icon placements. No unresolved icon or picture key remained. The five comparison tests passed, including rejection of missing details, movement and color changes.
+
+| Full resolution, 60 maps | Minimum | Median | Required per map |
+| --- | ---: | ---: | ---: |
+| Foreground F1 at two pixels | 0.9623 | 0.9968 | 0.93 |
+| RGB structural similarity | 0.9517 | 0.9699 | 0.95 |
+
+All 60 passed both thresholds without realignment. Intrinsic previews generated without the target dimensions matched the comparison drawing in every shared pixel. 57 sizes were exact. Three differed by one blank row. All 60 pairs were checked at 440 and 250 points of thumbnail width, including blends and differences. The five revised pairs were inspected again. The remaining 55 drawings and their thumbnail variants were byte-identical to the reviewed versions. The private ledger includes individual results. No visible branch, artwork or label omission or new clipping was found.
+
+These are close matches. System fonts differ in stroke, spacing and line breaks. The 95 catalog keys resolve to 93 original symbols. Several Japanese files enable additional symbols that their stored previews omit. The app honors the files. An overflowing Japanese center label fits within its artwork. The [profile and substitution rules](../VisualFidelity.md) and [marker table](../MarkerTable.md) apply to any document with those attributes.
+
+`script/verify.sh --ui` passed 62 package tests, eight application tests, four isolated UI scenarios, Debug and Release builds, signature and entitlements. Executable lines covered were 360/363 core (99.17%), 483/489 geometry (98.77%), 666/693 files (96.10%) and 1,509/1,545 aggregate (97.67%). Render coverage was 1,882/1,945 (96.76%). An outdated cloud-bounds test was corrected to check the taller lobes against the path and the hit region. The 108 source files and 12 Release bundle files passed a scan against 12,977 private resource digests. No Windows runtime was used. The results concern these collections and this Mac.

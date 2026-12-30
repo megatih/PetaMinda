@@ -4,7 +4,7 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This is the editable import milestone. It includes a native document editor, template collection browser and an original rail-trip example. Visual fidelity, IMX export, additional workspaces and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
+This preview includes a native document editor, an IMX and IMTX browser, an original rail-trip example and a renderer checked against 60 English and Japanese maps. IMX export, additional workspaces and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
 
 ## Build and run
 
@@ -35,7 +35,7 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 | Option-Command-O, Option-Command-I | Toggle the outline or inspector |
 | Command-Z, Shift-Command-Z | Undo or redo |
 
-The English interface supports Unicode map text. Fonts and unembedded icons can differ across platforms. The demo supports a subset of legacy styling. Unsupported data can be retained for future work without becoming editable. Protected files are unsupported.
+The English interface supports Unicode map text. See the [font substitutions](specs/VisualFidelity.md) and [original icon equivalents](specs/MarkerTable.md). The editor supports a subset of legacy styling. Unsupported data can be retained for future work without becoming editable. Protected files are unsupported.
 
 ## Development
 

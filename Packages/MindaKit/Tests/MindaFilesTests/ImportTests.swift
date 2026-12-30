@@ -42,6 +42,57 @@ func fixture(_ xml: String = graph, metadata: String = meta) -> [String: Data] {
 }
 
 struct ImportTests {
+    @Test func hiddenBranchesSurviveRoundTrips() throws {
+        let invisible = graph.replacingOccurrences(
+            of: "id=\"incoming\" source", with: "id=\"incoming\" visible=\"0\" source")
+        let file = try IMXReader.read(MapArchive.pack(fixture(invisible)))
+        let copy = try NativePackage.decode(NativePackage.encode(file))
+        #expect(copy.map.ideas.count == 3)
+        #expect(copy.map.idea("b")?.isHidden == true)
+        #expect(try copy.map.index().visible == ["a"])
+        var revealed = copy.map
+        try revealed.modify("b") { $0.isHidden = false }
+        #expect(try revealed.index().visible == ["a", "b", "c"])
+    }
+
+    @Test func paragraphLayout() {
+        var idea = Idea(id: "a", parent: nil, kind: .central, title: "Green  projects")
+        IMXStyle.applyRichLabel("<html><p><span>Green</span></p><p><span>projects</span></p></html>", to: &idea)
+        #expect(idea.title == "Green\nprojects")
+        idea.title = "Updated"
+        IMXStyle.applyRichLabel("<html><p><span>Green</span></p><p><span>projects</span></p></html>", to: &idea)
+        #expect(idea.title == "Updated")
+    }
+
+    @Test func spanAndPositionOverrides() throws {
+        let styled = graph.replacingOccurrences(
+            of: "<p>Learn", with: "<p><span style=\"color: #8a1259; font-family: Arial; font-size: 24pt\">Learn"
+        )
+        .replacingOccurrences(of: "build</p>", with: "build</span></p>")
+        .replacingOccurrences(of: "branchLabelAlign=end", with: "align=center")
+        let file = try IMXReader.read(MapArchive.pack(fixture(styled)))
+        let idea = try #require(file.map.idea("b"))
+        #expect(idea.style.alignment == "end")
+        #expect(idea.style.fontFamily == "Arial" && idea.style.fontSize == 24)
+        #expect(idea.style.text == "#8a1259")
+        #expect(idea.richTitle?.contains("font-size: 24pt") == true)
+        let malicious = styled.replacingOccurrences(of: "24pt", with: "-99pt")
+        #expect(try IMXReader.read(MapArchive.pack(fixture(malicious))).map.idea("b")?.style.fontSize == 19)
+    }
+
+    @Test func legacyEdgeAndColor() throws {
+        let legacy = graph.replacingOccurrences(
+            of: "strokeColor=#1234ab", with: "edgeStyle=arrowEdgeStyle;strokeColor=ff1234ab"
+        )
+        .replacingOccurrences(of: "<mxGeometry relative=\"1\"><Array", with: "<mxGeometry><Array")
+        let map = try IMXReader.read(MapArchive.pack(fixture(legacy))).map
+        let link = try #require(map.connections.first)
+        #expect(link.ink == "#1234ab")
+        #expect(link.relative)
+        #expect(IMXStyle.color("ffffffff", or: "") == "#ffffff")
+        #expect(IMXStyle.color("-16777216", or: "") == "#000000")
+    }
+
     @Test func graphImport() throws {
         let bytes = try MapArchive.pack(fixture())
         let result = try IMXReader.read(bytes)
@@ -57,6 +108,7 @@ struct ImportTests {
         #expect(map.containerIDs == ["0", "1"])
         let b = try #require(map.idea("b"))
         #expect(b.title == "Learn & build")
+        #expect(b.attributes["labelSuffix"] == "  ")
         #expect(b.richTitle == "<p>Learn &amp; build</p>")
         #expect(b.parent == "a" && b.incomingID == "incoming")
         #expect(b.style.fontFamily == "Helvetica" && b.style.fontSize == 19)

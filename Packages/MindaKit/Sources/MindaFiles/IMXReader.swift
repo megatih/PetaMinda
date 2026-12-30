@@ -107,17 +107,21 @@ public enum IMXReader {
             result.size = frame.size
             result.incomingID = edge?["id"]
             result.richTitle = values.fields.compactMap { $0.child("HTMLLabel")?.text }.first
-            if title.isEmpty, let html = result.richTitle {
-                result.title = html.replacingOccurrences(of: "<[^>]*>", with: "", options: .regularExpression)
-                    .trimmingCharacters(in: .whitespacesAndNewlines)
-            }
             result.order = values.text("com.thinkbuzan.gaia.cell.order").flatMap(Int.init) ?? 0
             result.icons =
                 values.fields.first { $0["key"] == "com.thinkbuzan.gaia.cell.icons" }?.children.map(\.text) ?? []
             let style = IMXStyle(owner["style"])
             style.apply(to: &result.style)
             result.attributes = style.values
-            if kind == .branch && style["branchLabelAlign"] == nil && style["align"] == nil {
+            result.isHidden = node["visible"] == "0" || edge?["visible"] == "0"
+            if kind == .branch, !title.isEmpty {
+                // A rich editor paragraph can contribute a final advance. Keep
+                // it outside the editable title, including for spaced text.
+                let suffix = raw.reversed().prefix(while: { $0 == " " }).prefix(64)
+                if !suffix.isEmpty { result.attributes["labelSuffix"] = String(suffix) }
+            }
+            if let html = result.richTitle { IMXStyle.applyRichLabel(html, to: &result) }
+            if kind == .branch && style["branchLabelAlign"] == nil {
                 result.style.alignment = "end"
             }
             if let key = style["image"] { result.imageKey = "data/" + key }
@@ -149,6 +153,7 @@ public enum IMXReader {
             picture.relative = geometry["relative"] == "1"
             picture.offset = try geometry.child("mxPoint")?.point() ?? .zero
             picture.rotation = style.number("rotation") ?? 0
+            picture.strokeWidth = style.number("strokeWidth")
             picture.layer = style["zIndex"].flatMap(Int.init) ?? 0
             let values = Properties(node)
             picture.editor = node.name == "appcell" ? values.text("editor") : nil
@@ -167,7 +172,9 @@ public enum IMXReader {
             arrow.title = Properties(node).text("com.thinkbuzan.gaia.cell.text") ?? ""
             let geometry = node.child("mxGeometry")
             arrow.points = try geometry?.controlPoints() ?? []
-            arrow.relative = geometry?["relative"] == "1"
+            // The arrow style always encodes handles along and normal to its
+            // chord. In older files the geometry flag only describes the label.
+            arrow.relative = style["edgeStyle"] == "arrowEdgeStyle" || geometry?["relative"] == "1"
             return arrow
         }
     }

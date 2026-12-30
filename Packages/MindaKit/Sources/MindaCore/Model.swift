@@ -61,7 +61,16 @@ public struct Idea: Codable, Equatable, Identifiable, Sendable {
     public var collapsed = false
     public var pinned = false
     public var richTitle: String?
+    public var labelRuns: [LabelRun]?
+    public var styledTitle: [LabelRun]? {
+        guard let runs = labelRuns, !runs.isEmpty, runs.map(\.text).joined() == title else { return nil }
+        return runs
+    }
     public var attributes: [String: String] = [:]
+    public var isHidden: Bool {
+        get { attributes["isHidden"] == "true" }
+        set { attributes["isHidden"] = newValue ? "true" : nil }
+    }
 
     public init(
         id: IdeaID = UUID().uuidString, parent: IdeaID? = nil,
@@ -114,6 +123,7 @@ public struct Picture: Codable, Equatable, Identifiable, Sendable {
     public var offset = CGPoint.zero
     public var relative = false
     public var rotation: CGFloat = 0
+    public var strokeWidth: CGFloat?
     public var layer = 0
     public var caption = ""
     public var editor: String?

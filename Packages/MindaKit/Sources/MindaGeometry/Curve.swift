@@ -17,14 +17,18 @@ public struct Curve: Sendable {
     public let points: [CGPoint]
     public let length: CGFloat
     private let distances: [CGFloat]
+    private let guideDistances: [CGFloat]
 
-    public init(points anchors: [CGPoint], smooth: Bool = true) {
+    public init(points anchors: [CGPoint], smooth: Bool = true, pixelScale: CGFloat? = nil) {
         var unique = [anchors.first ?? .zero]
         for point in anchors.dropFirst() where point.distance(to: unique[unique.count - 1]) > 0.0001 {
             unique.append(point)
         }
         if let end = anchors.last, unique.count > 1 { unique[unique.count - 1] = end }
-        points = smooth && unique.count > 2 ? Self.spline(unique) : unique
+        var guides = [CGFloat]()
+        points =
+            smooth && unique.count > 2
+            ? Self.spline(unique, guideDistances: &guides, pixelScale: pixelScale) : unique
         var cumulative: [CGFloat] = [0]
         var length: CGFloat = 0
         for i in points.indices.dropFirst() {
@@ -32,18 +36,31 @@ public struct Curve: Sendable {
             cumulative.append(length)
         }
         distances = cumulative
+        guideDistances = guides.isEmpty ? cumulative : guides
         self.length = length
     }
 
     public func at(_ fraction: CGFloat) -> CurveSample {
-        guard length > 0 else { return CurveSample(position: points[0], tangent: CGPoint(x: 1, y: 0)) }
-        let goal = min(1, max(0, fraction)) * length
+        sample(fraction, table: distances)
+    }
+
+    /// A file may pin artwork to a fraction of the control polygon. This puts
+    /// a pin at a guide exactly even when the intervening curve bulges.
+    public func onChord(_ fraction: CGFloat) -> CurveSample {
+        sample(fraction, table: guideDistances)
+    }
+
+    private func sample(_ fraction: CGFloat, table: [CGFloat]) -> CurveSample {
+        guard let total = table.last, total > 0 else {
+            return CurveSample(position: points[0], tangent: CGPoint(x: 1, y: 0))
+        }
+        let goal = min(1, max(0, fraction)) * total
         var lo = 0, hi = points.count - 1
         while lo + 1 < hi {
             let mid = (lo + hi) / 2
-            if distances[mid] < goal { lo = mid } else { hi = mid }
+            if table[mid] < goal { lo = mid } else { hi = mid }
         }
-        let local = (goal - distances[lo]) / max(0.000001, distances[hi] - distances[lo])
+        let local = (goal - table[lo]) / max(0.000001, table[hi] - table[lo])
         let p = points[lo].interpolate(to: points[hi], fraction: local)
         return CurveSample(position: p, tangent: points[lo].direction(to: points[hi]))
     }
@@ -75,7 +92,8 @@ public struct Curve: Sendable {
 
     /// Natural cubic interpolation, parameterized by chord length. Solve the tridiagonal
     /// system for both coordinates together, then sample each span with bounded work.
-    private static func spline(_ p: [CGPoint]) -> [CGPoint] {
+    private static func spline(_ p: [CGPoint], guideDistances: inout [CGFloat], pixelScale: CGFloat?) -> [CGPoint]
+    {
         let n = p.count
         let h = (1..<n).map { p[$0 - 1].distance(to: p[$0]) }
         var upper = [CGFloat](repeating: 0, count: n)
@@ -94,7 +112,66 @@ public struct Curve: Sendable {
             second[i].x -= upper[i] * second[i + 1].x
             second[i].y -= upper[i] * second[i + 1].y
         }
+        if let zoom = pixelScale, zoom.isFinite, zoom > 0 {
+            var knots: [CGFloat] = [0]
+            for delta in h { knots.append(knots[knots.count - 1] + delta) }
+            let extent = knots[n - 1]
+            if extent * zoom < 1 {
+                guideDistances = knots
+                return p
+            }
+            func evaluate(_ arc: CGFloat) -> CGPoint {
+                var i = 0, right = n - 1
+                while i + 1 < right {
+                    let probe = (i + right) / 2
+                    if knots[probe] < arc { i = probe } else { right = probe }
+                }
+                let t = (arc - knots[i]) / h[i]
+                let base = p[i].interpolate(to: p[i + 1], fraction: t)
+                let k = h[i] * h[i] * t * (t - 1) / 6
+                let left = k * (2 - t), rightWeight = k * (1 + t)
+                return CGPoint(
+                    x: base.x + second[i].x * left + second[i + 1].x * rightWeight,
+                    y: base.y + second[i].y * left + second[i + 1].y * rightWeight)
+            }
+            // Approximate the tangent used for a normal-offset pin. Predict
+            // the next sample with the previous segment's velocity, then
+            // limit the prediction error in display space at a bend.
+            let pixel = 1 / zoom
+            var stride = 12 * pixel
+            var arc: CGFloat = 0
+            var velocity: CGPoint?
+            var previous = p[0]
+            var sampled = [previous]
+            guideDistances = [0]
+            for _ in 0..<8192 {
+                let next = arc + stride
+                if next >= extent || sampled.count >= 4095 { break }
+                let point = evaluate(next)
+                let vx = (point.x - previous.x) / stride, vy = (point.y - previous.y) / stride
+                var proposed = stride
+                if let velocity {
+                    let miss = max(abs(vx - velocity.x), abs(vy - velocity.y)) * stride * zoom
+                    if miss > 0.3, stride > pixel {
+                        stride = max(pixel, stride * 0.3 / miss)
+                        continue
+                    }
+                    proposed = miss < 0.15 ? stride * 1.4 : stride * (0.225 / 4) / miss
+                }
+                sampled.append(point)
+                guideDistances.append(next)
+                previous = point
+                velocity = CGPoint(x: vx, y: vy)
+                arc = next
+                stride = max(0.01 * pixel, proposed)
+            }
+            sampled.append(p[n - 1])
+            guideDistances.append(extent)
+            return sampled
+        }
         var result = [p[0]]
+        guideDistances = [0]
+        var cursor: CGFloat = 0
         let budget = max(2, 2048 / n)
         for i in 0..<(n - 1) {
             let count = min(budget, max(4, Int(min(128, ceil(h[i] / 5)))))
@@ -107,8 +184,11 @@ public struct Curve: Sendable {
                 let x = linear.x + s * second[i].x + u * second[i + 1].x
                 let y = linear.y + s * second[i].y + u * second[i + 1].y
                 result.append(CGPoint(x: x, y: y))
+                guideDistances.append(cursor + h[i] * t)
             }
             result.append(p[i + 1])
+            cursor += h[i]
+            guideDistances.append(cursor)
         }
         return result
     }

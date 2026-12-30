@@ -22,8 +22,45 @@ struct IMXStyle {
     static func color(_ raw: String?, or fallback: String) -> String {
         guard let raw else { return fallback }
         if raw.first == "#", raw.count == 7, UInt32(raw.dropFirst(), radix: 16) != nil { return raw }
+        if raw.count == 8, raw.lowercased().hasPrefix("ff"), UInt32(raw, radix: 16) != nil {
+            return "#" + raw.suffix(6)
+        }
         if let code = Int64(raw) { return String(format: "#%06X", UInt32(truncatingIfNeeded: code) & 0xffffff) }
         return ["white": "#FFFFFF", "black": "#000000", "none": "none"][raw.lowercased()] ?? fallback
+    }
+
+    static func applyRichLabel(_ html: String, to idea: inout Idea) {
+        guard let formatted = RichLabel.read(html, base: idea.style), let first = formatted.first else { return }
+        let plain = formatted.map(\.text).joined()
+        if !idea.title.isEmpty, plain.filter({ !$0.isWhitespace }) != idea.title.filter({ !$0.isWhitespace }) {
+            return
+        }
+        idea.title = plain
+        if formatted.allSatisfy({ $0.sameAttributes(as: first) }) {
+            first.apply(to: &idea.style)
+        } else {
+            idea.labelRuns = formatted
+        }
+    }
+
+    static func applyCSS(_ css: String, to style: inout IdeaStyle) {
+        for property in css.split(separator: ";") {
+            let pair = property.split(separator: ":", maxSplits: 1)
+            guard pair.count == 2 else { continue }
+            let value = pair[1].trimmingCharacters(in: .whitespaces)
+            switch pair[0].trimmingCharacters(in: .whitespaces).lowercased() {
+            case "font-size":
+                let plain = value.hasSuffix("pt") ? String(value.dropLast(2)) : value
+                if let size = Double(plain), (1...1024).contains(size) { style.fontSize = size }
+            case "font-family":
+                if !value.isEmpty && value.utf8.count < 256 { style.fontFamily = value }
+            case "color": style.text = color(value, or: style.text)
+            case "font-weight": style.bold = value == "bold" || (Int(value) ?? 0) >= 600
+            case "font-style": style.italic = value == "italic"
+            case "text-decoration": style.underline = value.contains("underline")
+            default: break
+            }
+        }
     }
 
     func apply(to style: inout IdeaStyle) {

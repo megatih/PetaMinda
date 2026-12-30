@@ -105,17 +105,29 @@ struct EditorTests {
                 """#.utf8),
             "mapmeta.xml": Data(#"<MapMeta MindMapModelVersion="6.0.0"/>"#.utf8),
             "data/11": png,
+            "thumbnail.png": png,
         ])
         try source.write(to: path)
         let exchange = try ExchangeContent.read(Data(contentsOf: path), type: .imxMap)
         guard case .map(let file) = exchange else { Issue.record("Missing map"); return }
         #expect(file.map.title == "研究")
+        let tile = try await CatalogPreview.preview(source)
+        let opening = try MapPreview(file)
+        #expect(tile.width == Int(opening.size.width) && tile.height == Int(opening.size.height))
+        #expect(try MapImage.encode(tile) == opening.png())
+        #expect(tile.width != 100)
         let doc = MapDocument(file)
         let editor = EditorSession(document: doc)
         editor.rename()
         editor.commit("研究計画")
         let changed = try await doc.snapshot(contentType: .petaMinda)
-        let wrapper = try NativePackage.encode(changed, preview: MapScene(changed).png())
+        let wrapper = try MapDocument.package(changed)
+        let saved = try #require(wrapper.fileWrappers?["Preview.png"]?.regularFileContents)
+        #expect(try saved == MapPreview(changed).png())
+        #expect(try saved != opening.png())
+        let blank = MapFile()
+        let fresh = try MapDocument.package(blank)
+        #expect(try fresh.fileWrappers?["Preview.png"]?.regularFileContents == MapScene(blank).png())
         try wrapper.write(to: native, options: .atomic, originalContentsURL: nil)
         let read = try NativePackage.decode(FileWrapper(url: native))
         #expect(read == changed && read.map.title == "研究計画")

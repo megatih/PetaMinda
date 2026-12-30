@@ -28,9 +28,11 @@ enum Graphic {
     case shape(CGPath, CGColor, CGColor? = nil, CGFloat = 0)
     case line(CGPath, CGColor, CGFloat, Bool)
     case picture(CGImage, CGRect, CGFloat)
+    case marker(MarkerDrawing, CGRect)
 
     var bounds: CGRect {
         switch self {
+        case .marker(_, let rect): return rect
         case let .shape(path, _, _, width), let .line(path, _, width, _):
             return path.boundingBoxOfPath.insetBy(dx: -width / 2, dy: -width / 2)
         case let .picture(_, rect, angle):
@@ -42,6 +44,7 @@ enum Graphic {
 
     func draw(in context: CGContext) {
         switch self {
+        case let .marker(figure, rect): figure.draw(in: context, rect: rect)
         case let .shape(path, paint, stroke, width):
             context.addPath(path)
             context.setFillColor(paint)
@@ -71,13 +74,25 @@ enum Graphic {
 }
 
 public enum MapImage {
-    public static func decode(_ data: Data, longestSide: Int = 4096) -> CGImage? {
+    static func fit(_ size: CGSize, in box: CGRect) -> CGRect {
+        guard size.width > 0, size.height > 0 else { return box }
+        let factor = min(box.width / size.width, box.height / size.height)
+        return CGRect(center: box.center, size: CGSize(width: size.width * factor, height: size.height * factor))
+    }
+
+    public static func decode(_ data: Data, longestSide: Int = 4096, legacy: Bool = false) -> CGImage? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
             let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any],
             let w = properties[kCGImagePropertyPixelWidth as String] as? Int,
             let h = properties[kCGImagePropertyPixelHeight as String] as? Int,
             w > 0, h > 0, w <= 100_000, h <= 100_000, w * h <= 100_000_000
         else { return nil }
+        if legacy, w * h <= 16_777_216, max(w, h) <= longestSide, LegacyJPEG.hasAlphaPlanes(data),
+            let raw = CGImageSourceCreateImageAtIndex(source, 0, nil),
+            let corrected = LegacyJPEG.corrected(raw, data: data)
+        {
+            return corrected
+        }
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
@@ -100,7 +115,7 @@ public enum MapImage {
 extension MapScene {
     public func image(
         size: CGSize = CGSize(width: 1200, height: 800), padding: CGFloat = 30,
-        transparent: Bool = false
+        transparent: Bool = false, camera: Camera? = nil
     ) throws -> CGImage {
         guard size.width >= 1, size.height >= 1, size.width <= 16384, size.height <= 16384,
             size.width * size.height <= 100_000_000,
@@ -115,7 +130,7 @@ extension MapScene {
             context.setFillColor(paper)
             context.fill(CGRect(origin: .zero, size: size))
         }
-        let fit = Camera.fitted(to: bounds, size: size, padding: padding, maximumScale: 32)
+        let fit = camera ?? Camera.fitted(to: bounds, size: size, padding: padding, maximumScale: 32)
         draw(in: context, camera: fit)
         guard let image = context.makeImage() else { throw MapError.invalidFile }
         return image

@@ -19,6 +19,16 @@ struct Record: Codable {
     var pictures: Int
     var icons: Int
     var frame: CGRect
+    var projectedSize: CGSize?
+    var projection: CGRect?
+    var previewScale: CGFloat?
+    var paperOrigin: CGPoint?
+    var upperItem: String?
+    var lowerItem: String?
+    var labelFrames: [String: CGRect]?
+    var bodyFrames: [String: CGRect]?
+    var markerFrames: [CGRect]?
+    var pictureFrames: [String: CGRect]?
     var render: String?
 }
 
@@ -46,31 +56,51 @@ func verify(_ original: Data, path: String, output: URL?, serial: Int) throws ->
     }
     let edges = map.ideas.compactMap(\.incomingID).count
     let scene = try MapScene(stripped)
-    guard scene.unresolvedImages.isEmpty, scene.regions.count == index.visible.count else {
-        throw CheckFailure("Missing images or hit regions")
+    guard scene.unresolvedImages.isEmpty, scene.unresolvedMarkers.isEmpty,
+        scene.regions.count == index.visible.count
+    else {
+        throw CheckFailure("Missing images, markers or hit regions")
     }
     var render: String?
+    var preview: MapPreview?
     if let output {
         // The reference image determines only the comparison surface's dimensions.
         var size = CGSize(width: 1200, height: 800)
         if let thumbnail, let reference = MapImage.decode(thumbnail) {
             size = CGSize(width: reference.width, height: reference.height)
         }
-        let padding: CGFloat = map.metadata["model"] == "5.1.0" ? 5 : 11
-        let png = try scene.png(size: size, padding: padding)
-        guard try MapScene(file).png(size: size, padding: padding) == png else {
+        let measured = try MapPreview(stripped)
+        preview = measured
+        let tile = try measured.png()
+        let png = size == measured.size ? tile : try measured.png(surface: size)
+        guard try MapPreview(file).png(surface: size) == png else {
             throw CheckFailure("Changing the supplied preview altered drawing")
         }
         let name = String(format: "%03d.png", serial)
         try png.write(to: output.appending(path: name), options: .atomic)
+        try tile.write(to: output.appending(path: "gallery").appending(path: name), options: .atomic)
         render = name
+    }
+    let labels = preview.map { p in p.scene.labelBounds.mapValues { p.camera.view($0) } }
+    let pictures = preview.map { p in p.scene.pictureBounds.mapValues { p.camera.view($0) } }
+    let bodies = preview.map { p in
+        p.scene.regions.filter { id, _ in
+            index.positions[id].map { map.ideas[$0].kind != .branch } ?? false
+        }.mapValues { p.camera.view($0) }
+    }
+    let markers = preview.map { p in
+        p.scene.badgeBounds.keys.sorted().flatMap { p.scene.badgeBounds[$0] ?? [] }.map { p.camera.view($0) }
     }
     return Record(
         path: path, version: map.metadata["model"] ?? "unknown",
         cells: map.ideas.count + edges + map.containerIDs.count + map.connections.count + map.pictures.count,
         branches: edges, assets: members.keys.filter { $0.hasPrefix("data/") }.count,
         links: map.connections.count, pictures: map.pictures.count,
-        icons: map.ideas.reduce(0) { $0 + $1.icons.count }, frame: scene.bounds, render: render)
+        icons: map.ideas.reduce(0) { $0 + $1.icons.count }, frame: scene.bounds, projectedSize: preview?.size,
+        projection: preview?.unscaledBounds, previewScale: preview?.camera.scale,
+        paperOrigin: preview?.camera.offset, upperItem: preview?.scene.upperItem,
+        lowerItem: preview?.scene.lowerItem,
+        labelFrames: labels, bodyFrames: bodies, markerFrames: markers, pictureFrames: pictures, render: render)
 }
 
 func check(_ args: [String]) throws {
@@ -80,7 +110,8 @@ func check(_ args: [String]) throws {
     let base = URL(filePath: directory, directoryHint: .isDirectory)
     let output = args.count > 1 ? URL(filePath: args[1], directoryHint: .isDirectory) : nil
     if let output {
-        try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(
+            at: output.appending(path: "gallery"), withIntermediateDirectories: true)
     }
     let urls = try FileManager.default.contentsOfDirectory(at: base, includingPropertiesForKeys: nil)
         .filter { ImportFormat(pathExtension: $0.pathExtension) != nil }
@@ -108,6 +139,7 @@ func check(_ args: [String]) throws {
         }
     }
     if let output {
+        try writeMarkerSheets(to: output)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         try encoder.encode(results).write(to: output.appending(path: "results.json"), options: .atomic)

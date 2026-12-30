@@ -22,6 +22,26 @@ public struct Branch: Sendable {
         let needed = (height * cos(angle) + radius) / sin(angle)
         forkInset = min(needed, curve.length * 0.65)
     }
+    /// A traced curve can share its first tangent with another curve for a long
+    /// distance. Compare the actual paths using the height of the label, up to
+    /// the same limit used for straight rays. Do not reposition either stroke.
+    mutating func reserveGuidedRoom(above: Branch, font: CGFloat) {
+        let baseline = labelCurve(clearance: 8 + (start == end ? 0 : end / 2))
+        guard baseline.length > 0 else { return }
+        let cap = baseline.length * 0.65
+        let half = max(1, font / 2)
+        let radius = half + max(above.start, above.end) / 2 + 3
+        let steps = max(8, min(64, Int(ceil(cap / max(4, half / 2)))))
+        for i in (0...steps).reversed() {
+            let outward = 0.65 * CGFloat(i) / CGFloat(steps)
+            let sample = baseline.at(reversed ? 1 - outward : outward)
+            if above.curve.distance(to: sample.offset(half)) <= radius {
+                forkInset = min(cap, cap * CGFloat(i + 1) / CGFloat(steps))
+                break
+            }
+        }
+    }
+
     public var reversed: Bool { curve.points[0].x > curve.points[curve.points.count - 1].x }
     public func width(at fraction: CGFloat) -> CGFloat { start + (end - start) * fraction }
 
@@ -86,6 +106,7 @@ public struct BranchLayout: Sendable {
         self.index = index
         var paths: [IdeaID: Branch] = [:]
         var fans = [IdeaID: [(id: IdeaID, left: Bool, angle: CGFloat, font: CGFloat)]]()
+        var guidedForks = Set<IdeaID>()
         let widths = map.theme.widths
         let middle = widths[min(1, widths.count - 1)]
         let last = widths[widths.count - 1]
@@ -145,6 +166,9 @@ public struct BranchLayout: Sendable {
                     if abs(point.x - last.x) > 24 { horizontalStart = point }
                 }
             }
+            if !legacy, !tip.guides.isEmpty, tip.kind == .branch, tip.labelOffset == nil {
+                guidedForks.insert(parentID)
+            }
             if profile == 6, tip.guides.isEmpty,
                 (!legacy || map.theme.rules?.graphics != nil || tip.attributes["manualStroke"] == "true")
             {
@@ -170,6 +194,22 @@ public struct BranchLayout: Sendable {
                     paths[current.id]?.reserveRoom(
                         above: above, angle: current.angle - prior.angle, font: current.font)
                 }
+            }
+        }
+        for parentID in guidedForks {
+            guard let siblings = index.children[parentID], siblings.count > 1 else { continue }
+            let ordered = siblings.compactMap { id -> (id: IdeaID, left: Bool, angle: CGFloat)? in
+                guard let path = paths[id], let a = path.curve.points.first, let b = path.curve.points.last else {
+                    return nil
+                }
+                return (id, path.reversed, atan2(b.y - a.y, abs(b.x - a.x)))
+            }.sorted { $0.left == $1.left ? $0.angle < $1.angle : $0.left }
+            for (prior, next) in zip(ordered, ordered.dropFirst()) where prior.left == next.left {
+                guard let above = paths[prior.id], let i = index.positions[next.id] else { continue }
+                let tip = map.ideas[i]
+                guard tip.kind == .branch, tip.labelOffset == nil, !tip.guides.isEmpty else { continue }
+                let height = max(tip.style.fontSize, tip.styledTitle?.map(\.size).max() ?? 0)
+                paths[next.id]?.reserveGuidedRoom(above: above, font: height)
             }
         }
         branches = paths

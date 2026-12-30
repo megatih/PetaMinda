@@ -126,6 +126,9 @@ extension EditorSession {
         }
     }
 
+    func showTaskBadges(_ choice: TaskBadgeMode) {
+        edit("Change Task Badges") { $0.map.taskBadges = choice }
+    }
     func toggleDetail(_ detail: DetailKind) {
         edit("Change Visible Content") { file in
             if !file.map.hiddenDetails.insert(detail).inserted {

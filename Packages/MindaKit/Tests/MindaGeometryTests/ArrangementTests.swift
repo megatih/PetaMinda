@@ -21,6 +21,43 @@ struct ArrangementTests {
         return map
     }
 
+    @Test func condenseOnce() throws {
+        var map = try tree()
+        map.arrangement.automatic = true
+        map.arrangement.centered = false
+        map.arrangement.spacing = 1.5
+        let settings = map.arrangement
+        try map.arrange()
+        let plain = map
+        try map.arrange(condensing: true)
+        #expect(map.arrangement == settings)
+        #expect(abs(map.idea("0")!.position.x) < abs(plain.idea("0")!.position.x))
+        #expect(map.ideas.contains { $0.position.y < 0 })
+        let once = map
+        try map.arrange(condensing: true)
+        #expect(map == once)
+        try map.arrange()
+        #expect(map == plain)
+        try map.modify("0-0") { $0.position = CGPoint(x: 780, y: -216) }
+        try map.modify("1") { $0.pinned = true }
+        let original = map
+        try map.arrange(from: ["0-0", "1", "1-0"], condensing: true)
+        #expect(map.idea("0-0")!.position.x < 780)
+        #expect(map.idea("0-0")?.position.y == -216)
+        #expect(map.idea("0") == original.idea("0"))
+        #expect(map.idea("1") == original.idea("1"))
+        #expect(map.idea("1-0") != original.idea("1-0"))
+        #expect(map.idea("2") == original.idea("2"))
+        #expect(map.arrangement == settings)
+        try map.modify("0-0") { $0.position = CGPoint(x: -1500, y: 36) }
+        try map.arrange(from: ["0-0"], condensing: true)
+        let final = try #require(map.idea("0-0"))
+        #expect(final.position.x > -1500 && final.position.x < map.idea("0")!.position.x)
+        #expect(final.position.y == 36)
+        try map.modify("0-0") { $0.isHidden = true }
+        #expect(throws: MapError.missingIdea) { try map.arrange(from: ["0-0"], condensing: true) }
+    }
+
     @Test func deterministicPlacement() throws {
         var map = try tree()
         map.arrangement.balanced = true

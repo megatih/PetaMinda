@@ -52,7 +52,7 @@ struct LibrarySelection {
         case .image:
             guard let picture, let target = file.map.picture(picture), let data = file.resources[target.key]
             else { throw MapError.missingResource }
-            return try LibraryCapture(image: data, key: key)
+            return try LibraryCapture(image: data, credit: file.map.artworkCredits[target.key], key: key)
         }
     }
 
@@ -81,7 +81,7 @@ struct LibrarySelection {
             case .background: placement = .background
             default: throw LibraryError.wrongKind
             }
-            try editor.placeImage(copy.artwork(), as: placement)
+            try editor.placeImage(copy.artwork(), as: placement, credit: copy.artworkCredit)
         }
         if let message = editor.issue {
             editor.issue = nil

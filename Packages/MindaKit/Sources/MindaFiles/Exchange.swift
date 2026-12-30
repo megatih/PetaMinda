@@ -17,7 +17,8 @@ public enum ExchangeNotice: String, Sendable, CaseIterable {
     case attachments = "Some attachments or audio clips are omitted. Use Pack & Go to include local files."
     case type = "Some shape and line treatments use their nearest available style."
     case layouts = "View-specific arrangements, 3D settings and saved filters stay in the native map."
-    case task = "Swimlanes, milestones, task status and dependency offsets may appear as ordinary task details."
+    case task =
+        "Time Map membership, task badges, swimlanes, milestones, status and dependency offsets may differ."
     case deck = "Presentation slides and media stay in the native map."
     case icons = "Personal icons, emoji or custom sizes may use a picture or be omitted."
     case draws = "Editable sketch or table sources become pictures."
@@ -26,6 +27,7 @@ public enum ExchangeNotice: String, Sendable, CaseIterable {
     case placement = "Some pins, visibility and position settings may differ."
     case background = "Custom background artwork stays in the native map."
     case boundary = "Custom boundaries stay in the native map."
+    case credits = "Illustration credits stay in the native map. Copy them from Map Library when sharing artwork."
     case metadata = "Additional source properties outside the supported schema are omitted."
     case connections = "Some relationship styling or control points may change."
     case levels =

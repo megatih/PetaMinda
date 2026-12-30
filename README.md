@@ -24,18 +24,21 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 * Choose **Browse Examples…** or **File → Example Maps…**. Filter by field, slides, worksheets or scheduled tasks. Press Command-F to search the text and notes. Use the arrow keys to browse, Command-1 for actual size and Command-0 to fit. Press Return to open an editable copy.
 * Choose **File → Import Map or Collection…** and select an IMX or IMTX file. Select a template to make a new copy. A map opens in a new native window.
 * Double-click an idea or press Space to edit it. Return confirms your changes. Escape cancels.
-* Save with Command-S. The new `.petaminda` package contains a versioned graph, the map's resources and a preview generated from the document. Imported files stay unchanged.
+* Save with Command-S. **File → Save All** saves all edited documents and asks for a destination for an untitled map. The new `.petaminda` package contains a versioned graph, the map's resources and a preview generated from the document. Imported files stay unchanged.
 
 | On the canvas | Action |
 | --- | --- |
 | Tab, Option-Tab, Return | Add a child, a box, or a sibling |
 | Shift-Return, Option-Command-Return | Insert a previous sibling or a new parent |
+| Option-Return, Option-Shift-Return | Add a next or previous box sibling |
+| Shift-Command-Return, Option-Shift-Command-Return | Insert an intermediate branch or boxed parent |
 | Arrow keys, Shift-Arrows | Select a nearby idea or extend the selection |
 | Option-Arrows, Shift-Option-Arrows | Nudge by one or ten points |
 | Control-Shift-B, Escape | Start drawing branches or return to selection |
 | Shift-Command-U, Shift-Command-R | Enclose a selection or connect two ideas |
 | Command-D | Duplicate the selection with its descendants |
 | Shift-Command-L | Arrange the map |
+| Shift-Command-J | Browse original illustrations |
 | Shift-click or Command-click | Extend or reduce a selection |
 | Drag an idea | Move it with its descendants |
 | Drag the background, two-finger scroll | Pan |
@@ -51,8 +54,12 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 
 ### Creating and reusing maps
 
+* **Content → Illustrations…** lets you search 60 original pictures and place them on a map. Choose **New Central Idea** for another topic or **New Map** for a separate document. Each illustration has a description and credit. Open **Credits in This Map** in the gallery to copy the attributions for sharing.
+* **Map → Structure** can detach a branch as a central idea or floating text. Choose **Duplicate as Central Idea** to keep the branch too. **Arrange → Condense Map** and **Condense Selection** tighten the layout once, leaving your preferences intact.
 * **File → Map Library…** (Shift-Command-N) offers five guided starts. Answer the prompts, check the preview, then edit the new map. Save templates, parts and images using the File menu. **Map → Insert from Library** adds saved parts and images to an existing map.
 * Personal items live in the app’s local Application Support folder. Protected templates and parts require a password. Their names and descriptions remain visible. An item removed from the library stays in Trash until permanently deleted.
+* Use **Format → Edit Styled Title…** to change just a word or phrase. Quick corrections retain the styling around the changed text. To make a shape translucent, edit **Fill Opacity (%)** in the inspector.
+* With the Mind Map canvas focused, use **Format** to change the selected titles. Command-B, Command-I and Command-U toggle bold, italic and underline. Shift-Command-Period and Shift-Command-Comma change each text size by one point. **Restore Idea Appearance** returns selected ideas to the map design and keeps their positions.
 * **Map → Themes…** (Control-Command-Y) previews colors, type, graphics and layout. Mix components, pick a scope and decide whether to arrange the map. Save custom choices and set a theme for new documents.
 * Open **PetaMinda → Settings** for launch, blank-map, editor and proofing choices. **File → Recent Maps…** searches the Mac’s recent list. **File → Saved Versions…** opens local snapshots of a saved native document as independent copies.
 * Choose **Help → PetaMinda Help** for an offline guide to each workspace, a searchable shortcut list and complete license texts. Press Command-F in Help to find a topic.
@@ -61,7 +68,8 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 
 * Open **Map** for selection, visibility and structure commands. Drag an outline row onto another to move the branch underneath it. Use **Focus on Branch** to temporarily hide unrelated work.
 * Choose **Draw → Trace Branch** and drag from an idea. Type the new title, then press Return. Choose **Edit Points** to move the tip, caption or bends. Click a relationship or the edge of a boundary for its inspector.
-* To build a flowchart, choose a symbol from **Draw → Flowchart**. Drag it into position. Choose **Draw Relationship** and drag between two symbols.
+* Choose **Draw → Show Shape Palette** to place flowchart shapes, central ideas or floating text. Click or drag a shape to the map. The same symbols are available under **Draw → Flowchart**. Choose **Draw Relationship** and drag between symbols. Adjust the path and end markers in the inspector.
+* Select branches and choose **Draw → Branch Artwork…** to preview and apply one of 17 decorative strokes. Choose **Regular** to remove it.
 * Pin ideas through **Map → Pins**. Use **Arrange** for spacing, automatic layout, alignment, grid and overview controls. Pin ideas before running layout to keep their positions. Layout is manual by default. The document remembers snap settings. The window owns focus, grid visibility and the overview.
 
 ### More ways to work
@@ -76,6 +84,7 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 ### Planning a project
 
 * Use **Control-Command-T** to schedule an idea or open its task details. Set its dates, progress, priority, assignee, notes, resources and predecessors. Select **Content → Show on Map → Tasks** to change badge visibility independently.
+* Choose **Content → Show on Map → Task Badges** to show all tasks, just Time Map tasks or no task badges. In Task Details, include a task in Time Map and Project Management independently. Turning off a view retains the task and its links.
 * Open **Time Map** with Control-Command-7. Add a swimlane, then add tasks or milestones below it. Drag a bar or diamond to move it, or drag a bar’s ends to resize. Option-drag for one-second precision. Escape cancels a drag. Option-Left or Right shifts by one day. Add Shift to move by one hour.
 * Use **Project Management** with Control-Command-8. Scroll the table horizontally or drag the divider. Double-click an editable cell to change its value. Dates use `YYYY-MM-DD HH:MM:SS`. Enter durations like `2d 3h 15m`. Press Space for full task details. Delete removes the schedule from a selected task and retains its idea.
 * Open **Workspace → Planning** for chart visibility, columns, timeline settings and automatic scheduling. Dependencies are independent of parentage. Automatic scheduling shifts successors forward to meet constraints. Times follow the local project clock with 24-hour days, independent of time-zone changes.
@@ -96,7 +105,7 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 ### Working with content
 
 * Select an idea and open **Content**. Add a picture, comment or colored tag. Use the inspector to change image size, caption and rotation. Sketches and tables keep editable sources and a rendered image. Table arithmetic supports a subset of spreadsheet formulas.
-* **Links and Files** lets you attach a copy or link to a local file. Attached copies travel inside the map. Linked files may need to be reconnected on another Mac. Opening a web or email address is an explicit action in an external app.
+* **Links and Files** lets you attach a copy or link to a local file. Attached copies travel inside the map. Choose the eye beside a supported file to preview it with Quick Look. Previews in the presenter’s link cues pause the show until you resume it. Linked files may need to be reconnected on another Mac. Opening a web or email address is an explicit action in an external app.
 * Import an audio file or use **Record Audio Note…** to request microphone access. When recording is unavailable, importing still works.
 * Use **Edit → Find** to search the entire map, including folded ideas. Choose Find Options for multiple rules, regular expressions, saved searches and filtering. Closing Find restores visibility. Replacing text in titles resets rich formatting on changed titles.
 * To move part of a saved map into its own document, select a branch with children and choose **Content → Move Branch to Child Map…**. Choose a new filename. Both documents get links. Undo in the parent restores the branch and leaves the child file on disk.
@@ -142,7 +151,7 @@ To render PetaMinda’s 60 new English examples into a folder, run the following
 swift run --package-path Packages/MindaKit -c release minda-check --examples build/examples
 ```
 
-Read the [roadmap](specs/Roadmap.md), [quality gates](specs/Quality.md), [test ledger](specs/qa/Progress.md) and [contribution guide](CONTRIBUTING.md). No Windows installation or proprietary test corpus is needed to build, run or test the published sources.
+Read the [roadmap](specs/Roadmap.md), [offline workflow index](specs/Features.md), [quality gates](specs/Quality.md), [test ledger](specs/qa/Progress.md) and [contribution guide](CONTRIBUTING.md). No Windows installation or proprietary test corpus is needed to build, run or test the published sources.
 
 ## License
 

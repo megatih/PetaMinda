@@ -21,7 +21,16 @@ enum LocalIssue: LocalizedError, Equatable {
 struct LocalBookmarks {
     let folder: URL
     static var shared: Self {
-        Self(
+        #if DEBUG
+            if let raw = UserDefaults.standard.string(forKey: "PetaMindaTemporaryLibrary"),
+                let id = UUID(uuidString: raw)
+            {
+                return Self(
+                    folder: URL.temporaryDirectory.appending(
+                        path: "PreviewTests-" + id.uuidString, directoryHint: .isDirectory))
+            }
+        #endif
+        return Self(
             folder: URL.applicationSupportDirectory.appending(
                 path: "PetaMinda/File Access", directoryHint: .isDirectory))
     }

@@ -11,6 +11,7 @@ final class TypeLayout {
         let path: CGPath
         let origin: CGPoint
         let advance: CGFloat
+        let span: Int
     }
     private struct Line {
         let glyphs: [Glyph]
@@ -53,14 +54,32 @@ final class TypeLayout {
         return result
     }
 
-    private func shape(_ text: String, style: IdeaStyle, resolution: CGFloat? = nil) -> Line {
-        let face = font(style)
-        let japanese = ["MS UI Gothic", "MS PGothic", "ＭＳ Ｐゴシック"].contains(style.fontFamily)
+    private static let fragmentKey = NSAttributedString.Key("PetaMindaLabelFragment")
+
+    /// Shape all styled runs as one line so the typesetter can determine the
+    /// visual order of multilingual text before positioning it along a curve.
+    private func shape(
+        _ text: String, style base: IdeaStyle, resolution: CGFloat? = nil, fragments: [LabelRun] = []
+    ) -> Line {
         let original = text as NSString
         let key = NSAttributedString.Key(kCTFontAttributeName as String)
-        var attributes: [NSAttributedString.Key: Any] = [key: face]
+        var attributes: [NSAttributedString.Key: Any] = [:]
         if resolution != nil { attributes[NSAttributedString.Key(kCTKernAttributeName as String)] = 0 }
-        let string = NSAttributedString(string: text, attributes: attributes)
+        let string: NSAttributedString
+        if fragments.isEmpty {
+            attributes[key] = font(base)
+            string = NSAttributedString(string: text, attributes: attributes)
+        } else {
+            let rich = NSMutableAttributedString(string: "")
+            for (slot, fragment) in fragments.enumerated() {
+                var style = base
+                fragment.apply(to: &style)
+                attributes[key] = font(style)
+                attributes[Self.fragmentKey] = slot
+                rich.append(NSAttributedString(string: fragment.text, attributes: attributes))
+            }
+            string = rich
+        }
         let line = CTLineCreateWithAttributedString(string)
         let runs = CTLineGetGlyphRuns(line) as NSArray
         var result = [Glyph]()
@@ -70,6 +89,10 @@ final class TypeLayout {
         for element in runs {
             let run = element as! CTRun
             let attributes = CTRunGetAttributes(run) as NSDictionary
+            let span = fragments.isEmpty ? 0 : attributes[Self.fragmentKey] as? Int ?? 0
+            var style = base
+            if fragments.indices.contains(span) { fragments[span].apply(to: &style) }
+            let japanese = ["MS UI Gothic", "MS PGothic", "ＭＳ Ｐゴシック"].contains(style.fontFamily)
             let fallback = attributes[kCTFontAttributeName] as! CTFont
             let cacheKey = (CTFontCopyPostScriptName(fallback) as String) + "/\(CTFontGetSize(fallback))"
             var measured: DeviceAdvances?
@@ -134,7 +157,7 @@ final class TypeLayout {
                     shape = path.copy(using: &transform) ?? path
                 }
                 let corrected = CGPoint(x: origins[i].x + widthDelta, y: origins[i].y)
-                result.append(Glyph(path: shape, origin: corrected, advance: advance))
+                result.append(Glyph(path: shape, origin: corrected, advance: advance, span: span))
                 widthDelta += advance - advances[i].width
             }
         }
@@ -146,13 +169,16 @@ final class TypeLayout {
                 let quantized = (glyph.advance * resolution).rounded() / resolution
                 let x = glyph.advance == 0 ? glyph.origin.x : cursor
                 adjusted.append(
-                    Glyph(path: glyph.path, origin: CGPoint(x: x, y: glyph.origin.y), advance: quantized))
+                    Glyph(
+                        path: glyph.path, origin: CGPoint(x: x, y: glyph.origin.y), advance: quantized,
+                        span: glyph.span))
                 cursor += quantized
             }
             // The preview reserves logical height separately from ink height.
             // Older Latin and proportional Japanese fonts use extra leading
             // at caption sizes. Never move outlines to compensate for a font.
             let metrics: CGFloat
+            let style = base
             let px = (style.fontSize * resolution).rounded()
             let caption = px <= 12
             switch style.fontFamily {
@@ -172,15 +198,19 @@ final class TypeLayout {
             case "Arial Unicode MS": metrics = style.fontSize * 1.245
             default: metrics = ascent + descent
             }
-            return Line(glyphs: adjusted, width: cursor, ascent: metrics - descent, descent: descent)
+            return Line(
+                glyphs: adjusted, width: cursor, ascent: fragments.isEmpty ? metrics - descent : ascent,
+                descent: descent)
         }
         return Line(glyphs: result, width: width + widthDelta, ascent: ascent, descent: descent)
     }
 
     /// Break text at Core Text's language-aware boundaries. An overlong Latin
     /// word stays together and scales with the block. Explicit blank lines count.
-    func measured(_ title: String, style: IdeaStyle) -> CGSize {
-        let shaped = shape(title, style: style)
+    func measured(_ title: String, style: IdeaStyle, fragments: [LabelRun] = []) -> CGSize {
+        let shaped = shape(
+            title.replacingOccurrences(of: "\n", with: " "), style: style,
+            fragments: branchSpans(fragments, resolution: nil))
         return CGSize(width: shaped.width, height: shaped.ascent + shaped.descent)
     }
 
@@ -325,16 +355,34 @@ final class TypeLayout {
         let path: CGPath
         let extent: CGRect
         let baseline: Curve
+        var colors: [String: CGPath] = [:]
+    }
+
+    private func branchSpans(_ fragments: [LabelRun], resolution: CGFloat?) -> [LabelRun] {
+        var spans = [LabelRun]()
+        for var fragment in fragments where !fragment.text.isEmpty {
+            fragment.text = fragment.text.replacingOccurrences(of: "\n", with: " ")
+            if let resolution { fragment.size = max(1, floor(fragment.size * resolution)) / resolution }
+            if spans.last?.sameAttributes(as: fragment) == true {
+                spans[spans.count - 1].text += fragment.text
+            } else {
+                spans.append(fragment)
+            }
+        }
+        return spans
     }
 
     func branch(
         _ text: String, style: IdeaStyle, path: Branch, iconSpace: CGFloat,
-        resolution: CGFloat? = nil, margin desired: CGFloat = 15
+        resolution: CGFloat? = nil, margin desired: CGFloat = 15, fragments: [LabelRun] = []
     ) -> CurvedLabel {
         let tapered = path.start != path.end
         let tip = tapered ? path.end / 2 : 0
         let baseline = path.labelCurve(clearance: 8 + tip)
-        let line = shape(text.replacingOccurrences(of: "\n", with: " "), style: style, resolution: resolution)
+        var paint = [String: CGMutablePath]()
+        let spans = branchSpans(fragments, resolution: resolution)
+        let line = shape(
+            text.replacingOccurrences(of: "\n", with: " "), style: style, resolution: resolution, fragments: spans)
         let result = CGMutablePath()
         var limits = CGRect.null
         guard line.width > 0, baseline.length > 0.01 else {
@@ -380,11 +428,18 @@ final class TypeLayout {
                 x: 0, y: -line.descent, width: glyph.advance,
                 height: max(0, line.ascent + 2 * line.descent - pixelAllowance - padding))
             limits = limits.union(logical.applying(transform))
-            if style.underline {
-                result.addRect(CGRect(x: 0, y: -2, width: glyph.advance, height: 1), transform: transform)
+            let fragment = spans.indices.contains(glyph.span) ? spans[glyph.span] : nil
+            let underline = fragment?.underline ?? style.underline
+            let bar = CGRect(x: 0, y: -2, width: glyph.advance, height: 1)
+            if underline { result.addRect(bar, transform: transform) }
+            if let ink = fragment?.color {
+                let path = paint[ink, default: CGMutablePath()]
+                path.addPath(glyph.path, transform: transform)
+                if underline { path.addRect(bar, transform: transform) }
+                paint[ink] = path
             }
         }
-        return CurvedLabel(path: result, extent: limits, baseline: baseline)
+        return CurvedLabel(path: result, extent: limits, baseline: baseline, colors: paint)
     }
 
 }

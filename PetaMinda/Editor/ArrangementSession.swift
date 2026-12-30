@@ -10,12 +10,26 @@ extension EditorSession {
         try file.map.arrange(measuring: MapScene.measuredLabels(file.map))
     }
 
-    func arrange(selectionOnly: Bool = false) {
+    func arrange(selectionOnly: Bool = false, condensing: Bool = false) {
+        guard !selectionOnly || ready else { return }
         let ids = selectionOnly ? Set(selection) : nil
+        let title =
+            condensing
+            ? (selectionOnly ? "Condense Selection" : "Condense Map")
+            : (selectionOnly ? "Arrange Subtrees" : "Arrange Map")
         if edit(
-            selectionOnly ? "Arrange Subtrees" : "Arrange Map",
+            title,
             { file in
-                try file.map.arrange(from: ids, measuring: MapScene.measuredLabels(file.map))
+                let previous = file
+                try file.map.arrange(
+                    from: ids, measuring: MapScene.measuredLabels(file.map), condensing: condensing)
+                if condensing, let ids, file.map != previous.map {
+                    let before = try MapScene(previous)
+                    let moving = before.layout.index.descendants(of: ids)
+                    if !before.regions.keys.allSatisfy(moving.contains) {
+                        try MapScene(file).checkCondensedSelection(moving, before: before)
+                    }
+                }
             })
         {
             fit()
@@ -160,6 +174,32 @@ extension EditorSession {
         editSelection("Resize Ideas") { idea in
             guard idea.kind != .branch else { return }
             idea.size = CGSize(width: max(32, size.width), height: max(24, size.height))
+        }
+    }
+}
+private enum CondenseIssue: LocalizedError {
+    case occupied
+    var errorDescription: String? {
+        "This layout would overlap another idea. Move the nearby idea or include it in your selection."
+    }
+}
+
+extension MapScene {
+    /// Compare the occupied area across the selection boundary. Deliberate
+    /// preexisting intersections are fine if they do not grow.
+    fileprivate func checkCondensedSelection(_ moving: Set<IdeaID>, before: MapScene) throws {
+        let boxes = regions.sorted { $0.value.minY < $1.value.minY }
+        for i in boxes.indices {
+            let (id, box) = boxes[i]
+            let selected = moving.contains(id)
+            for (other, area) in boxes[(i + 1)...] {
+                if area.minY >= box.maxY { break }
+                guard selected != moving.contains(other), area.intersects(box) else { continue }
+                let overlap = area.intersection(box)
+                guard overlap.width > 1, overlap.height > 1 else { continue }
+                let old = (before.regions[id] ?? .null).intersection(before.regions[other] ?? .null)
+                if overlap.width * overlap.height > old.width * old.height + 4 { throw CondenseIssue.occupied }
+            }
         }
     }
 }

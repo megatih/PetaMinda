@@ -27,7 +27,11 @@ import Testing
         model.value.snap = true
         model.value.grid = 26
         model.value.author = "Li"
+        #expect(Preferences(defaults).smoothEdges && Preferences(defaults).translucentLabels)
+        model.smoothEdges = false
+        model.translucentLabels = false
         let next = Preferences(defaults)
+        #expect(!next.smoothEdges && !next.translucentLabels)
         #expect(next.value == model.value)
         let file = Preferences.newMap(defaults)
         #expect(file.map.arrangement.grid == 26 && file.map.arrangement.snap && file.map.arrangement.automatic)
@@ -39,6 +43,7 @@ import Testing
         let imported = EditorSession(document: MapDocument(sample), options: next.value)
         #expect(imported.document.file == sample)
         model.reset()
+        #expect(Preferences(defaults).smoothEdges && Preferences(defaults).translucentLabels)
         #expect(Preferences(defaults).value == AuthoringOptions())
         #expect(new.inspector && new.overview)
         #expect(Preferences.newMap(defaults).map.arrangement == MapArrangement())

@@ -41,6 +41,7 @@ struct PresentationSurface: View {
                     } description: {
                         Text("Select ideas in the outline or add slides from the entire map.")
                     } actions: {
+                        Button("Choose on Map…") { editor.openSlideSource() }
                         Button("Add Ideas from Map") {
                             editor.activate(.presentation); editor.completeSlides(reorder: true)
                         }
@@ -54,6 +55,7 @@ struct PresentationSurface: View {
                     SlideExportSheet(editor: editor, scene: scene, slots: show.indices, index: show.index)
                 }
             }
+            .sheet(item: $show.source) { source in SlideSourceSheet(editor: editor, source: source) }
             .sheet(item: $show.dialog) { dialog in SlideDetailsSheet(editor: editor, action: dialog) }
     }
 

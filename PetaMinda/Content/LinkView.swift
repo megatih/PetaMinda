@@ -13,17 +13,13 @@ struct LinkView: View {
     @State private var kind: MapLink.Kind = .web
     @State private var address = ""
     @State private var name = ""
-    @State private var editing: UUID?
+    @State private var editing: MapLink?
     @State private var busy = false
-    @State private var previewURL: URL?
-    @State private var previewFolder: URL?
+    @State private var preview = AttachmentPreview()
 
     private var candidate: MapLink {
-        let raw = address.trimmingCharacters(in: .whitespacesAndNewlines)
-        let label = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        var link = MapLink(name: label.isEmpty ? raw : label, kind: kind, address: raw)
-        if let editing { link.id = editing }
-        return link
+        let initial = editing ?? MapLink(name: "", kind: kind)
+        return initial.editingAddress(address, name: name, kind: kind)
     }
 
     var body: some View {
@@ -41,7 +37,7 @@ struct LinkView: View {
                         Spacer()
                         actions(link)
                         Button("Remove", systemImage: "trash", role: .destructive) {
-                            if editing == link.id { reset() }
+                            if editing?.id == link.id { reset() }
                             editor.deleteLink(link.id)
                         }.labelStyle(.iconOnly).help("Remove from this idea").accessibilityIdentifier(
                             "remove-link")
@@ -79,10 +75,10 @@ struct LinkView: View {
                     .disabled(candidate.externalURL == nil).accessibilityIdentifier("save-link")
             }
         }
+        .frame(minWidth: 568)
         .disabled(busy)
-        .quickLookPreview($previewURL)
-        .onChange(of: previewURL) { _, url in if url == nil { finishPreview() } }
-        .onDisappear { finishPreview() }
+        .quickLookPreview($preview.url)
+        .onDisappear { preview.dismiss() }
     }
 
     private func reset() { editing = nil; address = ""; name = "" }
@@ -115,8 +111,8 @@ struct LinkView: View {
             } else {
                 "Missing file"
             }
-        case .file: "Linked file on this Mac"
-        case .child: "Linked map on this Mac"
+        case .file: "Linked file"
+        case .child: "Linked map"
         case .web, .email:
             link.name == link.address ? (link.kind == .web ? "Web address" : "Email address") : link.address
         }
@@ -126,12 +122,7 @@ struct LinkView: View {
         if let url = link.externalURL {
             Button(link.kind == .email ? "Compose" : "Open") { NSWorkspace.shared.open(url) }
                 .help(url.absoluteString)
-            Button("Edit", systemImage: "pencil") {
-                kind = link.kind
-                name = link.name == link.address ? "" : link.name
-                editing = link.id
-                address = link.address
-            }.labelStyle(.iconOnly).help("Edit link")
+            editAddress(link)
         } else if let key = link.resourceKey, let data = editor.displayFile.resources[key] {
             if link.name.lowercased().hasSuffix(".petapack") {
                 Button("Open a Copy") {
@@ -142,17 +133,36 @@ struct LinkView: View {
                     }
                 }
             }
-            if LocalFiles.canPreview(link.name) {
-                Button("Quick Look", systemImage: "eye") { preview(data, name: link.name) }
-                    .labelStyle(.iconOnly).help("Quick Look")
-            }
+            previewButton(link)
             Button("Save As…") { perform { try await LocalFiles.save(data, name: link.name) } }
         } else {
+            if link.kind == .unresolved { editAddress(link) }
             if let id = link.localID {
+                previewButton(link)
                 Button("Show in Finder") { perform { try await openLocal(id, show: true) } }
                 Button("Open") { perform { try await openLocal(id, show: false) } }
             }
             Button("Reconnect…") { chooseFiles(embedding: false, replacing: link) }
+        }
+    }
+
+    private func editAddress(_ link: MapLink) -> some View {
+        Button("Edit Address", systemImage: "pencil") {
+            kind = link.kind == .email ? .email : .web
+            name = link.name == link.address ? "" : link.name
+            editing = link
+            address = link.address
+        }.labelStyle(.iconOnly).help("Edit web or email address")
+    }
+
+    @ViewBuilder private func previewButton(_ link: MapLink) -> some View {
+        if link.offersLocalPreview {
+            Button("Quick Look", systemImage: "eye") {
+                perform { try await preview.present(link, in: editor.displayFile) }
+            }
+            .accessibilityLabel("Preview " + link.name)
+            .accessibilityIdentifier(link.kind == .file ? "preview-linked" : "preview-copy")
+            .labelStyle(.iconOnly).help("Quick Look")
         }
     }
 
@@ -221,30 +231,4 @@ struct LinkView: View {
         }
     }
 
-    private func preview(_ data: Data, name: String) {
-        perform {
-            finishPreview()
-            let folder = FileManager.default.temporaryDirectory.appending(
-                path: UUID().uuidString, directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
-            previewFolder = folder
-            let url = folder.appending(path: name, directoryHint: .notDirectory)
-            try await LocalFiles.write(data, to: url)
-            previewURL = url
-        }
-    }
-    private func finishPreview() {
-        if let folder = previewFolder { try? FileManager.default.removeItem(at: folder); previewFolder = nil }
-    }
-}
-
-extension LocalFiles {
-    static func canPreview(_ name: String) -> Bool {
-        guard MapLink.safe(name) else { return false }
-        let ext = (name as NSString).pathExtension.lowercased()
-        return [
-            "txt", "rtf", "csv", "tsv", "pdf", "png", "gif", "jpg", "jpeg", "tiff", "heic", "m4a", "wav", "aiff",
-            "mp3", "mp4", "m4v", "mov",
-        ].contains(ext)
-    }
 }

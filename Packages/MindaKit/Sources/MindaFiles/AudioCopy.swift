@@ -60,7 +60,7 @@ public enum AudioCopy {
 
 /// Decode directly from memory. The callback context lives until both
 /// handles close. The originating audio file is never modified.
-private enum AudioBytes {
+enum AudioBytes {
     private static let readBytes: AudioFile_ReadProc = { context, offset, requested, out, actual in
         let input = Unmanaged<NSData>.fromOpaque(context).takeUnretainedValue()
         actual.pointee = 0
@@ -74,7 +74,8 @@ private enum AudioBytes {
     private static let length: AudioFile_GetSizeProc = { context in
         Int64(Unmanaged<NSData>.fromOpaque(context).takeUnretainedValue().length)
     }
-    static func read(_ data: Data, wave: Bool, limit: Int) throws -> (data: Data, suffix: String) {
+    static func read(_ data: Data, wave: Bool, limit: Int) throws -> (data: Data, suffix: String, seconds: Double?)
+    {
         let value = data as NSData
         defer { withExtendedLifetime(value) {} }
         let context = Unmanaged.passUnretained(value).toOpaque()
@@ -93,6 +94,11 @@ private enum AudioBytes {
         guard ExtAudioFileGetProperty(audio, kExtAudioFileProperty_FileDataFormat, &size, &format) == noErr,
             (1...32).contains(format.mChannelsPerFrame), (1...768000).contains(format.mSampleRate)
         else { throw AudioCopyError.invalid }
+        var duration = 0.0
+        size = UInt32(MemoryLayout.size(ofValue: duration))
+        let seconds =
+            AudioFileGetProperty(file, kAudioFilePropertyEstimatedDuration, &size, &duration) == noErr
+                && duration > 0 && duration <= 604800 ? duration : nil
         if !wave {
             var type: AudioFileTypeID = 0
             size = 4
@@ -112,10 +118,10 @@ private enum AudioBytes {
                 case kAudioFileNextType: "au"
                 default: "audio"
                 }
-            return (data, suffix)
+            return (data, suffix, seconds)
         }
         let pcm = try converted(audio, format, limit: limit)
-        return (pcm, "wav")
+        return (pcm, "wav", seconds)
     }
 
     private static func converted(_ audio: ExtAudioFileRef, _ format: AudioStreamBasicDescription, limit: Int)

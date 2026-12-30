@@ -151,7 +151,7 @@ extension MapCanvas {
             cg.addPath(shape)
             cg.strokePath()
         }
-        if let active = editor.annotation {
+        for active in activeMarks {
             cg.saveGState()
             if let label = scene.annotationLabels[active.id] {
                 cg.addRect(bounds)

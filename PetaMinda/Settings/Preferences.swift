@@ -38,6 +38,10 @@ nonisolated struct AuthoringOptions: Codable, Equatable, Sendable {
     nonisolated static let key = "AuthoringOptionsV1"
     private let defaults: UserDefaults
     let folder: StartFolder
+    private static let smoothKey = "SmoothSpatialEdges"
+    private static let platesKey = "TranslucentSpatialLabels"
+    var smoothEdges: Bool { didSet { defaults.set(smoothEdges, forKey: Self.smoothKey) } }
+    var translucentLabels: Bool { didSet { defaults.set(translucentLabels, forKey: Self.platesKey) } }
     var value: AuthoringOptions {
         didSet {
             guard value != oldValue else { return }
@@ -49,6 +53,8 @@ nonisolated struct AuthoringOptions: Codable, Equatable, Sendable {
     init(_ defaults: UserDefaults = DesignStore.domain) {
         self.defaults = defaults
         self.folder = StartFolder(defaults)
+        self.smoothEdges = defaults.object(forKey: Self.smoothKey) as? Bool ?? true
+        self.translucentLabels = defaults.object(forKey: Self.platesKey) as? Bool ?? true
         self.value = Self.load(defaults)
     }
     private nonisolated static func load(_ defaults: UserDefaults) -> AuthoringOptions {
@@ -70,6 +76,10 @@ nonisolated struct AuthoringOptions: Codable, Equatable, Sendable {
     }
     func reset() {
         value = AuthoringOptions()
+        smoothEdges = true
+        translucentLabels = true
+        defaults.removeObject(forKey: Self.smoothKey)
+        defaults.removeObject(forKey: Self.platesKey)
         defaults.removeObject(forKey: Self.key)
         folder.clear()
     }

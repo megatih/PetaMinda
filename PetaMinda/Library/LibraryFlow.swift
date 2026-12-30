@@ -3,7 +3,7 @@ import MindaFiles
 import SwiftUI
 
 enum LibraryRoute: Identifiable, Hashable {
-    case browse, guides, parts, images, capture(LibraryKind)
+    case browse, guides, parts, images, illustrations, capture(LibraryKind)
     var id: Self { self }
 }
 
@@ -34,7 +34,7 @@ struct LibraryFlow: ViewModifier {
 }
 
 enum LibrarySection: Hashable {
-    case guides, personal(LibraryScope)
+    case guides, illustrations, personal(LibraryScope)
     var folder: UUID? {
         if case .personal(.folder(let id)) = self { return id }
         return nil
@@ -42,6 +42,7 @@ enum LibrarySection: Hashable {
     func title(_ index: LibraryIndex) -> String {
         switch self {
         case .guides: "Guided Maps"
+        case .illustrations: "Illustrations"
         case .personal(let scope):
             switch scope {
             case .all: "My Library"

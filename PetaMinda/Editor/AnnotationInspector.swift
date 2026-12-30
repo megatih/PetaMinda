@@ -138,7 +138,7 @@ struct AnnotationInspector: View {
 
     @ViewBuilder private func relationshipStyle(_ link: Connection) -> some View {
         Picker("Route", selection: line(\.paint.route, link)) {
-            ForEach(LinkRoute.allCases, id: \.self) { Text($0.rawValue.capitalized).tag($0) }
+            ForEach(LinkRoute.allCases, id: \.self) { Text($0.title).tag($0) }
         }
         stroke(
             color: line(\.ink, link), weight: line(\.width, link), pattern: line(\.paint.pattern, link),

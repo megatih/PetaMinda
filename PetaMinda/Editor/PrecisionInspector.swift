@@ -94,6 +94,8 @@ struct PrecisionInspector: View {
     }
 
     @ViewBuilder private var branchControls: some View {
+        Button("Branch Artwork…", systemImage: "paintbrush") { editor.showBranchArt() }
+            .help("Change the appearance of selected branches")
         let automatic = editor.displayFile.map.theme.organic
         Picker(
             "Curve",
@@ -162,14 +164,10 @@ struct PrecisionInspector: View {
                     editor.editSelection("Border Shape") { $0.style.shape = name }
                 })
         ) {
-            Text("Rectangle").tag("rectangle")
-            Text("Ellipse").tag("boxEllipse")
-            Text("Cloud").tag("boxCloud")
-            Text("Wave").tag("boxWaveRectangle")
-            Text("Callout").tag("boxCallout")
-            Text("Star").tag("boxStarFive")
-            Text("Burst").tag("boxExplosion")
-            Text("Brackets").tag("boxBracket")
+            if !DesignGraphics.shapes.contains(idea.style.shape) {
+                Text("Imported Shape").tag(idea.style.shape)
+            }
+            BoxOptions()
         }
         Toggle(
             "Rounded Corners",

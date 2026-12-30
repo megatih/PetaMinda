@@ -11,6 +11,12 @@ struct DrawingMenu: View {
             .keyboardShortcut(tool == .branch ? KeyboardShortcut("b", modifiers: [.control, .shift]) : nil)
         }
         Divider()
+        Button(
+            editor?.shapePalette == true ? "Hide Shape Palette" : "Show Shape Palette",
+            systemImage: "square.on.circle"
+        ) {
+            editor?.shapePalette.toggle()
+        }
         FlowMenu(editor: editor)
         Button("Connect Selected Ideas", systemImage: "arrow.up.right") { editor?.addRelationship() }
             .disabled(editor?.selection.count != 2 || editor?.annotation != nil)
@@ -18,6 +24,8 @@ struct DrawingMenu: View {
         Button("Add Boundary", systemImage: "rectangle.dashed") { editor?.addBoundary() }
             .disabled(editor?.ready != true)
             .keyboardShortcut("u", modifiers: [.command, .shift])
+        Button("Branch Artwork…", systemImage: "paintbrush") { editor?.showBranchArt() }
+            .disabled(editor?.finishTargets.isEmpty != false)
         Button("Reset Branch Shape", systemImage: "arrow.uturn.backward") { editor?.resetShape() }
             .disabled(editor?.canSplice != true)
         if let editor {

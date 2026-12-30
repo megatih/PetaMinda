@@ -21,6 +21,86 @@ struct StructureTests {
         return editor
     }
 
+    @Test func canvasInsertion() throws {
+        let e = try editor()
+        let before = e.document.file
+        for (tab, flags, kind, place) in [
+            (true, NSEvent.ModifierFlags.option, IdeaKind.box, 1),
+            (false, [], .branch, 1), (false, [.shift], .branch, 0),
+            (false, [.option], .box, 1), (false, [.option, .shift], .box, 0),
+        ] {
+            e.insertFromCanvas(tab: tab, modifiers: flags)
+            let idea = try #require(e.current)
+            #expect(idea.kind == kind)
+            #expect(idea.parent == (tab ? "a" : "r"))
+            #expect(try e.displayFile.map.index().siblings(of: idea.id)[place] == idea.id)
+            e.cancel()
+            #expect(e.document.file == before && e.primary == "a")
+        }
+        e.insert()
+        e.commit("  ", addingChild: true)
+        #expect(e.draft == nil && e.primary == "a" && e.document.file == before)
+        e.insert()
+        try e.document.edit("External", undo: nil) { $0.map.ideas[0].title = "New" }
+        e.commit("Stale", addingChild: true)
+        #expect(e.document.file.map.title == "New" && e.draft == nil)
+        e.select("a")
+        e.rename()
+        e.commit("日本の森", addingChild: true)
+        #expect(e.document.file.map.idea("a")?.title == "日本の森")
+        #expect(e.draft != nil && e.current?.parent == "a")
+        e.commit("Forest")
+        #expect(e.document.file.map.ideas.count == before.map.ideas.count + 1)
+        #expect(e.issue == nil)
+    }
+
+    @Test func freeStandingIdeas() throws {
+        let e = try editor()
+        e.writeNote(MapNote([NoteSpan("History")]), to: "a")
+        e.setSelection(["a", "c"])
+        let source = e.document.file
+        let history = UndoManager()
+        history.groupsByEvent = false
+        e.undo = history
+        #expect(e.canDetach(as: .central) && e.canDetach(as: .floating))
+        history.beginUndoGrouping()
+        e.detach(as: .floating)
+        history.endUndoGrouping()
+        let text = e.document.file.map
+        #expect(text.idea("a")?.parent == nil && text.idea("a")?.kind == .floating)
+        #expect(text.idea("a")?.content.note?.text == "History")
+        #expect(text.idea("c")?.parent == "a")
+        #expect(history.undoActionName == "Make Floating Text")
+        history.undo()
+        e.synchronize()
+        #expect(e.document.file == source)
+        history.redo()
+        e.synchronize()
+        e.undo = nil
+        e.select("a")
+        #expect(!e.canDetach(as: .floating) && e.canDetach(as: .central))
+        e.detach()
+        #expect(e.current?.kind == .central)
+        e.select("b", extending: true)
+        e.attachToPrimary()
+        #expect(e.current?.parent == "b" && e.current?.kind == .box)
+        let original = e.document.file
+        e.duplicate(asCenter: true)
+        let new = try #require(e.current)
+        #expect(new.id != "a" && new.kind == .central && new.parent == nil)
+        #expect(new.title == "First" && new.content.note?.text == "History")
+        #expect(e.document.file.map.idea("a") == original.map.idea("a"))
+        let tree = try e.document.file.map.index()
+        let child = try #require(tree.children[new.id]?.first)
+        #expect(child != "c" && e.document.file.map.idea(child)?.title == "Detail")
+        #expect(try NativePackage.decode(MapDocument.package(e.document.file)) == e.document.file)
+        e.edit("Symbol") { file in _ = try file.map.addFlow(.decision, at: CGPoint(x: 280, y: -240)) }
+        e.select(e.document.file.map.ideas.last!.id)
+        #expect(!e.canDetach(as: .central) && !e.canDetach(as: .floating))
+        e.detach(as: .floating)
+        #expect(e.current?.kind == .flow && e.issue == nil)
+    }
+
     @Test func contextAndHistory() throws {
         let editor = try editor()
         let history = UndoManager()
@@ -126,11 +206,14 @@ struct StructureTests {
         editor.select("b")
         editor.paste(from: board, mode: .text)
         #expect(editor.document.file.map.ideas.count == count)
-        editor.editSelection("Change Weight") { $0.style.fontSize = 36 }
+        editor.editSelection("Change Weight") {
+            $0.style.fontSize = 36; $0.branchFinish = .road
+        }
         #expect(editor.copy(to: board, subtrees: false))
         editor.select("a")
         editor.paste(from: board, mode: .style)
         #expect(editor.current?.style.fontSize == 36 && editor.current?.title == "First")
+        #expect(editor.current?.branchFinish == .road)
         board.clearContents()
         board.setString("Morning\n\tTea", forType: .string)
         editor.paste(from: board)

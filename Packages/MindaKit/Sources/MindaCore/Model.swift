@@ -12,6 +12,7 @@ public struct IdeaStyle: Codable, Equatable, Sendable {
     public var ink = "#287FC6"
     public var text = "#20314A"
     public var fill = "#FFFFFF"
+    public var fillOpacity: CGFloat?
     public var fontFamily = ""
     public var fontSize: CGFloat = 17
     public var bold = false
@@ -53,6 +54,11 @@ public struct Idea: Codable, Equatable, Identifiable, Sendable {
     public var position: CGPoint
     public var size: CGSize
     public var style = IdeaStyle()
+    public var acceptsFill: Bool { kind != .branch && imageKey == nil }
+    public var effectiveFill: CGFloat {
+        guard acceptsFill, style.fill != "none" else { return 0 }
+        return style.fillOpacity ?? (kind == .floating ? 0 : 1)
+    }
     public var order = 0
     public var guides: [CGPoint] = []
     public var sourcePoint: CGPoint?
@@ -171,6 +177,11 @@ public struct MindMap: Codable, Equatable, Sendable {
         set { groups = newValue.isEmpty ? nil : newValue }
     }
     public var pictures: [Picture] = []
+    private var artwork: [String: ArtCredit]?
+    public package(set) var artworkCredits: [String: ArtCredit] {
+        get { artwork ?? [:] }
+        set { artwork = newValue.isEmpty ? nil : newValue }
+    }
     public var backdrop: MapBackdrop?
     private var stageSpace: SpatialSettings?
     public var space: SpatialSettings {
@@ -207,6 +218,14 @@ public struct MindMap: Codable, Equatable, Sendable {
     public var tags: [MapTag] {
         get { tagLibrary ?? [] }
         set { tagLibrary = newValue.isEmpty ? nil : newValue }
+    }
+    private var timeBadgesOnly: Bool?
+    public var taskBadges: TaskBadgeMode {
+        get { hiddenDetails.contains(.tasks) ? .hidden : (timeBadgesOnly == true ? .timeMap : .all) }
+        set {
+            timeBadgesOnly = newValue == .timeMap ? true : nil
+            if newValue == .hidden { hiddenDetails.insert(.tasks) } else { hiddenDetails.remove(.tasks) }
+        }
     }
     private var hiddenContent: Set<DetailKind>?
     public var hiddenDetails: Set<DetailKind> {
@@ -255,6 +274,11 @@ public struct MapFile: Equatable, Sendable {
 
     public func validate() throws {
         _ = try map.index()
+        for (key, credit) in map.artworkCredits {
+            guard ResourceName.valid(key), credit.isValid, resources[key] != nil else {
+                throw MapError.invalidFile
+            }
+        }
         for key in referencedKeys {
             guard resources[key] != nil else { throw MapError.missingResource }
         }
@@ -266,8 +290,9 @@ public struct MapFile: Equatable, Sendable {
         // Keep legacy package members intact. Only collect unreferenced bytes
         // that PetaMinda itself added as user media.
         if !resources.isEmpty {
-            for key in referencedKeys.subtracting(candidate.referencedKeys) where key.hasPrefix("media/") {
-                candidate.resources[key] = nil
+            for key in referencedKeys.subtracting(candidate.referencedKeys) {
+                if key.hasPrefix("media/") { candidate.resources[key] = nil }
+                if !candidate.map.artworkCredits.isEmpty { candidate.map.artworkCredits[key] = nil }
             }
         }
         try candidate.validate()

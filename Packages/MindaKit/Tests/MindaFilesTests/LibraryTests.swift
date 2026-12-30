@@ -126,11 +126,16 @@ struct LibraryTests {
         let twice = try map.paste(snippet, into: map.map.ideas[0].id)
         #expect(new != twice && map.map.ideas.count == 5 && map.map.connections.count == 2)
         let picture = try MapImage.encode(#require(MapMarker.star.image(side: 96)))
-        let capture = try LibraryCapture(image: picture)
+        let credit = ArtCredit(title: "Star", alternative: "A five-pointed star", notice: "Figure by Star")
+        let capture = try LibraryCapture(image: picture, credit: credit)
         let assets = try await repo.add(capture, label: LibraryLabel("Star"), revision: items.revision)
         let image = try #require(assets.results(.kind(.image), query: "").first)
         let read = try await repo.open(image.id)
         #expect(try read.artwork() == picture)
+        #expect(read.artworkCredit == credit)
+        let portable = try TravelPack.read(TravelPack.write(read.file).data)
+        #expect(portable.map.artworkCredits == read.file.map.artworkCredits)
+        #expect(try IMXWriter.write(portable).notices.contains(.credits))
         #expect(throws: LibraryError.wrongKind) { try open.artwork() }
         #expect(throws: LibraryError.wrongKind) { try read.fragment() }
         #expect(throws: MapError.invalidFile) { try LibraryCapture(image: Data([1])) }

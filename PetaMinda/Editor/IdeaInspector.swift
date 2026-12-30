@@ -23,8 +23,16 @@ struct IdeaInspector: View {
                             .onChange(of: idea.title) { _, value in title = value }
                     }
                     ColorPicker("Branch", selection: swatch(\.ink, name: "Branch Color"), supportsOpacity: false)
-                    if idea.kind != .branch {
-                        ColorPicker("Fill", selection: swatch(\.fill, name: "Fill Color"), supportsOpacity: false)
+                    if idea.acceptsFill {
+                        ColorPicker(
+                            "Fill",
+                            selection: Binding(get: { idea.style.fill }, set: editor.setFill).swatch,
+                            supportsOpacity: false)
+                        MeasureEntry(
+                            name: "Fill Opacity (%)", value: idea.effectiveFill * 100, range: 0...100,
+                            update: editor.setFillOpacity
+                        )
+                        .accessibilityIdentifier("fill-percent")
                     }
                     HStack {
                         ForEach(Array(editor.displayFile.map.theme.palette.prefix(9).enumerated()), id: \.offset) {
@@ -43,6 +51,13 @@ struct IdeaInspector: View {
                                     .frame(maxWidth: 22, maxHeight: 22)
                             }.buttonStyle(.plain).accessibilityLabel("Palette color \(i + 1), \(code)")
                         }
+                    }
+                }
+                if !editor.relatedMarks.isEmpty {
+                    Section("Selected Annotations") {
+                        LabeledContent("Boundaries and Lines", value: editor.relatedMarks.count.formatted())
+                        Button("Match Branch Color") { editor.setRelatedInk(idea.style.ink) }
+                        Button("Keep Ideas Selected Only") { editor.relatedMarks.removeAll() }
                     }
                 }
                 if editor.spaceActive { SpatialInspector(editor: editor, idea: idea).id(idea.id) }
@@ -68,6 +83,10 @@ struct IdeaInspector: View {
                     }
                     .toggleStyle(.button)
                     .labelStyle(.iconOnly)
+                }
+                if editor.selection.count == 1 {
+                    Button("Edit Styled Title…", systemImage: "textformat") { editor.editStyledTitle() }
+                        .disabled(!editor.canEditStyledTitle)
                 }
                 TextFormatControls(editor: editor, idea: idea)
                 PrecisionInspector(editor: editor, idea: idea).id(idea.id)
@@ -97,7 +116,7 @@ struct IdeaInspector: View {
     private func submit(_ id: IdeaID) {
         guard id == editor.primary, title != editor.current?.title, editor.selection.count == 1 else { return }
         editor.editSelection("Edit Idea") {
-            $0.title = title; $0.richTitle = nil; $0.labelRuns = nil
+            $0.renamePreservingStyle(title)
         }
     }
 
@@ -127,5 +146,42 @@ struct IdeaInspector: View {
                     }
                 }
             })
+    }
+}
+
+extension EditorSession {
+    func setFill(_ code: String) {
+        guard ready, code.utf8.count == 7, code.hasPrefix("#"), UInt32(code.dropFirst(), radix: 16) != nil else {
+            return
+        }
+        editSelection("Fill Color") { idea in
+            guard idea.acceptsFill else { return }
+            if idea.effectiveFill == 0 { idea.style.fillOpacity = 1 }
+            idea.style.fill = code
+        }
+    }
+
+    func setFillOpacity(_ percent: CGFloat) {
+        guard ready, (0...100).contains(percent) else { return }
+        let paper = document.file.map.theme.paper
+        editSelection("Fill Opacity") { idea in
+            guard idea.acceptsFill, idea.effectiveFill != percent / 100 else { return }
+            if idea.style.fill == "none" { idea.style.fill = paper }
+            idea.style.fillOpacity = percent / 100
+        }
+    }
+}
+
+struct BoxOptions: View {
+    var body: some View {
+        Text("Rectangle").tag("rectangle")
+        Text("Ellipse").tag("boxEllipse")
+        Text("Cloud").tag("boxCloud")
+        Text("Wave").tag("boxWaveRectangle")
+        Text("Callout").tag("boxCallout")
+        Text("Five-Point Star").tag("boxStarFive")
+        Text("Eight-Point Star").tag("boxStar")
+        Text("Burst").tag("boxExplosion")
+        Text("Brackets").tag("boxBracket")
     }
 }

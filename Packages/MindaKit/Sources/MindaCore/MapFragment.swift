@@ -57,6 +57,7 @@ public struct MapFragment: Equatable, Sendable {
         portion.pictures = source.map.pictures.filter { $0.owner.map(keep.contains) == true }
         portion.connections = source.map.connections.filter { keep.contains($0.from) && keep.contains($0.to) }
         let keys = MapFile(map: portion).referencedKeys
+        portion.artworkCredits = source.map.artworkCredits.filter { keys.contains($0.key) }
         try self.init(clean: portion, resources: source.resources.filter { keys.contains($0.key) })
     }
 
@@ -152,7 +153,10 @@ extension MapFile {
         var assets = [String: String]()
         for (old, data) in fragment.resources {
             let prefix = old.hasPrefix("media/") ? "media/" : "data/"
-            let key = resources[old].map { $0 != data } == true ? prefix + UUID().uuidString : old
+            let credit = fragment.map.artworkCredits[old]
+            let conflict = resources[old].map { $0 != data || map.artworkCredits[old] != credit } ?? false
+            let key = conflict ? prefix + UUID().uuidString : old
+            if let credit { map.artworkCredits[key] = credit }
             assets[old] = key
             resources[key] = data
         }

@@ -51,6 +51,12 @@ struct ContentView: View {
         .sheet(isPresented: $editor.browsingVersions) {
             if let source = editor.sourceURL { VersionsSheet(source: source).presentationSizing(.fitted) }
         }
+        .sheet(item: $editor.titleDraft) { draft in
+            StyledTitleSheet(editor: editor, draft: draft).presentationSizing(.fitted)
+        }
+        .sheet(item: $editor.branchChoice) { choice in
+            BranchChoiceSheet(editor: editor, choice: choice).presentationSizing(.fitted)
+        }
         .sheet(item: $editor.designSession) { session in
             DesignSheet(editor: editor, session: session).presentationSizing(.fitted)
         }
@@ -77,6 +83,12 @@ struct ContentView: View {
     }
 
     private var mapSurface: some View {
+        VStack(spacing: 0) {
+            if editor.shapePalette { ShapePalette(editor: editor); Divider() }
+            drawingSurface
+        }
+    }
+    private var drawingSurface: some View {
         CanvasBridge(editor: editor)
             .onGeometryChange(for: CGSize.self, of: \.size) { size in editor.resize(size) }
             .frame(minWidth: 236, maxWidth: .infinity, minHeight: 135, maxHeight: .infinity)
@@ -107,8 +119,16 @@ struct ContentView: View {
                     RoundedRectangle(cornerRadius: 16).strokeBorder(.tint, lineWidth: 3).padding(6)
                 }
             }
-            .dropDestination(for: URL.self) { items, location in
-                guard let url = items.first, url.isFileURL else { return false }
+            .dropDestination(for: MapDrop.self, isEnabled: editor.draft == nil && !editor.locking) {
+                items, session in
+                let location = session.location
+                guard let first = items.first else { return }
+                if case .stencil(let transfer) = first {
+                    guard items.count == 1 else { return }
+                    editor.dropStencil(transfer, at: location)
+                    return
+                }
+                guard case .url(let url) = first, url.isFileURL else { return }
                 if UTType(filenameExtension: url.pathExtension)?.conforms(to: .image) == true {
                     let point = editor.camera.world(location)
                     let target = editor.scene?.hit(point)
@@ -123,9 +143,12 @@ struct ContentView: View {
                 } else {
                     Task { await open(url) }
                 }
-                return true
-            } isTargeted: {
-                editor.dropTarget = $0
+            }
+            .onDropSessionUpdated { session in
+                switch session.phase {
+                case .entering, .active: editor.dropTarget = true
+                default: editor.dropTarget = false
+                }
             }
     }
 

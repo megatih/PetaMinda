@@ -26,6 +26,26 @@ struct SpaceDrawingTests {
         return file
     }
     let size = CGSize(width: 800, height: 520)
+    @Test func platesRespectContrast() throws {
+        let space = try SpaceScene(sample(2), gpu: false)
+        let lens = try Perspective(orbit: Orbit(), size: size)
+        let frame = space.project(lens)
+        #expect(!frame.labels.isEmpty)
+        func render(_ high: Bool, _ translucent: Bool) throws -> Data {
+            let ctx = try #require(
+                CGContext(
+                    data: nil, width: Int(size.width), height: Int(size.height), bitsPerComponent: 8,
+                    bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            ctx.setFillColor(CGColor(gray: 0, alpha: 1))
+            ctx.fill(CGRect(origin: .zero, size: size))
+            frame.drawLabels(in: ctx, highContrast: high, translucent: translucent)
+            return try MapImage.encode(#require(ctx.makeImage()))
+        }
+        #expect(try render(true, true) == render(true, false))
+        #expect(try render(false, true) != render(false, false))
+    }
+
     @Test func dimensionAndCamera() throws {
         let file = try sample()
         var deck = SlideDeck(

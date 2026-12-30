@@ -62,7 +62,7 @@ struct PlanSheet: View {
                     .accessibilityIdentifier("save-plan")
             }.padding(16)
         }
-        .frame(width: 536, height: 542)
+        .frame(width: 536, height: 566)
         .onAppear { naming = form.creating }
         .onDisappear { editor.focusActive() }
         .interactiveDismissDisabled()
@@ -121,7 +121,20 @@ struct PlanSheet: View {
             }
         }
         Section {
-            Toggle("Include in Project Management", isOn: $form.task.managed)
+            LabeledContent("Include in") {
+                HStack(spacing: 18) {
+                    if form.task.kind != .lane {
+                        Toggle("Time Map", isOn: $form.task.inTimeMap)
+                            .accessibilityIdentifier("time-membership")
+                            .accessibilityLabel("Include in Time Map")
+                            .help("Hide this event in Time Map without removing its dates or dependencies")
+                    }
+                    Toggle("Project Management", isOn: $form.task.managed)
+                        .accessibilityIdentifier("project-membership")
+                        .accessibilityLabel("Include in Project Management")
+                }
+                .toggleStyle(.checkbox)
+            }
         }
     }
 

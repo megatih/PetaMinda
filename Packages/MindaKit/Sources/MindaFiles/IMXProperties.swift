@@ -105,7 +105,9 @@ extension IMXBuilder {
                 ])
             if dependency.lag != 0 { notices.insert(.task) }
         }
-        if item.kind != .task || (item.status != .none && item.status != .complete) { notices.insert(.task) }
+        if !item.inTimeMap || item.kind != .task || (item.status != .none && item.status != .complete) {
+            notices.insert(.task)
+        }
     }
 
     private func write(_ content: IdeaContent, to properties: XMLTree) throws {

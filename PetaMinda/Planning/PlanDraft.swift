@@ -164,7 +164,7 @@ extension EditorSession {
 extension MindMap {
     mutating func setTaskTitle(_ title: String, on id: IdeaID) throws {
         try modify(id) {
-            if $0.title != title { $0.title = title; $0.labelRuns = nil; $0.richTitle = nil }
+            $0.renamePreservingStyle(title)
         }
     }
 }

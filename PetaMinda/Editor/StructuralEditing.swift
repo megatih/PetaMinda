@@ -5,7 +5,9 @@ import MindaRender
 import SwiftUI
 
 extension EditorSession {
-    var ready: Bool { hasSelection && draft == nil && annotation == nil && pictureID == nil }
+    var ready: Bool {
+        hasCurrentRevision && hasSelection && draft == nil && annotation == nil && pictureID == nil
+    }
     var canStructure: Bool { ready && current?.kind != .flow }
     var canSplice: Bool {
         guard ready, let roots = scene?.layout.index.roots else { return false }
@@ -15,6 +17,11 @@ extension EditorSession {
         guard ready, let index = scene?.layout.index else { return false }
         let selected = Set(selection)
         return index.roots.contains { !selected.contains($0) && scene?.regions[$0] != nil }
+    }
+
+    func insertFromCanvas(tab: Bool, modifiers: NSEvent.ModifierFlags) {
+        let placement: Insertion = tab ? .child : (modifiers.contains(.shift) ? .preceding : .following)
+        insert(placement, kind: modifiers.contains(.option) ? .box : .branch)
     }
 
     func select(_ scope: SelectionScope, extending: Bool = false) {
@@ -110,12 +117,39 @@ extension EditorSession {
         }
     }
 
-    func detach() {
-        guard canSplice, let tree = scene?.layout.index else { return }
-        let ids = tree.topmost(in: Set(selection))
+    private var selectedBranches: [IdeaID] {
+        if selection.count == 1 { return selection }
+        return scene?.layout.index.topmost(in: Set(selection)) ?? []
+    }
+
+    func canDetach(as kind: IdeaKind) -> Bool {
+        guard ready, kind == .central || kind == .floating, let tree = scene?.layout.index else { return false }
+        let map = document.file.map
+        var changed = false
+        for id in selectedBranches {
+            guard let i = tree.positions[id], map.ideas.indices.contains(i) else { return false }
+            let idea = map.ideas[i]
+            guard idea.id == id, idea.kind != .flow, kind == .central || idea.imageKey == nil else { return false }
+            if idea.kind != kind || idea.parent != nil { changed = true }
+        }
+        return changed
+    }
+
+    func detach(as kind: IdeaKind = .central) {
+        guard canDetach(as: kind) else { return }
+        let ids = selectedBranches
         showMap()
-        edit("Make Central Idea", reflow: true) { file in
-            for id in ids { try file.map.reparent(id, to: nil) }
+        let name = kind == .floating ? "Make Floating Text" : "Make Central Idea"
+        if edit(
+            name, reflow: true,
+            { file in
+                for id in ids {
+                    try file.map.reparent(id, to: nil)
+                    try file.map.convert(id, to: kind)
+                }
+            })
+        {
+            setSelection(ids, reveal: true)
         }
     }
 

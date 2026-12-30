@@ -98,7 +98,7 @@ public struct SpaceFrame {
             ?? layout.hit(point, lens: lens, including: including)
     }
 
-    public func drawLabels(in cg: CGContext, highContrast: Bool = false) {
+    public func drawLabels(in cg: CGContext, highContrast: Bool = false, translucent: Bool = true) {
         cg.saveGState()
         defer { cg.restoreGState() }
         cg.clip(to: CGRect(origin: .zero, size: lens.size))
@@ -110,7 +110,7 @@ public struct SpaceFrame {
             cg.addLine(to: label.frame.center)
             cg.strokePath()
         }
-        for label in labels { label.draw(in: cg, highContrast: highContrast) }
+        for label in labels { label.draw(in: cg, highContrast: highContrast, translucent: translucent) }
     }
 
     /// Keep picking, depth ordering and navigation when Metal is unavailable.

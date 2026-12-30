@@ -155,18 +155,11 @@ extension MindMap {
         guard parts != [.layout] else { return }
         func included(_ id: IdeaID) -> Bool { targets?.contains(id) != false }
         let palette = design.colors.branches
-        var branchColor = [IdeaID: String]()
-        for root in graph.roots {
-            branchColor[root] = palette[0]
-            for (rank, id) in (graph.children[root] ?? []).enumerated() {
-                branchColor[id] = palette[rank % palette.count]
-            }
-        }
+        let branchColor = graph.branchColors(palette)
         for id in graph.traversal {
             try Task.checkCancellation()
             guard let i = graph.positions[id] else { continue }
-            let ink = branchColor[id] ?? graph.parents[id].flatMap { branchColor[$0] } ?? palette[0]
-            branchColor[id] = ink
+            let ink = branchColor[id] ?? palette[0]
             if included(id) {
                 change.style(
                     &ideas[i], depth: graph.depth[id] ?? 0, ink: ink, paper: theme.paper, local: targets != nil)
@@ -199,5 +192,67 @@ extension MindMap {
             }
         }
         return order
+    }
+}
+
+extension GraphIndex {
+    func branchColors(_ palette: [String]) -> [IdeaID: String] {
+        var colors = [IdeaID: String]()
+        for root in roots {
+            colors[root] = palette[0]
+            for (rank, id) in (children[root] ?? []).enumerated() {
+                colors[id] = palette[rank % palette.count]
+            }
+        }
+        for id in traversal where colors[id] == nil {
+            colors[id] = parents[id].flatMap { colors[$0] } ?? palette[0]
+        }
+        return colors
+    }
+}
+
+extension MindMap {
+    /// Clear local overrides without replacing the map design or changing any
+    /// related object, attachment, position, curve, depth or stacking order.
+    public mutating func restoreAppearance(of selection: Set<IdeaID>) throws {
+        let graph = try index()
+        guard !selection.isEmpty, selection.allSatisfy({ graph.positions[$0] != nil }) else {
+            throw MapError.missingIdea
+        }
+        let colors = graph.branchColors(theme.palette)
+        for id in selection {
+            guard let i = graph.positions[id], let ink = colors[id] else { continue }
+            var idea = ideas[i]
+            let depth = graph.depth[id] ?? 0
+            let layer = idea.style.layer
+            let shape = idea.style.shape
+            idea.style = Idea(id: id, kind: idea.kind, title: "").style
+            idea.style.layer = layer
+            if idea.kind == .flow {
+                idea.style.shape = shape
+                idea.style.ink = "#306E80"
+                idea.style.fill = "#E7F6F8"
+                idea.style.fontSize = 16
+            } else if depth > 0 {
+                idea.style.ink = ink
+                idea.style.bold = depth == 1
+                idea.style.fontSize = depth == 1 ? 20 : 16
+            }
+            idea.branchFinish = .plain
+            for flag in [
+                "manualStroke", "caseOverride", "boxBorder", "organic", "displayOrder",
+                "displayIcons", "displayShadow",
+            ] {
+                idea.attributes[flag] = nil
+            }
+            theme.rules?.style(&idea, depth: depth, ink: ink, paper: theme.paper, local: false)
+            if let runs = idea.styledTitle {
+                idea.labelRuns = runs.map { LabelRun($0.text, style: idea.style) }
+            } else {
+                idea.labelRuns = nil
+            }
+            idea.richTitle = nil
+            ideas[i] = idea
+        }
     }
 }

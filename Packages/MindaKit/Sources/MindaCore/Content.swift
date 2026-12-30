@@ -128,6 +128,18 @@ public struct MapTag: Identifiable, Codable, Equatable, Sendable {
     var deduplicationKey: [String] { [group.lowercased(), name.lowercased()] }
 }
 
+public enum TaskBadgeMode: String, CaseIterable, Sendable {
+    case all = "All Tasks", timeMap = "Time Map Tasks Only", hidden = "Hide Task Badges"
+    public func includes(_ task: PlanItem?) -> Bool {
+        guard let task else { return false }
+        switch self {
+        case .all: return true
+        case .timeMap: return task.kind == .task && task.inTimeMap
+        case .hidden: return false
+        }
+    }
+}
+
 public enum DetailKind: String, Codable, CaseIterable, Sendable {
     case notes, comments, links, attachments, audio, tags, tasks
 }

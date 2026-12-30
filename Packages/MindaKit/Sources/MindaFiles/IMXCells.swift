@@ -71,12 +71,17 @@ extension IMXBuilder {
         fields[ordinary ? "branchLabelAlign" : "align"] = style.alignment
         if ordinary {
             fields["edgeStyle"] = "branchEdgeStyle"
+            if idea.branchFinish != .plain { fields["branchArt"] = idea.branchFinish.rawValue }
             fields["startWidth"] = style.startWidth.map(scalar)
             fields["endWidth"] = style.endWidth.map(scalar)
         } else {
             fields["rounded"] = String(style.rounded)
             fields["shape"] = style.shape
             fields["fillColor"] = style.fill
+            if idea.acceptsFill && (style.fillOpacity != nil || idea.kind == .floating) {
+                fields["fillOpacity"] = scalar(idea.effectiveFill * 100)
+                if idea.effectiveFill < 1 { notices.insert(.type) }
+            }
             fields["spacing"] = scalar(style.spacing)
             if idea.kind == .box {
                 fields["whiteSpace"] = "wrap"
@@ -120,12 +125,15 @@ extension IMXBuilder {
         if open {
             line.attributes["style"] = try ideaStyle(idea, original: old, cell: key)
             try properties(idea, cell: line, prior: old)
-        } else if old?.style == idea.style, old?.kind == idea.kind, let stored = retainedStyle(key) {
+        } else if old?.style == idea.style, old?.kind == idea.kind,
+            old?.attributes["branchArt"] == idea.attributes["branchArt"], let stored = retainedStyle(key)
+        {
             line.attributes["style"] = stored
         } else {
             var values = [
                 "edgeStyle": "branchEdgeStyle", "strokeColor": idea.style.ink, "zIndex": String(idea.style.layer),
             ]
+            if idea.branchFinish != .plain { values["branchArt"] = idea.branchFinish.rawValue }
             values["startWidth"] = idea.style.startWidth.map(scalar)
             values["endWidth"] = idea.style.endWidth.map(scalar)
             line.attributes["style"] = safeStyle(values)
@@ -217,6 +225,22 @@ extension IMXBuilder {
                 "property", ["key": "com.thinkbuzan.gaia.cell.text"], text: arrow.title)
         }
         let path = cell.geometry(CGRect(x: 0.5, y: 0, width: 0, height: 0), relative: true)
-        path.path(guides(arrow.points, relative: arrow.relative, a: a.position, b: b.position))
+        if let route = arrow.appearance?.route, route != .curved {
+            // Standard relative guides also work in readers that don't know
+            // about our direction choices. Keep manual bends in the native file.
+            let pathInMap = RelationshipPath(arrow, source: a, target: b, center: .zero)
+            let stops: [CGFloat]
+            switch route {
+            case .straight: stops = [0.5]
+            case .horizontalCurve, .verticalCurve:
+                stops = [0.06, 0.16, 0.32, 0.5, 0.68, 0.84, 0.94]
+            default:
+                stops = [0.08, 0.18, 0.25, 0.32, 0.42, 0.5, 0.58, 0.68, 0.75, 0.82, 0.92]
+            }
+            let waypoints = stops.map { pathInMap.curve.at($0).position }
+            path.path(guides(waypoints, relative: false, a: a.position, b: b.position))
+        } else {
+            path.path(guides(arrow.points, relative: arrow.relative, a: a.position, b: b.position))
+        }
     }
 }

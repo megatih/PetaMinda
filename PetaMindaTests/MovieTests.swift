@@ -53,6 +53,22 @@ import Testing
         for sound in [false, true] {
             let options = MovieOptions(format: .small, fps: 24, sound: sound)
             try await MovieWriter.export(file, deck: deck, options: options, to: url)
+            if sound {
+                let preview = AttachmentPreview()
+                var copy = file
+                try copy.attach(Data(contentsOf: url), name: "Opening.mp4", to: "a")
+                let show = try SlideScene(copy, deck: deck)
+                let cue = try #require(show.links(at: 0).first)
+                #expect(cue.offersLocalPreview && preview.url == nil)
+                try await preview.present(cue, in: show.file)
+                let clip = try #require(preview.url)
+                let movie = AVURLAsset(url: clip)
+                #expect(try await movie.load(.isPlayable))
+                #expect(try await movie.loadTracks(withMediaType: .audio).count == 1)
+                #expect(try await movie.loadTracks(withMediaType: .video).count == 1)
+                preview.dismiss()
+                #expect(!FileManager.default.fileExists(atPath: clip.path))
+            }
             let asset = AVURLAsset(url: url)
             let duration = try await asset.load(.duration)
             #expect(abs(duration.seconds - 1) < 0.05)

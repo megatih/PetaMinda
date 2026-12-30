@@ -20,6 +20,39 @@ struct ArrangementSessionTests {
         return e
     }
 
+    @Test func temporaryCondense() throws {
+        let e = make()
+        e.arrange()
+        e.select("a")
+        e.setPosition(CGPoint(x: 830, y: -164))
+        let history = UndoManager()
+        history.groupsByEvent = false
+        e.undo = history
+        let initial = e.document.file
+        history.beginUndoGrouping()
+        e.arrange(selectionOnly: true, condensing: true)
+        history.endUndoGrouping()
+        let moved = try #require(e.current)
+        #expect(moved.position.x < 830 && moved.position.y == -164)
+        #expect(e.document.file.map.idea("b") == initial.map.idea("b"))
+        #expect(e.document.file.map.arrangement == initial.map.arrangement)
+        #expect(e.issue == nil && history.undoActionName == "Condense Selection")
+        history.undo()
+        e.synchronize()
+        #expect(e.document.file == initial)
+        e.undo = nil
+        e.select("b")
+        e.setPosition(moved.position)
+        e.select("a")
+        let crowded = e.document.file
+        e.arrange(selectionOnly: true, condensing: true)
+        #expect(e.document.file == crowded && e.issue?.contains("overlap") == true)
+        e.issue = nil
+        e.arrange(condensing: true)
+        #expect(e.issue == nil && e.document.file.map.arrangement == initial.map.arrangement)
+        #expect(e.document.file.map.idea("b")?.position != moved.position)
+    }
+
     @Test func automaticLayoutAndHistory() throws {
         let e = make()
         let map = e.document.file

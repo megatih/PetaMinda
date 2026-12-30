@@ -38,6 +38,29 @@ extension EditorSession {
             }
         } catch { issue = error.localizedDescription }
     }
+    func completeGaps(subtree: Bool = false) {
+        guard !subtree || hasSelection else { return }
+        let source = document.file.map
+        changeDeck(subtree ? "Complete Selected Branches" : "Fill Gaps in Presentation") { deck in
+            let sequence = try source.index().slides(
+                subtree ? .branches : deck.settings.order,
+                from: subtree ? Set(selection) : nil, includingFolded: subtree)
+            deck.fillGaps(with: sequence)
+        }
+    }
+    func arrangeSlides(preset: DeckPreset? = nil, combine: Bool = false) {
+        let map = document.file.map
+        changeDeck(preset == nil ? "Arrange Slides" : "Apply Preset and Arrange") { deck in
+            if let preset { deck.settings.apply(preset) }
+            let template = try map.index().slides(deck.settings.order, includingFolded: true)
+            try deck.arrange(like: template, combine: combine)
+        }
+    }
+    func openSlideSource() {
+        activate(.presentation)
+        presentation.source = SlideSource(self)
+    }
+
     func groupSlides() {
         let ids = presentation.indices
         if changeDeck("Group Slides", { try $0.group(ids) }), let slot = ids.first { jumpToSlide(slot) }

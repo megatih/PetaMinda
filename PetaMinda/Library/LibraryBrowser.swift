@@ -7,6 +7,9 @@ struct LibraryBrowser: View {
     let editor: EditorSession?
     let create: (MapFile, DocumentKey?) -> Void
     @State private var library: LibrarySession
+    @State private var shelf = IllustrationShelf()
+    @State private var placement: IllustrationPlacement
+    @State private var showingCredits = false
     @State private var snapshot: LibrarySelection?
     @State private var section: LibrarySection?
     @State private var guide: GuideKind?
@@ -27,12 +30,14 @@ struct LibraryBrowser: View {
         create: @escaping (MapFile, DocumentKey?) -> Void
     ) {
         self.editor = editor
+        _placement = State(initialValue: IllustrationPlacement.options(for: editor).first ?? .document)
         self.create = create
         _library = State(initialValue: library)
         _snapshot = State(initialValue: editor.map { LibrarySelection($0) })
         let initial: LibrarySection =
             switch route {
             case .guides: .guides
+            case .illustrations: .illustrations
             case .images: .personal(.kind(.image))
             case .parts: .personal(.kind(.part))
             default: .personal(.all)
@@ -63,10 +68,19 @@ struct LibraryBrowser: View {
                 Text("Map Library").font(.headline)
                 Spacer()
                 if busy { ProgressView().controlSize(.small) }
-                Button("Refresh", systemImage: "arrow.clockwise") { request { try await library.reload() } }
-                    .labelStyle(.iconOnly).buttonStyle(.borderless).help("Refresh the library")
-                Button("Add Image…", systemImage: "photo.badge.plus") { addImage() }
-                    .help("Add a picture from a file")
+                if current == .illustrations {
+                    if let editor, !editor.document.file.map.artworkCredits.isEmpty {
+                        Button("Credits in This Map…", systemImage: "text.book.closed") { showingCredits = true }
+                            .accessibilityIdentifier("art-credits")
+                    }
+                    Text(shelf.results.count == 1 ? "1 illustration" : "\(shelf.results.count) illustrations")
+                        .foregroundStyle(.secondary).monospacedDigit()
+                } else {
+                    Button("Refresh", systemImage: "arrow.clockwise") { request { try await library.reload() } }
+                        .labelStyle(.iconOnly).buttonStyle(.borderless).help("Refresh the library")
+                    Button("Add Image…", systemImage: "photo.badge.plus") { addImage() }
+                        .help("Add a picture from a file")
+                }
             }.padding(.horizontal, 20).frame(height: 46)
             Divider()
             HStack(spacing: 0) {
@@ -74,6 +88,13 @@ struct LibraryBrowser: View {
                 Divider()
                 switch current {
                 case .guides: GuideList { guide = $0 }
+                case .illustrations:
+                    IllustrationView(shelf: shelf)
+                        .task {
+                            do { try await shelf.load() } catch is CancellationError {} catch {
+                                issue = error.localizedDescription
+                            }
+                        }
                 case .personal(let scope): items(scope)
                 }
             }.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -81,7 +102,9 @@ struct LibraryBrowser: View {
             HStack {
                 Button("Close", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Spacer()
-                if let active {
+                if current == .illustrations {
+                    illustrationActions
+                } else if let active {
                     if active.trashed {
                         Button("Delete Permanently…", role: .destructive) { deleting = active }
                         Button("Restore") { update(.trash(active.id, false)) }.keyboardShortcut(.defaultAction)
@@ -108,6 +131,12 @@ struct LibraryBrowser: View {
     }
     private var browser: some View {
         layout
+            .sheet(isPresented: $showingCredits) {
+                if let editor {
+                    IllustrationCredits(text: IllustrationShelf.credits(in: editor.document.file))
+                        .presentationSizing(.fitted)
+                }
+            }
             .sheet(item: $editing) { item in
                 LibraryEntrySheet(
                     library: library, item: item,
@@ -160,6 +189,7 @@ struct LibraryBrowser: View {
         VStack(spacing: 0) {
             List(selection: $section) {
                 Label("Guided Maps", systemImage: "sparkles").tag(LibrarySection.guides)
+                Label("Illustrations", systemImage: "photo.artframe").tag(LibrarySection.illustrations)
                 Label("My Library", systemImage: "books.vertical").tag(LibrarySection.personal(.all))
                 Label("Favorites", systemImage: "star").tag(LibrarySection.personal(.favorites))
                 Section("Types") {
@@ -358,6 +388,31 @@ struct LibraryBrowser: View {
             }
             password = ""
         }
+    }
+
+    @ViewBuilder private var illustrationActions: some View {
+        if editor != nil {
+            Picker("Placement", selection: $placement) {
+                ForEach(IllustrationPlacement.options(for: editor)) { item in
+                    Text(item.rawValue).tag(item)
+                }
+            }.frame(width: 238).accessibilityIdentifier("art-placement")
+        }
+        Button(placement.action) {
+            guard let topic = shelf.current else { return }
+            let target = placement
+            request {
+                let art = try await ShelfArtwork.load(topic)
+                if target == .document {
+                    create(try art.newMap(), nil)
+                } else if let snapshot, let editor {
+                    try snapshot.insert(art, as: target, editor: editor)
+                    dismiss()
+                }
+            }
+        }
+        .disabled(shelf.current == nil).keyboardShortcut(.defaultAction)
+        .accessibilityIdentifier("art-insert")
     }
 
     private func addImage() {

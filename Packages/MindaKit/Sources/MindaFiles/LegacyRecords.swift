@@ -84,15 +84,24 @@ extension OutlineAssembly {
             default:
                 data = try archive.document("map.xml", "content.xml", "document.xml", "mindmap.xml", "map.dmm")
             }
-            try readTopics(try XMLTree.read(data), archive: archive, family: family, table: &table)
+            let root = try XMLTree.read(data)
+            if family == .legacy { vintage = LegacyMap(root: root, archive: archive) }
+            try readTopics(root, archive: archive, family: family, table: &table)
         }
         try table.emit(to: self)
     }
 
-    func legacyTask(start: String?, end: String?, progress: String?, priority: String?) -> PlanItem? {
+    func legacyTask(start: String?, end: String?, progress: String?, priority: String?, unix: Bool = false)
+        -> PlanItem?
+    {
         guard start != nil || end != nil else { return nil }
         func time(_ value: String?) -> ScheduleTime? {
             guard let value else { return nil }
+            if unix, let milliseconds = Int(value), milliseconds != 0 && milliseconds != -1 {
+                let seconds = milliseconds / 1000 - (milliseconds % 1000 < 0 ? 1 : 0)
+                let date = ScheduleTime(seconds: seconds)
+                return date.valid ? date : nil
+            }
             let head = String(value.prefix(19)).replacingOccurrences(of: "T", with: " ")
             return ScheduleTime(stamp: head)
         }

@@ -32,6 +32,60 @@ struct PresentationTests {
         #expect(proposed.name == "Glass")
     }
 
+    @Test func fillWithoutLosingAuthorOrder() throws {
+        var map = plan()
+        var a = MapSlide("a")
+        a.style.notes = "Hold on this detail"
+        let c = MapSlide(group: ["c", "e"])
+        let repeatA = MapSlide("a")
+        let original = [MapSlide(nil), c, a, repeatA]
+        var deck = SlideDeck(name: "Instructions", slides: original)
+        let suggested = try map.index().slides(.branches)
+        deck.fillGaps(with: suggested)
+        let allIDs = Set(original.map(\.id))
+        #expect(deck.slides.filter { allIDs.contains($0.id) } == original)
+        #expect(deck.slides.map(\.targets) == [[], ["c", "e"], ["f"], ["r"], ["a"], ["b"], ["d"], ["a"]])
+        let inserted = deck
+        deck.fillGaps(with: suggested)
+        #expect(deck == inserted)
+        var empty = SlideDeck(name: "Empty")
+        empty.fillGaps(with: [])
+        #expect(empty.slides.isEmpty)
+        map.ideas[1].collapsed = true
+        map.ideas[5].isHidden = true
+        let visible = try map.index()
+        empty.fillGaps(with: try visible.slides(.branches, from: ["a"], includingFolded: true))
+        #expect(empty.slides.flatMap(\.targets) == ["a", "b", "d", "c"])
+        empty.fillGaps(with: try visible.slides(.mainGroups, includingFolded: true))
+        #expect(empty.slides.flatMap(\.targets) == ["r", "a", "b", "d", "c"])
+    }
+
+    @Test func applyOrderKeepsCues() throws {
+        let map = plan()
+        var a = MapSlide("a")
+        a.style.notes = "Hello"
+        let repeatA = MapSlide("a")
+        let first = MapSlide(nil), last = MapSlide(nil), extra = MapSlide("d")
+        let pair = MapSlide(group: ["e", "f"])
+        let b = MapSlide("b")
+        var deck = SlideDeck(name: "Glass", slides: [extra, first, pair, a, last, b, repeatA])
+        let tree = try map.index()
+        try deck.arrange(like: tree.slides(.twoLevels))
+        #expect(deck.slides == [first, last, a, repeatA, b, pair, extra])
+        try deck.arrange(like: tree.slides(.mainGroups), combine: true)
+        #expect(deck.slides.map(\.targets) == [[], [], ["a"], ["a", "b", "d"], ["e", "f"]])
+        #expect(deck.slides[2] == a && deck.slides[4] == pair)
+        let sorted = deck
+        try deck.arrange(like: tree.slides(.mainGroups), combine: true)
+        #expect(deck == sorted)
+        try deck.ungroup([3])
+        #expect(deck.slides == [first, last, a, repeatA, b, extra, pair])
+        let cue = MapSlide(group: ["c", "f"])
+        var mixed = SlideDeck(name: "Groups", slides: [cue, a])
+        try mixed.arrange(like: tree.slides(.mainGroups), combine: true)
+        #expect(mixed.slides == [a, cue])
+    }
+
     @Test func libraryTransactions() throws {
         var map = plan()
         let first = try map.storeDeck(map.suggestedDeck())

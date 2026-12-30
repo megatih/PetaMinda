@@ -45,6 +45,10 @@ struct DeckMenu: View {
 struct AddSlidesMenu: View {
     let editor: EditorSession
     var body: some View {
+        Button("Choose on Map…", systemImage: "point.topleft.down.to.point.bottomright.curvepath") {
+            editor.openSlideSource()
+        }
+        .disabled(editor.scene == nil || editor.presentation.deck == nil)
         Button("Overview", systemImage: "viewfinder") { add(.overview) }
         Group {
             Button("Selected Ideas", systemImage: "rectangle.badge.plus") { add(.ideas) }
@@ -57,6 +61,13 @@ struct AddSlidesMenu: View {
         Divider()
         Button("Add Missing Ideas") { complete(false) }
         Button("Include Folded Ideas") { complete(false, folded: true) }
+        Button("Fill Gaps in Place") {
+            editor.activate(.presentation); editor.completeGaps()
+        }
+        Button("Complete Selected Branches") {
+            editor.activate(.presentation); editor.completeGaps(subtree: true)
+        }
+        .disabled(!editor.hasSelection)
         Button("Complete and Reorder") { complete(true) }
     }
     private func add(_ type: SlideInsertion) { editor.activate(.presentation); editor.addSlides(type) }

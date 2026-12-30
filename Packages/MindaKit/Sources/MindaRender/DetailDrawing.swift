@@ -17,7 +17,8 @@ extension MapScene {
 extension SceneBuilder {
     func showContent(for idea: Idea, in frame: CGRect, at layer: Int, positions: inout DetailPlacement) {
         guard idea.content.hasDetails || idea.task != nil else { return }
-        let visible = (idea.content.indicators + (idea.task == nil ? [] : [.tasks])).filter {
+        let badges = file.map.taskBadges
+        let visible = (idea.content.indicators + (badges.includes(idea.task) ? [.tasks] : [])).filter {
             !file.map.hiddenDetails.contains($0)
         }
         guard !visible.isEmpty else { return }
@@ -29,7 +30,7 @@ extension SceneBuilder {
             let tag = idea.content.tagIDs.first.flatMap { id in file.map.tags.first { $0.id == id } }
             let ink: String =
                 switch kind {
-                case .tasks: "#136B62"
+                case .tasks: badges == .timeMap ? "#743F93" : "#136B62"
                 case .notes: "#AD630C"
                 case .comments: "#255AB6"
                 case .links: "#106B98"
@@ -49,7 +50,12 @@ extension SceneBuilder {
             }
             switch kind {
             case .tasks:
-                line([4, 5, 12, 5]); line([8, 10, 16, 10]); line([6, 15, 13, 15])
+                if badges == .timeMap {
+                    line([4, 10, 16, 10]); line([4, 6, 4, 14]); line([16, 6, 16, 14])
+                    line([10, 7, 13, 10, 10, 13, 7, 10, 10, 7])
+                } else {
+                    line([4, 5, 12, 5]); line([8, 10, 16, 10]); line([6, 15, 13, 15])
+                }
             case .notes:
                 line([5, 6, 15, 6]); line([5, 10, 15, 10]); line([5, 14, 11, 14])
             case .comments:

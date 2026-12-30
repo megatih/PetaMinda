@@ -19,6 +19,7 @@ public enum TravelPack {
         var file = original
         let live = file.referencedKeys
         file.resources = file.resources.filter { live.contains($0.key) }
+        file.map.artworkCredits = file.map.artworkCredits.filter { live.contains($0.key) }
         var notices = Set<ExchangeNotice>()
         var inserted = [UUID: String]()
         var remaining = MapArchive.maximumSize - file.resources.values.reduce(0) { $0 + $1.count }

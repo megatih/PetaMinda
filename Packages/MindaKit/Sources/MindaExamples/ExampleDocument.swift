@@ -10,6 +10,10 @@ extension ExampleTopic {
         "\(title) by PetaMinda contributors\nhttps://github.com/megatih/PetaMinda\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/"
     }
 
+    public var illustrationCredit: ArtCredit {
+        ArtCredit(title: title, alternative: alt, notice: credit)
+    }
+
     public func makeMap() throws -> MapFile {
         try makeMap(artwork: { try $0.png() })
     }
@@ -65,7 +69,8 @@ extension ExampleTopic {
         guard let image = MapImage.decode(bytes), image.width == image.height,
             (512...2048).contains(image.width)
         else { throw MapError.invalidFile }
-        try file.attach(bytes, size: image.width, at: root, width: composition.artWidth, alt: alt)
+        try file.attach(
+            bytes, size: image.width, at: root, width: composition.artWidth, alt: alt, credit: illustrationCredit)
         for (index, section) in sections.enumerated() {
             try Task.checkCancellation()
             if let sheet = try section.worksheet() {
@@ -181,11 +186,13 @@ extension ExampleTopic {
 }
 
 private extension MapFile {
-    mutating func attach(_ bytes: Data, size: Int, at owner: IdeaID, width: CGFloat, alt: String) throws {
+    mutating func attach(
+        _ bytes: Data, size: Int, at owner: IdeaID, width: CGFloat, alt: String, credit: ArtCredit? = nil
+    ) throws {
         guard
             let id = try insertPicture(
                 bytes, size: CGSize(width: size, height: size),
-                placement: .attached(owner), preferredWidth: width)
+                placement: .attached(owner), preferredWidth: width, credit: credit)
         else { throw MapError.missingResource }
         try map.modifyPicture(id) { $0.alternateText = alt }
     }

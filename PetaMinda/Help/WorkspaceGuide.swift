@@ -5,7 +5,7 @@ nonisolated extension HelpBook {
             [
                 .init(
                     "Grow the map",
-                    "Double-click an idea or press Space to edit its title. Typing on a selected idea starts a replacement title. Press Return to confirm or Escape to cancel. With the canvas active, press Tab for a child or Return for a sibling."
+                    "Double-click an idea or press Space to edit its title. Typing on a selected idea starts a replacement title. Press Return to confirm or Escape to cancel. With the canvas active, press Tab for a child or Return for a sibling. Hold Option with either key for a box. While naming an idea, Tab finishes the title and starts its first or next child."
                 ),
                 .init(
                     "Select and move",
@@ -19,6 +19,7 @@ nonisolated extension HelpBook {
             keys: [
                 .init("⌃⌘1", "Mind Map"), .init("Tab", "Add a child"), .init("⌥Tab", "Add a box child"),
                 .init("Return", "Add a sibling or finish a title"), .init("⇧Return", "Add a previous sibling"),
+                .init("⌥Return", "Add a boxed sibling"), .init("⌥⇧Return", "Add a previous boxed sibling"),
                 .init("Space", "Edit an idea"),
                 .init("Arrows", "Select a nearby idea"), .init("⇧Arrows", "Extend the selection"),
                 .init("⌥Arrows", "Move one point"), .init("⌥⇧Arrows", "Move ten points"),
@@ -38,6 +39,10 @@ nonisolated extension HelpBook {
                     "Drag a card to move it. Option-drag onto a new parent to change the hierarchy. Select two cards and choose Swap Cards to exchange their places."
                 ),
                 .init(
+                    "Draw connections",
+                    "Choose Connect Ideas to link a selection once. For a series, choose Draw Connections, then drag between cards or click each pair. You can move with the arrows and press Return on each card. Press Escape to finish."
+                ),
+                .init(
                     "Refine the board",
                     "Use the inspector for card type, size, color and text. Set the board background in Brainstorm Options. Reset Positions to let PetaMinda arrange the cards again."
                 ),
@@ -48,8 +53,12 @@ nonisolated extension HelpBook {
             "Trace links across a web of ideas. Use this view to explore a question from several directions.",
             [
                 .init(
+                    "Collect ideas",
+                    "Select a bubble, type a child idea and press Return. Type again for the next idea, or press Tab in the field to continue down a level. Longer phrases become boxes after three words. Use Space to edit the selected bubble."
+                ),
+                .init(
                     "Explore connections",
-                    "Use Right to follow a child and Left to return to a parent. Up and Down move among siblings. Add an idea with Tab. Drag a bubble to adjust the web, or Option-drag onto a parent to move the branch there."
+                    "Use Right to follow a child and Left to return to a parent. Up and Down move among siblings. You can also choose Select Bubble by Position in Bubble Web Options, including diagonals. Add an idea with Tab. Drag a bubble to adjust the web, or Option-drag onto a parent to move the branch there."
                 ),
                 .init(
                     "Follow one path",
@@ -106,6 +115,10 @@ nonisolated extension HelpBook {
                     "Select any idea and choose Content → Task Details. Set start and finish, or make a milestone for a single instant. In Time Map, add a swimlane and create tasks and milestones within it."
                 ),
                 .init(
+                    "Choose what appears",
+                    "In Task Details, clear Include in Time Map to hide an event while keeping its dates, dependencies and Project Management setting. Select the idea in Mind Map to include it again. Content → Show on Map → Task Badges lets you show all task badges, show just Time Map tasks or hide badges. Time Map badges exclude milestones and swimlanes."
+                ),
+                .init(
                     "Reschedule",
                     "Drag a bar or diamond to move it. Drag an end of a bar to resize it. Option-drag for one-second precision or press Escape to cancel. Option-Left or Option-Right moves a task by one day. Add Shift to move by one hour."
                 ),
@@ -145,7 +158,15 @@ nonisolated extension HelpBook {
                     "Select Keep Slides to save the proposed sequence. Use Presentation Options → Presentations to make another. Include an overview, a selection or a branch and its descendants. Drag slides in the navigator to reorder them."
                 ),
                 .init(
-                    "Frame a slide",
+                    "Pick ideas in order",
+                    "To build a sequence from the map, open Add Slides → Choose on Map. Click ideas, use the arrows, and hold Shift to extend. Choose an insertion position. Add the ideas as separate slides or show the group together."
+                ),
+                .init(
+                    "Keep your running order",
+                    "Fill Gaps in Place inserts missing ideas near existing ones. Complete Selected Branches limits this to the selected ideas and their descendants. In Presentation Settings, arrange existing slides alone or apply a preset and arrange them at once. Existing groups stay intact."
+                ),
+                .init(
+                    "Frame the slides",
                     "Drag the preview to change framing. Use the inspector for timing, notes and audio narration. Choose Mind Map or 3D Map for the deck and override it on individual slides. Choose a local soundtrack if needed."
                 ),
                 .init(
@@ -175,7 +196,7 @@ nonisolated extension HelpBook {
                 ),
                 .init(
                     "Set an opening view",
-                    "Choose a sky, labels, pictures and relationships in 3D Options. Choose Opening View → Save Current Viewpoint to return to this angle when reopening. If graphics resources are limited you may see a simpler projection."
+                    "Choose a sky, labels, pictures and relationships in 3D Options. On This Mac controls smoothing and the transparency of label backgrounds. These settings stay on this Mac. Very large views may use simpler edges to save memory. Choose Opening View → Save Current Viewpoint to return to this angle when reopening. If graphics resources are limited you may see a simpler projection."
                 ),
             ], keys: [.init("⌃⌘0", "3D Map")], related: ["presentation", "map", "pictures"],
             tags: "3d depth orbit camera objects scene"),

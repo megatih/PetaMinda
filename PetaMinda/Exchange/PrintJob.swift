@@ -122,10 +122,7 @@ private final class PrintCallback: NSObject {
 }
 
 extension EditorSession {
-    var canPrint: Bool {
-        draft == nil && contentTool == nil && !exportingMap && !printSetup && !quickPrinting && sketch == nil
-            && table == nil
-    }
+    var canPrint: Bool { readyForDocumentActions }
     func quickPrint() {
         guard canPrint, let window = NSApp.keyWindow else { return }
         let request = PrintRequest(self)

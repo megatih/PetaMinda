@@ -5,12 +5,15 @@ import MindaRender
 import SwiftUI
 
 struct SpatialBridge: NSViewRepresentable {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorSchemeContrast) private var contrast
     let editor: EditorSession
     func makeNSView(context: Context) -> SpatialCanvas { SpatialCanvas(editor: editor) }
     func updateNSView(_ view: SpatialCanvas, context: Context) {
         view.refresh(
             scene: editor.space.scene, lens: editor.space.lens, selected: editor.selection,
-            draft: editor.spaceActive ? editor.draft : nil)
+            draft: editor.spaceActive ? editor.draft : nil, smooth: Preferences.shared.smoothEdges,
+            translucent: Preferences.shared.translucentLabels && !reduceTransparency && contrast != .increased)
     }
 }
 
@@ -58,7 +61,10 @@ final class SpatialCanvas: NSView {
     }
     override func becomeFirstResponder() -> Bool { editor.activate(.spatial); return true }
     override func resignFirstResponder() -> Bool { cancelGesture(); return true }
-    func refresh(scene: SpaceScene?, lens: Perspective?, selected: [IdeaID], draft: EditorSession.Draft?) {
+    func refresh(
+        scene: SpaceScene?, lens: Perspective?, selected: [IdeaID], draft: EditorSession.Draft?,
+        smooth: Bool = true, translucent: Bool = true
+    ) {
         if let drag, drag.revision != editor.document.revision || drag.selection != selected { stopDrag() }
         if scene !== self.scene {
             self.scene = scene
@@ -74,6 +80,8 @@ final class SpatialCanvas: NSView {
                 useAlternative()
             }
         }
+        gpu?.smoothing = smooth
+        labels.translucent = translucent
         projection = lens.flatMap { scene?.project($0, selected: Set(selected)) }
         let title = editor.current.map { $0.title.isEmpty ? "Untitled idea" : $0.title }
         setAccessibilityValue(title ?? "No selection")
@@ -196,8 +204,7 @@ final class SpatialCanvas: NSView {
             } else {
                 editor.navigateSpace(direction, extending: shift)
             }
-        case 48: editor.insert(kind: option ? .box : .branch)
-        case 36, 76: editor.insert(shift ? .preceding : .following)
+        case 48, 36, 76: editor.insertFromCanvas(tab: event.keyCode == 48, modifiers: event.modifierFlags)
         case 49: editor.rename()
         case 51, 117: editor.delete()
         case 53:

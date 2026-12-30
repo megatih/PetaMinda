@@ -25,6 +25,9 @@ struct ArrangementMenus: View {
             .keyboardShortcut("l", modifiers: [.shift, .command])
         Button("Arrange Selected Subtrees") { editor?.arrange(selectionOnly: true) }.disabled(
             editor?.ready != true)
+        Button("Condense Map") { editor?.arrange(condensing: true) }
+        Button("Condense Selection") { editor?.arrange(selectionOnly: true, condensing: true) }
+            .disabled(editor?.ready != true || editor?.current?.kind == .flow)
         Toggle("Automatic Layout", isOn: option(\.automatic))
         Menu("Layout Options") {
             Toggle("Compact Branches", isOn: option(\.compact))

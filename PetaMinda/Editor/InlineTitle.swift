@@ -33,11 +33,20 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
         if let host { host.window?.makeFirstResponder(host) }
     }
 
-    private func startField(_ draft: EditorSession.Draft, frame: CGRect) {
+    /// Key-initiated entry synchronously hands the first event to AppKit so
+    /// the field owns the entire input sequence, including dead keys and IME.
+    func type(_ event: NSEvent, in area: CGRect, scale: CGFloat) {
+        guard let draft = editor.draft else { return }
+        self.scale = scale
+        target = area
+        startField(draft, frame: area, event: event)
+    }
+
+    private func startField(_ draft: EditorSession.Draft, frame: CGRect, event: NSEvent? = nil) {
         if editingID == draft.id { return }
         removeField()
         let input = NSTextField(string: draft.initialText)
-        input.placeholderString = "Idea"
+        input.placeholderString = draft.capture ? "New child idea" : "Idea"
         input.font = .systemFont(
             ofSize: min(27, max(15, (editor.current?.style.fontSize ?? 17) * scale)),
             weight: editor.current?.style.bold == true ? .semibold : .regular)
@@ -53,21 +62,33 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
         field = input
         host?.addSubview(input)
         positionField(at: frame)
+        if let event {
+            if let view = beginEditing(input, draft: draft) {
+                view.keyDown(with: event)
+                return
+            }
+            input.stringValue = event.characters ?? ""
+        }
+
         // Enter editing after the SwiftUI focus update has finished. Selecting twice
         // causes AppKit to end the first field editor session synchronously.
         Task { @MainActor [weak self, weak input] in
             guard let self, let input, field === input else { return }
-            input.selectText(nil)
-            if let view = input.currentEditor() as? NSTextView {
-                let settings = Preferences.shared.value
-                view.isContinuousSpellCheckingEnabled = settings.proofread
-                view.isAutomaticSpellingCorrectionEnabled = settings.proofread && settings.correct
-            }
-            if draft.replacesText {
-                let end = (input.stringValue as NSString).length
-                input.currentEditor()?.selectedRange = NSRange(location: end, length: 0)
-            }
+            _ = beginEditing(input, draft: draft)
         }
+    }
+
+    private func beginEditing(_ input: NSTextField, draft: EditorSession.Draft) -> NSTextView? {
+        input.selectText(nil)
+        guard let view = input.currentEditor() as? NSTextView else { return nil }
+        let settings = Preferences.shared.value
+        view.isContinuousSpellCheckingEnabled = settings.proofread
+        view.isAutomaticSpellingCorrectionEnabled = settings.proofread && settings.correct
+        if draft.replacesText {
+            let end = (input.stringValue as NSString).length
+            view.selectedRange = NSRange(location: end, length: 0)
+        }
+        return view
     }
 
     private func positionField(at area: CGRect) {
@@ -107,9 +128,8 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
         case #selector(NSResponder.insertNewline(_:)), #selector(NSResponder.insertTab(_:)):
             let value = textView.string
             removeField()
-            editor.commit(value)
+            editor.commit(value, addingChild: commandSelector == #selector(NSResponder.insertTab(_:)))
             focus()
-            if commandSelector == #selector(NSResponder.insertTab(_:)) { editor.insert() }
         default: return false
         }
         return true

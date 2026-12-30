@@ -21,6 +21,8 @@ final class DiagramCanvas: NSView {
     let pane: DiagramPane
     private lazy var titleEditor = InlineTitle(in: self, editor: editor)
     private var drag: DiagramDrag?
+    private var press: ConnectionPress?
+    private var keyboardConnection = false
     private var over: IdeaID?
     private var hover: IdeaID?
     private var highlights = [IdeaID]()
@@ -90,6 +92,8 @@ final class DiagramCanvas: NSView {
         if let drag, drag.revision != editor.document.revision || drag.selection != selection { stopDragging() }
         highlights = hits
         if connecting != showsConnector {
+            press = nil
+            keyboardConnection = true
             showsConnector = connecting
             window?.invalidateCursorRects(for: self)
         }
@@ -148,12 +152,17 @@ final class DiagramCanvas: NSView {
             context.addPath(route.path)
             context.strokePath()
         }
-        if pane.connecting, let key = pane.connectStart, let node = scene.layout.nodes[key] {
+        if let mode = pane.connection, let key = mode.origin ?? press?.idea, let node = scene.layout.nodes[key] {
+            mark(key, color: accent, width: 3.5, inner: true)
+            let tip =
+                keyboardConnection
+                ? (editor.primary.flatMap { scene.layout.nodes[$0]?.anchor } ?? node.anchor)
+                : camera.world(lastPoint)
             context.setStrokeColor(accent.cgColor)
             context.setLineWidth(2 * unit)
             context.setLineDash(phase: 0, lengths: [5 * unit, 3 * unit])
             context.move(to: node.anchor)
-            context.addLine(to: camera.world(lastPoint))
+            context.addLine(to: tip)
             context.strokePath()
             context.setLineDash(phase: 0, lengths: [])
         }
@@ -198,6 +207,7 @@ final class DiagramCanvas: NSView {
     override func mouseMoved(with event: NSEvent) {
         let point = location(event)
         lastPoint = point
+        keyboardConnection = false
         let next = pane.scene?.layout.hit(pane.camera.world(point))
         if next != hover || pane.connecting { hover = next; needsDisplay = true }
     }
@@ -215,17 +225,11 @@ final class DiagramCanvas: NSView {
         let world = pane.camera.world(point)
         let extend = !event.modifierFlags.intersection([.command, .shift]).isEmpty
         if pane.connecting {
-            if let next = scene.layout.hit(world) {
-                if let first = pane.connectStart {
-                    editor.connect(first, to: next)
-                    pane.connecting = false
-                    pane.connectStart = nil
-                } else {
-                    pane.connectStart = next; editor.select(next)
-                }
-            } else {
-                pane.connecting = false; pane.connectStart = nil
+            keyboardConnection = false
+            press = scene.layout.hit(world).map {
+                ConnectionPress(idea: $0, point: point, revision: editor.document.revision)
             }
+            if press == nil { editor.connectDiagram(in: pane, to: nil) }
             needsDisplay = true
             return
         }
@@ -271,6 +275,12 @@ final class DiagramCanvas: NSView {
         drag = DiagramDrag(editor: editor, pane: pane, source: target, start: point)
     }
     override func mouseDragged(with event: NSEvent) {
+        if let press {
+            guard press.revision == editor.document.revision, pane.connecting else { stopDragging(); return }
+            if press.point.distance(to: location(event)) > 3 { pane.connection?.origin = press.idea }
+            mouseMoved(with: event)
+            return
+        }
         guard var tracking = drag else { return }
         guard tracking.revision == editor.document.revision else { stopDragging(); return }
         let point = location(event)
@@ -291,12 +301,21 @@ final class DiagramCanvas: NSView {
     }
     override func mouseUp(with event: NSEvent) {
         defer { stopDragging() }
+        if let press {
+            guard press.revision == editor.document.revision, pane.connecting else { return }
+            let point = location(event)
+            let target = pane.scene?.layout.hit(pane.camera.world(point))
+            let from = press.point.distance(to: point) > 3 ? press.idea : nil
+            editor.connectDiagram(in: pane, to: target, from: from)
+            return
+        }
         drag?.finish(
             editor: editor, pane: pane, at: location(event), reparent: event.modifierFlags.contains(.option))
     }
     private func stopDragging() {
         if drag != nil { NSCursor.arrow.set() }
         drag = nil
+        press = nil
         over = nil
         needsDisplay = true
     }
@@ -318,6 +337,17 @@ final class DiagramCanvas: NSView {
         guard event.modifierFlags.intersection([.command, .control]).isEmpty else {
             super.keyDown(with: event); return
         }
+        if pane.connecting {
+            keyboardConnection = true
+            switch event.keyCode {
+            case 36, 76, 49:
+                editor.connectDiagram(in: pane, to: editor.primary)
+                return
+            case 53: stopDragging(); pane.connection = nil; return
+            case 123...126: break
+            default: super.keyDown(with: event); return
+            }
+        }
         let extra = event.modifierFlags.contains(.shift)
         switch event.keyCode {
         case 123...126:
@@ -328,7 +358,9 @@ final class DiagramCanvas: NSView {
                 case 125: .down
                 default: .up
                 }
-            if event.modifierFlags.contains(.option) && (pane.kind == .brainstorm || pane.kind == .web) {
+            if !pane.connecting && event.modifierFlags.contains(.option)
+                && (pane.kind == .brainstorm || pane.kind == .web)
+            {
                 let step: CGFloat = extra ? 10 : 1
                 editor.moveDiagram(
                     by: CGSize(
@@ -337,25 +369,31 @@ final class DiagramCanvas: NSView {
             } else {
                 editor.navigateDiagram(direction, in: pane, extending: extra)
             }
-        case 48: editor.insert(kind: event.modifierFlags.contains(.option) ? .box : .branch)
-        case 36, 76: editor.insert(extra ? .preceding : .following)
+        case 48, 36, 76: editor.insertFromCanvas(tab: event.keyCode == 48, modifiers: event.modifierFlags)
         case 49: editor.rename()
         case 51, 117: editor.delete()
         case 53:
             if drag != nil {
                 stopDragging()
-            } else if pane.connecting {
-                pane.connecting = false; pane.connectStart = nil
             } else if pane.focus != nil {
                 editor.focusDiagram(on: nil, in: pane)
             } else {
                 editor.select(nil)
             }
         default:
-            if let text = event.characters, !text.isEmpty, text.rangeOfCharacter(from: .controlCharacters) == nil,
+            if let text = event.characters,
+                (!text.isEmpty || (pane.kind == .web && event.charactersIgnoringModifiers?.isEmpty == false)),
+                text.rangeOfCharacter(from: .controlCharacters) == nil,
                 event.specialKey == nil, editor.hasSelection
             {
-                editor.rename(startingWith: text)
+                if pane.kind == .web {
+                    editor.captureBubble()
+                    if let draft = editor.draft, draft.capture, let node = pane.scene?.layout.nodes[draft.id] {
+                        titleEditor.type(event, in: pane.camera.view(node.title), scale: pane.camera.scale)
+                    }
+                } else {
+                    editor.rename(startingWith: text)
+                }
             } else {
                 super.keyDown(with: event)
             }

@@ -69,9 +69,12 @@ struct NotesSheet: View {
                 .onChange(of: ink) { _, value in pad.color(NSColor(value)) }
             Divider().frame(height: 18)
             Button("Bold", systemImage: "bold") { pad.trait(.boldFontMask) }
-                .accessibilityIdentifier("note-bold").help("Bold")
-            Button("Italic", systemImage: "italic") { pad.trait(.italicFontMask) }.help("Italic")
+                .accessibilityIdentifier("note-bold").help("Bold").keyboardShortcut(
+                    choosingLink ? nil : KeyboardShortcut("b"))
+            Button("Italic", systemImage: "italic") { pad.trait(.italicFontMask) }.help("Italic").keyboardShortcut(
+                choosingLink ? nil : KeyboardShortcut("i"))
             Button("Underline", systemImage: "underline") { pad.mark(.underlineStyle) }.help("Underline")
+                .keyboardShortcut(choosingLink ? nil : KeyboardShortcut("u"))
             Button("Strikethrough", systemImage: "strikethrough") { pad.mark(.strikethroughStyle) }.help(
                 "Strikethrough")
             Button("Highlight", systemImage: "highlighter") { pad.mark(.backgroundColor) }.help("Highlight")
@@ -125,9 +128,10 @@ struct NotesSheet: View {
     }
 }
 
-private struct WritingSurface: NSViewRepresentable {
+struct WritingSurface: NSViewRepresentable {
     let pad: WritingPad
     let note: MapNote?
+    var title: TitleDraft? = nil
     func makeNSView(context: Context) -> NSScrollView {
         let scroll = NSScrollView()
         scroll.hasVerticalScroller = true
@@ -149,16 +153,26 @@ private struct WritingSurface: NSViewRepresentable {
         text.importsGraphics = false
         text.isAutomaticTextCompletionEnabled = false
         text.textContainerInset = CGSize(width: 13, height: 14)
-        text.setAccessibilityLabel("Note")
-        text.setAccessibilityIdentifier("note-text")
+        text.setAccessibilityLabel(title == nil ? "Note" : "Idea title")
+        text.setAccessibilityIdentifier(title == nil ? "note-text" : "styled-title")
         text.delegate = pad
-        if let note {
+        if let title {
+            pad.title = title
+            let field = title.background
+            text.drawsBackground = true
+            text.backgroundColor = field
+            text.insertionPointColor = NSColor.ideaColor(title.idea.style.text)
+            text.textStorage?.setAttributedString(title.attributed())
+            text.typingAttributes = title.typing
+            text.setSelectedRange(NSRange(location: text.string.utf16.count, length: 0))
+        } else if let note {
             text.textStorage?.setAttributedString(NoteText.attributed(note))
         } else {
             text.font = .systemFont(ofSize: 15); text.textColor = .textColor
         }
         scroll.documentView = text
         pad.text = text
+        pad.refreshTitle()
         return scroll
     }
     func updateNSView(_ view: NSScrollView, context: Context) {}
@@ -173,7 +187,9 @@ private final class NoteEditor: NSTextView {
     }
 }
 
-private final class WritingPad: NSObject, NSTextViewDelegate {
+final class WritingPad: NSObject, NSTextViewDelegate {
+    var title: TitleDraft?
+    let titleStyle = TitleSelection()
     weak var text: NSTextView?
     var note: MapNote { text.map { NoteText.read($0.attributedString()) } ?? MapNote("") }
     var currentLink: String {
@@ -185,6 +201,7 @@ private final class WritingPad: NSObject, NSTextViewDelegate {
     }
     func focus() { if let text { text.window?.makeFirstResponder(text) } }
     func textView(_ textView: NSTextView, clickedOnLink link: Any, at charIndex: Int) -> Bool {
+        guard title == nil else { return true }
         guard let raw = (link as? URL)?.absoluteString ?? link as? String,
             let url = MapLink(name: raw, kind: .web, address: raw).externalURL
         else { return true }
@@ -192,7 +209,7 @@ private final class WritingPad: NSObject, NSTextViewDelegate {
         return true
     }
 
-    private func transform(_ apply: (inout [NSAttributedString.Key: Any]) -> Void) {
+    func transform(_ apply: (inout [NSAttributedString.Key: Any]) -> Void) {
         guard let text, let storage = text.textStorage else { return }
         let range = text.selectedRange()
         focus()

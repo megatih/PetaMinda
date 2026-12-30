@@ -18,7 +18,7 @@ nonisolated extension HelpBook {
                 ),
                 .init(
                     "4. Keep your work",
-                    "Press Command-S and choose a name and location. Keep your .petaminda document for editing. For a picture or a file for another app, choose File → Export a Copy."
+                    "Press Command-S and choose a name and location. File → Save All saves changes in all open maps. Finish typing in the map before saving. Keep your .petaminda document for editing. For a picture or a file for another app, choose File → Export a Copy."
                 ),
             ],
             keys: [

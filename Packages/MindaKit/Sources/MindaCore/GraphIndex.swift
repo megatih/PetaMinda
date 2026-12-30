@@ -70,6 +70,7 @@ public struct GraphIndex: Sendable {
                 idea.icons.allSatisfy(Idea.validIcon),
                 (6...192).contains(idea.iconSize ?? 24), idea.position.isMapPoint, idea.size.isMapSize,
                 idea.labelOffset?.isMapPoint != false,
+                (0...1).contains(idea.style.fillOpacity ?? 1),
                 (1...4096).contains(idea.style.fontSize), (0...1000).contains(idea.style.strokeWidth),
                 [idea.style.startWidth, idea.style.endWidth].compactMap({ $0 }).allSatisfy({
                     (0...1000).contains($0)

@@ -2,11 +2,11 @@ import CoreGraphics
 import MindaCore
 
 /// Flow symbols use a normalized rectangle so a resize keeps their vocabulary intact.
-struct FlowDrawing {
-    let border: CGPath
-    let detail: CGPath
+public struct FlowDrawing {
+    public let border: CGPath
+    public let detail: CGPath
 
-    init(_ symbol: FlowSymbol, in r: CGRect) {
+    public init(_ symbol: FlowSymbol, in r: CGRect) {
         let shape = CGMutablePath()
         let lines = CGMutablePath()
         func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {

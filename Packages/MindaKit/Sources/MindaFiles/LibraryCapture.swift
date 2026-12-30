@@ -21,13 +21,14 @@ public struct LibraryCapture: Sendable {
         let fragment = try MapFragment(file, ids: selection)
         try self.init(MapFile(map: fragment.map, resources: fragment.resources), kind: .part, key: key)
     }
-    public init(image: Data, key: DocumentKey? = nil) throws {
+    public init(image: Data, credit: ArtCredit? = nil, key: DocumentKey? = nil) throws {
         guard image.count <= MapFile.attachmentLimit, let source = MapImage.decode(image) else {
             throw MapError.invalidFile
         }
         var file = MapFile(map: MindMap(title: "", id: "art"))
         try file.insertPicture(
-            image, size: CGSize(width: source.width, height: source.height), placement: .idea("art"))
+            image, size: CGSize(width: source.width, height: source.height), placement: .idea("art"),
+            credit: credit)
         try self.init(file, kind: .image, key: key)
     }
     private init(_ file: MapFile, kind: LibraryKind, key: DocumentKey?) throws {
@@ -76,6 +77,11 @@ public struct LibraryCopy: Sendable {
         }
         file = snapshot
         if kind == .image { _ = try artwork() }
+    }
+
+    public var artworkCredit: ArtCredit? {
+        guard kind == .image, let key = file.map.ideas.first?.imageKey else { return nil }
+        return file.map.artworkCredits[key]
     }
 
     public func artwork() throws -> Data {

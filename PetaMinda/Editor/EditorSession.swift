@@ -16,6 +16,8 @@ final class EditorSession {
         let initialText: String
         let replacesText: Bool
         var automatic = true
+        var fitOnCancel = false
+        var capture = false
     }
     enum Direction { case left, right, up, down }
 
@@ -23,7 +25,12 @@ final class EditorSession {
     let spaces = WorkspaceSession()
     let presentation = SlideSession()
     let space = SpatialPane()
-    private(set) var selection: [IdeaID] = [] { didSet { if selection != oldValue { synchronizePanes() } } }
+    private(set) var selection: [IdeaID] = [] {
+        didSet {
+            if selection != oldValue { relatedMarks.removeAll(); synchronizePanes() }
+        }
+    }
+    var relatedMarks = Set<MapAnnotation>()
     private(set) var draft: Draft?
     private(set) var scene: MapScene?
     private(set) var camera = Camera()
@@ -32,6 +39,7 @@ final class EditorSession {
     private(set) var drawnRevision = -1
     var columns = NavigationSplitViewVisibility.detailOnly
     var inspector = false
+    var mapKeyFocus = false
     var search = ""
     let find = FindState()
     var spelling: SpellingReview?
@@ -47,14 +55,14 @@ final class EditorSession {
     var locking = false
     var contentTool: ContentTool? { didSet { if contentTool != .audio { recordRequest = nil } } }
     var recordRequest: IdeaID?
-    var pictureID: String?
+    var pictureID: String? { didSet { if pictureID != nil { relatedMarks.removeAll() } } }
     var sketch: SketchSession?
     var table: TableSession?
     var plan: PlanDraft?
     var planSettings = false
     var focusID: IdeaID?
     var tool = CanvasTool.select
-    var annotation: MapAnnotation?
+    var annotation: MapAnnotation? { didSet { if annotation != nil { relatedMarks.removeAll() } } }
     var gridVisible = false
     var overview = false { didSet { if fitting { fit() } } }
     var showPins = true
@@ -62,6 +70,7 @@ final class EditorSession {
     var showFolds = false
     let dragSessionID = UUID()
     var issue: String?
+    var shapePalette = false
     var dropTarget = false
     @ObservationIgnored weak var undo: UndoManager?
     @ObservationIgnored weak var canvas: MapCanvas?
@@ -84,13 +93,19 @@ final class EditorSession {
     var primary: IdeaID? { selection.last }
     var current: Idea? { primary.flatMap { displayFile.map.idea($0) } }
     var hasSelection: Bool { !selection.isEmpty }
+    /// SwiftUI can validate commands after a document swap but before the
+    /// view has synchronized the selection and layout for the new graph.
+    var hasCurrentRevision: Bool {
+        !locking && !document.isLocked && !document.awaitingRead && document.revision == drawnRevision
+    }
     var canDelete: Bool {
+        guard hasCurrentRevision else { return false }
         if annotation != nil || pictureID != nil { return draft == nil }
         guard let index = scene?.layout.index, hasSelection, draft == nil else { return false }
         return !index.roots.allSatisfy(selection.contains)
     }
     var canFold: Bool {
-        guard let primary else { return false }
+        guard hasCurrentRevision, let primary else { return false }
         return scene?.layout.index.children[primary] != nil && draft == nil
     }
     var outlineVisible: Bool { columns != .detailOnly }
@@ -123,12 +138,16 @@ final class EditorSession {
             scene = try MapScene(projected(displayFile))
             refreshDiagrams()
         } catch { scene = nil; issue = error.localizedDescription }
+        if !relatedMarks.isEmpty {
+            relatedMarks = relatedMarks.filter { scene?.frame(for: $0).isNull == false }
+        }
         if fitting { fit() }
     }
 
     func setSelection(_ ids: [IdeaID], reveal: Bool = false) {
         guard draft == nil, let visible = scene?.layout.index.visible else { return }
         annotation = nil
+        relatedMarks.removeAll()
         pictureID = nil
         let allowed = Set(visible)
         var present = Set<IdeaID>()
@@ -139,6 +158,7 @@ final class EditorSession {
     func select(_ id: IdeaID?, extending: Bool = false, reveal: Bool = false) {
         guard draft == nil else { return }
         annotation = nil
+        relatedMarks.removeAll()
         pictureID = nil
         guard let id, scene?.regions[id] != nil else { selection = []; return }
         if extending {
@@ -154,28 +174,22 @@ final class EditorSession {
             select(scene?.layout.index.roots.first, reveal: true)
             return
         }
-        let origin = current.position
-        let directionVector: CGPoint =
-            switch direction {
-            case .left: CGPoint(x: -1, y: 0)
-            case .right: CGPoint(x: 1, y: 0)
-            case .up: CGPoint(x: 0, y: -1)
-            case .down: CGPoint(x: 0, y: 1)
-            }
-        var best: (distance: CGFloat, id: IdeaID)?
-        for id in scene.layout.index.visible where id != current.id {
-            guard let index = scene.layout.index.positions[id] else { continue }
-            let point = scene.map.ideas[index].position
-            let dx = point.x - origin.x, dy = point.y - origin.y
-            let along = dx * directionVector.x + dy * directionVector.y
-            guard along > 1 else { continue }
-            let across = abs(dy * directionVector.x - dx * directionVector.y)
-            let cost = hypot(along, across) + across * 1.7
-            if cost < best?.distance ?? .infinity { best = (cost, id) }
+        if let id = scene.neighbor(of: current.id, direction: direction) {
+            select(id, extending: extending, reveal: true)
         }
-        if let id = best?.id { select(id, extending: extending, reveal: true) }
     }
 
+    var readyForDocumentActions: Bool {
+        hasCurrentRevision && draft == nil && contentTool == nil && !exportingMap && !printSetup && !quickPrinting
+            && sketch == nil
+            && table == nil && titleDraft == nil && branchChoice == nil
+    }
+    var canSaveAll: Bool {
+        readyForDocumentActions && !locking && !document.isLocked && !changingPassword && designSession == nil
+    }
+
+    var branchChoice: BranchChoice?
+    var titleDraft: TitleDraft?
     var designSession: DesignSession?
 
     @discardableResult
@@ -227,6 +241,18 @@ final class EditorSession {
         } catch { issue = error.localizedDescription }
     }
 
+    /// Automatic fitting must not move the target between the preview and the drop.
+    /// Placement can also leave a focused branch and reveal the whole document.
+    func placeAtPointer(_ insert: () -> Bool) -> Bool {
+        let original = camera
+        let wasFitting = fitting
+        guard insert() else { return false }
+        camera = original
+        fitting = false
+        draft?.fitOnCancel = wasFitting
+        return true
+    }
+
     func createRoot(_ kind: IdeaKind, at point: CGPoint? = nil) {
         guard draft == nil else { return }
         var pending = document.file
@@ -240,6 +266,7 @@ final class EditorSession {
     func beginCreation(_ id: IdeaID, in pending: MapFile, name: String, automatic: Bool = false) {
         guard draft == nil else { return }
         annotation = nil
+        relatedMarks.removeAll()
         pictureID = nil
         if find.visible { closeFind() }
         if let focusID, let focused = try? pending.focused(on: focusID),
@@ -255,6 +282,12 @@ final class EditorSession {
         revealSelection()
     }
 
+    func captureBubble() {
+        guard canStructure, let pane = activeDiagram, pane.kind == .web, !pane.connecting else { return }
+        insert()
+        draft?.capture = true
+    }
+
     func rename(startingWith replacement: String? = nil) {
         guard draft == nil, let current else { return }
         draft = Draft(
@@ -264,25 +297,26 @@ final class EditorSession {
         revealSelection()
     }
 
-    func commit(_ title: String) {
+    func commit(_ title: String, addingChild: Bool = false) {
         guard let active = draft else { return }
         guard active.revision == document.revision else { synchronize(); return }
         let cleaned = title.trimmingCharacters(in: .whitespacesAndNewlines)
         if cleaned.isEmpty && active.before != selection { cancel(); return }
         var value = active.file
         do {
+            if active.capture, cleaned.split(maxSplits: 3, whereSeparator: \.isWhitespace).count > 3 {
+                try value.map.convert(active.id, to: .box)
+            }
             try value.map.modify(active.id) { idea in
-                if idea.title != cleaned {
-                    idea.title = cleaned
-                    idea.richTitle = nil
-                    idea.labelRuns = nil
-                }
+                idea.renamePreservingStyle(cleaned)
             }
             if active.automatic && value != document.file { try Self.placeIfEnabled(&value) }
             draft = nil
             try document.edit(active.name, undo: undo) { $0 = value }
             synchronize()
+            if active.capture, !addingChild { select(active.before.last) }
             revealSelection()
+            if addingChild && !cleaned.isEmpty && primary == active.id { insert() }
         } catch {
             selection = active.before
             draft = nil
@@ -295,6 +329,7 @@ final class EditorSession {
         guard let active = draft else { return }
         draft = nil
         selection = active.before
+        if active.fitOnCancel { fitting = true }
         redraw()
     }
 

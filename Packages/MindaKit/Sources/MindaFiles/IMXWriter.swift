@@ -78,6 +78,7 @@ final class IMXBuilder {
                 $0 != container
             }) ?? UUID().uuidString
         if containers.count > 2 { notices.insert(.metadata) }
+        if !map.artworkCredits.isEmpty { notices.insert(.credits) }
         if !map.boundaries.isEmpty { notices.insert(.boundary) }
         if map.backdrop != nil { notices.insert(.background) }
         if !map.presentations.decks.isEmpty { notices.insert(.deck) }
@@ -146,6 +147,7 @@ final class IMXBuilder {
                 "projectAutoSchedule": String(map.scheduleOptions.automatic),
                 "collapseIconsVisible": "true", "pinnedVisible": "true", "orderingVisible": "false",
             ])
+        if map.taskBadges == .timeMap { notices.insert(.task) }
         for type in DetailKind.allCases {
             meta.attributes[type.rawValue + "Visible"] = String(!map.hiddenDetails.contains(type))
         }

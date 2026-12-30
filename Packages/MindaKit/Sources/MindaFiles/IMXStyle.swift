@@ -67,6 +67,9 @@ struct IMXStyle {
         style.ink = Self.color(self["strokeColor"], or: style.ink)
         style.text = Self.color(self["fontColor"], or: style.text)
         style.fill = Self.color(self["fillColor"], or: style.fill)
+        if let percent = number("fillOpacity"), (0...100).contains(percent) {
+            style.fillOpacity = percent / 100
+        }
         style.fontFamily = self["fontFamily"] ?? style.fontFamily
         style.fontSize = number("fontSize") ?? style.fontSize
         let traits = Int(self["fontStyle"] ?? "0") ?? 0

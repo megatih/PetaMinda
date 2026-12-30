@@ -92,6 +92,14 @@
                 <array><string>petapack</string></array>
             </dict>
         </dict>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>io.github.megatih.petaminda.stencil</string>
+            <key>UTTypeDescription</key>
+            <string>PetaMinda Shape</string>
+            <key>UTTypeConformsTo</key>
+            <array><string>public.data</string></array>
+        </dict>
     </array>
     <key>UTImportedTypeDeclarations</key>
 	<array>

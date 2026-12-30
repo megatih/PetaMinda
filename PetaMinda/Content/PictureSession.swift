@@ -70,18 +70,23 @@ extension EditorSession {
         } catch is CancellationError {} catch { issue = error.localizedDescription }
     }
 
-    func placeImage(_ data: Data, as placement: PicturePlacement) throws {
+    func placeImage(_ data: Data, as placement: PicturePlacement, credit: ArtCredit? = nil) throws {
         guard let image = MapImage.decode(data) else { throw LocalIssue.invalidMedia }
         let size = CGSize(width: image.width, height: image.height)
         var id: String?
         if case .floating = placement, focusID != nil { showMap() }
-        guard
-            edit(
-                "Insert Image",
-                { file in
-                    id = try file.insertPicture(data, size: size, placement: placement)
-                })
-        else { return }
+        let existing = scene
+        try document.edit("Insert Image", undo: undo) { file in
+            id = try file.insertPicture(data, size: size, placement: placement, credit: credit)
+            if let id, let existing, credit != nil {
+                switch placement {
+                case .attached, .floating:
+                    try file.makeSpace(for: id, near: existing)
+                default: break
+                }
+            }
+        }
+        synchronize()
         if let id { selectPicture(id) }
         if case .background = placement { inspector = true }
     }
@@ -136,5 +141,31 @@ extension EditorSession {
         else { return false }
         board.clearContents()
         return board.setData(png, forType: .png)
+    }
+}
+private extension MapFile {
+    /// A new illustration should leave its owner and earlier pictures readable.
+    /// Search nearby first. Retain the attachment's original coordinate system.
+    mutating func makeSpace(for id: String, near scene: MapScene) throws {
+        guard let picture = map.picture(id) else { throw MapError.missingResource }
+        let bounds = scene.layout.frame(for: picture, in: map).insetBy(dx: -8, dy: -8)
+        let occupied = Array(scene.regions.values) + scene.pictureBounds.values
+        func clear(_ offset: CGSize) -> Bool {
+            let area = bounds.offsetBy(dx: offset.width, dy: offset.height)
+            return !occupied.contains { $0.intersects(area) }
+        }
+        if clear(.zero) { return }
+        for ring in 1...4 {
+            for (dx, dy) in [(0, -1), (1, 0), (-1, 0), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1)] {
+                let delta = CGSize(
+                    width: CGFloat(dx * ring) * bounds.width, height: CGFloat(dy * ring) * bounds.height)
+                if clear(delta) {
+                    try map.modifyPicture(id) { $0.move(by: delta) }
+                    return
+                }
+            }
+        }
+        let delta = CGSize(width: 0, height: scene.bounds.minY - bounds.maxY - 18)
+        try map.modifyPicture(id) { $0.move(by: delta) }
     }
 }

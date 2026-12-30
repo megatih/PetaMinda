@@ -86,8 +86,9 @@ public struct ScheduleLayout: Sendable {
             guard only?.contains(id) != false, let i = tree.positions[id] else { continue }
             let entry = map.ideas[i]
             let item = entry.task
-            if mode == .gantt && item?.managed == false { continue }
             if let parent = entry.parent { ancestor[id] = ancestor[parent] }
+            if mode == .gantt && item?.managed == false { continue }
+            if mode == .time && item?.inTimeMap == false { continue }
             if item?.kind == .lane { ancestor[id] = id }
             if let item, item.kind != .lane {
                 let range = TaskRange(item)

@@ -114,10 +114,24 @@ private struct DiagramSurface: View {
     private var navigation: some View {
         HStack {
             if pane.connecting {
-                Button("Cancel Connection", systemImage: "xmark.circle") {
-                    pane.connecting = false; pane.connectStart = nil
+                if pane.connection?.repeated == true {
+                    ViewThatFits(in: .horizontal) {
+                        Text(
+                            pane.connection?.origin == nil
+                                ? "Drag between cards or choose the first card" : "Choose the next card"
+                        )
+                        .lineLimit(1).fixedSize()
+                        Text("Connect").fixedSize()
+                    }.font(.callout)
+                    Divider().frame(height: 14)
                 }
-                .help(pane.connectStart == nil ? "Select the first idea" : "Select a second idea")
+                Button(
+                    pane.connection?.repeated == true ? "Done" : "Cancel Connection", systemImage: "xmark.circle"
+                ) {
+                    pane.connection = nil; pane.takeFocus()
+                }
+                .accessibilityIdentifier("stop-connections")
+                .help("Stop drawing connections (Esc)")
             } else if pane.focus != nil {
                 Button("Back", systemImage: "chevron.backward") {
                     editor.activate(pane.workspace)

@@ -13,9 +13,14 @@ private struct TreePlan {
     var destinations = [IdeaID: CGPoint]()
     var gap: CGFloat { (settings.compact ? 14 : 32) * settings.spacing }
 
-    init(_ map: MindMap, measuring: [IdeaID: CGSize]) throws {
+    init(_ map: MindMap, measuring: [IdeaID: CGSize], condensing: Bool) throws {
         tree = try map.index()
-        settings = map.arrangement
+        var options = map.arrangement
+        if condensing {
+            options.compact = true
+            options.centered = true
+        }
+        settings = options
         nativeProfile = map.metadata["model"] == nil ? map.theme.organic : nil
         nodes = map.ideas
         measurements = measuring
@@ -30,7 +35,7 @@ private struct TreePlan {
         for id in tree.visible.reversed() {
             guard let slot = tree.positions[id] else { continue }
             let node = nodes[slot]
-            let icons = CGFloat(node.icons.count) * 37
+            let icons = CGFloat(node.icons.count) * max(37, (node.iconSize ?? 32) + 4)
             let approximate = min(3200, CGFloat(node.title.count) * node.style.fontSize * 0.68)
             let text = measurements[id] ?? CGSize(width: approximate, height: node.style.fontSize * 1.3)
             let art = pictureSizes[id] ?? .zero
@@ -57,11 +62,34 @@ private struct TreePlan {
         return nodes[child].position.x < nodes[parent].position.x ? -1 : 1
     }
 
-    mutating func plan(root: IdeaID) {
+    private func reach(_ idea: Idea, from parent: Idea, rise: CGFloat) -> CGFloat {
+        let minimum: CGFloat = settings.compact ? 92 : 148
+        let spacing = (settings.compact ? 10.0 : 42.0) * settings.spacing
+        var run = max(minimum, widths[idea.id] ?? minimum) + spacing
+        if let nativeProfile, parent.parent != nil, idea.kind == .branch,
+            (1...3).contains(idea.attributes["organic"].flatMap(Int.init) ?? nativeProfile)
+        {
+            // Reserve the curved part adjacent to a fork, independently of the other titles.
+            let lead = BranchLayout.bendInset(height: rise)
+            run = max(run, (widths[idea.id] ?? 0) + lead - 12 + spacing)
+        }
+        return (BoxGeometry(parent).envelope.width + BoxGeometry(idea).envelope.width) / 2 + run
+    }
+
+    mutating func plan(root: IdeaID, shortenStem: Bool) {
         guard let slot = tree.positions[root] else { return }
         let pivot = nodes[slot]
         guard pivot.kind != .flow else { return }
-        var pending: [(IdeaID, CGFloat)] = [(root, originalSide(root))]
+        let direction = originalSide(root)
+        if shortenStem, !pivot.pinned, let parentID = pivot.parent, let i = tree.positions[parentID] {
+            let parent = nodes[i]
+            let distance = reach(pivot, from: parent, rise: abs(pivot.position.y - parent.position.y))
+            // Keep this fork on its existing side and row, including when it is a leaf.
+            if abs(pivot.position.x - parent.position.x) > distance {
+                destinations[root] = CGPoint(x: parent.position.x + direction * distance, y: pivot.position.y)
+            }
+        }
+        var pending: [(IdeaID, CGFloat)] = [(root, direction)]
         while let (key, side) = pending.popLast() {
             guard let index = tree.positions[key] else { continue }
             let parent = nodes[index]
@@ -87,25 +115,12 @@ private struct TreePlan {
             for (group, extent, direction) in [(left, before, CGFloat(-1)), (right, after, CGFloat(1))]
             where !group.isEmpty {
                 var y = anchor.y - (settings.centered ? max(0, extent - gap) / 2 : 0)
-                let firstWidth = BoxGeometry(parent).envelope.width / 2
-                let minimum: CGFloat = settings.compact ? 92 : 148
-                let spacing = (settings.compact ? 10.0 : 42.0) * settings.spacing
                 for id in group {
                     guard let i = tree.positions[id] else { continue }
                     let idea = nodes[i]
                     let height = heights[id] ?? 0
-                    let childWidth = BoxGeometry(idea).envelope.width / 2
-                    var reach = max(minimum, widths[id] ?? minimum) + spacing
                     let delta = abs(y + height / 2 - anchor.y)
-                    if let nativeProfile, parent.parent != nil, idea.kind == .branch,
-                        (1...3).contains(idea.attributes["organic"].flatMap(Int.init) ?? nativeProfile)
-                    {
-                        // The typesetter reserves the curved part adjacent to a fork.
-                        // Keep the useful span independent of a sibling's title length.
-                        let lead = BranchLayout.bendInset(height: delta)
-                        reach = max(reach, (widths[id] ?? 0) + lead - 12 + spacing)
-                    }
-                    let dx = direction * (firstWidth + childWidth + reach)
+                    let dx = direction * reach(idea, from: parent, rise: delta)
                     let point = CGPoint(x: anchor.x + dx, y: y + height / 2)
                     y += height + gap
                     if !idea.pinned { destinations[id] = point }
@@ -117,8 +132,10 @@ private struct TreePlan {
 }
 
 extension MindMap {
-    public mutating func arrange(from selection: Set<IdeaID>? = nil, measuring: [IdeaID: CGSize] = [:]) throws {
-        var plan = try TreePlan(self, measuring: measuring)
+    public mutating func arrange(
+        from selection: Set<IdeaID>? = nil, measuring: [IdeaID: CGSize] = [:], condensing: Bool = false
+    ) throws {
+        var plan = try TreePlan(self, measuring: measuring, condensing: condensing)
         let index = plan.tree
         let roots: [IdeaID]
         if let selection {
@@ -127,7 +144,7 @@ extension MindMap {
         } else {
             roots = index.roots.filter { plan.heights[$0] != nil }
         }
-        for root in roots { plan.plan(root: root) }
+        for root in roots { plan.plan(root: root, shortenStem: condensing && selection != nil) }
         guard plan.destinations.values.allSatisfy(\.isMapPoint) else { throw MapError.limitExceeded }
         for (id, destination) in plan.destinations {
             guard let i = index.positions[id] else { continue }

@@ -52,6 +52,7 @@ private final class SpacePipeline: Sendable {
     let queue: any MTLCommandQueue
     let lit: any MTLRenderPipelineState
     let sky: any MTLRenderPipelineState
+    let multisample: (sky: any MTLRenderPipelineState, lit: any MTLRenderPipelineState)?
     let depth: any MTLDepthStencilState
     let inFlight = DispatchSemaphore(value: 3)
     init() throws {
@@ -66,9 +67,11 @@ private final class SpacePipeline: Sendable {
             let source = String(decoding: PackageResources.Space_metal, as: UTF8.self)
             library = try gpu.makeLibrary(source: source, options: nil)
         }
-        func pipeline(_ vertex: String, _ fragment: String) throws -> any MTLRenderPipelineState {
+        func pipeline(_ vertex: String, _ fragment: String, samples: Int = 1) throws -> any MTLRenderPipelineState
+        {
             let descriptor = MTLRenderPipelineDescriptor()
             descriptor.label = vertex
+            descriptor.rasterSampleCount = samples
             descriptor.vertexFunction = library.makeFunction(name: vertex)
             descriptor.fragmentFunction = library.makeFunction(name: fragment)
             descriptor.depthAttachmentPixelFormat = .depth32Float
@@ -79,6 +82,14 @@ private final class SpacePipeline: Sendable {
         self.queue = queue
         sky = try pipeline("environmentVertex", "environmentColor")
         lit = try pipeline("spaceVertex", "spaceColor")
+        if gpu.supportsTextureSampleCount(4),
+            let sky = try? pipeline("environmentVertex", "environmentColor", samples: 4),
+            let lit = try? pipeline("spaceVertex", "spaceColor", samples: 4)
+        {
+            multisample = (sky, lit)
+        } else {
+            multisample = nil
+        }
         let test = MTLDepthStencilDescriptor()
         test.depthCompareFunction = .greater
         test.isDepthWriteEnabled = true
@@ -116,6 +127,14 @@ public final class SpaceRenderer {
         indexCount = mesh.indices.count
         ownerCount = 1 + Int(mesh.vertices.reduce(Float(0)) { max($0, $1.position.w, $1.normal.w) })
     }
+    /// Bound additional color and depth surfaces to roughly 256 MiB.
+    public func samples(for pixels: CGSize, smoothing: Bool) -> Int {
+        guard smoothing, pipeline.multisample != nil,
+            pixels.width >= 1, pixels.height >= 1, pixels.width * pixels.height <= 8_388_608
+        else { return 1 }
+        return 4
+    }
+
     private func encode(
         _ pass: MTLRenderPassDescriptor, command: any MTLCommandBuffer, lens: Perspective, sky: SkyTheme,
         visibility: [UInt8], transparent: Bool
@@ -123,7 +142,19 @@ public final class SpaceRenderer {
         guard visibility.count >= ownerCount else { throw MapError.invalidGraph }
         pass.colorAttachments[0].loadAction = .clear
         pass.colorAttachments[0].clearColor = MTLClearColorMake(0, 0, 0, transparent ? 0 : 1)
-        pass.colorAttachments[0].storeAction = .store
+        let skyState: any MTLRenderPipelineState
+        let litState: any MTLRenderPipelineState
+        let count = pass.colorAttachments[0].texture?.sampleCount ?? 1
+        if count > 1 {
+            guard count == 4, let pair = pipeline.multisample, pass.colorAttachments[0].resolveTexture != nil,
+                pass.depthAttachment.texture?.sampleCount == count
+            else { throw PresentationError.unavailable }
+            skyState = pair.sky; litState = pair.lit
+            pass.colorAttachments[0].storeAction = .multisampleResolve
+        } else {
+            skyState = pipeline.sky; litState = pipeline.lit
+            pass.colorAttachments[0].storeAction = .store
+        }
         pass.depthAttachment.clearDepth = 0
         pass.depthAttachment.loadAction = .clear
         pass.depthAttachment.storeAction = .dontCare
@@ -136,10 +167,10 @@ public final class SpaceRenderer {
         encoder.setVertexBytes(&params, length: length, index: 1)
         encoder.setFragmentBytes(&params, length: length, index: 1)
         if !transparent {
-            encoder.setRenderPipelineState(pipeline.sky)
+            encoder.setRenderPipelineState(skyState)
             encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
         }
-        encoder.setRenderPipelineState(pipeline.lit)
+        encoder.setRenderPipelineState(litState)
         encoder.setDepthStencilState(pipeline.depth)
         encoder.setVertexBuffer(vertices, offset: 0, index: 0)
         try visibility.withUnsafeBytes { raw in
@@ -179,7 +210,7 @@ public final class SpaceRenderer {
 
     public func image(
         lens: Perspective, sky: SkyTheme, visibility: [UInt8],
-        transparent: Bool = false, scale: CGFloat = 1
+        transparent: Bool = false, scale: CGFloat = 1, smoothing: Bool = false
     ) throws -> CGImage {
         try Task.checkCancellation()
         guard scale > 0, (1...8192).contains(lens.size.width * scale),
@@ -187,9 +218,15 @@ public final class SpaceRenderer {
             lens.size.width * lens.size.height * scale * scale <= 24_000_000
         else { throw MapError.limitExceeded }
         let w = Int((lens.size.width * scale).rounded()), h = Int((lens.size.height * scale).rounded())
-        func target(_ format: MTLPixelFormat, _ storage: MTLStorageMode) throws -> any MTLTexture {
+        let count = samples(for: CGSize(width: w, height: h), smoothing: smoothing)
+        func target(_ format: MTLPixelFormat, _ storage: MTLStorageMode, samples: Int = 1) throws -> any MTLTexture
+        {
             let descriptor = MTLTextureDescriptor.texture2DDescriptor(
                 pixelFormat: format, width: w, height: h, mipmapped: false)
+            if samples > 1 {
+                descriptor.textureType = .type2DMultisample
+                descriptor.sampleCount = samples
+            }
             descriptor.usage = .renderTarget
             descriptor.storageMode = storage
             guard let texture = device.makeTexture(descriptor: descriptor) else {
@@ -199,8 +236,13 @@ public final class SpaceRenderer {
         }
         let surface = try target(.bgra8Unorm, .shared)
         let pass = MTLRenderPassDescriptor()
-        pass.colorAttachments[0].texture = surface
-        pass.depthAttachment.texture = try target(.depth32Float, .private)
+        if count > 1 {
+            pass.colorAttachments[0].texture = try target(.bgra8Unorm, .private, samples: count)
+            pass.colorAttachments[0].resolveTexture = surface
+        } else {
+            pass.colorAttachments[0].texture = surface
+        }
+        pass.depthAttachment.texture = try target(.depth32Float, .private, samples: count)
         guard let command = pipeline.queue.makeCommandBuffer() else { throw PresentationError.unavailable }
         try encode(pass, command: command, lens: lens, sky: sky, visibility: visibility, transparent: transparent)
         command.commit()

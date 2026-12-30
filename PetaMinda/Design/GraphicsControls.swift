@@ -52,12 +52,7 @@ struct GraphicsControls: View {
     @ViewBuilder private var boxes: some View {
         Text("Boxes and boundaries").font(.headline)
         Picker("Box", selection: $value.boxShape) {
-            Text("Rectangle").tag("rectangle")
-            Text("Ellipse").tag("boxEllipse")
-            Text("Cloud").tag("boxCloud")
-            Text("Wave").tag("boxWaveRectangle")
-            Text("Callout").tag("boxCallout")
-            Text("Brackets").tag("boxBracket")
+            BoxOptions()
         }
         Toggle("Rounded corners", isOn: $value.rounded)
         trim("Stroke", value: $value.outlineWidth, in: 0...100)
@@ -72,7 +67,7 @@ struct GraphicsControls: View {
     @ViewBuilder private var lines: some View {
         Text("Relationships").font(.headline)
         Picker("Path", selection: $value.route) {
-            ForEach(LinkRoute.allCases, id: \.self) { Text($0.rawValue.capitalized).tag($0) }
+            ForEach(LinkRoute.allCases, id: \.self) { Text($0.title).tag($0) }
         }
         pattern("Line", style: $value.pattern)
         HStack {

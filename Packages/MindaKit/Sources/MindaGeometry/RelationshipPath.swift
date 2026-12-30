@@ -24,6 +24,11 @@ public struct RelationshipPath: Sendable {
             points = RelationshipPath(link, from: a, to: b, center: center).anchors
         case .straight:
             points = [a, b]
+        case .horizontalElbow, .verticalElbow, .horizontalCurve, .verticalCurve:
+            let horizontal = paint.route == .horizontalElbow || paint.route == .horizontalCurve
+            let curved = paint.route == .horizontalCurve || paint.route == .verticalCurve
+            self.init(source: source, target: target, horizontal: horizontal, curved: curved)
+            return
         case .orthogonal:
             let dx = abs(a.x - b.x), dy = abs(a.y - b.y)
             if dx < 0.01 || dy < 0.01 {
@@ -40,6 +45,55 @@ public struct RelationshipPath: Sendable {
         points[0] = Self.contact(source, towards: points[1])
         points[end] = Self.contact(target, towards: points[end - 1])
         self.init(points: points, smooth: paint.route == .curved)
+    }
+
+    /// Construct once in the requested direction. Turning the axes around
+    /// preserves the same clearance and symmetry for top-to-bottom travel.
+    private init(source: Idea, target: Idea, horizontal: Bool, curved: Bool) {
+        let a = source.position, b = target.position
+        guard a.distance(to: b) > 0.001 else {
+            self.init(points: [a, b], smooth: false)
+            return
+        }
+        func along(_ p: CGPoint) -> CGFloat { horizontal ? p.x : p.y }
+        func bend(_ n: CGFloat, at point: CGPoint) -> CGPoint {
+            horizontal ? CGPoint(x: n, y: point.y) : CGPoint(x: point.x, y: n)
+        }
+        func half(_ item: Idea) -> CGFloat {
+            let rect = BoxGeometry(item).attachment
+            return (horizontal ? rect.width : rect.height) * 0.5
+        }
+        let left = along(a), right = along(b)
+        let ha = half(source), hb = half(target)
+        let clearance = abs(right - left) - ha - hb
+        let pivot: CGFloat
+        if clearance < 16 {
+            // Both endpoints face out when a turn cannot fit in the gap.
+            pivot = max(left + ha, right + hb) + 36
+        } else {
+            let direction: CGFloat = right > left ? 1 : -1
+            pivot = left + direction * (ha + clearance * 0.5)
+        }
+        let qa = bend(pivot, at: a), qb = bend(pivot, at: b)
+        let head = Self.contact(source, towards: qa)
+        let tail = Self.contact(target, towards: qb)
+        guard curved else {
+            self.init(points: [head, qa, qb, tail], smooth: false)
+            return
+        }
+        var samples = [CGPoint]()
+        let count = 48
+        samples.reserveCapacity(count + 1)
+        for step in 0...count {
+            // Densify near the anchors to preserve the requested exit direction.
+            let t = (1 - cos(.pi * CGFloat(step) / CGFloat(count))) * 0.5
+            let l = head.interpolate(to: qa, fraction: t)
+            let middle = qa.interpolate(to: qb, fraction: t)
+            let r = qb.interpolate(to: tail, fraction: t)
+            let p = l.interpolate(to: middle, fraction: t)
+            samples.append(p.interpolate(to: middle.interpolate(to: r, fraction: t), fraction: t))
+        }
+        self.init(points: samples, smooth: false)
     }
 
     private static func contact(_ node: Idea, towards point: CGPoint) -> CGPoint {

@@ -102,7 +102,15 @@ struct ContentMenu: View {
                 isOn: Binding(
                     get: { editor?.displayFile.map.theme.showIcons == true },
                     set: { flag in editor?.edit("Show Icons") { $0.map.theme.showIcons = flag } }))
-            ForEach(DetailKind.allCases, id: \.self) { detail in
+            Picker(
+                "Task Badges",
+                selection: Binding(
+                    get: { editor?.displayFile.map.taskBadges ?? .hidden },
+                    set: { editor?.showTaskBadges($0) })
+            ) {
+                ForEach(TaskBadgeMode.allCases, id: \.self) { mode in Text(mode.rawValue).tag(mode) }
+            }.pickerStyle(.menu)
+            ForEach(DetailKind.allCases.filter { $0 != .tasks }, id: \.self) { detail in
                 Toggle(
                     detail.rawValue.capitalized,
                     isOn: Binding(

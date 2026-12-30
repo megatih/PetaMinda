@@ -58,7 +58,7 @@ enum SplitDirection { case beside, below }
         for (mode, pane) in schedules where !displayed.contains(mode) { pane.discard() }
         for (kind, pane) in diagrams where !displayed.contains(where: { $0.diagram == kind }) {
             pane.scene = nil
-            pane.connecting = false
+            pane.connection = nil
         }
     }
 }
@@ -69,8 +69,8 @@ enum SplitDirection { case beside, below }
     var scene: DiagramScene?
     var focus: IdeaID?
     var showAncestors = false
-    var connecting = false
-    var connectStart: IdeaID?
+    var connection: DiagramConnection?
+    var connecting: Bool { connection != nil }
     var error: String?
     private(set) var camera = Camera()
     private(set) var viewport = CGSize.zero
@@ -85,10 +85,12 @@ enum SplitDirection { case beside, below }
             if let focus, try !file.map.index().visible.contains(focus) { self.focus = nil }
             let drawing = try DiagramScene(file, kind: kind, focus: focus, includeAncestors: showAncestors)
             scene = drawing
+            if let start = connection?.origin, drawing.layout.nodes[start] == nil { connection = nil }
             error = nil
             if fitting { fit() }
         } catch {
             scene = nil
+            connection = nil
             self.error = error.localizedDescription
         }
     }

@@ -71,23 +71,13 @@ public struct SlideDeck: Codable, Equatable, Sendable, Identifiable {
 
     public mutating func complete(with suggestions: [MapSlide], reorder: Bool) throws {
         var known = Set(slides.flatMap(\.targets))
-        var rank = [IdeaID: Int]()
         var missing = [MapSlide]()
         for candidate in suggestions {
-            let targets = candidate.targets.filter { key in
-                if rank[key] == nil { rank[key] = rank.count }
-                return known.insert(key).inserted
-            }
+            let targets = candidate.targets.filter { known.insert($0).inserted }
             if !targets.isEmpty { missing.append(MapSlide(group: targets)) }
         }
         if !missing.isEmpty { try insert(missing, at: slides.endIndex) }
-        if reorder {
-            func order(_ slide: MapSlide) -> Int {
-                if slide.overview { return -1 }
-                return slide.targets.compactMap { rank[$0] }.min() ?? Int.max
-            }
-            slides = slides.map { (order($0), $0) }.sorted { $0.0 < $1.0 }.map(\.1)
-        }
+        if reorder { try arrange(like: suggestions) }
     }
 }
 

@@ -13,17 +13,22 @@ nonisolated extension HelpBook {
                     "Drag a row in the outline onto a new parent. You can also select the branches, add the intended parent to the selection last, then choose Map → Structure → Move Under Last Selected Idea. A branch can’t become its own descendant."
                 ),
                 .init(
+                    "Start a separate topic",
+                    "Choose Map → Structure → Make Central Idea or Make Floating Text. The descendants move too. Choose Duplicate as Central Idea to keep the old branch as well. To reattach a topic, select it and then its destination and use Move Under Last Selected Idea."
+                ),
+                .init(
                     "Copy or remove",
                     "Duplicate includes descendants. Use Edit → Copy Without Descendants to copy a single idea or Paste Special to insert an outline or apply a style. To remove only one level, use Map → Structure → Delete and Keep Children."
                 ),
                 .init(
                     "See less at once",
-                    "Collapse a branch to hide its children. Focus on Branch hides unrelated work. Choose Show Entire Map to exit focus. Use Map → Select Ideas for commands that follow the hierarchy."
+                    "Collapse a branch to hide its children. Use Map → Visibility → Show Through Level to see up to nine levels or Expand All to reveal deeper ideas. Focus on Branch hides unrelated work. Choose Show Entire Map to exit focus. Use Map → Select Ideas for commands that follow the hierarchy."
                 ),
             ],
             keys: [
                 .init("⇧⌘B", "Add a branch"), .init("⌘Return", "Add a sibling"), .init("⌥⌘B", "Add a box"),
                 .init("⇧⌘E", "Edit an idea"), .init("⌥⌘Return", "Insert a parent"),
+                .init("⌥⇧⌘Return", "Insert a box parent"), .init("⇧⌘Return", "Insert an intermediate branch"),
                 .init("⌥⌘↑", "Move earlier"), .init("⌥⌘↓", "Move later"), .init("⌘[", "Promote"),
                 .init("⌘]", "Demote"),
                 .init("⌘D", "Duplicate ideas or slides"), .init("⌥⌘.", "Collapse or expand a branch"),
@@ -43,17 +48,22 @@ nonisolated extension HelpBook {
                 ),
                 .init(
                     "Link two ideas",
-                    "Select the two ideas and choose Draw → Connect Selected Ideas. To connect by dragging, use Draw Relationship. Click the line or use Edit Annotation for its label, path and arrowheads. A relationship leaves both parents intact."
+                    "Select the two ideas and choose Draw → Connect Selected Ideas. To connect by dragging, use Draw Relationship. Click the line or use Edit Annotation for its label, path and arrowheads. Choose a horizontal or vertical curve or elbow to control the direction leaving the first idea. A relationship leaves both parents intact."
+                ),
+                .init(
+                    "Decorate a branch",
+                    "Select one or more branches and choose Draw → Branch Artwork. Use the arrow keys to try the samples, then press Return to apply or Escape to cancel. Regular restores the plain stroke. The curve, lettering and color stay in place."
                 ),
                 .init(
                     "Draw a flowchart",
-                    "Choose a symbol from Draw → Flowchart and move it into place. Add decisions and connect the steps. Select related ideas and choose Add Boundary. Click the boundary edge to edit its appearance."
+                    "Choose Draw → Show Shape Palette. Drag a shape to the map, click to add it, or choose it from Draw → Flowchart. The palette also adds central ideas and floating text. Select related steps and choose Add Boundary. Click the boundary edge to edit its appearance."
                 ),
             ],
             keys: [
                 .init("⌃⇧B", "Draw a branch"), .init("⇧⌘R", "Connect two ideas"), .init("⇧⌘U", "Add a boundary"),
             ],
-            related: ["map", "themes", "arrange"], tags: "freehand arrow connector diagram shapes"),
+            related: ["map", "themes", "arrange"],
+            tags: "freehand arrow connector diagram shapes brush pencil artwork texture"),
         HelpTopic(
             "arrange", .editing, "Arrange ideas", "align.horizontal.center",
             "Move selected branches, adjust spacing and use pinned ideas as anchors.",
@@ -65,6 +75,10 @@ nonisolated extension HelpBook {
                 .init(
                     "Tidy the map",
                     "Choose Arrange Map for a complete pass, or Arrange Selected Subtrees to work locally. Automatic Layout adjusts positions while you edit. Check long labels, pictures and imported curves afterward. Undo a layout with Command-Z."
+                ),
+                .init(
+                    "Tighten the layout once",
+                    "Choose Arrange → Condense Map to center the branches and reduce the gaps. Condense Selection works on the selected branches, including their descendants. Your layout options stay the same. If a neighboring idea is in the way, move it or add it to your selection."
                 ),
                 .init(
                     "Align and layer",
@@ -98,9 +112,21 @@ nonisolated extension HelpBook {
                 ),
                 .init(
                     "Adjust one idea",
-                    "Select it and show the inspector. Set its type, colors, line and other properties. If a typeface is missing on this Mac, choose an installed family. Check label contrast against the actual paper or image."
+                    "Select it and show the inspector. Set its type, colors, line and other properties. Fill Opacity changes the background behind the title. Set it to zero for a transparent fill. If a typeface is missing on this Mac, choose an installed family. Check label contrast against the actual paper or image."
                 ),
-            ], keys: [.init("⌃⌘Y", "Themes")], related: ["arrange", "settings", "pictures"],
+                .init(
+                    "Emphasize part of a title",
+                    "Select one idea and choose Format → Edit Styled Title. Select a word, change its font, size or color, then click Apply. An unavailable font keeps its name until you replace it. Double-click on the map to correct plain text while retaining the styling around the change."
+                ),
+                .init(
+                    "Style selected ideas",
+                    "Click an idea in Mind Map, then use Format. A shortcut applies to all selected titles. Size steps preserve differences within styled text. Restore Idea Appearance resets local colors, lettering and decoration using the map’s design. Positions, layers, content and connections stay in place. Use Undo to reverse an edit."
+                ),
+            ],
+            keys: [
+                .init("⌃⌘Y", "Themes"), .init("⌘B", "Bold"), .init("⌘I", "Italic"),
+                .init("⌘U", "Underline"), .init("⇧⌘.", "Make text bigger"), .init("⇧⌘,", "Make text smaller"),
+            ], related: ["arrange", "settings", "pictures"],
             tags: "font palette style customize"),
         HelpTopic(
             "notes", .editing, "Notes, tags and sound", "note.text",
@@ -137,6 +163,14 @@ nonisolated extension HelpBook {
                     "Select the idea, then choose an image action in Content. You can also drop a local picture onto a branch. Drag a picture to place it. Select it and open the inspector for dimensions, caption and rotation. Add alt text to describe the picture to someone using a screen reader."
                 ),
                 .init(
+                    "Choose an illustration",
+                    "Open Content → Illustrations. Search descriptions or choose a field. Click a picture and use the arrow keys to browse. Choose a placement, then use the action at the bottom of the window. New Central Idea makes another topic in this document. New Map starts a separate document."
+                ),
+                .init(
+                    "Share artwork",
+                    "Select an illustration and open its CC BY-SA 4.0 license. After inserting it, choose Credits in This Map to copy the notices. Include those credits when you share the pictures, especially with exports that omit document metadata."
+                ),
+                .init(
                     "Reuse artwork",
                     "Choose File → Save Image to Library with a picture selected. Choose Map → Insert from Library → Image to reuse it. Review how it will be placed before inserting."
                 ),
@@ -144,7 +178,10 @@ nonisolated extension HelpBook {
                     "Add a marker",
                     "Open Icon Library, search for an idea such as tree and choose an icon. Use a text label alongside the icon if the meaning might be ambiguous. Imported library markers can look different from the originals."
                 ),
-            ], keys: [.init("⌥⇧⌘I", "Attach a picture"), .init("⌥⌘6", "Icon Library")],
+            ],
+            keys: [
+                .init("⌥⇧⌘I", "Attach a picture"), .init("⇧⌘J", "Illustrations"), .init("⌥⌘6", "Icon Library"),
+            ],
             related: ["library", "tables", "access"], tags: "photos background clip art illustration"),
         HelpTopic(
             "tables", .editing, "Sketches and tables", "tablecells",
@@ -168,6 +205,10 @@ nonisolated extension HelpBook {
             "links", .editing, "Links and files", "paperclip",
             "Attach a copy for travel, link to a file that changes or move part of a large map into its own document.",
             [
+                .init(
+                    "Preview a local file",
+                    "Choose the eye beside a linked file or an attachment to open Quick Look. You can preview pictures, PDFs, text, sound and movies in supported formats. On a presenter display, choose Preview in the link cues. The show pauses until you resume it."
+                ),
                 .init(
                     "Attach or link",
                     "Open Content → Links and Files. Attach Copy puts file data in the map. Link File keeps a reference to the original. If that file moves or you change Macs, reconnect the link to the correct local file."

@@ -101,6 +101,7 @@ struct WorkspacePicker: View {
 }
 
 struct DiagramActions: View {
+    @FocusedValue(\.libraryPanel) private var library
     let editor: EditorSession
     let pane: DiagramPane
     private func activate() {
@@ -148,6 +149,17 @@ struct DiagramActions: View {
                 Toggle("Business Style", isOn: option(\.business, "Business Style"))
             }
             if pane.kind == .web {
+                Button("Capture Idea", systemImage: "plus.bubble") {
+                    activate(); editor.captureBubble()
+                }.disabled(!editor.canStructure || pane.connecting)
+                Menu("Select Bubble by Position") {
+                    ForEach(BubbleDirection.allCases, id: \.self) { direction in
+                        Button(direction.rawValue) {
+                            activate(); editor.navigateBubbles(direction, in: pane)
+                        }
+                    }
+                }
+                Divider()
                 Toggle("Curved Lines", isOn: option(\.webCurves, "Curved Lines"))
                 Toggle("Show Pictures", isOn: option(\.webImages, "Show Pictures"))
                 Toggle("Fit Text", isOn: option(\.webFitText, "Fit Text"))
@@ -206,6 +218,9 @@ struct DiagramActions: View {
                     activate(); editor.reorder(1)
                 }
             } else {
+                Button("Illustrations…", systemImage: "photo.stack") {
+                    activate(); library?.wrappedValue = .illustrations
+                }.disabled(library == nil || library?.wrappedValue != nil || editor.locking)
                 Button("Add Image…", systemImage: "photo") {
                     activate()
                     if let id = editor.primary { editor.chooseImage(.attached(id)) }
@@ -216,8 +231,12 @@ struct DiagramActions: View {
                         systemImage: "point.3.connected.trianglepath.dotted"
                     ) {
                         activate()
-                        pane.connecting.toggle()
-                        pane.connectStart = pane.connecting ? editor.primary : nil
+                        pane.connection = pane.connecting ? nil : .init(repeated: false, origin: editor.primary)
+                    }
+                    if pane.kind == .brainstorm, !pane.connecting {
+                        Button("Draw Connections", systemImage: "pencil.and.outline") {
+                            activate(); pane.connection = .init(repeated: true)
+                        }
                     }
                 }
             }

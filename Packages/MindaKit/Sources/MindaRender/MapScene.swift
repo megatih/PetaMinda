@@ -3,6 +3,38 @@ import Foundation
 import MindaCore
 import MindaGeometry
 
+/// The layout pass and the painter must see the same string and styles.
+private struct IdeaLettering {
+    let title: String
+    let fragments: [LabelRun]?
+
+    init(_ idea: Idea, style: IdeaStyle, rank: Int?) {
+        func display(_ text: String) -> String {
+            switch style.variant {
+            case "upper_case": text.uppercased()
+            case "lower_case": text.lowercased()
+            default: text
+            }
+        }
+
+        var value = display(idea.title)
+        var parts = idea.styledTitle
+        if var runs = parts, idea.attributes["caseOverride"] == "true" {
+            for i in runs.indices { runs[i].text = display(runs[i].text) }
+            parts = runs
+        }
+        if idea.kind == .branch {
+            let suffix = value.isEmpty ? "" : idea.attributes["labelSuffix"] ?? ""
+            let prefix = rank.map { String($0) + ". " } ?? ""
+            if !prefix.isEmpty { parts?.insert(LabelRun(prefix, style: style), at: 0) }
+            if !suffix.isEmpty { parts?.append(LabelRun(suffix, style: style)) }
+            value = prefix + value + suffix
+        }
+        title = value
+        fragments = parts
+    }
+}
+
 /// Immutable display list, shared by the interactive canvas and offscreen exports.
 /// Spatial bounds refer to document coordinates, irrespective of backing scale.
 public struct MapScene {
@@ -88,9 +120,9 @@ public struct MapScene {
         let ranks = map.branchRanks(in: try map.index())
         for idea in map.ideas where idea.kind == .branch {
             try Task.checkCancellation()
-            let title = idea.style.variant == "upper_case" ? idea.title.uppercased() : idea.title
-            let prefix = ranks[idea.id].map { String($0) + ". " } ?? ""
-            result[idea.id] = text.measured(prefix + title, style: idea.style)
+            let lettering = IdeaLettering(idea, style: idea.style, rank: ranks[idea.id])
+            result[idea.id] = text.measured(
+                lettering.title, style: idea.style, fragments: lettering.fragments ?? [])
         }
         return result
     }
@@ -239,12 +271,9 @@ final class SceneBuilder {
             if let resolution, file.map.metadata["model"] != nil {
                 style.fontSize = max(1, floor(style.fontSize * resolution)) / resolution
             }
-            let title: String
-            switch style.variant {
-            case "upper_case": title = idea.title.uppercased()
-            case "lower_case": title = idea.title.lowercased()
-            default: title = idea.title
-            }
+            let lettering = IdeaLettering(idea, style: style, rank: ranks[id])
+            let title = lettering.title
+            let fragments = lettering.fragments
             let branch = layout.branches[id].map { raw in
                 if let resolution { return raw.atScale(resolution) }
                 return raw
@@ -255,7 +284,15 @@ final class SceneBuilder {
                     let shade = BranchShade(branch, resolution: resolution ?? 1)
                     add(.shape(shade.path, .mapColor("#C0C0C0")), at: -2)
                 }
-                if branch.start == branch.end {
+                if idea.branchFinish != .plain {
+                    let painter = BranchPainting(
+                        curve: branch.curve, start: branch.start, end: branch.end,
+                        visibleStart: branch.visibleStart)
+                    for (index, mark) in painter.paint(idea.branchFinish, ink: ink).enumerated() {
+                        add(mark, at: 0, shadow: index == 0 && !imported)
+                        measure.include(mark.bounds, id: idea.incomingID ?? id)
+                    }
+                } else if branch.start == branch.end {
                     add(.line(.path(branch.curve.points), ink, branch.start, false), at: 0, shadow: !imported)
                 } else {
                     let silhouette = branch.curve.outline(start: branch.start, end: branch.end)
@@ -283,14 +320,14 @@ final class SceneBuilder {
                 let stride = iconSize + 4
                 let gap = CGFloat(icons.count) * stride
                 let margin: CGFloat = classic ? ceil(idea.style.fontSize * 4 / 3) : 15
-                let suffix = title.isEmpty ? "" : idea.attributes["labelSuffix"] ?? ""
-                let prefix = ranks[id].map { String($0) + ". " } ?? ""
                 let run = text.branch(
-                    prefix + title + suffix, style: style, path: branch, iconSpace: gap, resolution: resolution,
-                    margin: margin)
+                    title, style: style, path: branch, iconSpace: gap, resolution: resolution,
+                    margin: margin, fragments: fragments ?? [])
+                colored = run.colors
                 if let delta = idea.labelOffset {
                     var transform = CGAffineTransform(translationX: delta.x, y: delta.y)
                     label = run.path.copy(using: &transform) ?? run.path
+                    colored = colored.mapValues { $0.copy(using: &transform) ?? $0 }
                     if !label.isEmpty { measure.include(label.boundingBoxOfPath, id: id) }
                 } else {
                     label = run.path
@@ -322,22 +359,30 @@ final class SceneBuilder {
                         map.metadata["model"] == nil
                         ? MapImage.fit(CGSize(width: asset.width, height: asset.height), in: frame) : frame
                     add(.picture(asset, sample(fit), 0), at: z)
-                } else if idea.kind != .floating {
+                } else if idea.kind == .floating {
+                    if idea.effectiveFill > 0 {
+                        add(
+                            .shape(
+                                CGPath(rect: frame, transform: nil),
+                                .mapColor(style.fill, alpha: idea.effectiveFill)), at: z)
+                    }
+                } else {
+                    let fill = CGColor.mapColor(style.fill, alpha: idea.effectiveFill)
                     let shape = BoxDrawing.path(for: idea, box: box)
                     if let symbol = idea.flowSymbol {
                         let artwork = FlowDrawing(symbol, in: box.content)
                         add(
-                            .shape(artwork.border, .mapColor(style.fill), .mapColor(border), style.strokeWidth),
+                            .shape(artwork.border, fill, .mapColor(border), style.strokeWidth),
                             at: z, shadow: true)
                         if !artwork.detail.isEmpty {
                             add(.line(artwork.detail, .mapColor(border), style.strokeWidth, false), at: z)
                         }
                     } else if style.shape == "boxBracket" || style.shape == "boxCurlyBracket" {
-                        add(.shape(CGPath(rect: frame, transform: nil), .mapColor(style.fill)), at: z)
+                        add(.shape(CGPath(rect: frame, transform: nil), fill), at: z)
                         add(.line(shape, .mapColor(border), style.strokeWidth, false), at: z)
                     } else {
                         add(
-                            .shape(shape, .mapColor(style.fill), .mapColor(border), style.strokeWidth), at: z,
+                            .shape(shape, fill, .mapColor(border), style.strokeWidth), at: z,
                             shadow: true)
                     }
                 }
@@ -354,19 +399,12 @@ final class SceneBuilder {
                 var area = box.labelArea(for: idea, legacy: imported)
                 area.origin.x += indent
                 area.size.width = max(0, area.width - indent)
-                if var runs = idea.styledTitle {
-                    if idea.attributes["caseOverride"] == "true" {
-                        for i in runs.indices {
-                            if style.variant == "upper_case" { runs[i].text = runs[i].text.uppercased() }
-                            if style.variant == "lower_case" { runs[i].text = runs[i].text.lowercased() }
-                        }
-                    }
+                if let runs = fragments {
                     colored = text.styledBox(runs, style: style, rect: area, resolution: resolution)
                     let footprint = CGMutablePath()
                     for key in colored.keys.sorted() {
                         guard let run = colored[key] else { continue }
                         footprint.addPath(run)
-                        add(.shape(run, .mapColor(key)), at: z + 1, title: true)
                     }
                     label = footprint
                 } else {
@@ -377,7 +415,14 @@ final class SceneBuilder {
             if !label.isEmpty {
                 labelBounds[id] = label.boundingBoxOfPath
                 frame = frame.union(label.boundingBoxOfPath)
-                if colored.isEmpty { add(.shape(label, .mapColor(style.text)), at: z + 1, title: true) }
+                if colored.isEmpty {
+                    add(.shape(label, .mapColor(style.text)), at: z + 1, title: true)
+                } else {
+                    for key in colored.keys.sorted() {
+                        guard let path = colored[key] else { continue }
+                        add(.shape(path, .mapColor(key)), at: z + 1, title: true)
+                    }
+                }
             }
             regions[id] = frame
             if map.hiddenDetails.count < DetailKind.allCases.count, idea.content.hasDetails || idea.task != nil {

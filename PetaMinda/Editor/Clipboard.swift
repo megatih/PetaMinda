@@ -52,7 +52,16 @@ extension EditorSession {
             if mode == .style {
                 guard let source = part.map.ideas.first, ready else { return }
                 editSelection("Paste Style") { idea in
+                    let layer = idea.style.layer
+                    let shape = idea.style.shape
                     idea.style = source.style
+                    idea.style.layer = layer
+                    if source.kind == .flow || idea.kind == .flow || idea.imageKey != nil {
+                        idea.style.shape = shape
+                    }
+                    if !idea.acceptsFill { idea.style.fillOpacity = nil }
+                    if idea.kind == .box { idea.attributes["boxBorder"] = source.attributes["boxBorder"] }
+                    if idea.parent != nil { idea.branchFinish = source.storedFinish }
                     idea.labelRuns = nil
                     idea.richTitle = nil
                     idea.attributes["manualStroke"] = "true"
@@ -72,18 +81,22 @@ extension EditorSession {
         setSelection(created, reveal: true)
     }
 
-    func duplicate() {
-        guard ready, let tree = scene?.layout.index else { return }
+    func duplicate(asCenter: Bool = false) {
+        guard ready, let tree = scene?.layout.index, !asCenter || canSplice else { return }
         do {
             let group = Set(selection)
             let roots = tree.topmost(in: group)
             let fragment = try MapFragment(document.file, ids: group)
             if let start = fragment.map.ideas.first {
-                let parent = roots.first.flatMap { tree.parents[$0] }
+                let parent = asCenter ? nil : roots.first.flatMap { tree.parents[$0] }
                 let places = tree.descendants(of: group).compactMap { scene?.regions[$0] }
                 let bounds = places.reduce(CGRect.null) { $0.union($1) }
-                let offset = CGSize(width: 18, height: max(68, bounds.height + 38))
-                paste(fragment, into: parent, at: start.position.offset(by: offset), name: "Duplicate Ideas")
+                let gap = max(68, bounds.height + 38)
+                let dy = asCenter ? max(gap, (scene?.bounds.maxY ?? 0) - bounds.minY + 92) : gap
+                let offset = CGSize(width: 18, height: dy)
+                paste(
+                    fragment, into: parent, at: start.position.offset(by: offset),
+                    name: asCenter ? "Duplicate as Central Idea" : "Duplicate Ideas")
             }
         } catch { issue = error.localizedDescription }
     }

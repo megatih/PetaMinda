@@ -16,6 +16,7 @@ enum SlideSelection { case all, none, inverse, descendants, siblings }
     private(set) var revision = -1
     private(set) var error: String?
     private(set) var scale: CGFloat = 1
+    var source: SlideSource?
     var showNavigator = true
     var showNotes = false
     var stage: StageWindows?
@@ -53,6 +54,7 @@ enum SlideSelection { case all, none, inverse, descendants, siblings }
     func zoom(_ factor: CGFloat) { if factor > 0 && factor.isFinite { scale = max(0.1, min(8, scale * factor)) } }
     func fit() { scale = 1 }
     func discard() {
+        source = nil
         scene = nil
         deck = nil
         revision = -1
@@ -64,6 +66,7 @@ enum SlideSelection { case all, none, inverse, descendants, siblings }
         guard revision != self.revision || choose != nil else { return }
         stage?.end()
         let prior = index
+        let active = current?.id
         if let choose { preferred = choose; selected = []; index = 0 }
         let stored = file.map.deck(preferred) ?? file.map.deck()
         suggested = stored == nil
@@ -80,7 +83,8 @@ enum SlideSelection { case all, none, inverse, descendants, siblings }
             let surviving = selected.intersection(value.slides.map(\.id))
             if value.slides.isEmpty { selected = []; index = 0; return }
             if !surviving.isEmpty {
-                setSelection(surviving, primary: prior)
+                let anchor = value.slides.firstIndex { $0.id == active }
+                setSelection(surviving, primary: anchor ?? prior)
             } else {
                 index = choose == nil ? min(prior, value.slides.count - 1) : 0
                 selected = [value.slides[index].id]

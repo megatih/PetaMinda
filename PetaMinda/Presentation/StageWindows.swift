@@ -214,6 +214,7 @@ private final class StageWindow: NSWindow {
         return player.running ? player.suggestedInterval : nil
     }
     func toggle() { player.toggle(at: now); schedule() }
+    func pauseForCue() { player.pauseForCue(at: now); schedule() }
     func toggleMute() { player.setMuted(!player.muted, at: now); schedule() }
     func jump(_ index: Int) { number = ""; player.jump(index, at: now); schedule() }
     func step(_ by: Int) {

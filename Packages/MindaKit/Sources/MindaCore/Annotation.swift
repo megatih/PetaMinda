@@ -18,6 +18,19 @@ public enum LinePattern: String, Codable, CaseIterable, Sendable {
 
 public enum LinkRoute: String, Codable, CaseIterable, Sendable {
     case curved, straight, orthogonal
+    case horizontalCurve, verticalCurve, horizontalElbow, verticalElbow
+
+    public var title: String {
+        switch self {
+        case .curved: "Curve"
+        case .straight: "Straight"
+        case .orthogonal: "Automatic Elbow"
+        case .horizontalCurve: "Horizontal Curve"
+        case .verticalCurve: "Vertical Curve"
+        case .horizontalElbow: "Horizontal Elbow"
+        case .verticalElbow: "Vertical Elbow"
+        }
+    }
 }
 
 public enum LinkMarker: String, Codable, CaseIterable, Sendable {

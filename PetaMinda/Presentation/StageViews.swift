@@ -1,6 +1,7 @@
 import AppKit
 import MindaCore
 import MindaRender
+import QuickLook
 import SwiftUI
 
 struct AudienceView: View {
@@ -98,7 +99,8 @@ struct PresenterView: View {
                                     .font(.title3).foregroundStyle(player.notes.isEmpty ? .secondary : .primary)
                                     .textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
                                 if player.showLinks {
-                                    StageCues(scene: player.scene, index: player.frame.index)
+                                    StageCues(
+                                        scene: player.scene, index: player.frame.index, pause: session.pauseForCue)
                                 }
                             }.frame(maxWidth: .infinity, alignment: .leading)
                         }
@@ -177,10 +179,23 @@ struct PresenterView: View {
 private struct StageCues: View {
     let scene: SlideScene
     let index: Int
+    let pause: () -> Void
     @State private var message = ""
+    @State private var preview = AttachmentPreview()
     var body: some View {
         VStack(alignment: .leading) {
             ForEach(scene.links(at: index)) { link in
+                if link.offersLocalPreview {
+                    Button("Preview " + link.name, systemImage: "eye") {
+                        pause()
+                        message = ""
+                        Task {
+                            do { try await preview.present(link, in: scene.file) } catch is CancellationError {
+                            } catch { message = error.localizedDescription }
+                        }
+                    }
+                    .accessibilityIdentifier("preview-cue")
+                }
                 if let url = link.externalURL {
                     Button(link.name, systemImage: "arrow.up.right.square") { NSWorkspace.shared.open(url) }.help(
                         url.absoluteString)
@@ -204,6 +219,12 @@ private struct StageCues: View {
                 }
             }
             if !message.isEmpty { Text(message).foregroundStyle(.secondary) }
-        }.buttonStyle(.link)
+        }
+        .buttonStyle(.link)
+        .quickLookPreview($preview.url)
+        .onChange(of: index) { _, _ in
+            preview.dismiss(); message = ""
+        }
+        .onDisappear { preview.dismiss() }
     }
 }

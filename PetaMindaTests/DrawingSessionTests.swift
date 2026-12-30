@@ -20,6 +20,84 @@ struct DrawingSessionTests {
         return editor
     }
 
+    @Test func routeControlPointsAndUndo() throws {
+        let e = try makeEditor()
+        e.select("b", extending: true)
+        e.addRelationship()
+        let id = try #require(e.selectedConnection?.id)
+        let bend = CGPoint(x: 468, y: 90)
+        try e.apply(.link(id), to: bend)
+        let original = try #require(e.selectedConnection)
+        #expect(!e.handles.isEmpty)
+        let history = UndoManager()
+        history.groupsByEvent = false
+        e.undo = history
+        history.beginUndoGrouping()
+        e.changeConnection("Reorient") { $0.paint.route = .horizontalCurve }
+        history.endUndoGrouping()
+        #expect(e.selectedConnection?.points == [bend])
+        #expect(e.selectedConnection?.paint.route == .horizontalCurve && e.handles.isEmpty)
+        let sample = try #require(e.scene?.relationships[id]?.curve.at(0.5).position)
+        #expect(e.scene?.hitAnnotation(at: sample) == .connection(id))
+        history.undo()
+        e.synchronize()
+        #expect(e.selectedConnection == original)
+        #expect(!e.handles.isEmpty)
+        history.redo()
+        e.synchronize()
+        #expect(e.selectedConnection?.paint.route == .horizontalCurve)
+        e.undo = nil
+        e.changeConnection("Return to Bend") { $0.paint.route = .curved }
+        #expect(e.selectedConnection == original)
+    }
+
+    @Test func jointSelection() throws {
+        let e = try makeEditor()
+        var inside = "", outside = "", boundary = "", unrelated = ""
+        e.edit("Annotations") { f in
+            inside = try f.map.connect("a", to: "c")
+            outside = try f.map.connect("c", to: "b")
+            boundary = try f.map.enclose(["a"])
+            unrelated = try f.map.enclose(["b"])
+        }
+        e.select("a")
+        let before = e.document.file
+        e.selectBranchWithAnnotations()
+        #expect(e.selection == ["a", "c"])
+        #expect(e.relatedMarks == [.connection(inside), .connection(outside), .boundary(boundary)])
+        #expect(!e.relatedMarks.contains(.boundary(unrelated)))
+        #expect(e.ready && e.document.file == before)
+        let part = try MapFragment(before, ids: Set(e.selection))
+        #expect(part.map.connections.map(\.id) == [inside])
+        #expect(part.map.boundaries.map(\.id) == [boundary])
+        let history = UndoManager()
+        history.groupsByEvent = false
+        e.undo = history
+        history.beginUndoGrouping()
+        e.setRelatedInk("#F7F0EB")
+        history.endUndoGrouping()
+        #expect(e.document.file.map.boundaries.map(\.ink) == ["#F7F0EB", before.map.boundaries[1].ink])
+        #expect(e.document.file.map.connections.allSatisfy { $0.ink == "#F7F0EB" })
+        #expect(e.document.file.map.ideas == before.map.ideas)
+        history.undo()
+        e.synchronize()
+        #expect(e.document.file == before)
+        e.undo = nil
+        e.select("a")
+        e.select(.branch)
+        #expect(e.selection == ["a", "c"] && e.relatedMarks.isEmpty)
+        e.setRelatedInk("#FF0000")
+        #expect(e.document.file == before)
+        e.select("a")
+        e.fold()
+        e.selectBranchWithAnnotations()
+        #expect(e.relatedMarks == [.boundary(boundary)])
+        e.delete()
+        #expect(e.relatedMarks.isEmpty)
+        #expect(e.document.file.map.connections.isEmpty)
+        #expect(e.document.file.map.boundaries.map(\.id) == [unrelated])
+    }
+
     @Test func drawCancelAndUndo() throws {
         let e = try makeEditor()
         let history = UndoManager()

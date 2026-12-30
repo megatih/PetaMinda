@@ -7,6 +7,32 @@ import Testing
 @testable import MindaRender
 
 struct MetalSpaceTests {
+    @Test func resolveSmoothEdges() throws {
+        guard let device = MTLCreateSystemDefaultDevice() else { return }
+        let file = try SpaceDrawingTests().sample(3)
+        let space = try SpaceScene(file)
+        let surface = try #require(space.surface)
+        let size = CGSize(width: 512, height: 320)
+        let camera = try Perspective(orbit: Orbit(), size: size)
+        let visible = space.project(camera).visibility
+        #expect(surface.samples(for: size, smoothing: false) == 1)
+        #expect(surface.samples(for: CGSize(width: 8192, height: 8192), smoothing: true) == 1)
+        #expect(surface.samples(for: .zero, smoothing: true) == 1)
+        guard device.supportsTextureSampleCount(4) else { return }
+        #expect(surface.samples(for: size, smoothing: true) == 4)
+        let coarse = try surface.image(lens: camera, sky: .studio, visibility: visible, transparent: true)
+        let smooth = try surface.image(
+            lens: camera, sky: .studio, visibility: visible, transparent: true, smoothing: true)
+        #expect(try MapImage.encode(coarse) != MapImage.encode(smooth))
+        let data = try #require(smooth.dataProvider?.data)
+        let bytes = try #require(CFDataGetBytePtr(data))
+        let alpha = stride(from: 3, to: CFDataGetLength(data), by: 4).map { bytes[$0] }
+        #expect(alpha.contains(0) && alpha.contains(255))
+        #expect(alpha.contains { (32...224).contains($0) })
+        let sky = try surface.image(lens: camera, sky: .dawn, visibility: visible, smoothing: true)
+        #expect(try MapImage.encode(sky) != MapImage.encode(smooth))
+    }
+
     @Test func depthAndProjection() throws {
         guard MTLCreateSystemDefaultDevice() != nil else { return }
         #expect(try SpatialObject.compass.preview(side: 120).width == 120)

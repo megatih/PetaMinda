@@ -10,9 +10,13 @@ struct InsertMenu: View {
                 .keyboardShortcut(.return, modifiers: [.option, .command])
                 .disabled(editor?.current?.parent == nil)
             Button("Intermediate Branch") { editor?.insert(.below) }
+                .keyboardShortcut(.return, modifiers: [.shift, .command])
+                .disabled(editor?.canStructure != true)
             Button("Previous Sibling") { editor?.insert(.preceding) }
+                .disabled(editor?.canStructure != true)
             Menu("Box") {
                 Button("Parent") { editor?.insert(.above, kind: .box) }
+                    .keyboardShortcut(.return, modifiers: [.option, .shift, .command])
                     .disabled(editor?.current?.parent == nil)
                 Button("Intermediate Idea") { editor?.insert(.below, kind: .box) }
                 Button("Previous Sibling") { editor?.insert(.preceding, kind: .box) }
@@ -46,7 +50,11 @@ struct StructureMenu: View {
             Button("Convert to Box") { editor?.convert(.box) }.disabled(editor?.canSplice != true)
             Button("Convert to Branch") { editor?.convert(.branch) }
                 .disabled(editor?.canSplice != true || editor?.current?.imageKey != nil)
-            Button("Make Central Idea") { editor?.detach() }.disabled(editor?.canSplice != true)
+            Button("Make Central Idea") { editor?.detach() }.disabled(editor?.canDetach(as: .central) != true)
+            Button("Make Floating Text") { editor?.detach(as: .floating) }
+                .disabled(editor?.canDetach(as: .floating) != true)
+            Button("Duplicate as Central Idea") { editor?.duplicate(asCenter: true) }
+                .disabled(editor?.canSplice != true)
             Divider()
             Button("Delete and Keep Children", role: .destructive) { editor?.deleteKeepingChildren() }
                 .disabled(editor?.canSplice != true)
@@ -69,6 +77,8 @@ struct SelectionMenu: View {
             Button("Ancestors") { editor?.select(.ancestors) }
             Button("Descendants") { editor?.select(.descendants) }
             Button("Branch and Descendants") { editor?.select(.branch) }
+            Button("Branch, Boundaries and Relationships") { editor?.selectBranchWithAnnotations() }
+                .disabled(editor?.ready != true || editor?.spaces.active != .map)
             Button("Siblings and Ancestors") { editor?.select(.siblingsAndAncestors) }
             Button("Siblings and Descendants") { editor?.select(.siblingsAndDescendants) }
             Divider()
@@ -93,6 +103,7 @@ struct SelectionMenu: View {
 }
 
 struct TreeOptionsMenu: View {
+    static let levels = 1...9
     let editor: EditorSession?
     var body: some View {
         Menu("Pins") {
@@ -111,7 +122,7 @@ struct TreeOptionsMenu: View {
             Button("Expand All") { editor?.foldAll(to: nil) }
             Button("Collapse All") { editor?.foldAll(to: 0) }
             Menu("Show Through Level") {
-                ForEach(1...8, id: \.self) { level in
+                ForEach(Self.levels, id: \.self) { level in
                     Button("Level \(level)") { editor?.foldAll(to: level) }
                 }
             }

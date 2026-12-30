@@ -105,6 +105,10 @@ private final class LocalSpeaker: StageSpeaker {
             try speaker.play(bytes, offset: max(0, next.time - desired.start))
         } catch { problem = "Can’t play “\(desired.name)”. Check the recording and audio output." }
     }
+    func pauseForCue(at now: Double) {
+        if running { toggle(at: now) }
+    }
+
     func toggle(at now: Double) {
         if clock.playing {
             clock.pause(at: now)

@@ -110,6 +110,7 @@ struct SpatialSurface: View {
 }
 
 struct SpatialOptions: View {
+    @Bindable private var preferences = Preferences.shared
     let editor: EditorSession
     private var pane: SpatialPane { editor.space }
     private var settings: SpatialSettings { editor.displayFile.map.space }
@@ -142,6 +143,13 @@ struct SpatialOptions: View {
         Toggle("Show 3D Objects", isOn: option(\.showObjects, "Show Objects"))
         Toggle("Show Pictures", isOn: option(\.showImages, "Show Pictures"))
         Toggle("Show Relationships", isOn: option(\.showLinks, "Show Relationships"))
+        Divider()
+        Section("On This Mac") {
+            Toggle("Smooth Edges", isOn: $preferences.smoothEdges)
+                .help("Use multisampling when graphics resources allow.")
+            Toggle("Translucent Labels", isOn: $preferences.translucentLabels)
+                .help("Increase Contrast or Reduce Transparency keeps labels solid.")
+        }
         Divider()
         Toggle("Lock Zoom", isOn: option(\.zoomLocked, "Lock Zoom"))
         Button("Fit Selection", systemImage: "scope") {

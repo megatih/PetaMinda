@@ -8,6 +8,7 @@ import MindaRender
 /// An event-driven view lets macOS coalesce camera movement and leaves
 /// the GPU idle while the map is still. The host owns input and focus.
 final class SpatialLayer: MTKView {
+    var smoothing = true
     weak var canvas: SpatialCanvas?
     init(_ canvas: SpatialCanvas, surface: SpaceRenderer) {
         self.canvas = canvas
@@ -26,9 +27,11 @@ final class SpatialLayer: MTKView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
     override func draw(_ dirtyRect: NSRect) {
         guard !bounds.isEmpty, let canvas, let frame = canvas.projection,
-            let stage = canvas.scene, let surface = stage.surface, let pass = currentRenderPassDescriptor,
-            let target = currentDrawable
+            let stage = canvas.scene, let surface = stage.surface
         else { return }
+        let targetCount = surface.samples(for: drawableSize, smoothing: smoothing)
+        if sampleCount != targetCount { sampleCount = targetCount }
+        guard let pass = currentRenderPassDescriptor, let target = currentDrawable else { return }
         do {
             if try !surface.present(
                 target, pass: pass, lens: frame.lens, sky: stage.file.map.space.sky, visibility: frame.visibility)
@@ -46,6 +49,7 @@ final class SpatialLayer: MTKView {
 final class SpatialLabelsLayer: NSView {
     weak var canvas: SpatialCanvas?
     var alternative = false
+    var translucent = true
     var moving: [(CGPoint, CGPoint)] = [] { didSet { needsDisplay = true } }
     override var isFlipped: Bool { true }
     override var isOpaque: Bool { false }
@@ -58,7 +62,9 @@ final class SpatialLabelsLayer: NSView {
         defer { cg.restoreGState() }
         cg.clip(to: bounds)
         if alternative { frame.drawAlternative(in: cg, sky: stage.file.map.space.sky) }
-        frame.drawLabels(in: cg, highContrast: NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast)
+        frame.drawLabels(
+            in: cg, highContrast: NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast,
+            translucent: translucent && !NSWorkspace.shared.accessibilityDisplayShouldReduceTransparency)
         guard !moving.isEmpty else { return }
         cg.setLineWidth(2)
         cg.setStrokeColor(NSColor.controlAccentColor.cgColor)

@@ -82,7 +82,8 @@ public struct DesignGraphics: Codable, Equatable, Sendable {
     public var pattern: LinePattern = .solid
     public init() {}
     public static let shapes = [
-        "rectangle", "boxEllipse", "boxCloud", "boxWaveRectangle", "boxCallout", "boxBracket",
+        "rectangle", "boxEllipse", "boxCloud", "boxWaveRectangle", "boxCallout", "boxStarFive", "boxStar",
+        "boxExplosion", "boxBracket",
     ]
     public var valid: Bool {
         MapDesign.validName(name) && (1...24).contains(widths.count)

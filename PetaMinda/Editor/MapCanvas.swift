@@ -9,7 +9,8 @@ struct CanvasBridge: NSViewRepresentable {
 
     func makeNSView(context: Context) -> MapCanvas { MapCanvas(editor: editor) }
     func updateNSView(_ view: MapCanvas, context: Context) {
-        view.updateTools(editor.tool, annotation: editor.annotation, picture: editor.pictureID)
+        view.updateTools(
+            editor.tool, annotation: editor.annotation, picture: editor.pictureID, related: editor.relatedMarks)
         view.hitKeys = editor.find.visible ? editor.find.hits.map(\.id) : []
         view.indicators = MapIndicators(
             grid: editor.gridVisible, order: editor.showOrder, pins: editor.showPins, collapse: editor.showFolds)
@@ -29,16 +30,18 @@ final class MapCanvas: NSView {
     var hitKeys = [IdeaID]()
     var indicators = MapIndicators(grid: false, order: false, pins: true, collapse: false)
     private var activeTool = CanvasTool.select
-    private var activeAnnotation: MapAnnotation?
+    private(set) var activeMarks = Set<MapAnnotation>()
     private var activePicture: String?
 
-    func updateTools(_ tool: CanvasTool, annotation: MapAnnotation?, picture: String?) {
+    func updateTools(
+        _ tool: CanvasTool, annotation: MapAnnotation?, picture: String?, related: Set<MapAnnotation> = []
+    ) {
         activePicture = picture
         if activeTool != tool {
             activeTool = tool
             window?.invalidateCursorRects(for: self)
         }
-        activeAnnotation = annotation
+        activeMarks = annotation.map { [$0] } ?? related
         needsDisplay = true
     }
 
@@ -50,7 +53,6 @@ final class MapCanvas: NSView {
     }
     func cancelTracking() { clearTracking() }
     private var delta = CGSize.zero
-    private var keyboardFocus = false
     private var highlight = NSColor.controlAccentColor
 
     private struct Tracking {
@@ -93,13 +95,13 @@ final class MapCanvas: NSView {
 
     override func becomeFirstResponder() -> Bool {
         editor.activate(.map)
-        keyboardFocus = true
+        editor.mapKeyFocus = true
         needsDisplay = true
         return true
     }
 
     override func resignFirstResponder() -> Bool {
-        keyboardFocus = false
+        if editor.canvas === self { editor.mapKeyFocus = false }
         needsDisplay = true
         return true
     }
@@ -110,7 +112,13 @@ final class MapCanvas: NSView {
             setAccessibilityHelp("Press Space to inspect the picture or Escape to leave the selection.")
             setAccessibilityValue(picture.alternateText ?? (picture.caption.isEmpty ? "Picture" : picture.caption))
         } else if let current = editor.current {
-            let details = current.content.indicators.map { $0.rawValue.capitalized }
+            let map = editor.displayFile.map
+            var details = current.content.indicators.filter { !map.hiddenDetails.contains($0) }.map {
+                $0.rawValue.capitalized
+            }
+            if map.taskBadges.includes(current.task) {
+                details.append(map.taskBadges == .timeMap ? "Time Map task" : "Task")
+            }
             setAccessibilityHelp(
                 details.isEmpty
                     ? "Use the Map menu to edit this idea."
@@ -179,7 +187,7 @@ final class MapCanvas: NSView {
             cg.addPath(line)
             cg.strokePath()
             cg.setLineWidth(
-                keyboardFocus || NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast ? 2 : 1.5)
+                editor.mapKeyFocus || NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast ? 2 : 1.5)
             cg.setStrokeColor(highlight.cgColor)
             cg.addPath(line)
             cg.strokePath()
@@ -370,8 +378,7 @@ final class MapCanvas: NSView {
         case 124: editor.navigate(.right, extending: event.modifierFlags.contains(.shift))
         case 125: editor.navigate(.down, extending: event.modifierFlags.contains(.shift))
         case 126: editor.navigate(.up, extending: event.modifierFlags.contains(.shift))
-        case 48: editor.insert(kind: event.modifierFlags.contains(.option) ? .box : .branch)
-        case 36, 76: editor.insert(event.modifierFlags.contains(.shift) ? .preceding : .following)
+        case 48, 36, 76: editor.insertFromCanvas(tab: event.keyCode == 48, modifiers: event.modifierFlags)
         case 49: editor.rename()
         case 51, 117: editor.delete()
         case 53:

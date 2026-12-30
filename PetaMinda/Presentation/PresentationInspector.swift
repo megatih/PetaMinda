@@ -141,6 +141,12 @@ private struct DeckInspector: View {
                 ForEach(DeckPreset.allCases, id: \.self) { preset in
                     Button(preset.title) { editor.applyDeckSettings("Apply Preset") { $0.apply(preset) } }
                 }
+                Divider()
+                Menu("Apply and Arrange") {
+                    ForEach(DeckPreset.allCases, id: \.self) { preset in
+                        Button(preset.title) { editor.arrangeSlides(preset: preset, combine: preset == .briefing) }
+                    }
+                }
             }.help("Change timing, order, zoom, visibility and transitions")
             Picker("View", selection: option(\.mode, "Presentation View")) {
                 Text("Mind Map").tag(StageMode.flat)
@@ -196,6 +202,10 @@ private struct DeckInspector: View {
                 ForEach(SlideOrder.allCases, id: \.self) { Text($0.title).tag($0) }
             }.labelsHidden().accessibilityLabel("Slide order")
             Toggle("Add missing ideas on open", isOn: option(\.automaticOnOpen, "Add Missing Ideas on Open"))
+            Button("Arrange Existing Slides") { editor.arrangeSlides() }
+            if settings.order == .mainGroups {
+                Button("Arrange and Group by Main Idea") { editor.arrangeSlides(combine: true) }
+            }
             Button("Complete and Reorder") { editor.completeSlides(reorder: true) }
         }
     }

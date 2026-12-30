@@ -38,6 +38,17 @@ struct EditorCommands: Commands {
                 library == nil || library?.wrappedValue != nil || editor?.draft != nil || editor?.locking == true)
             Divider()
             Button("Recent Maps…", systemImage: "clock") { openWindow(id: "recent") }
+            Button("Save All", systemImage: "doc.on.doc") {
+                // Save through each document's standard action. The controller's
+                // bulk action can leave a SwiftUI untitled document unsaved.
+                for document in NSDocumentController.shared.documents where document.isDocumentEdited {
+                    guard !document.windowControllers.contains(where: { $0.window?.attachedSheet != nil }) else {
+                        continue
+                    }
+                    document.save(nil)
+                }
+            }
+            .disabled(editor?.canSaveAll != true)
             Button("Saved Versions…", systemImage: "clock.arrow.circlepath") { editor?.browsingVersions = true }
                 .disabled(
                     editor?.sourceURL?.pathExtension.lowercased() != "petaminda"
@@ -125,6 +136,9 @@ struct EditorCommands: Commands {
                     || editor?.contentTool != nil
                     || editor?.spelling != nil)
         }
+        CommandGroup(before: .textFormatting) {
+            TitleMenu(editor: editor)
+        }
         CommandMenu("Map") {
             Button("Themes…", systemImage: "paintpalette") {
                 if let editor { editor.designSession = DesignSession(editor) }
@@ -155,6 +169,7 @@ struct EditorCommands: Commands {
                 Menu("Insert from Library") {
                     Button("Map Part…") { library?.wrappedValue = .parts }
                     Button("Image…") { library?.wrappedValue = .images }
+                    Button("Illustration…") { library?.wrappedValue = .illustrations }
                 }.disabled(library == nil || library?.wrappedValue != nil || editor?.draft != nil)
                 InsertMenu(editor: editor)
                 StructureMenu(editor: editor)

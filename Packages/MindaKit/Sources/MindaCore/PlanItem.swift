@@ -53,6 +53,11 @@ public struct PlanItem: Codable, Equatable, Sendable {
     public var progress: Double = 0
     public var priority = 0
     public var managed = true
+    private var hideFromTime: Bool?
+    public var inTimeMap: Bool {
+        get { kind == .lane || hideFromTime != true }
+        set { hideFromTime = newValue || kind == .lane ? nil : true }
+    }
     public var assignee = ""
     public var summary = ""
     public var notes = ""

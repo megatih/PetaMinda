@@ -19,13 +19,14 @@ public struct SpaceLabel {
     let emphasized: Bool
     let level: Int
     var ink: CGColor { title.ink }
-    func draw(in cg: CGContext, highContrast: Bool) {
+    func draw(in cg: CGContext, highContrast: Bool, translucent: Bool) {
         cg.saveGState()
         defer { cg.restoreGState() }
         let radius = min(11, frame.height * 0.29)
         let shape = CGPath(roundedRect: frame, cornerWidth: radius, cornerHeight: radius, transform: nil)
         let stroke = highContrast ? CGColor.mapColor("#142033") : ink
-        let fill = CGColor.mapColor(emphasized ? "#FFF1BE" : "#FFFFFF", alpha: highContrast ? 1 : 0.965)
+        let fill = CGColor.mapColor(
+            emphasized ? "#FFF1BE" : "#FFFFFF", alpha: highContrast || !translucent ? 1 : 0.965)
         cg.saveGState()
         if !highContrast {
             cg.setShadow(offset: CGSize(width: 0, height: 1.5), blur: 4, color: CGColor(gray: 0, alpha: 0.16))

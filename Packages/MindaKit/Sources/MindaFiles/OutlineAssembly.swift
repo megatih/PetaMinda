@@ -10,6 +10,8 @@ struct OutlineTopic {
     var key: String?
     var note: String?
     var links = [String]()
+    var documents = [MapLink]()
+    var boundary: String?
     var icons = [String]()
     var folded = false
     var box = false
@@ -28,12 +30,22 @@ struct OutlineTopic {
 }
 
 final class OutlineAssembly {
+    var vintage: LegacyMap?
     var title: String
     var warnings = Set<ExchangeNotice>()
     private var entries = [(topic: OutlineTopic, parent: Int?, id: IdeaID)]()
     private var names = [String: IdeaID]()
     private var arrows = [(from: String, to: String, title: String)]()
+    private var groups = [Boundary]()
+    private var membership = 0
+    private var documents = [String: Data]()
+    private var paths = [String: String]()
     private var remaining = 64 * 1024 * 1024
+
+    func consumeMedia(_ data: Data) throws {
+        guard data.count <= remaining else { throw MapError.limitExceeded }
+        remaining -= data.count
+    }
 
     init(_ title: String) { self.title = title }
     var count: Int { entries.count }
@@ -44,7 +56,7 @@ final class OutlineAssembly {
         remaining -= topic.title.utf8.count + (topic.note?.utf8.count ?? 0) + (topic.picture?.data.count ?? 0)
         for image in topic.additionalPictures { remaining -= image.data.count }
         guard count < 200_000, remaining >= 0, topic.title.utf8.count <= 1_000_000,
-            topic.links.count <= 1024, topic.icons.count <= 128
+            topic.links.count + topic.documents.count <= 1024, topic.icons.count <= 128
         else { throw MapError.limitExceeded }
         let id = UUID().uuidString
         if let key = topic.key, !key.isEmpty {
@@ -52,8 +64,44 @@ final class OutlineAssembly {
                 throw MapError.invalidGraph
             }
         }
+        if let name = topic.boundary { try enclose([id], title: name) }
         entries.append((topic, parent, id))
         return entries.count - 1
+    }
+
+    private func enclose(_ ids: [IdeaID], title: String) throws {
+        guard groups.count < 100_000, title.utf8.count <= 1_000_000 else { throw MapError.limitExceeded }
+        membership += ids.count
+        guard membership <= 500_000 else { throw MapError.limitExceeded }
+        groups.append(Boundary(members: ids, title: title))
+    }
+
+    func enclose(_ children: [Int], range: String?, title: String?) throws {
+        guard let range, range.utf8.count <= 48, range.first == "(", range.last == ")" else {
+            warnings.insert(.incomplete); return
+        }
+        let parts = range.dropFirst().dropLast().split(separator: ",", omittingEmptySubsequences: false)
+        guard parts.count == 2, let start = Int(parts[0].trimmingCharacters(in: .whitespaces)),
+            let end = Int(parts[1].trimmingCharacters(in: .whitespaces)),
+            children.indices.contains(start), children.indices.contains(end), start <= end
+        else {
+            warnings.insert(.incomplete); return
+        }
+        guard end - start + 1 <= 500_000 - membership else { throw MapError.limitExceeded }
+        try enclose(children[start...end].map { entries[$0].id }, title: title ?? "")
+    }
+
+    func embed(path: String, data: Data, name: String) throws -> MapLink {
+        let key: String
+        if let existing = paths[path] {
+            key = existing
+        } else {
+            try consumeMedia(data)
+            key = "media/" + UUID().uuidString
+            paths[path] = key
+            documents[key] = data
+        }
+        return MapLink(name: name, kind: .attachment, resourceKey: key)
     }
 
     func connect(_ from: String?, _ to: String?, title: String = "") {
@@ -63,7 +111,7 @@ final class OutlineAssembly {
         arrows.append((from, to, title))
     }
 
-    private func link(_ value: String) -> MapLink? {
+    func link(_ value: String) -> MapLink? {
         let mail = value.lowercased().hasPrefix("mailto:")
         let address = mail ? String(value.dropFirst(7)) : value
         let item = MapLink(name: address, kind: mail ? .email : .web, address: address)
@@ -85,7 +133,7 @@ final class OutlineAssembly {
         guard !entries.isEmpty else { throw MapError.invalidFile }
         let forest = entries.lazy.filter { $0.parent == nil }.prefix(2).count > 1
         var map = MindMap(title: title.isEmpty ? "Imported Map" : title)
-        var resources = [String: Data]()
+        var resources = documents
         let wrapper = forest ? map.ideas[0].id : nil
         if !forest { map.ideas = [] } else { warnings.insert(.roots) }
         let extra = map.ideas.count
@@ -126,7 +174,7 @@ final class OutlineAssembly {
                 idea.size.height = max(idea.size.height, lines * idea.style.fontSize * 1.35 + 26)
             }
             if let note = topic.note, !note.isEmpty { idea.content.note = MapNote(note) }
-            idea.content.links = topic.links.compactMap(link)
+            idea.content.links = topic.links.compactMap(link) + topic.documents
             idea.task = topic.task
             var gap: CGFloat = 0
             for art in [topic.picture].compactMap({ $0 }) + topic.additionalPictures {
@@ -156,9 +204,15 @@ final class OutlineAssembly {
             item.title = arrow.title
             map.connections.append(item)
         }
-        try map.arrange()
+        map.boundaries = groups
+        if let vintage, try vintage.place(on: &map, ids: names, warnings: &warnings) {
+            warnings.remove(.arranged)
+        } else {
+            try map.arrange()
+        }
         for index in collapsed { map.ideas[index].collapsed = true }
-        let file = MapFile(map: map, resources: resources)
+        var file = MapFile(map: map, resources: resources)
+        try vintage?.attach(to: &file, ids: names, builder: self)
         try file.validate()
         try Task.checkCancellation()
         return OutlineImport(file: file, format: format, notices: warnings.sorted { $0.rawValue < $1.rawValue })

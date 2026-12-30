@@ -219,3 +219,35 @@ extension EditorSession {
         }
     }
 }
+
+extension EditorSession {
+    func selectBranchWithAnnotations() {
+        guard ready, let scene else { return }
+        select(.branch)
+        let included = Set(selection)
+        var marks = Set<MapAnnotation>()
+        for link in scene.map.connections where scene.relationships[link.id] != nil {
+            if included.contains(link.from) || included.contains(link.to) {
+                marks.insert(.connection(link.id))
+            }
+        }
+        for group in scene.map.boundaries where scene.boundaryPaths[group.id] != nil {
+            if !included.isDisjoint(with: group.members) { marks.insert(.boundary(group.id)) }
+        }
+        relatedMarks = marks
+        if !marks.isEmpty { inspector = true }
+    }
+
+    func setRelatedInk(_ ink: String) {
+        guard ready, !relatedMarks.isEmpty else { return }
+        let marks = relatedMarks
+        edit("Match Branch Color") { file in
+            for i in file.map.connections.indices where marks.contains(.connection(file.map.connections[i].id)) {
+                file.map.connections[i].ink = ink
+            }
+            for i in file.map.boundaries.indices where marks.contains(.boundary(file.map.boundaries[i].id)) {
+                file.map.boundaries[i].ink = ink
+            }
+        }
+    }
+}

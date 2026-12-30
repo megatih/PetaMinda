@@ -78,6 +78,18 @@ private final class TestSpeaker: StageSpeaker {
         player.stop()
         #expect(!player.running && speaker.playing == nil && player.frame.index == 0)
     }
+    @Test func pauseForLocalCue() throws {
+        let stage = StagePlayer(scene: try clipShow(), mode: .automatic, speaker: TestSpeaker())
+        stage.start(at: 5)
+        stage.pauseForCue(at: 5.2)
+        let time = stage.frame.time
+        stage.pauseForCue(at: 6)
+        stage.refresh(at: 12)
+        #expect(!stage.running && stage.frame.time == time)
+        stage.toggle(at: 14)
+        #expect(stage.running)
+    }
+
     @Test func automaticAndKiosk() throws {
         let scene = try clipShow()
         let speaker = TestSpeaker()

@@ -25,14 +25,18 @@ run_check() {
   tail -3 "$log"
 }
 python3 script/shortcuts.py
+python3 script/test_features.py
 run_check package swift test --package-path Packages/MindaKit --enable-code-coverage
+python3 script/features.py --package build/logs/package.log
 coverage=$(swift test --package-path Packages/MindaKit --show-codecov-path)
 python3 script/coverage.py "$coverage" | tee build/logs/coverage.log
 if [[ "${1:-}" == "--package" ]]; then exit 0; fi
 run_check debug script/xcode.sh Debug build-for-testing
 run_check unit script/xcode.sh Debug test-without-building -only-testing:PetaMindaTests
+python3 script/features.py --unit build/logs/unit.log
 if [[ "${1:-}" == "--ui" ]]; then
   run_check interface python3 script/with-fixtures.py --all
+  python3 script/features.py --ui build/logs/interface.log
   expected=$(grep -c '^Running PetaMindaUITests/' build/logs/interface.log)
   passed=$(grep -c 'Test run with [1-9][0-9]* test.*passed' build/logs/interface.log)
   if [[ "$expected" != "$passed" || "$expected" == 0 ]]; then

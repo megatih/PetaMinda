@@ -6,6 +6,19 @@ import Testing
 @testable import MindaExamples
 
 struct IllustrationTests {
+    @Test func illustrationCredits() throws {
+        let catalog = try ExampleCatalog.bundled()
+        for topic in catalog.topics {
+            let credit = topic.illustrationCredit
+            #expect(credit.title == topic.title && credit.alternative == topic.alt)
+            #expect(credit.notice == topic.credit && credit.notice.contains("CC BY-SA 4.0"))
+        }
+        let topic = try #require(catalog.topics.first)
+        let map = try topic.makeMap()
+        let key = try #require(map.map.pictures.first?.key)
+        #expect(map.map.artworkCredits[key] == topic.illustrationCredit)
+    }
+
     @Test func independentCutouts() throws {
         let artwork = ExampleIllustration.allCases
         #expect(artwork.count == 60)

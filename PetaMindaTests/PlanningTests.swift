@@ -23,6 +23,39 @@ import Testing
         return editor
     }
 
+    @Test func badgeModeAndMembership() throws {
+        let editor = try sample()
+        let original = editor.document.file
+        let history = UndoManager()
+        history.groupsByEvent = false
+        editor.undo = history
+        history.beginUndoGrouping()
+        editor.showTaskBadges(.timeMap)
+        history.endUndoGrouping()
+        #expect(editor.document.file.map.taskBadges == .timeMap)
+        #expect(editor.scene?.details.filter { $0.kind == .tasks }.count == 2)
+        history.undo()
+        editor.synchronize()
+        #expect(editor.document.file == original)
+        history.redo()
+        editor.synchronize()
+        editor.undo = nil
+        editor.openTask()
+        let form = try #require(editor.plan)
+        form.task.inTimeMap = false
+        #expect(editor.savePlan(form))
+        let result = editor.document.file
+        #expect(result.map.idea("a")?.task?.inTimeMap == false)
+        #expect(editor.scene?.details.filter { $0.kind == .tasks }.map(\.owner) == ["b"])
+        #expect(try NativePackage.decode(MapDocument.package(result)) == result)
+        let exchange = try IMXWriter.write(result)
+        #expect(exchange.notices.contains(.task))
+        let reread = try IMXReader.read(exchange.data)
+        #expect(reread.map.idea("a")?.task?.finish == original.map.idea("a")?.task?.finish)
+        editor.showTaskBadges(.hidden)
+        #expect(editor.scene?.details.contains { $0.kind == .tasks } == false)
+    }
+
     @Test func synchronizedPlanningAndHistory() throws {
         let editor = try sample()
         let original = editor.document.file

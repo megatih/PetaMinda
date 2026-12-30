@@ -5,7 +5,11 @@ import SwiftUI
 
 struct ImageMenu: View {
     let editor: EditorSession?
+    @FocusedValue(\.libraryPanel) private var library
     var body: some View {
+        Button("Illustrations…", systemImage: "photo.stack") { library?.wrappedValue = .illustrations }
+            .keyboardShortcut("j", modifiers: [.shift, .command])
+            .disabled(library == nil || library?.wrappedValue != nil || editor?.locking == true)
         Button("Attach Picture…", systemImage: "photo") {
             if let id = editor?.primary { editor?.chooseImage(.attached(id)) }
         }
@@ -67,7 +71,10 @@ struct PictureInspector: View {
                 TextField("Alt text", text: $alternative)
                     .accessibilityIdentifier("picture-description")
                     .accessibilityLabel("Alternative text")
-                    .help("Describe the image for people who use a screen reader.")
+                    .help(
+                        alternative.isEmpty
+                            ? "Describe the image for people who use a screen reader." : alternative
+                    )
                     .focused($describing)
                     .onChange(of: picture.alternateText, initial: true) { _, value in alternative = value ?? "" }
                     .onChange(of: describing) { _, focus in if !focus { submitAlternative() } }

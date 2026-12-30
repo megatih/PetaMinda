@@ -1,6 +1,24 @@
 import CoreGraphics
 import Foundation
 
+/// Plain-text credit for a single media item, independent of the enclosing document.
+public struct ArtCredit: Codable, Equatable, Hashable, Sendable {
+    public let title: String
+    public let alternative: String
+    public let notice: String
+
+    public init(title: String, alternative: String, notice: String) {
+        self.title = title
+        self.alternative = alternative
+        self.notice = notice
+    }
+
+    var isValid: Bool {
+        !title.isEmpty && title.utf8.count <= 512 && alternative.utf8.count <= 4096
+            && !notice.isEmpty && notice.utf8.count <= 8192
+    }
+}
+
 public struct MapBackdrop: Codable, Equatable, Sendable {
     public enum SizeMode: String, Codable, CaseIterable, Sendable { case fit, fill, stretch, tile }
     public var key: String
@@ -78,8 +96,10 @@ extension MapFile {
 
     @discardableResult
     public mutating func insertPicture(
-        _ data: Data, size: CGSize, placement: PicturePlacement, preferredWidth: CGFloat = 160
+        _ data: Data, size: CGSize, placement: PicturePlacement, preferredWidth: CGFloat = 160,
+        credit: ArtCredit? = nil
     ) throws -> String? {
+        guard credit?.isValid != false else { throw MapError.invalidFile }
         guard size.isMapSize, size.width > 0, size.height > 0, !data.isEmpty,
             (1...10000).contains(preferredWidth)
         else { throw MapError.invalidFile }
@@ -88,6 +108,8 @@ extension MapFile {
         let factor = min(preferredWidth / max(size.width, size.height), 1)
         let display = CGSize(width: max(1, size.width * factor), height: max(1, size.height * factor))
         var image = Picture(owner: nil, key: key, frame: CGRect(origin: .zero, size: display))
+        let provenance = credit ?? map.artworkCredits[key]
+        image.alternateText = provenance?.alternative
         var id: String?
         switch placement {
         case .attached(let owner):
@@ -112,7 +134,7 @@ extension MapFile {
                 $0.editor = nil
                 $0.workbook = nil
                 $0.sourceKey = nil
-                $0.alternateText = nil
+                $0.alternateText = provenance?.alternative
             }
             id = target
         case .idea(let owner):
@@ -124,6 +146,7 @@ extension MapFile {
         case .icons(let selection): try map.toggleIcon("local:" + key, on: selection)
         }
         resources[key] = data
+        if let credit { map.artworkCredits[key] = credit }
         return id
     }
 }

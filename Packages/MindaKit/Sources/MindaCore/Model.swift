@@ -1,0 +1,172 @@
+import CoreGraphics
+import Foundation
+
+public typealias IdeaID = String
+
+public enum IdeaKind: String, Codable, Sendable {
+    case central, branch, box, floating, flow
+}
+
+/// Document colors are sRGB. Text sizes and line widths are in unscaled document points.
+public struct IdeaStyle: Codable, Equatable, Sendable {
+    public var ink = "#287FC6"
+    public var text = "#20314A"
+    public var fill = "#FFFFFF"
+    public var fontFamily = ""
+    public var fontSize: CGFloat = 17
+    public var bold = false
+    public var italic = false
+    public var underline = false
+    public var alignment = "center"
+    public var variant = "normal"
+    public var shape = "rectangle"
+    public var rounded = true
+    public var strokeWidth: CGFloat = 2
+    public var startWidth: CGFloat?
+    public var endWidth: CGFloat?
+    public var spacing: CGFloat = 0
+    public var layer = 0
+
+    public init() {}
+}
+
+public struct MapTheme: Codable, Equatable, Sendable {
+    public var name = "Lagoon"
+    public var paper = "#FFFFFF"
+    public var palette = ["#0C9188", "#E58229", "#5376D5", "#CA5287", "#7A60BE", "#639C42", "#DB5851", "#2196B4"]
+    public var widths: [CGFloat] = [18, 7, 3, 1.6]
+    public var organic = 2
+    public var shadows = false
+    public var showIcons = true
+    public init() {}
+}
+
+/// A single idea carries its incoming branch as a separate, stable interchange identity.
+/// Position is the tip for an open branch and the center for a boxed or central idea.
+public struct Idea: Codable, Equatable, Identifiable, Sendable {
+    public var id: IdeaID
+    public var parent: IdeaID?
+    public var incomingID: String?
+    public var kind: IdeaKind
+    public var title: String
+    public var position: CGPoint
+    public var size: CGSize
+    public var style = IdeaStyle()
+    public var order = 0
+    public var guides: [CGPoint] = []
+    public var sourcePoint: CGPoint?
+    public var targetPoint: CGPoint?
+    public var imageKey: String?
+    public var icons: [String] = []
+    public var collapsed = false
+    public var pinned = false
+    public var richTitle: String?
+    public var attributes: [String: String] = [:]
+
+    public init(
+        id: IdeaID = UUID().uuidString, parent: IdeaID? = nil,
+        kind: IdeaKind? = nil, title: String, position: CGPoint = .zero
+    ) {
+        self.id = id
+        self.parent = parent
+        self.incomingID = parent == nil ? nil : UUID().uuidString
+        self.kind = kind ?? (parent == nil ? .central : .branch)
+        self.title = title
+        self.position = position
+        switch self.kind {
+        case .branch: self.size = .zero
+        case .central:
+            self.size = CGSize(width: 200, height: 80)
+            style.fontSize = 24
+            style.bold = true
+            style.ink = "#125E65"
+            style.fill = "#E3F6F3"
+        case .box, .floating, .flow: self.size = CGSize(width: 150, height: 54)
+        }
+    }
+}
+
+public struct Connection: Codable, Equatable, Identifiable, Sendable {
+    public var id: String
+    public var from: IdeaID
+    public var to: IdeaID
+    public var title = ""
+    public var ink = "#52677F"
+    public var width: CGFloat = 2
+    public var dashed = true
+    public var arrowhead = "classic"
+    public var points: [CGPoint] = []
+    public var relative = false
+    public var layer = 0
+
+    public init(id: String = UUID().uuidString, from: IdeaID, to: IdeaID) {
+        self.id = id
+        self.from = from
+        self.to = to
+    }
+}
+
+public struct Picture: Codable, Equatable, Identifiable, Sendable {
+    public var id: String
+    public var owner: IdeaID?
+    public var key: String
+    public var frame: CGRect
+    public var offset = CGPoint.zero
+    public var relative = false
+    public var rotation: CGFloat = 0
+    public var layer = 0
+    public var caption = ""
+    public var editor: String?
+    public var workbook: String?
+
+    public init(id: String = UUID().uuidString, owner: IdeaID?, key: String, frame: CGRect) {
+        self.id = id
+        self.owner = owner
+        self.key = key
+        self.frame = frame
+    }
+}
+
+public struct MindMap: Codable, Equatable, Sendable {
+    public var id = UUID()
+    public var ideas: [Idea]
+    public var connections: [Connection] = []
+    public var pictures: [Picture] = []
+    public var theme = MapTheme()
+    public var metadata: [String: String] = [:]
+    public var containerIDs: [String] = []
+
+    public var title: String { ideas.first(where: { $0.parent == nil })?.title ?? "" }
+
+    public init(title: String = "Central Idea", id: String = UUID().uuidString) {
+        ideas = [Idea(id: id, title: title)]
+    }
+
+    public func idea(_ id: IdeaID) -> Idea? { ideas.first { $0.id == id } }
+}
+
+/// Binary data lives outside graph JSON. Copies share storage until an edit changes it.
+public struct MapFile: Equatable, Sendable {
+    public var map: MindMap
+    public var resources: [String: Data]
+
+    public init(map: MindMap = MindMap(), resources: [String: Data] = [:]) {
+        self.map = map
+        self.resources = resources
+    }
+
+    public func validate() throws {
+        _ = try map.index()
+        for key in map.pictures.map(\.key) + map.ideas.compactMap(\.imageKey) + map.pictures.compactMap(\.workbook)
+        {
+            guard resources[key] != nil else { throw MapError.missingResource }
+        }
+    }
+
+    public func edited(_ change: (inout MapFile) throws -> Void) throws -> MapFile {
+        var candidate = self
+        try change(&candidate)
+        try candidate.validate()
+        return candidate
+    }
+}

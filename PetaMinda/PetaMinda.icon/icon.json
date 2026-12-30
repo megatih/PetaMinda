@@ -1,0 +1,18 @@
+{
+  "fill" : { "automatic-gradient" : "extended-srgb:0.01500,0.36500,0.44500,1.00000" },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "Canopy.png",
+          "name" : "Canopy",
+          "position" : { "scale" : 0.76, "translation-in-points" : [ 3, -7 ] }
+        }
+      ],
+      "name" : "Branches",
+      "shadow" : { "kind" : "neutral", "opacity" : 0.32 },
+      "translucency" : { "enabled" : false, "value" : 0.5 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}

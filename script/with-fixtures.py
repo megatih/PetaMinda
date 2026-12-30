@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Give the macOS Open panel fresh local files outside the UI test runner's sandbox."""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+
+def create(directory):
+    source = directory / "NewCity.imx"
+    with ZipFile(source, "w", compression=ZIP_DEFLATED) as archive:
+        archive.writestr("data.xml", """<mmGraphModel><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+<floatingIdea id="2" parent="1"><properties><property key="com.thinkbuzan.gaia.cell.text">都市計画</property></properties><mxGeometry x="0" y="0" width="186" height="62"/></floatingIdea>
+<branchNode id="3" parent="1"><mxGeometry x="394" y="60"/></branchNode>
+<branch id="4" parent="1" source="2" target="3" style="fontSize=21;strokeColor=#287FC6"><properties><property key="com.thinkbuzan.gaia.cell.text">Transport</property></properties><mxGeometry/></branch>
+<image id="5" parent="1" style="image=25"><mxGeometry x="30" y="88" width="110" height="110"/></image>
+</root></mmGraphModel>""")
+        archive.writestr("mapmeta.xml", '<MapMeta MindMapModelVersion="6.0.0"/>')
+        archive.write("PetaMinda/PetaMinda.icon/Assets/Canopy.png", "data/25")
+    with ZipFile(directory / "Maps.imtx", "w", compression=ZIP_DEFLATED) as catalog:
+        catalog.write(source, "Design/New City.imx")
+        catalog.writestr("Design/Damaged.imx", "Invalid")
+
+
+def run(arguments):
+    with tempfile.TemporaryDirectory(prefix="PMTest", dir="/private/tmp") as path:
+        create(Path(path))
+        env = dict(os.environ, TEST_RUNNER_PETAMINDA_FIXTURES=path)
+        return subprocess.call(arguments, env=env)
+
+
+def all_tests():
+    # Each scenario receives a fresh runner and a temporary import directory.
+    # Ask Xcode for the cases so adding a test cannot silently bypass this gate.
+    base = ["script/xcode.sh", "Debug", "test-without-building"]
+    with tempfile.TemporaryDirectory() as path:
+        output = Path(path) / "tests.json"
+        subprocess.run(base + ["-only-testing:PetaMindaUITests", "-enumerate-tests",
+                               "-test-enumeration-format", "json", "-test-enumeration-style", "flat",
+                               "-test-enumeration-output-path", str(output)], check=True)
+        plan = json.loads(output.read_text())
+    if plan["errors"] or any(item["disabledTests"] for item in plan["values"]):
+        raise SystemExit("Xcode enumeration reported errors or disabled tests")
+    cases = [case["identifier"] for item in plan["values"] for case in item["enabledTests"]]
+    if not cases:
+        raise SystemExit("No UI scenarios discovered")
+    for identifier in cases:
+        print(f"Running {identifier}", flush=True)
+        status = run(base + ["-collect-test-diagnostics", "never", "-parallel-testing-enabled", "NO",
+                             "-only-testing:" + identifier])
+        if status != 0:
+            return status
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(all_tests() if sys.argv[1:] == ["--all"] else run(sys.argv[1:]))

@@ -1,0 +1,9 @@
+# Original artwork ledger
+
+The PetaMinda team offers its original illustrations and example content under CC BY-SA 4.0, as described in the project notice. No reference media is shipped.
+
+## Canopy
+
+Built-in image generation, 30 December 2026. Saved as `PetaMinda/PetaMinda.icon/Assets/Canopy.png`. The Icon Composer source supplies a separate blue-green system gradient and adapts the foreground to platform masking. See [Apple's app icon guidance](https://developer.apple.com/design/human-interface-guidelines/app-icons/).
+
+> Original macOS app icon foreground emblem for an elegant mind mapping tool. Square 1024x1024. Isolated on a genuinely transparent background with no backplate, no border and no shadow outside its silhouette. A bold simple abstract branching sapling, a smooth Y with four flowing tapered stems curling symmetrically from a single large ivory-white central circular node to four separate plump circular buds. Each pair branches out like a mind map left and right, higher and lower. The stems are bright porcelain white. Upper left bud yellow-gold, upper right bud mint green, lower left bud coral orange, lower right bud sky blue. Precise geometry, chunky, restrained, polished colored enamel with soft dimensional highlights, luminous studio lighting. Bold distinctive silhouette recognizable at small scale. All isolated parts touch a stem, front view, centered in the square, evenly spaced, roughly 75% of square. Will sit against deep blue-teal. No text, no lettering, no reflections on the ground, no surrounding square, no other objects.

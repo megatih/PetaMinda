@@ -1,0 +1,127 @@
+import CoreGraphics
+import Foundation
+import ImageIO
+import MindaCore
+import MindaGeometry
+import UniformTypeIdentifiers
+
+public extension CGColor {
+    static func mapColor(_ code: String, alpha: CGFloat = 1) -> CGColor {
+        let value = UInt32(code.trimmingCharacters(in: CharacterSet(charactersIn: "#")), radix: 16) ?? 0
+        return CGColor(
+            srgbRed: CGFloat((value >> 16) & 255) / 255,
+            green: CGFloat((value >> 8) & 255) / 255, blue: CGFloat(value & 255) / 255,
+            alpha: code == "none" ? 0 : alpha)
+    }
+}
+
+extension CGPath {
+    static func path(_ points: [CGPoint], close: Bool = false) -> CGPath {
+        let path = CGMutablePath()
+        path.addLines(between: points)
+        if close { path.closeSubpath() }
+        return path
+    }
+}
+
+enum Graphic {
+    case shape(CGPath, CGColor, CGColor? = nil, CGFloat = 0)
+    case line(CGPath, CGColor, CGFloat, Bool)
+    case picture(CGImage, CGRect, CGFloat)
+
+    var bounds: CGRect {
+        switch self {
+        case let .shape(path, _, _, width), let .line(path, _, width, _):
+            return path.boundingBoxOfPath.insetBy(dx: -width / 2, dy: -width / 2)
+        case let .picture(_, rect, angle):
+            let affine = CGAffineTransform(translationX: rect.midX, y: rect.midY)
+                .rotated(by: angle).translatedBy(x: -rect.midX, y: -rect.midY)
+            return rect.applying(affine)
+        }
+    }
+
+    func draw(in context: CGContext) {
+        switch self {
+        case let .shape(path, paint, stroke, width):
+            context.addPath(path)
+            context.setFillColor(paint)
+            if let stroke, width > 0 {
+                context.setStrokeColor(stroke)
+                context.setLineWidth(width)
+                context.drawPath(using: .fillStroke)
+            } else {
+                context.fillPath()
+            }
+        case let .line(path, ink, width, dashed):
+            context.addPath(path)
+            context.setStrokeColor(ink)
+            context.setLineWidth(max(width, 0.1))
+            if dashed { context.setLineDash(phase: 0, lengths: [5 * width, 3 * width]) }
+            context.strokePath()
+            if dashed { context.setLineDash(phase: 0, lengths: []) }
+        case let .picture(image, rect, angle):
+            context.saveGState()
+            context.translateBy(x: rect.midX, y: rect.midY)
+            context.rotate(by: angle)
+            context.scaleBy(x: 1, y: -1)
+            context.draw(image, in: CGRect(center: .zero, size: rect.size))
+            context.restoreGState()
+        }
+    }
+}
+
+public enum MapImage {
+    public static func decode(_ data: Data, longestSide: Int = 4096) -> CGImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+            let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any],
+            let w = properties[kCGImagePropertyPixelWidth as String] as? Int,
+            let h = properties[kCGImagePropertyPixelHeight as String] as? Int,
+            w > 0, h > 0, w <= 100_000, h <= 100_000, w * h <= 100_000_000
+        else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: min(max(w, h), longestSide),
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+    }
+
+    public static func encode(_ image: CGImage, type: UTType = .png) throws -> Data {
+        let data = NSMutableData()
+        guard let destination = CGImageDestinationCreateWithData(data, type.identifier as CFString, 1, nil) else {
+            throw MapError.invalidFile
+        }
+        CGImageDestinationAddImage(destination, image, nil)
+        guard CGImageDestinationFinalize(destination) else { throw MapError.invalidFile }
+        return data as Data
+    }
+}
+
+extension MapScene {
+    public func image(
+        size: CGSize = CGSize(width: 1200, height: 800), padding: CGFloat = 30,
+        transparent: Bool = false
+    ) throws -> CGImage {
+        guard size.width >= 1, size.height >= 1, size.width <= 16384, size.height <= 16384,
+            size.width * size.height <= 100_000_000,
+            let space = CGColorSpace(name: CGColorSpace.sRGB),
+            let context = CGContext(
+                data: nil, width: Int(size.width), height: Int(size.height), bitsPerComponent: 8,
+                bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { throw MapError.limitExceeded }
+        context.translateBy(x: 0, y: size.height)
+        context.scaleBy(x: 1, y: -1)
+        if !transparent {
+            context.setFillColor(paper)
+            context.fill(CGRect(origin: .zero, size: size))
+        }
+        let fit = Camera.fitted(to: bounds, size: size, padding: padding, maximumScale: 32)
+        draw(in: context, camera: fit)
+        guard let image = context.makeImage() else { throw MapError.invalidFile }
+        return image
+    }
+
+    public func png(size: CGSize = CGSize(width: 1200, height: 800), padding: CGFloat = 30) throws -> Data {
+        try MapImage.encode(image(size: size, padding: padding))
+    }
+}

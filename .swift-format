@@ -1,0 +1,12 @@
+{
+  "indentation": { "spaces": 4 },
+  "lineLength": 115,
+  "maximumBlankLines": 1,
+  "respectsExistingLineBreaks": true,
+  "lineBreakBeforeEachArgument": false,
+  "lineBreakBeforeEachGenericRequirement": false,
+  "rules": {
+    "AlwaysUseLowerCamelCase": true,
+    "UseShorthandTypeNames": true
+  }
+}

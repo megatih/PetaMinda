@@ -1,0 +1,11 @@
+# M03d–e · Authoring and import windows
+
+An editor has transient selection, a viewport, an optional draft and one cached drawing for each revision. A draft must not enter a package or undo history until confirmed. Keyboard insertion and the toolbar share this behavior. Deleting an idea removes its descendants as one named action. Protect the last central idea. Undoing a change that removes the selection falls back to the nearest surviving idea. A drag uses document coordinates and commits once on release. Preserve the map on Escape, stale input and failed validation.
+
+* E01. Select a single idea, toggle a set with Shift or Command, navigate by direction and use the outline to reveal a distant idea. The same selection is visible in the inspector, outline and canvas. Keep a keyboard route to the outline.
+* E02. Use Tab to add a child, Return to add a peer (a first branch for a central idea), Option-Tab to add a box and Space to edit. Double-click edits on the canvas. Return commits the field. Escape discards it. Native text shortcuts and input methods belong to the field. Show a creation hint on a bare map.
+* E03. Make zoom follow the cursor for a pinch and the viewport center for keyboard commands. Dragging the background pans. Fit recalculates on resizing until explicit panning or zooming. These actions never dirty the file.
+* E04. Show a welcome window with creation, open and local import actions. Apply macOS document management to native files. An IMX or IMTX is a read-only source with no Save operation. A successful IMX open transitions to an untitled editable map. A template catalog displays previews generated from graph data. Malformed entries report errors individually. Close the catalog or cancel the panel to leave the prior map unchanged.
+* E05. Confirm accessible actions and names, separate document selections, matching undo and redo, disk round trip with media and non-Latin text. Run real macOS interaction tests with a fresh document and an independently authored exchange archive. Verify the imported bytes remain unchanged.
+
+The first demo includes the tools needed for basic creation and local imports. Additional model, workspace and library controls are individually tracked in the delivery register.

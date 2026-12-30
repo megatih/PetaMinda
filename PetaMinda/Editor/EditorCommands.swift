@@ -1,0 +1,92 @@
+import MindaCore
+import MindaGeometry
+import AppKit
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct EditorCommands: Commands {
+    @FocusedValue(EditorSession.self) private var editor
+    @Environment(\.openWindow) private var openWindow
+    @Environment(\.openDocument) private var openDocument
+
+    var body: some Commands {
+        CommandGroup(after: .newItem) {
+            Button("Import Map or Collection…", systemImage: "square.and.arrow.down") {
+                ImportPanel.choose(openDocument)
+            }
+            .keyboardShortcut("i", modifiers: [.command, .shift])
+        }
+        CommandMenu("Map") {
+            Group {
+                Button("Add Branch", systemImage: "plus") { editor?.insert() }
+                    .keyboardShortcut("b", modifiers: [.command, .shift])
+                Button("Add Sibling", systemImage: "arrow.turn.down.right") { editor?.insert(peer: true) }
+                    .keyboardShortcut(.return, modifiers: [.command])
+                Button("Add Box", systemImage: "plus.rectangle") { editor?.insert(kind: .box) }
+                    .keyboardShortcut("b", modifiers: [.command, .option])
+                Divider()
+                Button("Edit Idea", systemImage: "pencil") { editor?.rename() }
+                    .keyboardShortcut("e", modifiers: [.command, .shift])
+                Button(editor?.current?.collapsed == true ? "Expand Branch" : "Collapse Branch") { editor?.fold() }
+                    .keyboardShortcut(".", modifiers: [.command, .option])
+                    .disabled(editor?.canFold != true)
+                Button("Delete Ideas", systemImage: "trash", role: .destructive) { editor?.delete() }
+                    .disabled(editor?.canDelete != true)
+            }
+            .disabled(editor?.hasSelection != true || editor?.draft != nil)
+        }
+        CommandGroup(after: .sidebar) {
+            Group {
+                Button("Toggle Outline") { editor?.toggleOutline() }
+                    .keyboardShortcut("o", modifiers: [.command, .option])
+                Button("Toggle Inspector") { editor?.inspector.toggle() }
+                    .keyboardShortcut("i", modifiers: [.command, .option])
+                Divider()
+                Button("Zoom In") { editor?.zoom(1.2) }
+                    .keyboardShortcut("=")
+                Button("Zoom Out") { editor?.zoom(1 / 1.2) }
+                    .keyboardShortcut("-")
+                Button("Actual Size") {
+                    if let editor { editor.zoom(1 / editor.camera.scale) }
+                }.keyboardShortcut("1")
+                Button("Zoom to Fit") { editor?.fit() }
+                    .keyboardShortcut("0")
+            }
+            .disabled(editor == nil)
+        }
+        CommandGroup(before: .windowArrangement) {
+            Button("Welcome to PetaMinda") { openWindow(id: "welcome") }
+                .keyboardShortcut("1", modifiers: [.shift, .command])
+        }
+    }
+}
+
+enum ImportPanel {
+    static func choose(_ open: OpenDocumentAction, allowNative: Bool = false, done: @escaping () -> Void = {}) {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = ExchangeDocument.readableContentTypes + (allowNative ? [.petaMinda] : [])
+        if let folder = UserDefaults.standard.string(forKey: "LastMapFolder"), folder.hasPrefix("/") {
+            panel.directoryURL = URL(filePath: folder, directoryHint: .isDirectory)
+        }
+        panel.allowsMultipleSelection = false
+        panel.canChooseDirectories = false
+        panel.prompt = allowNative ? "Open" : "Import"
+        panel.message =
+            allowNative
+            ? "Choose a mind map or template collection."
+            : "Import an editable copy of a map or browse a template collection."
+        panel.begin { response in
+            guard response == .OK, let url = panel.url else { return }
+            Task {
+                do {
+                    try await open(at: url)
+                    let path = url.deletingLastPathComponent().path
+                    if UserDefaults.standard.string(forKey: "LastMapFolder") != path {
+                        UserDefaults.standard.set(path, forKey: "LastMapFolder")
+                    }
+                    done()
+                } catch is CancellationError {} catch { NSApp.presentError(error) }
+            }
+        }
+    }
+}

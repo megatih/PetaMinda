@@ -270,9 +270,19 @@ Check source licenses, credits, generated content ledger, dependency pinning, do
 * Verify the license texts, app copies and source notices. Trace each of the 60 original topics and pictures to an English recipe, credit, searchable alternative, topic record, illustration record and review. Include generated cutouts, original vector designs, markers, 3D objects, skies and the icon. Require both successful matches and failing tests on missing records, duplicate keys, silent substitutions and wrong credits. Do not package the documentation, test reports or comparison samples as artwork.
 * Record exact toolchain requirements, local signing, package coordinates and expected file formats. Keep the checks usable on an unpacked source tree. Only the historical upgrade test needs Git history. Review optional development dependencies separately from dependencies in the app.
 
+#### D1a. Credits when sharing a copy
+
+The original examples include independently authored text and images. The illustration browser currently hides credit information once the last credited image has been removed. Keep the original example’s attribution available for its text. Combine that notice with live picture credits, preserving any other contributors and displaying identical notices only once. Ignore stale image entries and unrelated generic metadata.
+
+Make the same plain text available in Export a Copy and the illustration browser. Opening or dismissing the credits must keep the map, undo, export settings and clipboard unchanged. Only an explicit Copy Credits writes text to the pasteboard. Do not silently append notices to the drawing or change interoperability files. Explain adaptations, how to copy the notices and which credit information the user must carry forward. Test empty and unrelated metadata, removing all illustrations, a mixture of sources, editing, round trips and cancellation, plus the keyboard path through both sheets.
+
 ### D2. Source documentation
 
 Explain starting a map, trying an English example, importing an editable copy, saving and recovering a native document, the version boundary and the effects of exporting. Include a concise release record and navigation from the README. Describe sensitive hardware and user-selected files, the boundary between the app and an explicit handoff to Finder, Mail or a browser, handling original documents and [private reports](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately). Never ask for a real password, map or personal file. Keep the documentation accessible without opening a network resource. Verify relative links, fragments and runnable local commands.
+
+#### D2a. Show a real example
+
+Use one unmodified PNG of the independent education example in the README, outside application resources. Verify it against a fresh app-renderer proof, include its digest and credits in the artwork ledger, provide a short text alternative and identify its editable recipe. The public repository may include this specific original illustration. It must contain no screenshots of user interfaces, thumbnails from other products, local paths, embedded documents or third-party image data.
 
 ### D3. Final review
 

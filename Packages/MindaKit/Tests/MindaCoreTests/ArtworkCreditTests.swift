@@ -33,6 +33,31 @@ struct ArtworkCreditTests {
         #expect(destination.map.pictures.count == 1 && destination.map.ideas[0].content.note == nil)
     }
 
+    @Test func mapAndPictureNotices() throws {
+        var file = MapFile(map: MindMap(title: "An adaptation", id: "r"))
+        #expect(file.contentCredits.isEmpty)
+        file.map.metadata = ["credit": "Personal draft"]
+        #expect(file.contentCredits.isEmpty)
+        file.map.metadata = ["example": "journey", "license": "CC BY-SA 4.0", "credit": sample.notice]
+        #expect(file.contentCredits == [sample.notice])
+        try file.insertPicture(bytes, size: size, placement: .background, credit: sample)
+        #expect(file.contentCredits == [sample.notice])
+        file.map.metadata["credit"] = "Story by Meadow"
+        #expect(file.contentCredits == [sample.notice, "Story by Meadow"])
+        let removed = try file.edited { $0.map.backdrop = nil }
+        #expect(removed.contentCredits == ["Story by Meadow"])
+        file.map.backdrop = nil
+        #expect(!file.map.artworkCredits.isEmpty)
+        #expect(file.contentCredits == removed.contentCredits)
+        for invalid in ["", " \n", String(repeating: "x", count: 8193)] {
+            file.map.metadata["credit"] = invalid
+            #expect(file.contentCredits.isEmpty)
+        }
+        file.map.metadata["credit"] = sample.notice
+        file.map.metadata["example"] = nil
+        #expect(file.contentCredits.isEmpty)
+    }
+
     @Test func validCreditOnly() throws {
         var file = MapFile(map: MindMap(title: "Example", id: "r"))
         let baseline = file

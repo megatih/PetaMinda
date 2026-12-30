@@ -168,7 +168,7 @@ nonisolated extension HelpBook {
                 ),
                 .init(
                     "Share artwork",
-                    "Select an illustration and open its CC BY-SA 4.0 license. After inserting it, choose Credits in This Map to copy the notices. Include those credits when you share the pictures, especially with exports that omit document metadata."
+                    "Select an illustration and open its CC BY-SA 4.0 license. Choose Credits in This Map in the illustration library or Credits in Export a Copy. Copy the relevant notices for the text and pictures you share. Include them separately when the file format omits credits, and describe any changes you’ve made."
                 ),
                 .init(
                     "Reuse artwork",

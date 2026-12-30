@@ -8,6 +8,8 @@ struct MapExportSheet: View {
     let editor: EditorSession
     let catalog: DrawingCatalog
     let archive: ArchiveList
+    let credits: String
+    @State private var showingCredits = false
     @Environment(\.dismiss) private var dismiss
     @State private var request: MapOutput
     @State private var protectPack: Bool
@@ -22,6 +24,7 @@ struct MapExportSheet: View {
         _protectPack = State(initialValue: editor.document.hasPassword)
         catalog = DrawingCatalog(editor)
         archive = ArchiveList(editor.document.file)
+        credits = IllustrationShelf.credits(in: editor.document.file)
         var value = MapOutput(file: editor.document.file, revision: editor.document.revision)
         value.drawing.selectActive(editor)
         _request = State(initialValue: value)
@@ -120,6 +123,12 @@ struct MapExportSheet: View {
                     Text(ByteCountFormatter.string(fromByteCount: Int64(copy.file.data.count), countStyle: .file))
                         .monospacedDigit().foregroundStyle(.secondary)
                 }
+                if !credits.isEmpty {
+                    Button("Credits…", systemImage: "text.book.closed") { showingCredits = true }
+                        .accessibilityIdentifier("export-credits")
+                        .help("Review and copy credits for the examples and illustrations used in this map")
+                        .disabled(saving)
+                }
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction).disabled(saving)
                 Button("Export…") { begin() }.keyboardShortcut(.defaultAction)
@@ -132,6 +141,9 @@ struct MapExportSheet: View {
                 if kind.graphic?.vector == true, request.drawing.workspace.diagram == nil {
                     request.drawing.workspace = .map
                 }
+            }
+            .sheet(isPresented: $showingCredits) {
+                MapCredits(text: credits).presentationSizing(.fitted)
             }
             .task(id: request) { await prepare(request) }
             .onDisappear {

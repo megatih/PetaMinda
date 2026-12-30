@@ -186,15 +186,15 @@ private struct IllustrationImage: View {
     }
 }
 
-struct IllustrationCredits: View {
+struct MapCredits: View {
     let text: String
     @Environment(\.dismiss) private var dismiss
     @State private var copied = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Illustration Credits").font(.title2.bold())
-            Text("Include these credits with artwork you share. Describe any changes you’ve made.")
+            Text("Map Credits").font(.title2.bold())
+            Text("Keep the notices for example text and pictures you share. Describe any changes you’ve made.")
                 .foregroundStyle(.secondary)
             ScrollView {
                 Text(verbatim: text).textSelection(.enabled)

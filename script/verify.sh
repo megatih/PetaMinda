@@ -38,6 +38,8 @@ python3 script/test_features.py
 python3 script/test_response.py
 python3 script/test_release_check.py
 python3 script/test_commands.py
+python3 script/test_source.py
+python3 script/source_check.py
 run_check package swift test --package-path Packages/MindaKit --force-resolved-versions --enable-code-coverage
 python3 script/release_check.py --package
 python3 script/features.py --package build/logs/package.log

@@ -37,10 +37,7 @@ import Observation
     }
 
     static func credits(in file: MapFile) -> String {
-        guard !file.map.artworkCredits.isEmpty else { return "" }
-        let keys = file.referencedKeys
-        let notices = Set(file.map.artworkCredits.compactMap { keys.contains($0.key) ? $0.value.notice : nil })
-        return notices.sorted().joined(separator: "\n\n")
+        file.contentCredits.joined(separator: "\n\n")
     }
 }
 

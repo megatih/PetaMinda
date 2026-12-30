@@ -124,6 +124,8 @@ struct CatalogTests {
                         && topic.credit.contains("https://creativecommons.org/licenses/by-sa/4.0/"))
                 #expect(map.metadata["license"] == "CC BY-SA 4.0")
                 #expect(map.metadata["credit"]?.contains("PetaMinda") == true)
+                #expect(file.contentCredits == [topic.credit])
+                #expect(topic.credit.hasPrefix(topic.title + " by PetaMinda contributors\n"))
                 #expect(map.ideas.allSatisfy { !$0.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
                 #expect((tree.children[root] ?? []).allSatisfy { map.idea($0)?.content.note != nil })
                 #expect(

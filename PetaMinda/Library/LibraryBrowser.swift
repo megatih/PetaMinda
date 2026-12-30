@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 
 struct LibraryBrowser: View {
     let editor: EditorSession?
+    private let credits: String
     let create: (MapFile, DocumentKey?) -> Void
     @State private var library: LibrarySession
     @State private var shelf = IllustrationShelf()
@@ -30,6 +31,7 @@ struct LibraryBrowser: View {
         create: @escaping (MapFile, DocumentKey?) -> Void
     ) {
         self.editor = editor
+        credits = editor.map { IllustrationShelf.credits(in: $0.document.file) } ?? ""
         _placement = State(initialValue: IllustrationPlacement.options(for: editor).first ?? .document)
         self.create = create
         _library = State(initialValue: library)
@@ -69,7 +71,7 @@ struct LibraryBrowser: View {
                 Spacer()
                 if busy { ProgressView().controlSize(.small) }
                 if current == .illustrations {
-                    if let editor, !editor.document.file.map.artworkCredits.isEmpty {
+                    if !credits.isEmpty {
                         Button("Credits in This Map…", systemImage: "text.book.closed") { showingCredits = true }
                             .accessibilityIdentifier("art-credits")
                     }
@@ -132,10 +134,7 @@ struct LibraryBrowser: View {
     private var browser: some View {
         layout
             .sheet(isPresented: $showingCredits) {
-                if let editor {
-                    IllustrationCredits(text: IllustrationShelf.credits(in: editor.document.file))
-                        .presentationSizing(.fitted)
-                }
+                MapCredits(text: credits).presentationSizing(.fitted)
             }
             .sheet(item: $editing) { item in
                 LibraryEntrySheet(

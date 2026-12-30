@@ -44,3 +44,11 @@ For the exact prompt for a file, substitute its subject below for `{subject}` in
 The remaining 48 example subjects were drawn with Core Graphics on 30 December 2026 UTC. Each print is a free-standing transparent illustration rendered at 768 × 768 with an sRGB palette, hand-placed curves, highlights and seeded grain. No input bitmaps or fonts are used. See `PaperStudio.swift`, `PaperDetails.swift`, `Prints*.swift` and `ExampleIllustration.swift` in `Packages/MindaKit/Sources/MindaExamples`. The drawings and rendered artwork are CC BY-SA 4.0 and the Swift implementation is GPL-3.0-only.
 
 Run `swift run minda-check --illustrations /tmp/petaminda-illustrations.png` in the package directory to reproduce the proof sheet of 60. For a single picture use `swift run minda-check --illustration visitors /tmp/petaminda-visitors.png`, substituting a key from [Topics](Topics.md). Each subject has its own English alternative in the library. The preview thumbnails are generated from the editable map, separate from the image files.
+
+## The README map
+
+[Test an AI tutor](Artwork/Test-an-AI-tutor.png) by PetaMinda contributors, © 2026, is available under [CC BY-SA 4.0](../LICENSES/CC-BY-SA-4.0.txt). It is the unmodified 2,260 × 1,386 PNG drawing of the first [Education recipe](../Packages/MindaKit/Sources/MindaExamples/Originals/learning.json). The six main branches take a class from a first attempt to independent practice. They use a problem about buttons to show how to check a hint. This file stays in the documentation. The app creates the editable document and renders its thumbnails locally.
+
+Reproduce the map with the [example proof command](qa/Examples.md#reproduce-the-checks) and find `tutor.png` in the resulting proof folder. On the release Mac, compare it byte for byte to this file. System fonts and framework versions can change rasterization elsewhere.
+
+The [asset ledger](qa/Assets.json) records the SHA-256 value of each approved license file, icon source, cutout, example recipe and README image. It covers the approved source bytes. It cannot establish who created a work. See the origins and drawing methods above. Use `python3 script/source_check.py --inventory` to view a candidate ledger when updating artwork.

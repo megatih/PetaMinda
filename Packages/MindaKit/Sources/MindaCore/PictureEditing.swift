@@ -19,6 +19,28 @@ public struct ArtCredit: Codable, Equatable, Hashable, Sendable {
     }
 }
 
+extension MapFile {
+    /// An example's text can outlive its cover picture. Keep that credit,
+    /// plus credits for pictures still in use, independent of filenames.
+    public var contentCredits: [String] {
+        var notices = Set<String>()
+        if let name = map.metadata["example"], !name.isEmpty,
+            map.metadata["license"] == "CC BY-SA 4.0",
+            let notice = map.metadata["credit"], notice.utf8.count <= 8192,
+            !notice.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        {
+            notices.insert(notice)
+        }
+        if !map.artworkCredits.isEmpty {
+            let keys = referencedKeys
+            for (key, credit) in map.artworkCredits where keys.contains(key) {
+                notices.insert(credit.notice)
+            }
+        }
+        return notices.sorted()
+    }
+}
+
 public struct MapBackdrop: Codable, Equatable, Sendable {
     public enum SizeMode: String, Codable, CaseIterable, Sendable { case fit, fill, stretch, tile }
     public var key: String

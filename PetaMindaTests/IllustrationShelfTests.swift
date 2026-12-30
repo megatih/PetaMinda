@@ -72,6 +72,24 @@ import Testing
         #expect(IllustrationPlacement.options(for: nil) == [.document])
     }
 
+    @Test func sharableTextAfterRemovingArt() throws {
+        let sample = try #require(ExampleCatalog.bundled().topics.first)
+        let original = try sample.makeMap()
+        let old = try #require(original.map.pictures.first)
+        let file = try original.edited { try $0.map.deletePicture(old.id) }
+        #expect(file.map.artworkCredits.isEmpty)
+        #expect(IllustrationShelf.credits(in: file) == sample.credit)
+        #expect(try IMXWriter.write(file).notices.contains(.credits))
+        let reopened = try NativePackage.decode(MapDocument.package(file))
+        #expect(IllustrationShelf.credits(in: reopened) == sample.credit)
+        let editor = EditorSession(document: MapDocument(reopened))
+        let sheet = MapExportSheet(editor: editor)
+        #expect(sheet.credits == sample.credit)
+        #expect(editor.document.file == reopened)
+        let blank = EditorSession(document: MapDocument(MapFile()))
+        #expect(MapExportSheet(editor: blank).credits.isEmpty)
+    }
+
     @Test func intactCreditsAndDestinations() async throws {
         let catalog = try ExampleCatalog.bundled()
         let transit = try #require(catalog.topics.first { $0.id == "rail" })

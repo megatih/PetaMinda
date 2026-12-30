@@ -1882,6 +1882,19 @@ struct PetaMindaUITests {
         try #require(app.buttons["Copy Credits"].firstMatch.waitForNonExistence(timeout: 3))
         app.typeKey(.escape, modifierFlags: [])
         try #require(search.waitForNonExistence(timeout: 4))
+        app.menuBars.menuBarItems["File"].click()
+        app.menuItems["Export a Copy…"].firstMatch.click()
+        let share = app.buttons["export-credits"].firstMatch
+        try #require(share.waitForExistence(timeout: 4))
+        share.click()
+        let copy = app.buttons["Copy Credits"].firstMatch
+        try #require(copy.waitForExistence(timeout: 3))
+        capture(app, "Export credits")
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(copy.waitForNonExistence(timeout: 3))
+        try #require(share.exists)
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(share.waitForNonExistence(timeout: 3))
         app.typeKey("z", modifierFlags: .command)
         #expect(map.value as? String == "Central Idea")
     }

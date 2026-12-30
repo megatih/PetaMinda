@@ -8,6 +8,12 @@ The editor includes branch drawing, flowcharts, automatic layout, ten workspaces
 
 The IMX and IMTX renderer has been checked against 60 English and Japanese maps. Local publishing, printing, IMX copies and optional password protection are included. Windows interoperability is unverified. Keep the originals of important files.
 
+![A map with six illustrated branches showing how to check an AI tutor’s answer to a fraction problem.](specs/Artwork/Test-an-AI-tutor.png)
+
+*Test an AI tutor* by PetaMinda contributors, [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). This is the [editable education example](Packages/MindaKit/Sources/MindaExamples/Originals/learning.json) as drawn by PetaMinda.
+
+[Build and run](#build-and-run) · [Try a map](#try-it) · [Examples](#inside-the-examples) · [Changes](CHANGELOG.md) · [Local files and privacy](SECURITY.md)
+
 ## Build and run
 
 Use a Mac with macOS 27.3 or later and Xcode 27.3 with its command-line tools and the Metal Toolchain component. Open `PetaMinda.xcodeproj`, choose the PetaMinda scheme and My Mac, then run. You can also use Terminal from the project root.
@@ -72,7 +78,7 @@ On the canvas, Tab also adds a child when full keyboard access is off. With keyb
 
 ### Creating and reusing maps
 
-* **Content → Illustrations…** lets you search 60 original pictures and place them on a map. Choose **New Central Idea** for another topic or **New Map** for a separate document. Each illustration has a description and credit. Open **Credits in This Map** in the gallery to copy the attributions for sharing.
+* **Content → Illustrations…** lets you search 60 original pictures and place them on a map. Choose **New Central Idea** for another topic or **New Map** for a separate document. Each illustration has a description and credit. In the gallery choose **Credits in This Map**. When exporting a copy, choose **Credits…**. Copy the notices for the example text and illustrations you plan to share.
 * **Map → Structure** can detach a branch as a central idea or floating text. Choose **Duplicate as Central Idea** to keep the branch too. **Arrange → Condense Map** and **Condense Selection** tighten the layout once, leaving your preferences intact.
 * **File → Map Library…** (Shift-Command-N) offers five guided starts. Answer the prompts, check the preview, then edit the new map. Save templates, parts and images using the File menu. **Map → Insert from Library** adds saved parts and images to an existing map.
 * Personal items live in the app’s local Application Support folder. Protected templates and parts require a password. Their names and descriptions remain visible. An item removed from the library stays in Trash until permanently deleted.
@@ -151,7 +157,7 @@ Save the password somewhere safe. The app can’t recover it. Earlier versions, 
 * Try **Solar on the school roof** in Project Management. Inspect the calendar and follow a dependency to the next stage.
 * Choose **The price of a cup** and open the small worksheet to change a number. The cost and revenue branches give you a worked comparison.
 
-Every example opens as a new document. Save a copy anywhere on your Mac. The example includes the original credit in its central note. See the [topic sources](specs/Topics.md), [illustrations](specs/Artwork.md) and [map reviews](specs/qa/Examples.md).
+Every example opens as a new document. Save a copy anywhere on your Mac. The example includes the original credit in its central note. The attribution for the example text remains available if you remove its illustration. When sharing an adapted example, describe your changes and keep the [original credit and license](NOTICE.md) with your copy. See the [topic sources](specs/Topics.md), [illustrations](specs/Artwork.md) and [map reviews](specs/qa/Examples.md).
 
 ## Development
 
@@ -161,9 +167,9 @@ Every example opens as a new document. Save a copy anywhere on your Mac. The exa
 ./script/verify.sh --ui
 ```
 
-The first command tests the Swift package and enforces the coverage limits. The second also builds Debug and Release, runs app tests and checks local signing and sandbox entitlements. The third includes GUI tests and needs an unlocked Mac with Xcode automation available. The UI tests use temporary, independently authored files. Logs and Xcode results stay under `build/`.
+Use Python 3.9 or later for the verification scripts. The first command checks the local documentation, example records, license texts and approved artwork, tests the Swift package and enforces the coverage limits. The second also builds Debug and Release, runs app tests and checks local signing and sandbox entitlements. The third includes GUI tests and needs an unlocked Mac with Xcode automation available. The UI tests use temporary, independently authored files. Logs and Xcode results stay under `build/`.
 
-To measure drawing, editing, navigation and memory use, see the [benchmark guide](specs/qa/Performance.md). The same guide covers assistive technology and [preparing for translations](specs/qa/Performance.md#preparing-for-translations).
+To measure drawing, editing, navigation and memory use, see the [benchmark guide](specs/qa/Performance.md). The [release contract](specs/Release.md) describes the accessibility checks. The benchmark guide also covers [preparing for translations](specs/qa/Performance.md#preparing-for-translations).
 
 To render PetaMinda’s 60 new English examples into a folder, run the following command on a Metal-capable Mac. It creates live previews, a contact sheet, editable documents, local IMX copies, single-page PDFs and an index of the maps. Choose a new destination on each run.
 

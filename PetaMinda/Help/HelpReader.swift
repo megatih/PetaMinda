@@ -151,14 +151,19 @@ struct HelpReader: View {
     }
 }
 
-private struct LicenseReader: View {
+struct LicenseReader: View {
     let source: LocalLicense
+    var credit: String? = nil
     @Environment(\.dismiss) private var dismiss
     @State private var text = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(source.rawValue).font(.title2.bold())
+            if let credit {
+                Text(verbatim: credit).textSelection(.enabled)
+                    .accessibilityLabel("Attribution. " + credit)
+            }
             ScrollView {
                 Text(verbatim: text).font(.body.monospaced()).textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)

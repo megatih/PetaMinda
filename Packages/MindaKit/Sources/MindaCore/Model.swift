@@ -146,6 +146,8 @@ public struct Picture: Codable, Equatable, Identifiable, Sendable {
     public var strokeWidth: CGFloat?
     public var layer = 0
     public var caption = ""
+    /// Spoken alternative to the picture, independent of the visible caption.
+    public var alternateText: String?
     public var editor: String?
     public var workbook: String?
     public var sourceKey: String?

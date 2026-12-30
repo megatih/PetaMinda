@@ -1,0 +1,781 @@
+[
+  {
+    "id": "coffee",
+    "field": "money",
+    "title": "The price of a cup",
+    "purpose": "Follow a bag of coffee through a fictional café’s costs and sales.",
+    "alt": "Coffee cherries and roasted beans sit beside a cup topped with leaf-shaped foam.",
+    "art": "coffee",
+    "intro": "On a fictional Saturday the Kettle Café opens one bag of coffee. All prices are in invented market tokens. Follow the beans from the bag to the till and test one change in the worksheet. This is a simplified costing exercise.",
+    "palette": "Spice Market",
+    "typography": "Folio",
+    "profile": 3,
+    "presentation": "Cut the bag size in half on the worksheet. Ask which costs change per cup, which costs stay fixed for the day and which information is still missing.",
+    "sections": [
+      {
+        "label": "One bag",
+        "note": "The attached table divides 1,000 grams by 20 grams per cup. It assumes every gram goes into a drink. Try changing the first number to 900 and explain the new yield.",
+        "items": [
+          { "label": "1,000 grams", "icon": "industries.mathematics" },
+          { "label": "20 g per cup" },
+          {
+            "label": "50 cups",
+            "box": true
+          },
+          {
+            "label": "Assumptions",
+            "children": [
+              { "label": "No spills" },
+              { "label": "Equal measures" }
+            ]
+          },
+          { "label": "Try 900 g" }
+        ],
+        "sheet": [
+          [
+            "Batch",
+            "Amount"
+          ],
+          [
+            "Grams",
+            "1000"
+          ],
+          [
+            "Per cup",
+            "20"
+          ],
+          [
+            "Cups",
+            "=B2/B3"
+          ]
+        ]
+      },
+      {
+        "label": "Selling price",
+        "note": "Each of the 50 cups sells for four tokens. The takings are 200 tokens before subtracting any costs. Note what would change if part of the bag remained unsold.",
+        "object": "briefcase",
+        "items": [
+          {
+            "label": "Cup price",
+            "icon": "finance.cash",
+            "children": [
+              { "label": "4 tokens" }
+            ]
+          },
+          { "label": "50 sold" },
+          {
+            "label": "Takings",
+            "children": [
+              { "label": "200 tokens" }
+            ]
+          },
+          { "label": "Unsold portion?" }
+        ]
+      },
+      {
+        "label": "What goes in",
+        "note": "The bag costs 40 tokens. Milk and cups together cost 35 for the 50 drinks. Dividing 75 by 50 gives a direct cost of 1.50 per drink in this example.",
+        "object": "book",
+        "items": [
+          {
+            "label": "Beans",
+            "children": [
+              { "label": "40 tokens" }
+            ]
+          },
+          {
+            "label": "Milk and cups",
+            "children": [
+              { "label": "35 tokens" }
+            ]
+          },
+          {
+            "label": "Direct cost",
+            "icon": "finance.money",
+            "children": [
+              { "label": "75 in total" },
+              { "label": "1.50 a cup" }
+            ]
+          },
+          { "label": "Missing ingredients" }
+        ]
+      },
+      {
+        "label": "Open the doors",
+        "note": "Allow 60 tokens for the team’s time and 30 for the room and equipment that day. In this exercise those costs remain the same if ten fewer cups sell.",
+        "object": "clock",
+        "items": [
+          {
+            "label": "Team time",
+            "icon": "people.team",
+            "children": [
+              { "label": "60 tokens" }
+            ]
+          },
+          {
+            "label": "Space and kit",
+            "children": [
+              { "label": "30 tokens" }
+            ]
+          },
+          {
+            "label": "Day total",
+            "children": [
+              { "label": "90 tokens" }
+            ]
+          },
+          { "label": "Fixed for today" }
+        ]
+      },
+      {
+        "label": "Read the result",
+        "note": "Subtract the 75 in direct costs and the 90 for the day from the 200 collected. The remaining 35 covers anything omitted from this classroom model.",
+        "object": "chart",
+        "items": [
+          { "label": "Revenue", "icon": "finance.chart" },
+          { "label": "Less direct costs" },
+          { "label": "Less day costs" },
+          {
+            "label": "35 left",
+            "box": true
+          },
+          { "label": "What is missing?" }
+        ]
+      },
+      {
+        "label": "Price shock",
+        "note": "Suppose the bag costs ten tokens more next week. Keep everything else the same for a first comparison. Which additional assumptions would you check before using this as a real forecast?",
+        "object": "sprout",
+        "items": [
+          { "label": "Costlier bag", "icon": "symbols.bang" },
+          { "label": "Extra 10" },
+          { "label": "What stays fixed?" },
+          {
+            "label": "Revised amount",
+            "children": [
+              { "label": "25 left" }
+            ]
+          },
+          { "label": "Ask the supplier" }
+        ]
+      }
+    ],
+    "composition": "petals"
+  },
+  {
+    "id": "gold",
+    "field": "money",
+    "title": "Why does gold move?",
+    "purpose": "Separate changes in the quoted gold price from local costs and currencies.",
+    "alt": "Two gold bars rest below a balance with its pans at different heights.",
+    "art": "gold",
+    "intro": "A newspaper reports that the gold price was steady, yet the local shop’s quote changed. Work through two fictional days using a fixed weight and invented currencies A and B. This is an exercise in reading a price, with no prediction or recommendation.",
+    "palette": "Sandbar",
+    "typography": "Book Club",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "Day one",
+        "note": "A sample quote is 80 A for one unit of weight. One A exchanges for three B. Check the table by multiplying the quote by the rate, then change the rate to 3.2.",
+        "items": [
+          { "label": "One weight unit", "icon": "finance.scales" },
+          {
+            "label": "Quoted price",
+            "children": [
+              { "label": "80 A" }
+            ]
+          },
+          {
+            "label": "Exchange rate",
+            "children": [
+              { "label": "3 B per A" }
+            ]
+          },
+          {
+            "label": "240 B",
+            "box": true
+          }
+        ],
+        "sheet": [
+          [
+            "Item",
+            "Value"
+          ],
+          [
+            "Quote",
+            "80"
+          ],
+          [
+            "Rate",
+            "3"
+          ],
+          [
+            "Local",
+            "=B2*B3"
+          ]
+        ]
+      },
+      {
+        "label": "Day two",
+        "note": "The quote is still 80 A. It now takes 3.2 B to buy one A in the example. The converted value is 256 B, a change of 16 B even though the first price did not move.",
+        "object": "calendar",
+        "items": [
+          { "label": "Same quote", "icon": "symbols.tick" },
+          {
+            "label": "New rate",
+            "children": [
+              { "label": "3.2 B per A" }
+            ]
+          },
+          {
+            "label": "Converted value",
+            "children": [
+              { "label": "256 B" }
+            ]
+          },
+          {
+            "label": "Difference",
+            "children": [
+              { "label": "16 B" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Read the ticket",
+        "note": "The shop adds 12 B for making and handling the sample item. Compare the shelf price with the converted value using the same weight, purity and date.",
+        "object": "pencil",
+        "items": [
+          { "label": "Weight", "icon": "documents.checklist" },
+          { "label": "Purity" },
+          {
+            "label": "Added cost",
+            "children": [
+              { "label": "12 B" }
+            ]
+          },
+          {
+            "label": "Shelf price",
+            "children": [
+              { "label": "268 B" }
+            ]
+          },
+          { "label": "Date of quote" }
+        ]
+      },
+      {
+        "label": "Interpret a headline",
+        "note": "A report may discuss supply, demand, currency changes or expectations. Look for the units and dates behind the comparison. Ask which proposed explanation has evidence in the article.",
+        "object": "globe",
+        "items": [
+          { "label": "Market used", "icon": "places.earth" },
+          { "label": "Time period" },
+          {
+            "label": "Possible factors",
+            "children": [
+              { "label": "Supply" },
+              { "label": "Demand" },
+              { "label": "Expectations" }
+            ]
+          },
+          { "label": "Currency" },
+          { "label": "Evidence given" }
+        ]
+      },
+      {
+        "label": "Report back",
+        "note": "Show the conversion in writing. Explain which part of the change comes from the exchange rate in this example and which part is a separate charge.",
+        "object": "speaker",
+        "items": [
+          { "label": "Two dates", "icon": "calendar.calendar_blank" },
+          { "label": "Currency labels" },
+          { "label": "Show the arithmetic" },
+          { "label": "Extra charges" },
+          {
+            "label": "Explain the gap",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "orbit"
+  },
+  {
+    "id": "rent",
+    "field": "money",
+    "title": "Rent and the commute",
+    "purpose": "Compare the time and cash costs of two sample homes.",
+    "alt": "Two houses stand behind a bus stop on the same road.",
+    "art": "rent",
+    "intro": "Sam is comparing two imaginary homes over twenty workdays. Both prices use the same fictional currency. Keep rent, travel time and expenses separate long enough to see the tradeoffs. No actual neighborhood or rental offer is represented.",
+    "palette": "Harbor",
+    "typography": "Swiss",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "Home A",
+        "note": "The first month includes 740 for rent and 110 for the bus. The sheet adds those amounts. What monthly bus cost would bring the total to 900?",
+        "items": [
+          {
+            "label": "Rent",
+            "icon": "places.home",
+            "children": [
+              { "label": "740" }
+            ]
+          },
+          {
+            "label": "Bus",
+            "children": [
+              { "label": "110" }
+            ]
+          },
+          {
+            "label": "850 per month",
+            "box": true
+          },
+          { "label": "Try another fare" }
+        ],
+        "sheet": [
+          [
+            "Home A",
+            "Month"
+          ],
+          [
+            "Rent",
+            "740"
+          ],
+          [
+            "Bus",
+            "110"
+          ],
+          [
+            "Total",
+            "=B2+B3"
+          ]
+        ]
+      },
+      {
+        "label": "Home B",
+        "note": "The second home is closer to work. Rent is 890 and travel costs 30 per month. The combined amount is 920. Check that the difference from Home A is 70.",
+        "object": "house",
+        "items": [
+          {
+            "label": "Rent",
+            "children": [
+              { "label": "890" }
+            ]
+          },
+          {
+            "label": "Travel",
+            "icon": "finance.money",
+            "children": [
+              { "label": "30" }
+            ]
+          },
+          {
+            "label": "Total",
+            "children": [
+              { "label": "920" }
+            ]
+          },
+          {
+            "label": "Monthly gap",
+            "children": [
+              { "label": "70" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Time on the road",
+        "note": "The daily round trip takes 90 minutes from A and 30 minutes from B. Across twenty workdays the totals are 30 hours and ten hours. Leave the value of time for Sam to describe.",
+        "object": "clock",
+        "items": [
+          { "label": "Twenty days", "icon": "calendar.calendar_blank" },
+          {
+            "label": "Daily minutes",
+            "children": [
+              { "label": "A takes 90" },
+              { "label": "B takes 30" }
+            ]
+          },
+          {
+            "label": "Monthly hours",
+            "children": [
+              { "label": "A takes 30" },
+              { "label": "B takes 10" }
+            ]
+          },
+          { "label": "Time gap" }
+        ]
+      },
+      {
+        "label": "Life around work",
+        "note": "Map a late shift, an evening class and a family visit. Consider the service times as well as the scheduled travel time. Record which trip would be difficult from each address.",
+        "object": "tree",
+        "items": [
+          { "label": "Late shift", "icon": "hardware.clock" },
+          { "label": "Evening class" },
+          { "label": "Family visit" },
+          { "label": "Last bus" },
+          { "label": "Walking distance" }
+        ]
+      },
+      {
+        "label": "What is missing?",
+        "note": "Both examples leave out moving expenses, utilities and deposits. List an information source for each item before comparing the two homes again.",
+        "object": "briefcase",
+        "items": [
+          {
+            "label": "One-time costs",
+            "icon": "documents.checklist",
+            "children": [
+              { "label": "Deposit" },
+              { "label": "Moving day" }
+            ]
+          },
+          {
+            "label": "Recurring costs",
+            "children": [
+              { "label": "Utilities" },
+              { "label": "Other trips" }
+            ]
+          },
+          { "label": "Unusual month" },
+          { "label": "Information source" }
+        ]
+      },
+      {
+        "label": "Sam’s priorities",
+        "note": "Ask two readers to state different priorities for Sam and reach a conclusion for each. Keep the arithmetic visible even when the conclusions differ.",
+        "object": "target",
+        "items": [
+          { "label": "Lower cash total", "icon": "finance.cash" },
+          { "label": "Shorter commute" },
+          { "label": "Reliable late trip" },
+          { "label": "Visits" },
+          {
+            "label": "Two conclusions",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "columns"
+  },
+  {
+    "id": "remit",
+    "field": "money",
+    "title": "A transfer across borders",
+    "purpose": "Read two fictional remittance quotes from the recipient’s perspective.",
+    "alt": "Two coin purses are connected by curved arrows pointing in opposite directions.",
+    "art": "remit",
+    "intro": "A sender has exactly 100 units of currency A including fees. Two imaginary providers quote different exchange rates into currency B. Follow the amount from the sender to a recipient. Real prices, timing and payout terms vary.",
+    "palette": "River Delta",
+    "typography": "Humanist",
+    "profile": 3,
+    "sections": [
+      {
+        "label": "First quote",
+        "note": "Offer A subtracts one unit of A and converts the remaining 99 at four B per A. The attached worksheet calculates 396 B. Try changing the fee from one to two.",
+        "items": [
+          {
+            "label": "Budget",
+            "icon": "finance.cash",
+            "children": [
+              { "label": "100 A" }
+            ]
+          },
+          {
+            "label": "Fee",
+            "children": [
+              { "label": "1 A" }
+            ]
+          },
+          {
+            "label": "Convert",
+            "children": [
+              { "label": "99 A" },
+              { "label": "4 B per A" }
+            ]
+          },
+          {
+            "label": "396 B",
+            "box": true
+          }
+        ],
+        "sheet": [
+          [
+            "Offer A",
+            "Amount"
+          ],
+          [
+            "Budget",
+            "100"
+          ],
+          [
+            "Fee",
+            "1"
+          ],
+          [
+            "Rate",
+            "4"
+          ],
+          [
+            "Payout",
+            "=(B2-B3)*B4"
+          ]
+        ]
+      },
+      {
+        "label": "Second quote",
+        "note": "Offer B subtracts two A from the same budget and converts the remaining 98 at 4.02 B per A. The result is 393.96 B before any receiving charge.",
+        "object": "envelope",
+        "items": [
+          { "label": "Same budget", "icon": "symbols.tick" },
+          {
+            "label": "Fee",
+            "children": [
+              { "label": "2 A" }
+            ]
+          },
+          {
+            "label": "Rate",
+            "children": [
+              { "label": "4.02 B per A" }
+            ]
+          },
+          {
+            "label": "Payout",
+            "children": [
+              { "label": "393.96 B" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "At collection",
+        "note": "Assume Offer A now has a collection charge of three B at the destination. Its net amount falls to 393 B. Give the receiving charge its own currency label.",
+        "object": "house",
+        "items": [
+          { "label": "Collection fee", "icon": "finance.money" },
+          { "label": "Three B" },
+          {
+            "label": "Revised amount",
+            "children": [
+              { "label": "393 B" }
+            ]
+          },
+          { "label": "Offer B unchanged" }
+        ]
+      },
+      {
+        "label": "Compare fairly",
+        "note": "Before the extra charge the two amounts differ by 2.04 B in favor of A. With the charge, B delivers 0.96 B more. Trace exactly where the comparison changed.",
+        "object": "chart",
+        "items": [
+          { "label": "Fixed sender cost", "icon": "finance.scales" },
+          {
+            "label": "Before",
+            "children": [
+              { "label": "2.04 B gap" }
+            ]
+          },
+          {
+            "label": "After",
+            "children": [
+              { "label": "0.96 B gap" }
+            ]
+          },
+          { "label": "Currency check" }
+        ]
+      },
+      {
+        "label": "More than a number",
+        "note": "Select questions a recipient would ask about timing, collection and support. Keep the answers separate from the sample arithmetic. A quoted amount alone leaves these matters open.",
+        "object": "clock",
+        "items": [
+          { "label": "Delivery time", "icon": "hardware.clock" },
+          { "label": "Pickup distance" },
+          { "label": "Access needs" },
+          { "label": "Quote expiry" },
+          { "label": "Help if delayed" }
+        ]
+      },
+      {
+        "label": "Read it aloud",
+        "note": "One person reads the terms while a second person follows the calculation. Swap roles and identify the first missing piece of information. Explain why the rate alone was insufficient.",
+        "object": "speaker",
+        "items": [
+          { "label": "Sender’s view", "icon": "people.pair" },
+          { "label": "Recipient’s view" },
+          { "label": "Show all charges" },
+          { "label": "Missing term" },
+          {
+            "label": "Explain the change",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "wings"
+  },
+  {
+    "id": "basket",
+    "field": "money",
+    "title": "The weekly basket",
+    "purpose": "Measure a price change with a fixed list and see what a substitution changes.",
+    "alt": "A woven basket holds a baguette, a carton, fruit and vegetables.",
+    "art": "basket",
+    "intro": "A class is comparing the same shopping list over two weeks. Each price is a made-up number of tokens. Keep the quantities fixed in the first comparison, then decide what happens when a shopper changes the list.",
+    "palette": "Orchard",
+    "typography": "Humanist",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "Week one",
+        "note": "Two bags of flour at three tokens cost six. Three portions of fruit at two cost six. One pack of tea costs one. Check the sum in the attached sheet and change one line at a time.",
+        "items": [
+          {
+            "label": "Flour",
+            "icon": "places.food",
+            "children": [
+              { "label": "Two bags" },
+              { "label": "Three each" }
+            ]
+          },
+          {
+            "label": "Fruit",
+            "children": [
+              { "label": "Three portions" },
+              { "label": "Two each" }
+            ]
+          },
+          {
+            "label": "Tea",
+            "children": [
+              { "label": "One pack" },
+              { "label": "One token" }
+            ]
+          },
+          {
+            "label": "13 tokens",
+            "box": true
+          }
+        ],
+        "sheet": [
+          [
+            "Basket",
+            "Cost"
+          ],
+          [
+            "Flour",
+            "6"
+          ],
+          [
+            "Fruit",
+            "6"
+          ],
+          [
+            "Tea",
+            "1"
+          ],
+          [
+            "Total",
+            "=SUM(B2:B4)"
+          ]
+        ]
+      },
+      {
+        "label": "Week two",
+        "note": "The flour now costs four tokens a bag. The fruit and tea prices remain the same. The original list now costs 15. Use the worksheet to put eight in the flour row.",
+        "object": "calendar",
+        "items": [
+          { "label": "Same quantities", "icon": "symbols.tick" },
+          {
+            "label": "Flour",
+            "children": [
+              { "label": "Eight total" }
+            ]
+          },
+          {
+            "label": "Fruit",
+            "children": [
+              { "label": "Six total" }
+            ]
+          },
+          {
+            "label": "Tea",
+            "children": [
+              { "label": "One total" }
+            ]
+          },
+          {
+            "label": "15 tokens",
+            "box": true
+          }
+        ]
+      },
+      {
+        "label": "Measure the rise",
+        "note": "The difference is two tokens. Divide two by the original 13 and multiply by 100 to get about 15.4 percent. Ask why dividing by the new total answers a different question.",
+        "object": "chart",
+        "items": [
+          {
+            "label": "Change",
+            "icon": "industries.mathematics",
+            "children": [
+              { "label": "Two tokens" }
+            ]
+          },
+          {
+            "label": "Starting value",
+            "children": [
+              { "label": "13 tokens" }
+            ]
+          },
+          {
+            "label": "Relative change",
+            "children": [
+              { "label": "2 divided by 13" }
+            ]
+          },
+          { "label": "About 15.4%" }
+        ]
+      },
+      {
+        "label": "A shopper adapts",
+        "note": "Suppose the shopper buys one fewer portion of fruit at two tokens. The new bill returns to 13. What changed about the things carried home?",
+        "object": "sprout",
+        "items": [
+          { "label": "One less portion", "icon": "industries.nature" },
+          { "label": "Two saved" },
+          {
+            "label": "Bill",
+            "children": [
+              { "label": "13 tokens" }
+            ]
+          },
+          { "label": "Changed contents" },
+          { "label": "Same value?" }
+        ]
+      },
+      {
+        "label": "Scope of the claim",
+        "note": "The class measured a tiny list in one shop. A wider measure would have to consider how different households spend their money and how prices vary between shops.",
+        "object": "book",
+        "items": [
+          { "label": "One location", "icon": "places.home" },
+          { "label": "Three items" },
+          { "label": "Other households" },
+          { "label": "Other shops" },
+          {
+            "label": "Name the basket",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "ribbon"
+  }
+]

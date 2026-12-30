@@ -138,6 +138,7 @@ public struct GraphIndex: Sendable {
         for picture in map.pictures {
             try reserve(picture.id)
             guard picture.owner.map({ slots[$0] != nil }) != false,
+                (picture.alternateText?.utf8.count ?? 0) <= 4096,
                 picture.frame.origin.isMapPoint, picture.frame.size.isMapSize, picture.rotation.isFinite,
                 picture.offset.isMapPoint, (0...1000).contains(picture.strokeWidth ?? 0)
             else { throw MapError.invalidGraph }

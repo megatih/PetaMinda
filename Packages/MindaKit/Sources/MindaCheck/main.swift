@@ -4,6 +4,7 @@ import CoreGraphics
 import MindaCore
 import MindaFiles
 import MindaRender
+import MindaExamples
 
 struct CheckFailure: Error, CustomStringConvertible {
     let description: String
@@ -198,6 +199,30 @@ func check(_ args: [String]) throws {
     }
     if directory == "--copies", args.count == 3 {
         try checkCopies(originals: URL(filePath: args[1]), output: URL(filePath: args[2]))
+        return
+    }
+    if directory == "--example-field", args.count == 3 {
+        guard let field = ExampleField(rawValue: args[1]) else { throw CheckFailure("Unknown field") }
+        try proofExamples(
+            try ExampleCatalog.decode(ExampleCatalog.source(field), for: field),
+            output: URL(filePath: args[2], directoryHint: .isDirectory), verifyCopies: false)
+        return
+    }
+    if directory == "--examples", args.count == 2 {
+        try proofExamples(
+            try ExampleCatalog.bundled().topics,
+            output: URL(filePath: args[1], directoryHint: .isDirectory), verifyCopies: true)
+        return
+    }
+    if directory == "--illustration", args.count == 3 {
+        guard let subject = ExampleIllustration(rawValue: args[1]) else {
+            throw CheckFailure("Unknown illustration")
+        }
+        try subject.png().write(to: URL(filePath: args[2]), options: .atomic)
+        return
+    }
+    if directory == "--illustrations", args.count == 2 {
+        try MapImage.encode(illustrationSheet()).write(to: URL(filePath: args[1]), options: .atomic)
         return
     }
     if directory == "--objects", args.count == 2 {

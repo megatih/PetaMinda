@@ -5,6 +5,7 @@ import MindaCore
 private struct TreePlan {
     let tree: GraphIndex
     let settings: MapArrangement
+    let nativeProfile: Int?
     let nodes: [Idea]
     let measurements: [IdeaID: CGSize]
     var heights = [IdeaID: CGFloat]()
@@ -15,6 +16,7 @@ private struct TreePlan {
     init(_ map: MindMap, measuring: [IdeaID: CGSize]) throws {
         tree = try map.index()
         settings = map.arrangement
+        nativeProfile = map.metadata["model"] == nil ? map.theme.organic : nil
         nodes = map.ideas
         measurements = measuring
         var pictureSizes: [IdeaID: CGSize] = [:]
@@ -93,7 +95,16 @@ private struct TreePlan {
                     let idea = nodes[i]
                     let height = heights[id] ?? 0
                     let childWidth = BoxGeometry(idea).envelope.width / 2
-                    let reach = max(minimum, widths[id] ?? minimum) + spacing
+                    var reach = max(minimum, widths[id] ?? minimum) + spacing
+                    let delta = abs(y + height / 2 - anchor.y)
+                    if let nativeProfile, parent.parent != nil, idea.kind == .branch,
+                        (1...3).contains(idea.attributes["organic"].flatMap(Int.init) ?? nativeProfile)
+                    {
+                        // The typesetter reserves the curved part adjacent to a fork.
+                        // Keep the useful span independent of a sibling's title length.
+                        let lead = BranchLayout.bendInset(height: delta)
+                        reach = max(reach, (widths[id] ?? 0) + lead - 12 + spacing)
+                    }
                     let dx = direction * (firstWidth + childWidth + reach)
                     let point = CGPoint(x: anchor.x + dx, y: y + height / 2)
                     y += height + gap

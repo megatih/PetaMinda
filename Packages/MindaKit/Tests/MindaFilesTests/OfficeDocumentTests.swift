@@ -52,6 +52,17 @@ struct OfficeDocumentTests {
         #expect(all.topics.first?.pictures.first?.data != after.topics.first?.pictures.first?.data)
     }
 
+    @Test func alternativeText() throws {
+        var file = try example()
+        file.map.pictures[0].alternateText = "A rope & wood walkway"
+        let data = try OfficeWriter.document(file, format: .docx, options: OfficeOptions())
+        let entries = try MapArchive.unpack(data.data)
+        let content = String(decoding: try #require(entries["word/document.xml"]), as: UTF8.self)
+        #expect(content.contains("descr=\"A rope &amp; wood walkway\""))
+        let html = String(decoding: try WebPage.write(file, options: WebOptions()).data, as: UTF8.self)
+        #expect(html.contains("alt=\"A rope &amp; wood walkway\""))
+    }
+
     @Test func modernWord() throws {
         let source = try example()
         var options = OfficeOptions()

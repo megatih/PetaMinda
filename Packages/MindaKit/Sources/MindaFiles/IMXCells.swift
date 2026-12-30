@@ -171,7 +171,9 @@ extension IMXBuilder {
             placement.offset = CGPoint(x: actual.midX - anchor.x, y: actual.midY - anchor.y)
         }
         if picture.followsBranch == true { placement.rotation = layout.angle(for: picture, in: map) * 180 / .pi }
-        if !picture.caption.isEmpty || picture.followsBranch == true { notices.insert(.labels) }
+        if !picture.caption.isEmpty || picture.alternateText != nil || picture.followsBranch == true {
+            notices.insert(.labels)
+        }
         if picture.sourceKey != nil { notices.insert(.draws) }
         var values = [
             "shape": "image", "image": key, "whiteSpace": "wrap", "rotation": scalar(placement.rotation),

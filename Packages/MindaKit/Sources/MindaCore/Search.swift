@@ -191,7 +191,11 @@ extension MindMap {
                 case .pictures:
                     values =
                         (idea.imageKey == nil ? [] : ["Image"])
-                        + (pictures[id] ?? []).map { $0.caption.isEmpty ? "Picture" : $0.caption }
+                        + (pictures[id] ?? []).flatMap { image in
+                            [image.caption.isEmpty ? "Picture" : image.caption, image.alternateText].compactMap {
+                                $0
+                            }
+                        }
                 case .links, .web, .email, .files, .attachments, .audio:
                     values = content.links.filter { link in
                         switch field {

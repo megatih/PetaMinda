@@ -106,7 +106,10 @@ final class MapCanvas: NSView {
 
     func refresh(scene: MapScene?, camera: Camera, selection: [IdeaID], draft: EditorSession.Draft?) {
         needsDisplay = true
-        if let current = editor.current {
+        if let picture = editor.selectedPicture {
+            setAccessibilityHelp("Press Space to inspect the picture or Escape to leave the selection.")
+            setAccessibilityValue(picture.alternateText ?? (picture.caption.isEmpty ? "Picture" : picture.caption))
+        } else if let current = editor.current {
             let details = current.content.indicators.map { $0.rawValue.capitalized }
             setAccessibilityHelp(
                 details.isEmpty

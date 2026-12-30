@@ -8,6 +8,8 @@ import UniformTypeIdentifiers
 struct EditorCommands: Commands {
     @FocusedValue(\.libraryPanel) private var library
     @FocusedBinding(\.importOutline) private var outline
+    @FocusedValue(\.exampleZoom) private var exampleZoom
+    @FocusedValue(\.findExamples) private var findExamples
     @FocusedValue(\.findHelp) private var findHelp
     @FocusedValue(EditorSession.self) private var editor
     @Environment(\.openWindow) private var openWindow
@@ -19,6 +21,7 @@ struct EditorCommands: Commands {
                 .keyboardShortcut("?")
         }
         CommandGroup(after: .newItem) {
+            Button("Example Maps…", systemImage: "square.grid.2x2") { openWindow(id: "examples") }
             Group {
                 Button("Map Library…", systemImage: "books.vertical") { library?.wrappedValue = .browse }
                     .keyboardShortcut("n", modifiers: [.command, .shift])
@@ -92,11 +95,21 @@ struct EditorCommands: Commands {
         CommandGroup(after: .textEditing) {
             Group {
                 Menu("Find") {
-                    Button(findHelp == nil ? "Find in Map…" : "Search Help", systemImage: "magnifyingglass") {
-                        if let findHelp { findHelp.wrappedValue = true } else { editor?.openFind() }
+                    Button(
+                        findExamples != nil
+                            ? "Search Examples" : (findHelp == nil ? "Find in Map…" : "Search Help"),
+                        systemImage: "magnifyingglass"
+                    ) {
+                        if let findExamples {
+                            findExamples.wrappedValue = true
+                        } else if let findHelp {
+                            findHelp.wrappedValue = true
+                        } else {
+                            editor?.openFind()
+                        }
                     }.keyboardShortcut(
                         "f")
-                    if findHelp == nil {
+                    if findHelp == nil && findExamples == nil {
                         Button("Find and Replace…") { editor?.openFind(replace: true) }.keyboardShortcut(
                             "f", modifiers: [.command, .option])
                         Button("Find Next") { editor?.stepHit(1) }.keyboardShortcut("g")
@@ -108,7 +121,8 @@ struct EditorCommands: Commands {
                 }
                 Button("Check Spelling in Titles…") { editor?.checkSpelling() }.disabled(editor == nil)
             }.disabled(
-                (editor == nil && findHelp == nil) || editor?.draft != nil || editor?.contentTool != nil
+                (editor == nil && findHelp == nil && findExamples == nil) || editor?.draft != nil
+                    || editor?.contentTool != nil
                     || editor?.spelling != nil)
         }
         CommandMenu("Map") {
@@ -165,18 +179,28 @@ struct EditorCommands: Commands {
                     .keyboardShortcut("o", modifiers: [.command, .option])
                 Button("Toggle Inspector") { editor?.inspector.toggle() }
                     .keyboardShortcut("i", modifiers: [.command, .option])
-                Divider()
-                Button("Zoom In") { editor?.zoomActive(1.2) }
-                    .keyboardShortcut("=")
-                Button("Zoom Out") { editor?.zoomActive(1 / 1.2) }
-                    .keyboardShortcut("-")
+            }.disabled(editor == nil)
+            Divider()
+            Group {
+                Button("Zoom In") {
+                    if let exampleZoom { exampleZoom.multiply(1.4) } else { editor?.zoomActive(1.2) }
+                }
+                .keyboardShortcut("=")
+                Button("Zoom Out") {
+                    if let exampleZoom { exampleZoom.multiply(1 / 1.4) } else { editor?.zoomActive(1 / 1.2) }
+                }
+                .keyboardShortcut("-")
                 Button("Actual Size") {
-                    if let editor { editor.zoomActive(1 / editor.activeScale) }
+                    if let exampleZoom {
+                        exampleZoom.actual()
+                    } else if let editor {
+                        editor.zoomActive(1 / editor.activeScale)
+                    }
                 }.keyboardShortcut("1")
-                Button("Zoom to Fit") { editor?.fitActive() }
+                Button("Zoom to Fit") { if let exampleZoom { exampleZoom.fit() } else { editor?.fitActive() } }
                     .keyboardShortcut("0")
             }
-            .disabled(editor == nil)
+            .disabled(editor == nil && exampleZoom == nil)
         }
         CommandGroup(before: .windowArrangement) {
             Button("Welcome to PetaMinda") { openWindow(id: "welcome") }

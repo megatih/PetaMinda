@@ -96,6 +96,16 @@ public struct MapScene {
     }
 
     public func hit(_ point: CGPoint, tolerance: CGFloat = 7) -> IdeaID? {
+        // Prefer ink to the empty space between a neighboring curved title and
+        // its tip. Ties still respect the existing layer order.
+        var closest: IdeaID?
+        var distance = CGFloat.greatestFiniteMagnitude
+        for id in hitOrder {
+            guard let rect = labelBounds[id], rect.contains(point) else { continue }
+            let separation = rect.center.distance(to: point)
+            if separation < distance { closest = id; distance = separation }
+        }
+        if let closest { return closest }
         for id in hitOrder {
             if regions[id]?.insetBy(dx: -tolerance, dy: -tolerance).contains(point) == true { return id }
         }

@@ -72,10 +72,12 @@ struct OfficeReport {
         self.options = options
         var counters = [Int]()
         var remaining = 128 * 1024 * 1024
-        var art = [IdeaID: [String]]()
+        var art = [IdeaID: [(String, String?)]]()
         let first = graph.roots.first
         for picture in file.map.pictures {
-            if let key = picture.owner ?? first { art[key, default: []].append(picture.key) }
+            if let key = picture.owner ?? first {
+                art[key, default: []].append((picture.key, picture.alternateText))
+            }
         }
         var skipped = Set<IdeaID>()
         var extraRoot = false
@@ -113,10 +115,12 @@ struct OfficeReport {
                     let image = try MapPreview(view, longestSide: 2200).image()
                     record.pictures.append(try OfficeImage(image, description: "Map overview"))
                 }
-                var keys = [String]()
-                if let key = idea.imageKey, (id == first ? options.center : options.pictures) { keys.append(key) }
+                var keys = [(String, String?)]()
+                if let key = idea.imageKey, (id == first ? options.center : options.pictures) {
+                    keys.append((key, nil))
+                }
                 if options.pictures { keys.append(contentsOf: art[id] ?? []) }
-                for key in keys {
+                for (key, alternative) in keys {
                     try Task.checkCancellation()
                     guard let data = file.resources[key],
                         let image = MapImage.decode(data, longestSide: 1536, legacy: key.hasPrefix("data/"))
@@ -124,7 +128,9 @@ struct OfficeReport {
                     let caption =
                         key == idea.imageKey && id == first
                         ? "Map center" : "Illustration for " + String(record.label.prefix(150))
-                    record.pictures.append(try OfficeImage(image, description: caption))
+                    record.pictures.append(
+                        try OfficeImage(
+                            image, description: (alternative?.isEmpty == false ? alternative : nil) ?? caption))
                 }
             }
             remaining -= record.label.utf8.count + record.notes.utf8.count

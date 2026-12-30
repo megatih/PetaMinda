@@ -1,0 +1,597 @@
+[
+  {
+    "id": "lunar",
+    "field": "science",
+    "title": "Around the Moon",
+    "purpose": "Brief a museum audience on the Artemis II lunar flyby and its evidence.",
+    "alt": "A winged space capsule passes the cratered Moon with Earth in the distance. The orbit and sizes are illustrative.",
+    "art": "lunar",
+    "intro": "The museum has a route diagram, a crew photograph and a timeline. Use all three to explain what happened on the first crewed Artemis flight. Ask visitors what a camera aboard Orion could see that a telescope on Earth could not.",
+    "palette": "Cobalt",
+    "typography": "Stage",
+    "profile": 2,
+    "presentation": "Return to the photograph of Earth disappearing behind the Moon. Invite a visitor to point out the horizon and describe the observer’s position without looking at the diagram.",
+    "sections": [
+      {
+        "label": "Three dates",
+        "note": "Place three event cards in order. NASA records launch on 1 April 2026, the lunar flyby on 6 April and splashdown on 10 April. Use the dates as milestones on the route.",
+        "object": "calendar",
+        "items": [
+          { "label": "April 2026", "icon": "calendar.calendar_blank" },
+          {
+            "label": "Launch",
+            "children": [
+              { "label": "1 April" }
+            ]
+          },
+          {
+            "label": "Flyby",
+            "children": [
+              { "label": "6 April" }
+            ]
+          },
+          {
+            "label": "Splashdown",
+            "children": [
+              { "label": "10 April" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Four explorers",
+        "note": "Invite pairs to introduce the flight crew. Reid Wiseman, Victor Glover and Christina Koch flew with NASA. Jeremy Hansen represented the Canadian Space Agency.",
+        "object": "cap",
+        "items": [
+          {
+            "label": "NASA",
+            "icon": "people.team",
+            "children": [
+              { "label": "Reid Wiseman" },
+              { "label": "Victor Glover" },
+              { "label": "Christina Koch" }
+            ]
+          },
+          {
+            "label": "Canada",
+            "children": [
+              { "label": "Jeremy Hansen" }
+            ]
+          },
+          { "label": "One crew" },
+          { "label": "Life inside Orion" }
+        ]
+      },
+      {
+        "label": "The route",
+        "note": "Trace a path from Earth around the Moon and home. Artemis II carried a crew past the far side without landing. The illustration shows the idea and uses exaggerated sizes.",
+        "object": "rocket",
+        "items": [
+          { "label": "Lift off", "icon": "industries.energy" },
+          { "label": "Leave Earth orbit" },
+          {
+            "label": "Pass the Moon",
+            "children": [
+              { "label": "Near side" },
+              { "label": "Far side" }
+            ]
+          },
+          { "label": "Return to Earth" },
+          {
+            "label": "Flyby",
+            "box": true
+          }
+        ]
+      },
+      {
+        "label": "An Earthset",
+        "note": "NASA’s Earthset photograph shows Earth at the lunar horizon from Orion. Point to the nearer object and the more distant one. Act out the changing view with two balls and a moving paper frame.",
+        "object": "camera",
+        "items": [
+          {
+            "label": "Viewing point",
+            "icon": "documents.picture",
+            "children": [
+              { "label": "Orion window" }
+            ]
+          },
+          {
+            "label": "Foreground",
+            "children": [
+              { "label": "Lunar horizon" }
+            ]
+          },
+          {
+            "label": "Background",
+            "children": [
+              { "label": "Crescent Earth" }
+            ]
+          },
+          { "label": "Move the frame" },
+          { "label": "What vanishes?" }
+        ]
+      },
+      {
+        "label": "Compare evidence",
+        "note": "A camera captures a view, a route diagram explains changing positions and a timeline tells you when. Ask visitors to find one question each exhibit cannot answer alone.",
+        "object": "telescope",
+        "items": [
+          {
+            "label": "Photo",
+            "children": [
+              { "label": "Light" },
+              { "label": "Surface detail" }
+            ]
+          },
+          {
+            "label": "Route diagram",
+            "children": [
+              { "label": "Position" },
+              { "label": "Direction" }
+            ]
+          },
+          {
+            "label": "Timeline",
+            "icon": "hardware.clock",
+            "children": [
+              { "label": "Sequence" },
+              { "label": "Duration" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Visitor challenge",
+        "note": "Offer a blank card for an exhibit label. Ask for one sentence describing the picture, one inference about the route and one question for the next mission.",
+        "object": "moon",
+        "items": [
+          { "label": "Describe", "icon": "documents.notepad" },
+          { "label": "Infer" },
+          { "label": "Ask a question" },
+          { "label": "Mark the source" },
+          { "label": "Share aloud" }
+        ]
+      }
+    ],
+    "composition": "orbit"
+  },
+  {
+    "id": "cosmos",
+    "field": "science",
+    "title": "A map of galaxies",
+    "purpose": "Explain how the Euclid survey turns image points into a cosmic map.",
+    "alt": "A space telescope with two blue solar panels points toward a spiral galaxy.",
+    "art": "cosmos",
+    "intro": "Two galaxies look like neighbors in a photograph. Do they share a neighborhood in space? Use a transparent sheet for sky position and a strip of card for estimated distance. Make a model of what a survey can reveal.",
+    "palette": "Plum Dusk",
+    "typography": "Humanist",
+    "profile": 1,
+    "presentation": "Show two points that overlap when seen from the front. Turn the model sideways, describe the gap and ask what measurement would make your estimate more convincing.",
+    "sections": [
+      {
+        "label": "Survey frame",
+        "note": "ESA’s Euclid release combines wide-area pictures, spectra and catalog entries. Begin with a small patch and keep its position in the larger survey visible on paper.",
+        "object": "telescope",
+        "items": [
+          { "label": "Patch of sky", "icon": "art.image" },
+          { "label": "Survey area" },
+          { "label": "Visible light" },
+          { "label": "Near infrared" },
+          { "label": "Image mosaic" }
+        ]
+      },
+      {
+        "label": "Find objects",
+        "note": "List detections before assigning a type. Two faint neighboring smudges may blend. A foreground star can be brighter than a distant galaxy.",
+        "object": "star",
+        "items": [
+          { "label": "Bright point" },
+          { "label": "Faint patch" },
+          { "label": "Blended pair", "icon": "symbols.magnify" },
+          {
+            "label": "Possible types",
+            "children": [
+              { "label": "Star" },
+              { "label": "Galaxy" },
+              { "label": "Artifact" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Two coordinates",
+        "note": "Use grid squares on the classroom sheet to stand for viewing directions. Put two dots close together and keep their paper identifiers visible.",
+        "object": "globe",
+        "items": [
+          { "label": "Row and column" },
+          { "label": "Object A", "icon": "numbers.n1" },
+          { "label": "Object B", "icon": "numbers.n2" },
+          { "label": "Apparent pair" },
+          { "label": "No depth yet" }
+        ]
+      },
+      {
+        "label": "Add distance",
+        "note": "Redshift is a shift of spectral features toward longer wavelengths. In a cosmological model it helps estimate distance. A color-based estimate and a well-measured spectrum may carry different uncertainties.",
+        "object": "crystal",
+        "items": [
+          {
+            "label": "Spectrum",
+            "children": [
+              { "label": "Recognizable feature" },
+              { "label": "Shifted wavelength" }
+            ]
+          },
+          {
+            "label": "Colors",
+            "children": [
+              { "label": "Several bands" }
+            ]
+          },
+          { "label": "Redshift", "icon": "finance.chart" },
+          { "label": "Model choice" },
+          { "label": "Distance range" }
+        ]
+      },
+      {
+        "label": "Turn the model",
+        "note": "Put A and B on separate distance strips behind the sheet. View the dots from the front and side. Slide one along its range and decide whether the pair stays close.",
+        "object": "planet",
+        "items": [
+          {
+            "label": "Front view",
+            "children": [
+              { "label": "Close on paper" }
+            ]
+          },
+          {
+            "label": "Side view",
+            "children": [
+              { "label": "Gap in depth" }
+            ]
+          },
+          { "label": "Change one estimate" },
+          { "label": "True neighbors?", "icon": "symbols.question" }
+        ]
+      },
+      {
+        "label": "What to report",
+        "note": "A blank area could mean empty space or a missing observation. Include a coverage key and an uncertainty note before circling any cluster.",
+        "object": "book",
+        "items": [
+          { "label": "Dense groups", "icon": "people.group" },
+          {
+            "label": "Empty patches",
+            "children": [
+              { "label": "Coverage gap" },
+              { "label": "Faint sources" }
+            ]
+          },
+          { "label": "Confidence" },
+          {
+            "label": "Map caption",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "orbit"
+  },
+  {
+    "id": "ice",
+    "field": "science",
+    "title": "A moving glacier",
+    "purpose": "Compare repeat photographs of a glacier without confusing seasons and trends.",
+    "alt": "A blue-white glacier winds down a mountain valley to the sea.",
+    "art": "ice",
+    "intro": "A class finds a pair of valley photographs taken years apart. One was made in spring snow and the other at the end of summer. Prepare an honest caption and a request for the next photograph.",
+    "palette": "Glacier",
+    "typography": "Folio",
+    "profile": 3,
+    "sections": [
+      {
+        "label": "Read each image",
+        "note": "Copy dates and viewpoints from the image records. Note where the photographer stood and how much of the valley is included. Keep guessed dates separate.",
+        "object": "camera",
+        "items": [
+          { "label": "Date", "icon": "calendar.calendar_blank" },
+          { "label": "Season" },
+          {
+            "label": "Viewpoint",
+            "children": [
+              { "label": "Height" },
+              { "label": "Direction" }
+            ]
+          },
+          { "label": "Crop and scale" }
+        ]
+      },
+      {
+        "label": "Align landmarks",
+        "note": "Use a ridge and two stable rock outcrops to compare frames. Trace the glacier margin on a separate sheet so the original photograph remains visible.",
+        "object": "mountain",
+        "items": [
+          { "label": "Ridge crest", "icon": "art.image" },
+          {
+            "label": "Rock faces",
+            "children": [
+              { "label": "West ledge" },
+              { "label": "East outcrop" }
+            ]
+          },
+          { "label": "Outline visible ice" },
+          { "label": "Mark obscured edge" }
+        ]
+      },
+      {
+        "label": "Two motions",
+        "note": "A marker in the ice can move downhill even when the glacier front moves back up the valley. Put the marker and the edge on separate tracing layers and give each its own arrow.",
+        "object": "compass",
+        "items": [
+          {
+            "label": "Ice motion",
+            "children": [
+              { "label": "Moving marker" },
+              { "label": "Down valley" }
+            ]
+          },
+          {
+            "label": "Front position",
+            "children": [
+              { "label": "Valley coordinate" },
+              { "label": "Change over time" }
+            ]
+          },
+          { "label": "Two arrows", "icon": "symbols.right" }
+        ]
+      },
+      {
+        "label": "Check uncertainty",
+        "note": "Seasonal snow, clouds, shadow and the camera angle all affect what appears white. Try a pair of images from the same month before drawing a trend line.",
+        "object": "cloud",
+        "items": [
+          { "label": "Snow cover" },
+          { "label": "Shadow", "icon": "symbols.magnify" },
+          { "label": "Cloud" },
+          { "label": "Image angle" },
+          { "label": "Same month?" }
+        ]
+      },
+      {
+        "label": "Ask for more",
+        "note": "Request repeat views in the same season, a fixed camera position and a dated survey of the front. A long record lets the class test whether the pair is typical.",
+        "object": "calendar",
+        "items": [
+          { "label": "Fixed position" },
+          { "label": "Repeat dates", "icon": "hardware.clock" },
+          { "label": "Field survey" },
+          { "label": "Longer record" },
+          {
+            "label": "Revise caption",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "ribbon"
+  },
+  {
+    "id": "shells",
+    "field": "science",
+    "title": "Shells and seawater",
+    "purpose": "Link an ocean chemistry question to observations of shell-building animals.",
+    "alt": "Bubbles rise from a ribbed scallop shell on the sandy seabed.",
+    "art": "shells",
+    "intro": "A visitor to a coastal exhibit asks whether a broken shell proves that seawater chemistry has changed. Build a reply using a mechanism, a set of measurements and a list of alternative explanations.",
+    "palette": "Tide Pool",
+    "typography": "Book Club",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "The observation",
+        "note": "A damaged shell records an outcome. The photograph alone cannot tell us where the animal lived or how the break occurred.",
+        "object": "camera",
+        "items": [
+          { "label": "Broken edge", "icon": "documents.picture" },
+          { "label": "Shell type" },
+          { "label": "Place and date" },
+          { "label": "Missing history" }
+        ]
+      },
+      {
+        "label": "Seawater",
+        "note": "When seawater takes up carbon dioxide, chemical reactions increase hydrogen ion concentration and lower pH. The word acidification describes a direction of change.",
+        "object": "atom",
+        "items": [
+          { "label": "Carbon dioxide" },
+          { "label": "Dissolved gas" },
+          {
+            "label": "Hydrogen ions",
+            "children": [
+              { "label": "More in solution" }
+            ]
+          },
+          {
+            "label": "pH",
+            "icon": "finance.decline",
+            "children": [
+              { "label": "Lower reading" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Building material",
+        "note": "Many shell-building animals use calcium and carbonate. Added hydrogen ions can reduce the amount of carbonate available. Different species and life stages may respond differently.",
+        "object": "crystal",
+        "items": [
+          { "label": "Calcium" },
+          {
+            "label": "Carbonate",
+            "children": [
+              { "label": "Availability" },
+              { "label": "Local conditions" }
+            ]
+          },
+          { "label": "Calcium carbonate", "icon": "industries.testtubes" },
+          { "label": "Shell or skeleton" }
+        ]
+      },
+      {
+        "label": "Compare records",
+        "note": "Choose published monitoring records from the same region and time of year. Put water chemistry and shell observations on separate axes and retain the units.",
+        "object": "chart",
+        "items": [
+          { "label": "Station location", "icon": "places.earth" },
+          { "label": "pH record" },
+          { "label": "Sampling date" },
+          { "label": "Temperature" },
+          {
+            "label": "Shell observations",
+            "children": [
+              { "label": "Species" },
+              { "label": "Life stage" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Other causes",
+        "note": "A shell can break in waves, during predation or after reaching a beach. Evidence of several processes can appear on the same specimen.",
+        "object": "microscope",
+        "items": [
+          { "label": "Wave action" },
+          { "label": "Predators" },
+          { "label": "Beach wear" },
+          { "label": "Handling" },
+          { "label": "More than one?", "icon": "symbols.question" }
+        ]
+      },
+      {
+        "label": "Exhibit reply",
+        "note": "Begin with what the photograph shows. Explain the chemistry in one sentence and finish with a local measurement the visitor could look up. Be explicit about what remains unknown.",
+        "object": "speaker",
+        "items": [
+          { "label": "One observation" },
+          { "label": "One mechanism" },
+          { "label": "One limitation", "icon": "symbols.bang" },
+          {
+            "label": "Ask for local data",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "wings"
+  },
+  {
+    "id": "cooling",
+    "field": "science",
+    "title": "A cooler roof",
+    "purpose": "Design a fair comparison of roofing samples under the same sky.",
+    "alt": "An arrow shows sunlight bouncing off pale roof tiles.",
+    "art": "cooling",
+    "intro": "A design class wants to compare two roof finishes without visiting a roof. Use paired tabletop models and a fictional data sheet. The question concerns the sample surface temperature during this test.",
+    "palette": "Sandbar",
+    "typography": "Swiss",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "Sample pair",
+        "note": "Give identical model rooms different roof finishes. Photograph each and record its orientation. Keep a material label on the underside so the samples stay identifiable.",
+        "object": "house",
+        "items": [
+          {
+            "label": "Tile A",
+            "children": [
+              { "label": "Light finish" }
+            ]
+          },
+          {
+            "label": "Tile B",
+            "children": [
+              { "label": "Dark finish" }
+            ]
+          },
+          { "label": "Same base", "icon": "symbols.tick" },
+          { "label": "Same area" },
+          { "label": "Direction" }
+        ]
+      },
+      {
+        "label": "Measure fairly",
+        "note": "Use the same reading times and matching instruments for each model. Record clouds and wind. Swap the positions for a second run to catch a patch of shade.",
+        "object": "clock",
+        "items": [
+          { "label": "Start together", "icon": "hardware.stopwatch" },
+          { "label": "Measure in pairs" },
+          { "label": "Cloud cover" },
+          { "label": "Air movement" },
+          { "label": "Switch positions" }
+        ]
+      },
+      {
+        "label": "Read the sheet",
+        "note": "Here are imaginary surface readings in degrees Celsius. At noon the dark tile is six degrees warmer. At three the gap is four. Ask the class to plot both samples on the same scale.",
+        "object": "chart",
+        "items": [
+          {
+            "label": "Noon",
+            "icon": "hardware.clock",
+            "children": [
+              { "label": "Light 34 °C" },
+              { "label": "Dark 40 °C" }
+            ]
+          },
+          {
+            "label": "Three o’clock",
+            "children": [
+              { "label": "Light 33 °C" },
+              { "label": "Dark 37 °C" }
+            ]
+          },
+          {
+            "label": "Gaps",
+            "children": [
+              { "label": "6 °C" },
+              { "label": "4 °C" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Interpret",
+        "note": "A reflective finish can return more incoming sunlight. Surface temperature is only one measurement. Conditions indoors also depend on the layers below the roof and the rest of the building.",
+        "object": "bulb",
+        "items": [
+          { "label": "Reflected light", "icon": "industries.energy" },
+          { "label": "Heat absorbed" },
+          { "label": "Indoor readings?" },
+          {
+            "label": "Other layers",
+            "children": [
+              { "label": "Insulation" },
+              { "label": "Ceiling" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Next round",
+        "note": "Write a conclusion limited to the trial. Add another finish or weather condition. Make one change at a time and record any difference between the paired instruments.",
+        "object": "pencil",
+        "items": [
+          { "label": "Repeat", "icon": "symbols.right" },
+          { "label": "New finish" },
+          { "label": "Different weather" },
+          { "label": "Instrument check" },
+          {
+            "label": "Limited conclusion",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "columns"
+  }
+]

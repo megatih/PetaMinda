@@ -1,0 +1,568 @@
+[
+  {
+    "id": "tutor",
+    "field": "learning",
+    "title": "Test an AI tutor",
+    "purpose": "Compare hints with an independent attempt at the same math problem.",
+    "alt": "A small teal robot peers over a workbook as a pencil adds a branch to a colorful mind map.",
+    "art": "tutor",
+    "intro": "A jar holds 24 buttons. Three quarters are blue. Jo takes away one third of the blue buttons. How many blue buttons remain? Try this on paper before reading the hints. Work with a partner who can keep the answer covered.",
+    "palette": "Boardwalk",
+    "typography": "Humanist",
+    "profile": 2,
+    "presentation": "Ask each pair to name a hint they would keep and one they would rewrite. End with a different fraction problem, without a tutor.",
+    "sections": [
+      {
+        "label": "First attempt",
+        "note": "Draw the jar. Give the buttons two shapes so the diagram also works without color. Keep your first attempt even if you change your mind.",
+        "object": "pencil",
+        "items": [
+          { "label": "24 buttons", "icon": "industries.mathematics" },
+          {
+            "label": "Four groups",
+            "children": [
+              { "label": "Six in each" },
+              { "label": "Three blue groups" }
+            ]
+          },
+          { "label": "First answer" },
+          {
+            "label": "Confidence",
+            "children": [
+              { "label": "Sure" },
+              { "label": "Unsure" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Ask for a hint",
+        "note": "Use this sample request on a card. Let a partner play the tutor and decide how much to reveal. No online service is needed.",
+        "object": "monitor",
+        "items": [
+          { "label": "One question", "icon": "people.chat" },
+          { "label": "No result yet" },
+          { "label": "Show the groups" },
+          { "label": "Wait for my turn" },
+          {
+            "label": "Second clue",
+            "children": [
+              { "label": "What is the whole?" },
+              { "label": "Which set shrinks?" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Spot the trap",
+        "note": "A sample reply says to remove eight because one third of 24 is eight. Ask what that calculation measures. A true statement can answer the wrong question.",
+        "object": "bulb",
+        "items": [
+          {
+            "label": "Sample reply",
+            "icon": "symbols.bang",
+            "children": [
+              { "label": "Remove eight" },
+              { "label": "From which set?" }
+            ]
+          },
+          {
+            "label": "List the sets",
+            "children": [
+              { "label": "All buttons" },
+              { "label": "Blue buttons" }
+            ]
+          },
+          { "label": "Circle the noun" },
+          { "label": "Rewrite the hint" }
+        ]
+      },
+      {
+        "label": "Check the result",
+        "note": "The blue set starts at 18. Taking one third of 18 removes six blue buttons. Check the remaining twelve by grouping the blue buttons in three equal piles.",
+        "object": "target",
+        "items": [
+          {
+            "label": "Blue at first",
+            "children": [
+              { "label": "18 buttons" }
+            ]
+          },
+          {
+            "label": "Remove one pile",
+            "children": [
+              { "label": "Six buttons" }
+            ]
+          },
+          {
+            "label": "12 remain",
+            "box": true,
+            "icon": "symbols.tick"
+          },
+          {
+            "label": "Check backwards",
+            "children": [
+              { "label": "12 plus 6" },
+              { "label": "18 blue" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Compare routes",
+        "note": "Put the two sheets side by side. Mark the step where a clue changed the strategy. A faster finish by itself does not show that the idea stuck.",
+        "object": "book",
+        "items": [
+          { "label": "First drawing" },
+          { "label": "New step", "icon": "documents.notepad" },
+          { "label": "Time spent" },
+          {
+            "label": "What helped?",
+            "children": [
+              { "label": "A question" },
+              { "label": "A diagram" },
+              { "label": "Extra practice" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Try it alone",
+        "note": "Start with 30 beads. Two fifths are red. Give away half of the red beads. Explain why six red beads are left and invent a problem where the whole changes twice.",
+        "object": "cap",
+        "items": [
+          { "label": "30 beads" },
+          { "label": "Two fifths red" },
+          { "label": "Half given away" },
+          { "label": "Explain six", "icon": "people.graduatemale" },
+          { "label": "Trade problems" }
+        ]
+      }
+    ],
+    "composition": "wings"
+  },
+  {
+    "id": "voices",
+    "field": "learning",
+    "title": "Words we share",
+    "purpose": "Make a bilingual, intergenerational dictionary of one street.",
+    "alt": "Two speech bubbles meet over the pages of a pocket dictionary.",
+    "art": "voices",
+    "intro": "At the morning market a grandparent and a child use different names for the same soft bread roll. Design a pocket dictionary that lets both voices be heard. You can start with a word you use at home.",
+    "palette": "Spice Market",
+    "typography": "Book Club",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "Collect",
+        "note": "Walk the length of one street with someone from another generation. Each person points out one thing they would like to name in both languages.",
+        "object": "book",
+        "items": [
+          { "label": "Bakery", "icon": "places.home" },
+          { "label": "Bus stop" },
+          { "label": "Fruit cart" },
+          { "label": "Corner café" }
+        ]
+      },
+      {
+        "label": "Listen",
+        "note": "Ask for a sentence in context. Get permission before saving a voice or name. A handwritten example works just as well as a recording.",
+        "object": "speaker",
+        "items": [
+          { "label": "Who says it?", "icon": "people.pair" },
+          { "label": "Everyday phrase" },
+          { "label": "Tone of voice" },
+          { "label": "Local spelling" }
+        ]
+      },
+      {
+        "label": "Pair the words",
+        "note": "Put the two versions beside a small drawing. Leave room for a word that needs a sentence of explanation. Try a card for the bread roll first.",
+        "object": "pencil",
+        "items": [
+          { "label": "Bread roll" },
+          { "label": "Home language" },
+          { "label": "Street language" },
+          { "label": "Sketch", "icon": "art.brush" },
+          { "label": "Extra meaning" }
+        ]
+      },
+      {
+        "label": "Give it back",
+        "note": "Let each speaker correct their card and choose a credit. Share a paper copy with the people who contributed. Keep a list of changes for a second edition.",
+        "object": "envelope",
+        "items": [
+          { "label": "Read it aloud" },
+          { "label": "Correct together", "icon": "symbols.tick" },
+          { "label": "Credit line" },
+          { "label": "One copy each" }
+        ]
+      }
+    ],
+    "composition": "talk"
+  },
+  {
+    "id": "eclipse",
+    "field": "learning",
+    "title": "Follow the shadow",
+    "purpose": "Reconstruct the August 2026 eclipse using a classroom globe and published images.",
+    "alt": "A dark disc covers the Sun and leaves a bright rim above a small globe.",
+    "art": "eclipse",
+    "intro": "Rebuild the path of the 12 August 2026 total solar eclipse on a tabletop. Use a globe, a model Moon and archived images from the day. The aim is to explain why people in different places saw different things.",
+    "palette": "Night Train",
+    "typography": "Swiss",
+    "profile": 2,
+    "presentation": "Invite one group to move the model Moon while another group predicts what changes for an observer at a fixed location. End with a limitation of the model.",
+    "sections": [
+      {
+        "label": "Locate the event",
+        "note": "Find the track on a published eclipse map. Pick three places along it and one place outside it. Keep an empty space for local time at each point.",
+        "object": "globe",
+        "items": [
+          { "label": "12 August 2026", "icon": "calendar.calendar_blank" },
+          {
+            "label": "Track",
+            "children": [
+              { "label": "Greenland" },
+              { "label": "Iceland" },
+              { "label": "Spain" }
+            ]
+          },
+          { "label": "Atlantic crossing" },
+          { "label": "Comparison site", "icon": "places.earth" }
+        ]
+      },
+      {
+        "label": "Build a model",
+        "note": "Use a small ball between a desk lamp and a globe in a dim classroom. Try different distances until the shadow has a dark core and a lighter edge.",
+        "object": "moon",
+        "items": [
+          {
+            "label": "Lamp",
+            "children": [
+              { "label": "Light source" }
+            ]
+          },
+          {
+            "label": "Small ball",
+            "children": [
+              { "label": "Model Moon" }
+            ]
+          },
+          {
+            "label": "Globe",
+            "children": [
+              { "label": "Observer dots" }
+            ]
+          },
+          {
+            "label": "Shadow",
+            "icon": "symbols.magnify",
+            "children": [
+              { "label": "Dark core" },
+              { "label": "Soft edge" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Change seats",
+        "note": "Hold the globe still. Move the small ball slowly and follow where its shadow lands. Sketch what a camera at each observer dot might have recorded.",
+        "object": "compass",
+        "items": [
+          { "label": "Under the core" },
+          { "label": "Near the edge" },
+          { "label": "Outside the shadow" },
+          { "label": "First sketch", "icon": "documents.picture" },
+          { "label": "Compare partners" }
+        ]
+      },
+      {
+        "label": "Read the archive",
+        "note": "Choose photographs with a location, a timestamp and a named photographer. Put each image beside the relevant sketch. Label illustrations separately.",
+        "object": "camera",
+        "items": [
+          { "label": "Photo credit" },
+          { "label": "Place" },
+          {
+            "label": "Timestamp",
+            "icon": "hardware.clock",
+            "children": [
+              { "label": "Time zone" },
+              { "label": "Same time scale" }
+            ]
+          },
+          {
+            "label": "Sun’s shape",
+            "children": [
+              { "label": "Disc" },
+              { "label": "Crescent" },
+              { "label": "Bright rim" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Explain variation",
+        "note": "The apparent positions of the Moon and Sun vary with the observer’s position. Use the model to distinguish a site with totality from a site with only partial coverage.",
+        "object": "bulb",
+        "items": [
+          { "label": "Line of sight" },
+          {
+            "label": "Coverage",
+            "children": [
+              { "label": "Total" },
+              { "label": "Partial" }
+            ]
+          },
+          { "label": "Changing position" },
+          { "label": "Time in shadow", "icon": "hardware.stopwatch" }
+        ]
+      },
+      {
+        "label": "Test the limits",
+        "note": "The desk lamp is nearby and the sizes and distances are distorted. Name one prediction the model supports and one measurement that needs better evidence.",
+        "object": "target",
+        "items": [
+          {
+            "label": "Scale",
+            "icon": "symbols.bang",
+            "children": [
+              { "label": "Sizes" },
+              { "label": "Distances" }
+            ]
+          },
+          { "label": "Nearby lamp" },
+          { "label": "Weather in photos" },
+          { "label": "Better evidence" },
+          {
+            "label": "Exit sketch",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "orbit"
+  },
+  {
+    "id": "evidence",
+    "field": "learning",
+    "title": "Check a viral photo",
+    "purpose": "Walk a class through a surprising image before sharing it.",
+    "alt": "A magnifying glass enlarges the peaks in a photograph of snow-capped mountains.",
+    "art": "evidence",
+    "intro": "A group chat claims a mountain outside town turned blue overnight. The attached picture is dramatic. Your class has ten minutes to decide whether the caption is ready for the school paper. Treat the scenario as fictional.",
+    "palette": "Print Studio",
+    "typography": "Headline",
+    "profile": 3,
+    "sections": [
+      {
+        "label": "Describe",
+        "note": "Cover the caption first. Write down three details people can point to in the picture. Let a second student describe the same details independently.",
+        "object": "camera",
+        "items": [
+          { "label": "Snow line", "icon": "art.image" },
+          { "label": "Blue slope" },
+          { "label": "Cloud shadow" },
+          { "label": "What is missing?" }
+        ]
+      },
+      {
+        "label": "Trace",
+        "note": "Work from a prepared pack of printouts. One shows a travel brochure from last year with a wider version. Decide what that changes about the word overnight.",
+        "object": "clock",
+        "items": [
+          { "label": "Earliest print", "icon": "calendar.calendar_blank" },
+          { "label": "Full frame" },
+          {
+            "label": "Who posted it?",
+            "children": [
+              { "label": "Author" },
+              { "label": "Forwarder" }
+            ]
+          },
+          { "label": "Date conflict", "icon": "symbols.bang" }
+        ]
+      },
+      {
+        "label": "Compare",
+        "note": "Two plausible explanations can fit one blue slope. Look for evidence that could distinguish a color adjustment from lighting, weather or a different location.",
+        "object": "mountain",
+        "items": [
+          { "label": "Ridge outline" },
+          { "label": "Seasonal clues" },
+          {
+            "label": "Possible edits",
+            "children": [
+              { "label": "Crop" },
+              { "label": "Color shift" }
+            ]
+          },
+          { "label": "Matching landmarks", "icon": "symbols.magnify" }
+        ]
+      },
+      {
+        "label": "Question",
+        "note": "Write the first two questions you would ask the photographer. Decide which statements require a person who was actually there.",
+        "object": "speaker",
+        "items": [
+          { "label": "Original file" },
+          { "label": "Where and when?", "icon": "symbols.question" },
+          { "label": "Other witnesses" },
+          {
+            "label": "What changed?",
+            "children": [
+              { "label": "Landscape" },
+              { "label": "Caption" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Publish?",
+        "note": "The old brochure weakens the claim that the color appeared overnight. Write a cautious caption, a reason to hold the story and a visible correction if the claim has already spread.",
+        "object": "flag",
+        "items": [
+          {
+            "label": "Hold the claim",
+            "box": true
+          },
+          { "label": "Explain the gap", "icon": "symbols.comment" },
+          { "label": "Credit the source" },
+          { "label": "Next check" },
+          { "label": "Correction plan" }
+        ]
+      }
+    ],
+    "composition": "columns"
+  },
+  {
+    "id": "visitors",
+    "field": "learning",
+    "title": "Flower visitors",
+    "purpose": "Turn a pollinator count into a small graph and a fairer question.",
+    "alt": "A bumblebee follows a winding path to the center of a red flower.",
+    "art": "visitors",
+    "intro": "Compare visits to two flower patches during equal observation periods. The tally below is invented for a graphing lesson. Tally each visit. An insect that returns can be counted twice.",
+    "palette": "Linden",
+    "typography": "Field Notes",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "Set a question",
+        "note": "Which patch received more landings in the chosen ten minutes? Define a visit as a landing on an open flower, then use that definition consistently.",
+        "object": "flower",
+        "items": [
+          {
+            "label": "Patch A",
+            "children": [
+              { "label": "Sunny border" }
+            ]
+          },
+          {
+            "label": "Patch B",
+            "children": [
+              { "label": "Shaded bed" }
+            ]
+          },
+          { "label": "Ten minutes", "icon": "hardware.stopwatch" },
+          { "label": "One landing" },
+          { "label": "One tally" }
+        ]
+      },
+      {
+        "label": "Make a record",
+        "note": "Give each observer a sheet with a start time, a weather box and the same visitor categories. Leave a column for anything uncertain.",
+        "object": "pencil",
+        "items": [
+          { "label": "Time", "icon": "hardware.clock" },
+          { "label": "Weather" },
+          { "label": "Open flowers" },
+          {
+            "label": "Visitor groups",
+            "children": [
+              { "label": "Bee" },
+              { "label": "Butterfly" },
+              { "label": "Other" },
+              { "label": "Unsure" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Count together",
+        "note": "In this sample the sunny border had seven bee visits, two butterfly visits and one other. The shaded bed had three, four and one. Both unsure columns were empty.",
+        "object": "star",
+        "items": [
+          {
+            "label": "Sunny border",
+            "icon": "numbers.n1",
+            "children": [
+              { "label": "7 bees" },
+              { "label": "2 butterflies" },
+              { "label": "1 other" }
+            ]
+          },
+          {
+            "label": "Shaded bed",
+            "icon": "numbers.n2",
+            "children": [
+              { "label": "3 bees" },
+              { "label": "4 butterflies" },
+              { "label": "1 other" }
+            ]
+          },
+          {
+            "label": "Unsure",
+            "children": [
+              { "label": "Zero for both" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Draw the graph",
+        "note": "Use the same scale for both bars, starting at zero. Write the totals beside the bars and label the units. Compare the butterfly counts separately.",
+        "object": "chart",
+        "items": [
+          { "label": "Two bars", "icon": "finance.chart" },
+          { "label": "Visits per period" },
+          { "label": "Start at zero" },
+          {
+            "label": "Totals",
+            "children": [
+              { "label": "10 in A" },
+              { "label": "8 in B" }
+            ]
+          },
+          {
+            "label": "Difference",
+            "children": [
+              { "label": "Two visits" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Improve the test",
+        "note": "One short count cannot settle what pollinators prefer. The patches may have different numbers or kinds of flowers. Repeat at other times and swap observers.",
+        "object": "sprout",
+        "items": [
+          { "label": "Count flowers", "icon": "industries.nature" },
+          { "label": "Match plant types" },
+          { "label": "Swap observers" },
+          {
+            "label": "Repeat",
+            "children": [
+              { "label": "Morning" },
+              { "label": "Afternoon" },
+              { "label": "Another day" }
+            ]
+          },
+          { "label": "New question" }
+        ]
+      }
+    ],
+    "composition": "petals"
+  }
+]

@@ -106,7 +106,10 @@ public struct BranchLayout: Sendable {
             if tip.kind == .box || tip.kind == .flow { to.x -= sign * BoxGeometry(tip).attachment.width / 2 }
             let profile = tip.attributes["organic"].flatMap(Int.init) ?? map.theme.organic
             let anchors: [CGPoint]
-            if tip.guides.isEmpty {
+            let nativeCurve = !legacy && tip.guides.isEmpty && (1...3).contains(profile)
+            if nativeCurve {
+                anchors = Self.fan(from: from, to: to, center: primary ? parent.size : nil, profile: profile)
+            } else if tip.guides.isEmpty {
                 anchors = Self.anchors(from: from, to: to, primary: primary, profile: profile)
             } else {
                 let relative = tip.attributes["relativeControls"] == "true"
@@ -153,6 +156,12 @@ public struct BranchLayout: Sendable {
                 end: inherit ? tipWidth : (tip.style.endWidth ?? tipWidth), visibleStart: fraction,
                 obstruction: primary ? CGRect(center: parent.position, size: parent.size) : nil,
                 horizontalStart: horizontalStart)
+            if nativeCurve && !primary {
+                let width = abs(to.x - from.x)
+                let inset = Self.bendInset(height: abs(to.y - from.y))
+                let leave = max(width * 0.52, width - inset)
+                paths[id]?.forkInset = max(0, curve.length - leave)
+            }
         }
         for group in fans.values where group.count > 1 {
             let rays = group.sorted { $0.left == $1.left ? $0.angle < $1.angle : $0.left }
@@ -186,6 +195,38 @@ public struct BranchLayout: Sendable {
     public static func resolve(_ guide: CGPoint, from: CGPoint, to: CGPoint) -> CGPoint {
         let anchor = from.interpolate(to: to, fraction: guide.x)
         return CurveSample(position: anchor, tangent: from.direction(to: to)).offset(-guide.y)
+    }
+
+    static func bendInset(height: CGFloat) -> CGFloat {
+        min(104, 32 + height * 0.54)
+    }
+
+    /// Native automatic controls give parallel labels a shared shoulder,
+    /// independent of the length of the text at the tip. A central idea has
+    /// room for a picture on top before the first turn away from the box.
+    static func fan(from p: CGPoint, to q: CGPoint, center: CGSize?, profile: Int) -> [CGPoint] {
+        let width = abs(q.x - p.x), dy = q.y - p.y, height = abs(dy)
+        guard width > 48, height > 0.1 else { return [p, q] }
+        let side: CGFloat = q.x > p.x ? 1 : -1
+        func at(_ x: CGFloat, _ fraction: CGFloat) -> CGPoint {
+            CGPoint(x: p.x + side * x, y: p.y + dy * fraction)
+        }
+        if let center {
+            let lead = min(width * 0.4, max(12, center.width * 0.42))
+            let span = width - lead
+            let out = min(0.13, max(6, center.height * 0.23) / height)
+            return [
+                p, at(lead, out), at(lead + span * 0.21, 0.24), at(lead + span * 0.64, 0.78),
+                at(lead + span * 0.84, 0.96), q,
+            ]
+        }
+        let span = min(width * 0.68, 124)
+        let shoulder: CGFloat = profile == 3 ? 0.52 : profile == 2 ? 0.39 : 0.31
+        let ratio: CGFloat = profile == 3 ? 0.68 : profile == 2 ? 0.75 : 0.79
+        return [
+            p, at(span * 0.13, ratio * 0.42), at(span * shoulder, ratio),
+            at(span * 0.82, 0.943), at(span, 0.97), at(span + (width - span) * 0.53, 0.995), q,
+        ]
     }
 
     public static func anchors(from p: CGPoint, to q: CGPoint, primary: Bool, profile: Int) -> [CGPoint] {

@@ -1,0 +1,591 @@
+[
+  {
+    "id": "repair",
+    "field": "business",
+    "title": "A second life for lamps",
+    "purpose": "Pilot a neighborhood repair counter from intake to handover.",
+    "alt": "An adjustable teal desk lamp shines on a toolbox and an open-ended wrench.",
+    "art": "repair",
+    "intro": "The fictional Loop Workshop has a counter in a public market for four Saturdays. A qualified repair partner does all technical work. The counter offers a clear decision and a reliable return date. Bring a sample ticket to the pilot review.",
+    "palette": "Persimmon",
+    "typography": "Humanist",
+    "profile": 3,
+    "presentation": "Compare a repair, a referral and an unclaimed lamp. Where does a customer lose track of the next step? Change one word on the ticket or one handover in the process.",
+    "sections": [
+      {
+        "label": "Set the offer",
+        "note": "Start with portable desk lamps. Keep the trial small enough to return every item before the market closes for the season.",
+        "object": "bulb",
+        "items": [
+          { "label": "Four Saturdays", "icon": "calendar.calendar_blank" },
+          { "label": "Six slots a day" },
+          {
+            "label": "In scope",
+            "children": [
+              { "label": "Desk lamps" },
+              { "label": "Local pickup" }
+            ]
+          },
+          {
+            "label": "Refer elsewhere",
+            "children": [
+              { "label": "Built-in lighting" },
+              { "label": "Other appliances" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "At the counter",
+        "note": "Trace one example through the pilot. Ticket L07 belongs to a green reading lamp with a cracked shade. Give the owner a matching receipt and a choice of contact method.",
+        "object": "pencil",
+        "items": [
+          { "label": "Ticket L07", "icon": "documents.notepad" },
+          { "label": "Owner’s account" },
+          {
+            "label": "Record condition",
+            "children": [
+              { "label": "Shade" },
+              { "label": "Base" },
+              { "label": "Loose accessories" }
+            ]
+          },
+          {
+            "label": "Return preference",
+            "children": [
+              { "label": "Call" },
+              { "label": "Paper slip" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Partner review",
+        "note": "Send the item and its ticket together to the repair partner. Ask for availability, an estimate and an explanation in plain language. Agree on a point at which the owner can decline.",
+        "object": "hammer",
+        "items": [
+          { "label": "Transfer log" },
+          {
+            "label": "Estimate",
+            "icon": "finance.cash",
+            "children": [
+              { "label": "Parts" },
+              { "label": "Labor" },
+              { "label": "Time" }
+            ]
+          },
+          {
+            "label": "Decision",
+            "children": [
+              { "label": "Approve" },
+              { "label": "Collect as is" },
+              { "label": "Seek another quote" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Waiting shelf",
+        "note": "A lamp can be waiting for a part, a decision or a pickup. A single status and a date for the next update keep the counter and the workshop in sync.",
+        "object": "clock",
+        "items": [
+          { "label": "One current status" },
+          {
+            "label": "Waiting for",
+            "children": [
+              { "label": "Owner" },
+              { "label": "Part" },
+              { "label": "Collection" }
+            ]
+          },
+          { "label": "Next update", "icon": "hardware.alarmclock" },
+          { "label": "Shelf number" },
+          { "label": "Named contact" }
+        ]
+      },
+      {
+        "label": "Return",
+        "note": "The repair partner signs off completed work. Match the receipt and item at collection. Keep the owner’s questions with their ticket until the issue is closed.",
+        "object": "envelope",
+        "items": [
+          { "label": "Partner record", "icon": "symbols.tick" },
+          { "label": "Match ticket" },
+          {
+            "label": "Explain outcome",
+            "children": [
+              { "label": "Work done" },
+              { "label": "Open questions" }
+            ]
+          },
+          { "label": "Return accessories" },
+          { "label": "Close the job" }
+        ]
+      },
+      {
+        "label": "Pilot review",
+        "note": "Compare the number accepted with the number returned. Separate declined estimates and referrals from completed repairs. Ask what visitors would want the counter to handle next month.",
+        "object": "chart",
+        "items": [
+          { "label": "Accepted count" },
+          {
+            "label": "Outcomes",
+            "icon": "industries.piechart",
+            "children": [
+              { "label": "Repaired" },
+              { "label": "Declined" },
+              { "label": "Referred" }
+            ]
+          },
+          { "label": "Days on shelf" },
+          { "label": "Missed updates" },
+          {
+            "label": "Continue or revise",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "cards"
+  },
+  {
+    "id": "harvest",
+    "field": "business",
+    "title": "Harvest box co-op",
+    "purpose": "Plan the first Friday delivery for a women-led grower cooperative.",
+    "alt": "Carrots, apples and leafy greens spill over the rim of a wooden produce crate.",
+    "art": "harvest",
+    "intro": "Five growers want to sell 24 mixed boxes by Friday. The women who lead the co-op want a packing plan that recognizes work at home, at the stall and behind the wheel. All quantities are for a rehearsal.",
+    "palette": "Orchard",
+    "typography": "Book Club",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "Agree together",
+        "note": "Give each grower a turn to say what can be picked, who can travel and which duties need to move. Choose a rotating coordinator before taking orders.",
+        "object": "sprout",
+        "items": [
+          { "label": "Five voices", "icon": "people.team" },
+          { "label": "Likely harvest" },
+          { "label": "Pickup needs" },
+          {
+            "label": "Coordinator",
+            "children": [
+              { "label": "This week" },
+              { "label": "Next week" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Build a box",
+        "note": "The trial box has one bunch of greens, three carrots and two apples. Twenty-four boxes need 24 bunches, 72 carrots and 48 apples. Keep sample and damaged produce separate.",
+        "object": "flower",
+        "items": [
+          {
+            "label": "Greens",
+            "children": [
+              { "label": "24 bunches" }
+            ]
+          },
+          {
+            "label": "Carrots",
+            "children": [
+              { "label": "72 pieces" }
+            ]
+          },
+          {
+            "label": "Apples",
+            "children": [
+              { "label": "48 pieces" }
+            ]
+          },
+          { "label": "Swap list", "icon": "industries.nature" },
+          { "label": "Sample box" }
+        ]
+      },
+      {
+        "label": "Take orders",
+        "note": "Accept 16 pickup orders and eight for delivery. Keep one order number per box. Confirm substitutions by Thursday noon, leaving a clear option to decline.",
+        "object": "calendar",
+        "items": [
+          {
+            "label": "Pickup",
+            "children": [
+              { "label": "16 boxes" }
+            ]
+          },
+          {
+            "label": "Delivery",
+            "children": [
+              { "label": "8 boxes" }
+            ]
+          },
+          { "label": "Cutoff", "icon": "calendarweek.thu_cal" },
+          { "label": "No substitute?" },
+          { "label": "Waiting list" }
+        ]
+      },
+      {
+        "label": "Divide work",
+        "note": "Pair each responsibility with a time estimate. Record the time spent contacting buyers and arranging transport as well as time spent packing.",
+        "object": "clock",
+        "items": [
+          { "label": "Call buyers", "icon": "hardware.mobile" },
+          { "label": "Pick and count" },
+          { "label": "Pack in pairs" },
+          { "label": "Label by route" },
+          { "label": "Drive" },
+          { "label": "Cover care duties" }
+        ]
+      },
+      {
+        "label": "Friday route",
+        "note": "Use the covered market as the collection point. Load the farthest stop first. Bring the delivery list back to the coordinator, including missed drops.",
+        "object": "bridge",
+        "items": [
+          { "label": "Market table", "icon": "calendarweek.fri_cal" },
+          {
+            "label": "Two streets",
+            "children": [
+              { "label": "Hill Road" },
+              { "label": "Lake Lane" }
+            ]
+          },
+          { "label": "Missed drop" },
+          { "label": "Return crates" },
+          { "label": "Confirm totals" }
+        ]
+      },
+      {
+        "label": "Share the result",
+        "note": "Review paid hours, produce supplied and common costs together. Ask whether the agreed split still feels fair after counting less visible work.",
+        "object": "chart",
+        "items": [
+          { "label": "Sales", "icon": "finance.money" },
+          {
+            "label": "Common costs",
+            "children": [
+              { "label": "Crates" },
+              { "label": "Transport" }
+            ]
+          },
+          { "label": "Hours by role" },
+          { "label": "Grower review" },
+          { "label": "One change" }
+        ]
+      }
+    ],
+    "composition": "ribbon"
+  },
+  {
+    "id": "desk",
+    "field": "business",
+    "title": "A human handoff",
+    "purpose": "Decide when a small shop should send an AI-assisted reply for review.",
+    "alt": "A customer service headset surrounds a sealed reply envelope.",
+    "art": "desk",
+    "intro": "A shop uses an assistant to draft routine replies. A buyer asks to change an address on an order already sent. This offline role-play gives one person the draft, another the order record and a third the customer’s question.",
+    "palette": "Harbor",
+    "typography": "Conversation",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "Read the request",
+        "note": "Separate the request from the order status. A change of address and a question about dispatch are different requests even when they share one message.",
+        "object": "envelope",
+        "items": [
+          { "label": "What changed?", "icon": "symbols.question" },
+          { "label": "Order status" },
+          { "label": "Missing details" },
+          { "label": "Customer’s words" }
+        ]
+      },
+      {
+        "label": "Mark the draft",
+        "note": "The sample draft says the address is updated and delivery will be on time. Underline each promise. Circle anything that cannot be checked in the supplied record.",
+        "object": "pencil",
+        "items": [
+          { "label": "Address changed?" },
+          { "label": "On time?", "icon": "symbols.bang" },
+          { "label": "Unsupported promise" },
+          { "label": "Unclear source" }
+        ]
+      },
+      {
+        "label": "Choose an owner",
+        "note": "Use the example shop’s own rules. Dispatch questions go to the shipping desk. A refund exception goes to a supervisor. Hand unresolved questions to the person who can answer them.",
+        "object": "briefcase",
+        "items": [
+          { "label": "Shipping desk", "icon": "transport.truck" },
+          { "label": "Refund exception" },
+          { "label": "Routine hours" },
+          {
+            "label": "Escalate uncertainty",
+            "box": true
+          }
+        ]
+      },
+      {
+        "label": "Write back",
+        "note": "Acknowledge the request and explain what is known. In the sample, the parcel has left and the shipping desk will check the change. Specify when to expect an update.",
+        "object": "speaker",
+        "items": [
+          { "label": "Acknowledge" },
+          { "label": "Known facts", "icon": "symbols.tick" },
+          { "label": "Next check" },
+          { "label": "Update time" },
+          { "label": "Read it aloud" }
+        ]
+      },
+      {
+        "label": "Review",
+        "note": "Compare both versions with the order record. Ask the customer in the exercise which answer made the next action clear. Save a short rule for the next draft.",
+        "object": "book",
+        "items": [
+          { "label": "Promise count" },
+          { "label": "Clear owner" },
+          { "label": "Useful wording", "icon": "symbols.comment" },
+          { "label": "One new rule" }
+        ]
+      }
+    ],
+    "composition": "talk"
+  },
+  {
+    "id": "freight",
+    "field": "business",
+    "title": "A delayed shipment",
+    "purpose": "Keep a bicycle shop running when a container misses its sailing.",
+    "alt": "A ship carries stacks of colorful containers across choppy water.",
+    "art": "freight",
+    "intro": "A bicycle shop expects 80 replacement lights on Monday. The container missed its sailing. The fictional store has 24 lights on hand, 10 already reserved and a weekend ride to support. Plan the next 48 hours with the facts available.",
+    "palette": "Atlas",
+    "typography": "Swiss",
+    "profile": 1,
+    "presentation": "Ask each department for one reversible decision and one commitment it needs someone else to approve. Revisit both after a revised sailing notice.",
+    "sections": [
+      {
+        "label": "Confirm the delay",
+        "note": "Record the last confirmed location and timestamp. Keep the old arrival date visible as a superseded estimate. Ask the forwarder for the next update time.",
+        "object": "boat",
+        "items": [
+          { "label": "Missed sailing", "icon": "symbols.bang" },
+          {
+            "label": "Shipment",
+            "children": [
+              { "label": "80 lights" },
+              { "label": "One container" }
+            ]
+          },
+          { "label": "Last location" },
+          {
+            "label": "Forwarder",
+            "children": [
+              { "label": "New sailing" },
+              { "label": "Check-in time" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Count stock",
+        "note": "Physically count the 24 lights. Ten belong to confirmed orders. Mark those units on the sheet so the sales team can see that fourteen are available.",
+        "object": "gear",
+        "items": [
+          {
+            "label": "Shelf count",
+            "icon": "documents.checklist",
+            "children": [
+              { "label": "24 units" }
+            ]
+          },
+          {
+            "label": "Reserved",
+            "children": [
+              { "label": "10 units" }
+            ]
+          },
+          {
+            "label": "14 available",
+            "box": true
+          },
+          { "label": "Second count" }
+        ]
+      },
+      {
+        "label": "Weekend needs",
+        "note": "The ride organizer needs 12 lights. Allocating all twelve leaves two available for the shop floor. Ask when the organizer needs a firm answer.",
+        "object": "flag",
+        "items": [
+          {
+            "label": "Ride request",
+            "children": [
+              { "label": "12 lights" },
+              { "label": "Decision time" }
+            ]
+          },
+          {
+            "label": "If accepted",
+            "children": [
+              { "label": "Two left" }
+            ]
+          },
+          { "label": "Shop floor", "icon": "places.home" },
+          { "label": "Other commitments" }
+        ]
+      },
+      {
+        "label": "Find options",
+        "note": "Call a neighboring store about a temporary transfer. Compare a regional supplier’s smaller batch with waiting for the container. Keep compatibility and returns on the same sheet as price.",
+        "object": "compass",
+        "items": [
+          {
+            "label": "Nearby store",
+            "children": [
+              { "label": "Borrow" },
+              { "label": "Transfer" }
+            ]
+          },
+          {
+            "label": "Small batch",
+            "icon": "transport.truck",
+            "children": [
+              { "label": "Price" },
+              { "label": "Arrival" },
+              { "label": "Returns" }
+            ]
+          },
+          {
+            "label": "Wait",
+            "children": [
+              { "label": "Stock gap" },
+              { "label": "Lower handling" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Inform people",
+        "note": "Tell reserved buyers what has been set aside. Give walk-in staff wording for uncertain delivery dates. Coordinate one update to the ride organizer.",
+        "object": "envelope",
+        "items": [
+          { "label": "Order holders", "icon": "people.addressbook" },
+          { "label": "Store team" },
+          { "label": "Ride lead" },
+          { "label": "Public stock sign" },
+          { "label": "Next message", "icon": "hardware.clock" }
+        ]
+      },
+      {
+        "label": "Decision log",
+        "note": "Document the choice with the information that was available. Set a review when the carrier confirms space. Compare actual landed cost and lost sales at month end.",
+        "object": "book",
+        "items": [
+          { "label": "Who agreed?", "icon": "industries.judge" },
+          { "label": "What changed?" },
+          { "label": "Carrier response" },
+          {
+            "label": "Month end",
+            "children": [
+              { "label": "Total cost" },
+              { "label": "Missed sales" }
+            ]
+          },
+          { "label": "Backup supplier" }
+        ]
+      }
+    ],
+    "composition": "sequence"
+  },
+  {
+    "id": "walk",
+    "field": "business",
+    "title": "An artisan walk",
+    "purpose": "Design a paid, small-group tour with neighborhood makers.",
+    "alt": "A red clay vase with a painted zigzag turns on a potter’s wheel.",
+    "art": "walk",
+    "intro": "Potter Mira and printer Jo invite a trial group to walk between their studios. Each host sets the limits for their own space. Build an itinerary that pays both makers, leaves time for a pause and offers an alternative to stairs.",
+    "palette": "Raku",
+    "typography": "Folio",
+    "profile": 3,
+    "sections": [
+      {
+        "label": "Meet the hosts",
+        "note": "Ask each maker what part of their work they enjoy explaining and what stays private. Agree on a group size for the smaller studio.",
+        "object": "palette",
+        "items": [
+          { "label": "Pottery", "icon": "art.brush" },
+          { "label": "Print shop" },
+          { "label": "Six places" },
+          { "label": "Private workspace" },
+          { "label": "Visitor questions" }
+        ]
+      },
+      {
+        "label": "First stop",
+        "note": "Open with a finished bowl and a rough study of the same shape. Have the group identify one choice the maker made along the way.",
+        "object": "clock",
+        "items": [
+          { "label": "Bowl and sketch" },
+          {
+            "label": "Shape",
+            "children": [
+              { "label": "Foot" },
+              { "label": "Rim" }
+            ]
+          },
+          { "label": "Ask Mira", "icon": "people.chat" },
+          { "label": "Time to browse" }
+        ]
+      },
+      {
+        "label": "Between studios",
+        "note": "Walk the route at a visitor’s pace. Arrange a seated print demonstration at the ground-floor table for guests who choose the step-free route.",
+        "object": "bridge",
+        "items": [
+          { "label": "Lane crossing" },
+          { "label": "Rest bench" },
+          { "label": "Step-free route", "icon": "places.home" },
+          { "label": "Rain alternative" },
+          { "label": "Meeting time" }
+        ]
+      },
+      {
+        "label": "Second stop",
+        "note": "Jo can demonstrate how a motif changes between a block and a print. Keep the drying rack out of photographs at the maker’s request.",
+        "object": "brush",
+        "items": [
+          { "label": "Choose a motif" },
+          { "label": "Block to paper" },
+          { "label": "Compare prints", "icon": "documents.picture" },
+          { "label": "Photo agreement" },
+          { "label": "Buy direct" }
+        ]
+      },
+      {
+        "label": "Pay and review",
+        "note": "Separate host fees, guide time and materials. Confirm the minimum booking with both hosts. Ask for a private review from each maker before advertising a second walk.",
+        "object": "briefcase",
+        "items": [
+          {
+            "label": "Fees",
+            "icon": "finance.money",
+            "children": [
+              { "label": "Two hosts" },
+              { "label": "Guide" },
+              { "label": "Materials" }
+            ]
+          },
+          { "label": "Booking minimum" },
+          { "label": "Cancellations" },
+          { "label": "Host feedback" },
+          {
+            "label": "Run again?",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "petals"
+  }
+]

@@ -6,7 +6,9 @@ let package = Package(
     platforms: [.macOS("27.3")],
     products: [
         .executable(name: "minda-check", targets: ["MindaCheck"]),
-        .library(name: "MindaKit", targets: ["MindaCore", "MindaFiles", "MindaGeometry", "MindaRender"]),
+        .library(
+            name: "MindaKit",
+            targets: ["MindaCore", "MindaFiles", "MindaGeometry", "MindaRender", "MindaExamples"]),
     ],
     dependencies: [
         .package(url: "https://github.com/weichsel/ZIPFoundation.git", exact: "0.9.21")
@@ -23,8 +25,15 @@ let package = Package(
             name: "MindaRender", dependencies: ["MindaCore", "MindaGeometry"],
             resources: [.embedInCode("Shaders/Space.metal")]),
         .testTarget(name: "MindaRenderTests", dependencies: ["MindaCore", "MindaGeometry", "MindaRender"]),
+        .target(
+            name: "MindaExamples", dependencies: ["MindaCore", "MindaGeometry", "MindaRender"],
+            resources: [.copy("Originals")]),
+        .testTarget(
+            name: "MindaExamplesTests",
+            dependencies: ["MindaExamples", "MindaCore", "MindaGeometry", "MindaRender", "MindaFiles"]),
         .executableTarget(
-            name: "MindaCheck", dependencies: ["MindaCore", "MindaFiles", "MindaGeometry", "MindaRender"]),
+            name: "MindaCheck",
+            dependencies: ["MindaCore", "MindaFiles", "MindaGeometry", "MindaRender", "MindaExamples"]),
         .testTarget(name: "MindaCoreTests", dependencies: ["MindaCore"]),
         .testTarget(name: "MindaFilesTests", dependencies: ["MindaFiles", "MindaGeometry"]),
     ],

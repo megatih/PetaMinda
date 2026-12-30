@@ -1,0 +1,151 @@
+import CoreGraphics
+import Foundation
+import MindaCore
+import MindaGeometry
+import Testing
+@testable import MindaRender
+@testable import MindaExamples
+
+struct ExampleLayoutTests {
+    @Test func artDirection() throws {
+        let topics = try ExampleCatalog.bundled().topics
+        let groups = Dictionary(grouping: topics, by: \.composition)
+        #expect(groups.count >= 6 && groups.values.allSatisfy { $0.count > 1 })
+        var titleShapes = Set<String>(), panels = 0
+        var structured = false, organic = false
+        for topic in topics {
+            let file = try topic.makeMap()
+            let map = file.map
+            let root = try #require(map.ideas.first)
+            titleShapes.insert(root.style.shape)
+            let tree = try map.index()
+            let mains = try #require(tree.children[root.id])
+            let order = mains.compactMap { map.idea($0) }.sorted { a, b in
+                if (a.position.x > 0) != (b.position.x > 0) { return a.position.x < b.position.x }
+                return a.position.y < b.position.y
+            }
+            #expect(order.map(\.id) == mains, "The reading order should match notes, slides and outline.")
+            var boxes = 0
+            for idea in map.ideas where idea.parent == root.id && idea.kind == .box {
+                if let art = map.pictures.first(where: { $0.owner == idea.id }) {
+                    #expect(!art.relative)
+                    #expect(CGRect(origin: .zero, size: idea.size).contains(art.frame))
+                    boxes += 1
+                }
+            }
+            if boxes >= 3 { panels += 1 }
+            if map.theme.organic <= 3 { organic = true }
+            if map.theme.organic == 4 || map.theme.organic == 5 { structured = true }
+        }
+        #expect(titleShapes.count >= 3 && panels >= 8 && structured && organic)
+    }
+
+    @Test func galleryAndInk() throws {
+        try inspect(try ExampleCatalog.bundled().topics)
+    }
+
+    private func inspect(_ topics: [ExampleTopic]) throws {
+        for topic in topics {
+            try autoreleasepool {
+                let file = try topic.makeMap()
+                let scene = try MapScene(file)
+                let map = scene.map
+                #expect(scene.labelBounds.count == map.ideas.count, "\(topic.id) missing label")
+                #expect(scene.pictureBounds.count == map.pictures.count)
+                #expect(scene.unresolvedMarkers.isEmpty && scene.unresolvedImages.isEmpty)
+                #expect(
+                    scene.badgeBounds.values.map(\.count).reduce(0, +)
+                        == map.ideas.reduce(0) { $0 + $1.icons.count })
+                #expect(scene.badgeBounds.count >= 2)
+                for node in map.ideas {
+                    let label = try #require(scene.labelBounds[node.id])
+                    let background = node.kind == .branch ? map.theme.paper : node.style.fill
+                    let ratio = DesignColors.contrast(node.style.text, background)
+                    #expect(ratio >= 4.5, "\(topic.id), \(node.title) contrast \(ratio)")
+                    #expect(scene.bounds.insetBy(dx: -1, dy: -1).contains(label))
+                    #expect(label.width > 1 && label.height > 4)
+                    #expect(
+                        scene.hit(CGPoint(x: label.midX, y: label.midY)) == node.id, "\(topic.id), \(node.title)")
+                }
+                try checkInk(scene, key: topic.id)
+                if topic.composition == .columns {
+                    let root = map.ideas[0]
+                    let hub = BoxGeometry(root).content.insetBy(dx: -4, dy: -4)
+                    let mains = scene.layout.index.children[root.id] ?? []
+                    for (index, id) in mains.enumerated() {
+                        let curve = try #require(scene.layout.branches[id]?.curve)
+                        for other in mains.dropFirst(index + 1) {
+                            let second = try #require(scene.layout.branches[other]?.curve)
+                            let distance =
+                                curve.points.filter { !hub.contains($0) }.map { second.distance(to: $0) }.min()
+                                ?? 0
+                            #expect(distance > 10, "\(topic.id) has touching comparison connectors")
+                        }
+                    }
+                }
+                for size in [CGSize(width: 376, height: 244), CGSize(width: 1180, height: 788)] {
+                    let image = try scene.image(size: size, padding: 12)
+                    #expect(image.width == Int(size.width) && image.height == Int(size.height))
+                }
+            }
+        }
+    }
+
+    private func checkInk(_ scene: MapScene, key: String) throws {
+        let map = scene.map
+        let labels = scene.layers.filter(\.title)
+        let art =
+            Array(scene.pictureBounds.values) + scene.badgeBounds.values.flatMap { $0 }
+            + scene.details.map(\.frame)
+        for (index, rect) in art.enumerated() {
+            #expect(!art.dropFirst(index + 1).contains(where: { $0.intersects(rect) }), "\(key) picture collision")
+            #expect(scene.bounds.insetBy(dx: -1, dy: -1).contains(rect))
+        }
+        for (id, rect) in scene.pictureBounds {
+            let name = map.picture(id)?.alternateText ?? "unknown"
+            let image = CGPath(rect: rect, transform: nil)
+            for layer in scene.layers where !layer.title && layer.bounds.intersects(rect) {
+                // The opaque backing of an illustrated heading encloses its own cutout.
+                if let owner = map.picture(id)?.owner, layer.owners.first == owner,
+                    let node = map.idea(owner), node.kind == .box, BoxGeometry(node).content.contains(rect),
+                    case .shape(let background, _, _, _) = layer.geometry,
+                    background.contains(CGPoint(x: rect.midX, y: rect.midY))
+                {
+                    continue
+                }
+                if case .shape(let line, _, _, _) = layer.geometry, line.intersects(image) {
+                    let otherName = layer.owners.first.flatMap { map.idea($0)?.title } ?? "art"
+                    Issue.record("\(key), \(name) over stroke on \(otherName)")
+                }
+            }
+        }
+        for layer in labels {
+            guard case .shape(let text, _, _, _) = layer.geometry, let id = layer.owners.first else { continue }
+            let label = map.idea(id)?.title ?? id
+            let center = map.idea(id).flatMap { $0.kind == .central ? BoxGeometry($0).content : nil }
+            if let center { #expect(center.contains(text.boundingBoxOfPath)) }
+            for rect in art where layer.bounds.intersects(rect) {
+                if text.intersects(CGPath(rect: rect, transform: nil)) {
+                    Issue.record("\(key) picture over \(label)")
+                }
+            }
+            for other in scene.layers where layer.bounds.intersects(other.bounds) {
+                if other.title && other.owners.first == id { continue }
+                // Primary strokes end under the opaque central fill.
+                if !other.title, center != nil, other.order < layer.order { continue }
+                if !other.title && other.owners.first == id && map.idea(id)?.kind != .branch { continue }
+                let path: CGPath
+                switch other.geometry {
+                case .shape(let p, _, _, _): path = p
+                case .line(let p, _, let width, _):
+                    path = p.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
+                default: continue
+                }
+                if text.intersects(path) {
+                    let otherName = other.owners.first.flatMap { map.idea($0)?.title } ?? "art"
+                    Issue.record("\(key) \(label) touches \(other.title ? "text":"line") on \(otherName)")
+                }
+            }
+        }
+    }
+}

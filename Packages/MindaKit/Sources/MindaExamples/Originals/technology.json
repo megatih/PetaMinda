@@ -1,0 +1,689 @@
+[
+  {
+    "id": "grid",
+    "field": "technology",
+    "title": "Parked power",
+    "purpose": "Trace a vehicle-to-grid pilot from a parked car to the evening peak.",
+    "alt": "A green hatchback is plugged into a street charger outside a house.",
+    "art": "grid",
+    "intro": "A fictional housing co-op is testing whether a fleet of parked cars can supply some electricity during a busy hour. One driver needs an early departure. Use that change to test the plan from the point of view of the driver and the grid operator.",
+    "palette": "Jade",
+    "typography": "Swiss",
+    "profile": 2,
+    "presentation": "Move departure two hours earlier on one car’s card. Ask the group to show what must be recalculated, who can override a decision and what belongs on the final statement.",
+    "sections": [
+      {
+        "label": "Driver promise",
+        "note": "Ask the driver to choose the next departure, an energy reserve and whether to take part today. Put the override where the driver can find it without reading a manual.",
+        "object": "clock",
+        "items": [
+          { "label": "Departure time", "icon": "hardware.alarmclock" },
+          { "label": "Minimum charge" },
+          {
+            "label": "Participation",
+            "children": [
+              { "label": "Join today" },
+              { "label": "Skip session" }
+            ]
+          },
+          {
+            "label": "Unexpected trip",
+            "children": [
+              { "label": "Override" },
+              { "label": "Confirmation" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "At the bay",
+        "note": "Trace the path between a compatible vehicle, a bidirectional charger and a meter. A parking space by itself says little about how much energy is available.",
+        "object": "gear",
+        "items": [
+          {
+            "label": "Vehicle",
+            "children": [
+              { "label": "Battery state" },
+              { "label": "Export support" }
+            ]
+          },
+          {
+            "label": "Charging point",
+            "icon": "industries.energy",
+            "children": [
+              { "label": "Two directions" },
+              { "label": "Rated power" }
+            ]
+          },
+          {
+            "label": "Meter",
+            "children": [
+              { "label": "Energy in" },
+              { "label": "Energy out" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Evening peak",
+        "note": "Sketch a demand curve for the whole building. Mark the original peak, then mark a delayed charging session. Add electricity returned by a car as a separate change.",
+        "object": "chart",
+        "items": [
+          { "label": "Building load", "icon": "finance.chart" },
+          {
+            "label": "Baseline",
+            "children": [
+              { "label": "Usual charging" },
+              { "label": "Peak hour" }
+            ]
+          },
+          {
+            "label": "Shift charging",
+            "children": [
+              { "label": "Wait" },
+              { "label": "Resume later" }
+            ]
+          },
+          {
+            "label": "Return energy",
+            "children": [
+              { "label": "Start" },
+              { "label": "Stop" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "One example",
+        "note": "A steady two kilowatts for one hour delivers two kilowatt-hours at the meter. This simplified example ignores conversion losses. Keep the rate and the quantity in separate columns.",
+        "object": "bulb",
+        "items": [
+          {
+            "label": "Power",
+            "children": [
+              { "label": "2 kW" }
+            ]
+          },
+          {
+            "label": "Duration",
+            "icon": "hardware.clock",
+            "children": [
+              { "label": "1 hour" }
+            ]
+          },
+          {
+            "label": "Energy",
+            "children": [
+              { "label": "2 kWh" }
+            ]
+          },
+          {
+            "label": "Losses",
+            "children": [
+              { "label": "Outside the model" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Who decides?",
+        "note": "The driver can opt out. The co-op sets the trial window. The grid coordinator requests a change. Decide how to handle a request that conflicts with the promised reserve.",
+        "object": "house",
+        "items": [
+          { "label": "Driver", "icon": "people.pair" },
+          {
+            "label": "Co-op rules",
+            "children": [
+              { "label": "Hours" },
+              { "label": "Exceptions" }
+            ]
+          },
+          { "label": "Grid request" },
+          {
+            "label": "Reserve comes first",
+            "box": true
+          }
+        ]
+      },
+      {
+        "label": "Check the bill",
+        "note": "Separate the energy the car exported from later charging. Compare the driver’s statement with the meter record. Ask who pays for equipment and who receives any credit.",
+        "object": "book",
+        "items": [
+          { "label": "Meter log", "icon": "documents.checklist" },
+          {
+            "label": "Statement",
+            "children": [
+              { "label": "Export credit" },
+              { "label": "Recharge cost" }
+            ]
+          },
+          { "label": "Equipment" },
+          { "label": "Unresolved item" }
+        ]
+      },
+      {
+        "label": "Pilot verdict",
+        "note": "A successful pilot meets the departure promise as well as the building’s goal. Include a driver who opted out and a household without access to a parking bay in the review.",
+        "object": "target",
+        "items": [
+          { "label": "Trips ready", "icon": "symbols.tick" },
+          { "label": "Peak change" },
+          { "label": "Opt-outs" },
+          { "label": "Access to a bay" },
+          { "label": "Next decision" }
+        ]
+      }
+    ],
+    "composition": "sequence"
+  },
+  {
+    "id": "robot",
+    "field": "technology",
+    "title": "Will it clear the door?",
+    "purpose": "Test a delivery robot’s predictions against a changing hallway.",
+    "alt": "A wheeled delivery robot carries a parcel behind its antenna.",
+    "art": "robot",
+    "intro": "Use a paper floor plan and three picture cards to test a delivery robot’s imagined route. Each card reveals something the robot could not see in the previous frame. The exercise ends at a doorway, before any real machine moves.",
+    "palette": "Signal",
+    "typography": "Humanist",
+    "profile": 3,
+    "sections": [
+      {
+        "label": "A short route",
+        "note": "Draw a route from the mail counter to the lift. Mark the blind corner and a door that swings into the corridor. Use a paper rectangle for the robot.",
+        "object": "compass",
+        "items": [
+          { "label": "Mail counter", "icon": "people.addressbook" },
+          { "label": "Blind corner" },
+          { "label": "Doorway" },
+          { "label": "Lift" }
+        ]
+      },
+      {
+        "label": "Frame one",
+        "note": "A parcel cart is parked against the wall. Sketch the space the robot needs and predict where the cart will be in the next frame.",
+        "object": "camera",
+        "items": [
+          { "label": "Free space" },
+          { "label": "Cart at rest" },
+          { "label": "Width estimate", "icon": "industries.mathematics" },
+          { "label": "First prediction" }
+        ]
+      },
+      {
+        "label": "Frame two",
+        "note": "Now the cart is rolling. A half-open door hides its far wheel. List at least two explanations and identify the piece of evidence that would separate them.",
+        "object": "clock",
+        "items": [
+          { "label": "Cart moves" },
+          { "label": "Door swings", "icon": "symbols.bang" },
+          { "label": "Hidden wheel" },
+          {
+            "label": "Possible futures",
+            "children": [
+              { "label": "Stops" },
+              { "label": "Rolls across" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Frame three",
+        "note": "Reveal an image of a blocked doorway. Compare the earlier prediction with the result. Award credit for recognizing uncertainty before the reveal.",
+        "object": "monitor",
+        "items": [
+          { "label": "Prediction vs. result" },
+          { "label": "New obstruction" },
+          { "label": "Missing observation", "icon": "symbols.magnify" },
+          { "label": "Pause the model" }
+        ]
+      },
+      {
+        "label": "Revise the test",
+        "note": "Choose another starting arrangement. Change one detail per trial so that a new error is easier to explain. Record failures as carefully as successes.",
+        "object": "pencil",
+        "items": [
+          { "label": "Different door" },
+          { "label": "Wider cart" },
+          { "label": "Another angle" },
+          {
+            "label": "Record the miss",
+            "box": true,
+            "icon": "documents.notepad"
+          }
+        ]
+      }
+    ],
+    "composition": "cards"
+  },
+  {
+    "id": "signal",
+    "field": "technology",
+    "title": "Signal from orbit",
+    "purpose": "Map the gaps a direct-to-device satellite link might cover.",
+    "alt": "A satellite sends waves toward the signal bars on a phone.",
+    "art": "signal",
+    "intro": "Prepare a display for a fictional island ferry cooperative. Show what a satellite service to ordinary handsets might add between the harbor and two outlying villages. Keep the proposed coverage separate from the service people can test today.",
+    "palette": "Cobalt",
+    "typography": "Humanist",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "Where is the gap?",
+        "note": "Mark a landing, a hillside and the channel. Ask passengers which messages they currently have to delay. Keep their names off the public map.",
+        "object": "boat",
+        "items": [
+          { "label": "Harbor", "icon": "places.home" },
+          { "label": "Channel" },
+          { "label": "North landing" },
+          { "label": "Hill path" },
+          { "label": "Missing messages" }
+        ]
+      },
+      {
+        "label": "A message path",
+        "note": "Follow a short text from a supported handset to a satellite and onward through the network to a recipient. Label the path as a simplified example.",
+        "object": "planet",
+        "items": [
+          { "label": "Handset", "icon": "hardware.mobile" },
+          { "label": "Space link" },
+          { "label": "Ground network" },
+          { "label": "Recipient" },
+          { "label": "Receipt or delay" }
+        ]
+      },
+      {
+        "label": "What could vary?",
+        "note": "Coverage and supported services depend on the provider and device. A clear view, a compatible plan and service at the destination are separate questions.",
+        "object": "cloud",
+        "items": [
+          { "label": "Handset model" },
+          { "label": "Plan details", "icon": "documents.checklist" },
+          {
+            "label": "Sky view",
+            "children": [
+              { "label": "Open deck" },
+              { "label": "Inside cabin" }
+            ]
+          },
+          { "label": "Time of day" },
+          { "label": "Destination" }
+        ]
+      },
+      {
+        "label": "Start small",
+        "note": "Test a fictional low-priority arrival notice. Record whether the text was sent, received and acknowledged. Avoid promising emergency coverage from a small trial.",
+        "object": "envelope",
+        "items": [
+          { "label": "Arrival note", "icon": "symbols.comment" },
+          { "label": "Outbox time" },
+          { "label": "Inbox time" },
+          { "label": "Reply" },
+          { "label": "Retry needed?" }
+        ]
+      },
+      {
+        "label": "Fair comparison",
+        "note": "Compare the same route and message on several trips. Mark missing observations separately from unsuccessful attempts. Include price and accessibility in the discussion.",
+        "object": "chart",
+        "items": [
+          { "label": "Repeat trips", "icon": "calendar.calendar_blank" },
+          {
+            "label": "Outcome",
+            "children": [
+              { "label": "Received" },
+              { "label": "Delayed" },
+              { "label": "Failed" },
+              { "label": "Missing record" }
+            ]
+          },
+          { "label": "Cost per trip" },
+          { "label": "Accessible feedback" }
+        ]
+      },
+      {
+        "label": "Display key",
+        "note": "Give observed and proposed coverage different line patterns and written labels. Date the map and show where the cooperative has yet to collect observations.",
+        "object": "globe",
+        "items": [
+          { "label": "Current coverage" },
+          { "label": "Proposed link" },
+          { "label": "Untested area", "icon": "symbols.question" },
+          {
+            "label": "Last checked",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "orbit"
+  },
+  {
+    "id": "phone",
+    "field": "technology",
+    "title": "A modular phone",
+    "purpose": "Compare designs for replacing a worn component and extending useful life.",
+    "alt": "A phone separates into a screen, a board with a battery and a camera back.",
+    "art": "phone",
+    "intro": "A product team is considering two fictional handset designs. The charging connector on a three-year-old phone has worn out. Follow the repair decision on paper, from diagnosis to deciding whether the product can serve a second owner.",
+    "palette": "Ceramic",
+    "typography": "Workshop",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "What failed?",
+        "note": "Use a service report that identifies the connector as the faulty part. Keep that diagnosis separate from cosmetic wear and a request for more storage.",
+        "object": "gear",
+        "items": [
+          { "label": "Connector", "icon": "hardware.mobile" },
+          { "label": "Service record" },
+          {
+            "label": "Other wear",
+            "children": [
+              { "label": "Case" },
+              { "label": "Screen marks" }
+            ]
+          },
+          { "label": "Storage request" }
+        ]
+      },
+      {
+        "label": "Option A",
+        "note": "In the first design a repair partner replaces a larger board that includes the connector. List what gets replaced along with it and what the owner needs to know.",
+        "object": "hammer",
+        "items": [
+          { "label": "Shared board", "icon": "hardware.tools" },
+          { "label": "Other components" },
+          {
+            "label": "Quote",
+            "children": [
+              { "label": "Parts" },
+              { "label": "Labor" }
+            ]
+          },
+          { "label": "Turnaround" },
+          { "label": "Returned parts" }
+        ]
+      },
+      {
+        "label": "Option B",
+        "note": "The second design uses a separate connector module. Find out whether the module, documentation and trained service are available over the intended product life.",
+        "object": "pencil",
+        "items": [
+          { "label": "Small module" },
+          {
+            "label": "Availability",
+            "icon": "calendar.calendar_blank",
+            "children": [
+              { "label": "Today" },
+              { "label": "Next year" }
+            ]
+          },
+          { "label": "Documentation" },
+          { "label": "Local service" },
+          { "label": "Part tracking" }
+        ]
+      },
+      {
+        "label": "Beyond parts",
+        "note": "Consider whether supported software, accessible controls and battery condition will let the owner keep using the phone after the repair.",
+        "object": "monitor",
+        "items": [
+          { "label": "Software support" },
+          { "label": "Battery condition" },
+          { "label": "Accessibility", "icon": "people.pair" },
+          { "label": "Data transfer" },
+          { "label": "Accessory fit" }
+        ]
+      },
+      {
+        "label": "Compare outcomes",
+        "note": "Compare total cost, time without the phone and material replaced. Make a recommendation conditional on the priorities of the owner, then test it for a different person.",
+        "object": "chart",
+        "items": [
+          { "label": "Cost", "icon": "finance.cash" },
+          { "label": "Time away" },
+          { "label": "Materials" },
+          { "label": "Second owner" },
+          {
+            "label": "Design decision",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "cards"
+  },
+  {
+    "id": "power",
+    "field": "technology",
+    "title": "Where the watts go",
+    "purpose": "Sketch an AI data center’s electricity demand and local tradeoffs.",
+    "alt": "A large five-bladed cooling fan turns beside a stack of servers.",
+    "art": "power",
+    "intro": "A town is reviewing a fictional proposal for a computing site that trains and runs AI models. Build a hearing brief from three source cards supplied by the facilitator. One contains an hourly load estimate, one a map and one a statement of unknowns. All sample figures are invented.",
+    "palette": "Inkstone",
+    "typography": "Swiss",
+    "profile": 3,
+    "presentation": "Give each group one minute to explain its biggest unknown and the measurement that would resolve it. Finish by crossing off one claim that the evidence cannot support.",
+    "sections": [
+      {
+        "label": "Define the site",
+        "note": "Draw the property boundary and the proposed grid connection. Mark which equipment sits inside the boundary of the energy estimate. Keep future expansion on a separate layer.",
+        "object": "house",
+        "items": [
+          {
+            "label": "Site plan",
+            "icon": "places.home",
+            "children": [
+              { "label": "Server hall" },
+              { "label": "Cooling yard" },
+              { "label": "Substation" }
+            ]
+          },
+          { "label": "Today’s estimate" },
+          {
+            "label": "Second phase",
+            "children": [
+              { "label": "Extra hall" },
+              { "label": "Unknown timing" }
+            ]
+          },
+          { "label": "Meter location" }
+        ]
+      },
+      {
+        "label": "Computing",
+        "note": "Separate model training from requests served throughout the day. Ask how the estimate treats idle equipment. Processing, storage and internal traffic all need an explicit place in the model.",
+        "object": "monitor",
+        "items": [
+          {
+            "label": "Workload",
+            "icon": "hardware.gear",
+            "children": [
+              {
+                "label": "Training",
+                "children": [
+                  { "label": "Runs" },
+                  { "label": "Idle time" }
+                ]
+              },
+              {
+                "label": "Serving",
+                "children": [
+                  { "label": "Requests" },
+                  { "label": "Quiet periods" }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Equipment",
+            "children": [
+              { "label": "Processors" },
+              { "label": "Storage" },
+              { "label": "Network" }
+            ]
+          },
+          { "label": "Shared overhead" }
+        ]
+      },
+      {
+        "label": "Cooling",
+        "note": "A site operator proposes two cooling concepts. Compare electricity for moving air and liquids, local weather assumptions and any water demand. Label estimates that still need a site study.",
+        "object": "cloud",
+        "items": [
+          {
+            "label": "Air handling",
+            "children": [
+              { "label": "Fans" },
+              { "label": "Hot days" }
+            ]
+          },
+          {
+            "label": "Liquid loops",
+            "children": [
+              { "label": "Pump demand" },
+              { "label": "Heat rejection" }
+            ]
+          },
+          { "label": "Water source", "icon": "industries.nature" },
+          { "label": "Seasonal range" },
+          { "label": "Local study" }
+        ]
+      },
+      {
+        "label": "Power and time",
+        "note": "At the site boundary, a steady 6 MW for two hours gives 12 MWh. A separate one-hour period at 8 MW adds 8 MWh. The highest rate and the total energy answer two different questions.",
+        "object": "clock",
+        "items": [
+          {
+            "label": "Two hours",
+            "icon": "hardware.clock",
+            "children": [
+              { "label": "6 MW" },
+              { "label": "12 MWh" }
+            ]
+          },
+          {
+            "label": "One hour",
+            "children": [
+              { "label": "8 MW" },
+              { "label": "8 MWh" }
+            ]
+          },
+          {
+            "label": "Three-hour total",
+            "children": [
+              { "label": "20 MWh" }
+            ]
+          },
+          {
+            "label": "Peak of 8 MW",
+            "box": true
+          }
+        ]
+      },
+      {
+        "label": "Supply",
+        "note": "Ask the utility which work would be needed before the first connection and which additions depend on expansion. Request timing, seasonal limits and cost allocation.",
+        "object": "windmill",
+        "items": [
+          {
+            "label": "Grid connection",
+            "icon": "industries.energy",
+            "children": [
+              { "label": "Line capacity" },
+              { "label": "Upgrade plan" }
+            ]
+          },
+          {
+            "label": "New generation",
+            "children": [
+              { "label": "Timing" },
+              { "label": "Location" }
+            ]
+          },
+          { "label": "Local storage" },
+          { "label": "Who pays?" },
+          { "label": "Connection date" }
+        ]
+      },
+      {
+        "label": "Neighbors",
+        "note": "Use the map to identify nearby homes, public services and businesses. Give each group a chance to describe its questions in its own words. Keep disagreements visible.",
+        "object": "bridge",
+        "items": [
+          {
+            "label": "Residents",
+            "icon": "people.group",
+            "children": [
+              { "label": "Noise" },
+              { "label": "Water access" }
+            ]
+          },
+          {
+            "label": "Shops",
+            "children": [
+              { "label": "Reliability" },
+              { "label": "Tariffs" }
+            ]
+          },
+          {
+            "label": "Schools",
+            "children": [
+              { "label": "Training" },
+              { "label": "Public reporting" }
+            ]
+          },
+          { "label": "Open questions" }
+        ]
+      },
+      {
+        "label": "Flexibility",
+        "note": "Ask which jobs can move in time. Compare a delayed training run with a user request that needs a quick response. Check whether moving a load creates a second peak.",
+        "object": "calendar",
+        "items": [
+          {
+            "label": "Flexible work",
+            "children": [
+              { "label": "Batch training" },
+              { "label": "Backups" }
+            ]
+          },
+          {
+            "label": "Time critical",
+            "icon": "hardware.stopwatch",
+            "children": [
+              { "label": "Live requests" }
+            ]
+          },
+          { "label": "New peak?" },
+          { "label": "Trial window" },
+          { "label": "Failure case" }
+        ]
+      },
+      {
+        "label": "Hearing brief",
+        "note": "Divide the page into measured, modeled and unknown. Give each disputed number a source and a date for review. Record a next action even if there is no decision today.",
+        "object": "book",
+        "items": [
+          { "label": "Known readings", "icon": "symbols.tick" },
+          { "label": "Model outputs" },
+          {
+            "label": "Missing data",
+            "children": [
+              { "label": "Hourly record" },
+              { "label": "Local constraints" }
+            ]
+          },
+          { "label": "Named reviewer" },
+          { "label": "Public summary" },
+          { "label": "Next meeting" }
+        ]
+      }
+    ],
+    "composition": "columns"
+  }
+]

@@ -112,6 +112,7 @@ extension MapFile {
                 $0.editor = nil
                 $0.workbook = nil
                 $0.sourceKey = nil
+                $0.alternateText = nil
             }
             id = target
         case .idea(let owner):

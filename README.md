@@ -4,7 +4,9 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, ten workspaces, illustrated 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search a local template library, five guided starts, 44 original themes, searchable Help and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX copies, local publishing, printing and optional password protection are included. The full example library remains in development. Windows interoperability is unverified. Keep the originals of important files.
+The editor includes branch drawing, flowcharts, automatic layout, ten workspaces, 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search and an offline guide. Explore **60 original illustrated maps** or start with five guided activities, 44 themes and a personal template library.
+
+The IMX and IMTX renderer has been checked against 60 English and Japanese maps. Local publishing, printing, IMX copies and optional password protection are included. Windows interoperability is unverified. Keep the originals of important files.
 
 ## Build and run
 
@@ -19,6 +21,7 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 ## Try it
 
 * Choose **Try This Map** to explore a short journey. Choose **New Mind Map** to begin with a central idea.
+* Choose **Browse Examples…** or **File → Example Maps…**. Filter by field, slides, worksheets or scheduled tasks. Press Command-F to search the text and notes. Use the arrow keys to browse, Command-1 for actual size and Command-0 to fit. Press Return to open an editable copy.
 * Choose **File → Import Map or Collection…** and select an IMX or IMTX file. Select a template to make a new copy. A map opens in a new native window.
 * Double-click an idea or press Space to edit it. Return confirms your changes. Escape cancels.
 * Save with Command-S. The new `.petaminda` package contains a versioned graph, the map's resources and a preview generated from the document. Imported files stay unchanged.
@@ -115,6 +118,14 @@ Choose **File → Set Password…** and save. The protected .petaminda package h
 
 Save the password somewhere safe. The app can’t recover it. Earlier versions, original imports, the filename, files outside the package, the clipboard and ordinary exports can remain readable. Locking an open window doesn’t erase those copies.
 
+## Inside the examples
+
+* Open **Test an AI tutor**. Read the central note and try the fraction problem before looking at the worked answer. The Presentation workspace has a teaching sequence with speaker notes.
+* Try **Solar on the school roof** in Project Management. Inspect the calendar and follow a dependency to the next stage.
+* Choose **The price of a cup** and open the small worksheet to change a number. The cost and revenue branches give you a worked comparison.
+
+Every example opens as a new document. Save a copy anywhere on your Mac. The example includes the original credit in its central note. See the [topic sources](specs/Topics.md), [illustrations](specs/Artwork.md) and [map reviews](specs/qa/Examples.md).
+
 ## Development
 
 ```sh
@@ -124,6 +135,12 @@ Save the password somewhere safe. The app can’t recover it. Earlier versions, 
 ```
 
 The first command tests the Swift package and enforces the coverage limits. The second also builds Debug and Release, runs app tests and checks local signing and sandbox entitlements. The third includes GUI tests and needs an unlocked Mac with Xcode automation available. The UI tests use temporary, independently authored files. Logs and Xcode results stay under `build/`.
+
+To render PetaMinda’s 60 new English examples into a folder, run the following command on a Metal-capable Mac. It creates live previews, a contact sheet, editable documents, local IMX copies, single-page PDFs and an index of the maps. Choose a new destination on each run.
+
+```sh
+swift run --package-path Packages/MindaKit -c release minda-check --examples build/examples
+```
 
 Read the [roadmap](specs/Roadmap.md), [quality gates](specs/Quality.md), [test ledger](specs/qa/Progress.md) and [contribution guide](CONTRIBUTING.md). No Windows installation or proprietary test corpus is needed to build, run or test the published sources.
 

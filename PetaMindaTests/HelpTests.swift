@@ -17,6 +17,7 @@ struct HelpTests {
         #expect(book.matches("movie audio").contains { $0.id == "presentation" })
         #expect(book.matches("imtx").contains { $0.id == "exchange" })
         #expect(book.matches("version password").contains { $0.id == "history" })
+        #expect(book.matches("examples worksheets").contains { $0.id == "examples" })
         #expect(book.matches("reconnect").contains { $0.id == "links" })
         #expect(book.matches("zzzmissing123456").isEmpty)
         let pairs = book.topics.flatMap(\.keys)

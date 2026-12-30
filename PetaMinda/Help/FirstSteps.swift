@@ -25,7 +25,29 @@ nonisolated extension HelpBook {
                 .init("⌘N", "New map"), .init("⌘O", "Open a document"), .init("⌘S", "Save"),
                 .init("⌘Z", "Undo"), .init("⇧⌘Z", "Redo"), .init("⇧⌘1", "Show the welcome window"),
             ],
-            related: ["map", "library", "exchange"], tags: "beginner tutorial new document save"),
+            related: ["map", "examples", "library", "exchange"], tags: "beginner tutorial new document save"),
+        HelpTopic(
+            "examples", .gettingStarted, "Explore example maps", "square.grid.2x2",
+            "Use a finished example as a starting point. PetaMinda includes 60 illustrated maps in 12 fields.",
+            [
+                .init(
+                    "Narrow the list",
+                    "Choose File → Example Maps, or Browse Examples on the welcome screen. Choose a field or look for slides, scheduled projects or worksheets. Press Command-F to search titles, ideas and notes within your selection. Press Escape to clear your search. If there are no matches, choose Show All Examples to clear both filters."
+                ),
+                .init(
+                    "Look closer",
+                    "Select a map in the list. Navigate with the arrow keys. Pinch to zoom, scroll to pan or press Command-1 to see actual size. Press Command-0 to fit the whole map again."
+                ),
+                .init(
+                    "Make it yours",
+                    "Press Return or choose Open a Copy. Edit any idea, note, picture, task or slide. Save to a new document on your Mac. You can return to the browser and start again with a fresh copy."
+                ),
+                .init(
+                    "Share an adaptation",
+                    "Open the CC BY-SA 4.0 notice below the preview for the license. When you share an example or its artwork, credit the PetaMinda contributors, link back to the project and license, identify your changes and keep adaptations under the same terms."
+                ),
+            ], related: ["start", "library", "credits"], tags: "demo samples collection gallery images search maps"
+        ),
         HelpTopic(
             "keys", .gettingStarted, "Keyboard shortcuts", "keyboard",
             "Browse the reference below, or search Help for a command, tool or shortcut.",

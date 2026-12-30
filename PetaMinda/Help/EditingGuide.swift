@@ -134,7 +134,7 @@ nonisolated extension HelpBook {
             [
                 .init(
                     "Add an image",
-                    "Select the idea, then choose an image action in Content. You can also drop a local picture onto a branch. Drag a picture to place it. Select it and open the inspector for dimensions, caption and rotation."
+                    "Select the idea, then choose an image action in Content. You can also drop a local picture onto a branch. Drag a picture to place it. Select it and open the inspector for dimensions, caption and rotation. Add alt text to describe the picture to someone using a screen reader."
                 ),
                 .init(
                     "Reuse artwork",

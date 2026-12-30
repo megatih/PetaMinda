@@ -135,6 +135,12 @@ struct PetaMindaUITests {
         caption.click()
         caption.typeText("Forest")
         caption.typeKey(.return, modifierFlags: [])
+        let description = app.textFields["picture-description"].firstMatch
+        try #require(description.waitForExistence(timeout: 4))
+        description.click()
+        description.typeText("A tree with colored buds")
+        description.typeKey(.return, modifierFlags: [])
+        try #require(canvas(app).value as? String == "A tree with colored buds")
         capture(app, "Picture Tools")
         app.buttons["delete-picture"].firstMatch.click()
         try #require(caption.waitForNonExistence(timeout: 3))
@@ -1311,6 +1317,77 @@ struct PetaMindaUITests {
             app.typeKey(.return, modifierFlags: [])
         }
         try #require(pane.waitForExistence(timeout: 5))
+    }
+
+    @Test func exampleBrowser() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let browse = app.buttons["welcome-examples"].firstMatch
+        try #require(browse.waitForExistence(timeout: 5))
+        capture(app, "Explore")
+        browse.click()
+        let window = app.windows["Example Maps"].firstMatch
+        try #require(window.waitForExistence(timeout: 5))
+        func preview(_ id: String) -> XCUIElement {
+            window.descendants(matching: .any)["example-preview-" + id].firstMatch
+        }
+        try #require(preview("tutor").waitForExistence(timeout: 9))
+        Attachment.record(window.screenshot().pngRepresentation, named: "Examples.png")
+        let credit = window.links["example-license"].firstMatch
+        try #require(credit.waitForExistence(timeout: 4))
+        credit.click()
+        let dismiss = app.buttons["Done"].firstMatch
+        try #require(dismiss.waitForExistence(timeout: 4))
+        Attachment.record(window.screenshot().pngRepresentation, named: "Example credits.png")
+        dismiss.click()
+        try #require(dismiss.waitForNonExistence(timeout: 4))
+        let row = window.staticTexts["Words we share"].firstMatch
+        try #require(row.waitForExistence(timeout: 5))
+        row.click()
+        try #require(preview("voices").waitForExistence(timeout: 5))
+        app.typeKey(.downArrow, modifierFlags: [])
+        try #require(preview("eclipse").waitForExistence(timeout: 5))
+        app.typeKey("1", modifierFlags: .command)
+        Attachment.record(window.screenshot().pngRepresentation, named: "Example detail.png")
+        app.typeKey("0", modifierFlags: .command)
+        let filter = window.popUpButtons["example-filter"].firstMatch
+        try #require(filter.waitForExistence(timeout: 3))
+        filter.click()
+        app.menuItems["Economics"].firstMatch.click()
+        try #require(preview("coffee").waitForExistence(timeout: 6))
+        app.typeKey("f", modifierFlags: .command)
+        app.typeText("unknownxyz")
+        let clear = window.buttons["example-clear"].firstMatch
+        try #require(clear.waitForExistence(timeout: 4))
+        clear.click()
+        app.typeKey("f", modifierFlags: .command)
+        app.typeText("galaxies")
+        try #require(preview("cosmos").waitForExistence(timeout: 5))
+        Attachment.record(window.screenshot().pngRepresentation, named: "Example search.png")
+        app.typeKey(.return, modifierFlags: [])
+        try #require(canvas(app).waitForExistence(timeout: 6))
+        let original = try #require(canvas(app).value as? String)
+        #expect(original.replacingOccurrences(of: "\n", with: " ") == "A map of galaxies")
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "My star chart")
+        let file = app.menuBars.menuBarItems["File"]
+        file.click()
+        file.menuItems["Example Maps…"].firstMatch.click()
+        try #require(window.buttons["example-open"].firstMatch.waitForExistence(timeout: 4))
+        window.buttons["example-open"].firstMatch.click()
+        try #require(canvas(app).waitForExistence(timeout: 6))
+        #expect(canvas(app).value as? String == original)
+        capture(app, "Fresh example")
+        file.click()
+        file.menuItems["Example Maps…"].firstMatch.click()
+        try #require(preview("cosmos").waitForExistence(timeout: 5))
+        app.typeKey(.escape, modifierFlags: [])
+        let count = window.staticTexts["60 examples"].firstMatch
+        let reset = count.waitForExistence(timeout: 4)
+        capture(app, "Example reset")
+        try #require(reset && preview("cosmos").exists)
+        app.typeKey("w", modifierFlags: .command)
+        try #require(window.waitForNonExistence(timeout: 4))
     }
 
     @Test func independentWindows() throws {

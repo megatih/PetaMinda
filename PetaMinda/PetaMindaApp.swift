@@ -25,6 +25,12 @@ struct PetaMindaApp: App {
         .defaultLaunchBehavior(.suppressed)
         .restorationBehavior(.disabled)
 
+        Window("Example Maps", id: "examples") { ExampleBrowser() }
+            .defaultSize(width: 1110, height: 750)
+            .windowResizability(.contentMinSize)
+            .defaultLaunchBehavior(.suppressed)
+            .restorationBehavior(.disabled)
+
         Window("PetaMinda Help", id: "help") { HelpReader() }
             .defaultSize(width: 852, height: 596)
             .windowResizability(.contentMinSize)

@@ -1,0 +1,498 @@
+[
+  {
+    "id": "rail",
+    "field": "living",
+    "title": "An overnight train",
+    "purpose": "Plan a two-city journey around one sleeper service and a flexible morning.",
+    "alt": "A sleeper train rounds a bend beneath pine trees and a gold crescent moon.",
+    "art": "rail",
+    "intro": "Noor and Jo are taking a fictional sleeper from Port Azure to Pine Junction. The train is the main event and the morning plan can move. All times are invented for a planning exercise. Replace them with confirmed details when building a real trip.",
+    "palette": "Night Train",
+    "typography": "Folio",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "Two cities",
+        "note": "Port Azure has a riverside market and a station café. Pine Junction has a lake path and a small design museum. Each traveler chooses one thing to protect if the schedule changes.",
+        "object": "globe",
+        "items": [
+          {
+            "label": "Port Azure",
+            "icon": "places.home",
+            "children": [
+              { "label": "River market" },
+              { "label": "Station café" }
+            ]
+          },
+          {
+            "label": "Pine Junction",
+            "children": [
+              { "label": "Lake path" },
+              { "label": "Design museum" }
+            ]
+          },
+          { "label": "Noor’s choice" },
+          { "label": "Jo’s choice" }
+        ]
+      },
+      {
+        "label": "Sample timetable",
+        "note": "The fictional train leaves at 21:40 and arrives at 07:10 the next day in the same time zone. Count two hours and twenty minutes to midnight, then add the remaining seven hours and ten minutes.",
+        "object": "clock",
+        "items": [
+          {
+            "label": "Leave",
+            "icon": "hardware.clock",
+            "children": [
+              { "label": "21:40" }
+            ]
+          },
+          {
+            "label": "Midnight",
+            "children": [
+              { "label": "2 h 20 min later" }
+            ]
+          },
+          {
+            "label": "Arrive",
+            "children": [
+              { "label": "07:10" },
+              { "label": "Next day" }
+            ]
+          },
+          {
+            "label": "9 h 30 min",
+            "box": true
+          }
+        ]
+      },
+      {
+        "label": "Pick a space",
+        "note": "Compare a shared compartment with a private one. Ask both travelers about steps, berth height and the location of a washroom. Leave the decision open until availability is confirmed.",
+        "object": "moon",
+        "items": [
+          { "label": "Shared cabin", "icon": "people.pair" },
+          { "label": "Private cabin" },
+          {
+            "label": "Berths",
+            "children": [
+              { "label": "Upper" },
+              { "label": "Lower" }
+            ]
+          },
+          {
+            "label": "Access",
+            "children": [
+              { "label": "Platform" },
+              { "label": "Washroom" }
+            ]
+          },
+          { "label": "Bags nearby" }
+        ]
+      },
+      {
+        "label": "Before boarding",
+        "note": "Make the station the last stop of the afternoon. Collect the bags, check the platform and keep the reservation details available on paper. Allow extra time for a platform change.",
+        "object": "train",
+        "items": [
+          { "label": "Last market stop" },
+          { "label": "Collect bags", "icon": "industries.briefcase" },
+          { "label": "Paper ticket" },
+          { "label": "Find carriage" },
+          { "label": "Meet point" },
+          { "label": "Platform update" }
+        ]
+      },
+      {
+        "label": "A small night bag",
+        "note": "Leave the larger case packed. Choose what needs to be within reach without turning on the main compartment light. Agree on an alarm that works for both travelers.",
+        "object": "book",
+        "items": [
+          { "label": "Ticket pocket", "icon": "documents.checklist" },
+          { "label": "Reading light" },
+          { "label": "Quiet alarm" },
+          { "label": "Morning layer" },
+          { "label": "Notebook" }
+        ]
+      },
+      {
+        "label": "Morning choices",
+        "note": "Plan the first hour without a timed booking. If the train is late, go straight to breakfast near the station. Decide later whether to walk or visit the museum.",
+        "object": "compass",
+        "items": [
+          {
+            "label": "On time",
+            "children": [
+              { "label": "Bag drop" },
+              { "label": "Lake walk" }
+            ]
+          },
+          {
+            "label": "Late",
+            "icon": "hardware.stopwatch",
+            "children": [
+              { "label": "Breakfast" },
+              { "label": "Check opening hours" }
+            ]
+          },
+          {
+            "label": "Rain",
+            "children": [
+              { "label": "Indoor stop" }
+            ]
+          },
+          { "label": "Meet again" }
+        ]
+      },
+      {
+        "label": "What to confirm",
+        "note": "Collect the live details separately from this example. Look up the service date, current timetable, boarding arrangements and change terms with the chosen operator.",
+        "object": "calendar",
+        "items": [
+          { "label": "Service date", "icon": "calendar.calendar_blank" },
+          { "label": "Actual stations" },
+          { "label": "Availability" },
+          { "label": "Changes" },
+          {
+            "label": "Confirmed journey",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "ribbon"
+  },
+  {
+    "id": "supper",
+    "field": "living",
+    "title": "One bag, three dinners",
+    "purpose": "Use overlapping ingredients to plan a household menu with less waste.",
+    "alt": "A leek lies across three dishes of soup, salad and wedges with a dip.",
+    "art": "supper",
+    "intro": "A household has two leeks, three potatoes, one lemon and a small bunch of herbs. The cupboard holds white beans, rice and pasta. Give each fresh ingredient a role in a three-dinner plan before making a shopping list.",
+    "palette": "Orchard",
+    "typography": "Conversation",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "What is here?",
+        "note": "Count the ingredients and ask who will be home for each dinner. Separate pantry staples from the fresh items that prompted the plan.",
+        "object": "house",
+        "items": [
+          {
+            "label": "Fresh bag",
+            "icon": "documents.checklist",
+            "children": [
+              { "label": "Two leeks" },
+              { "label": "Three potatoes" },
+              { "label": "Lemon" },
+              { "label": "Herbs" }
+            ]
+          },
+          {
+            "label": "Cupboard",
+            "children": [
+              { "label": "Beans" },
+              { "label": "Rice" },
+              { "label": "Pasta" }
+            ]
+          },
+          { "label": "Seats at dinner" }
+        ]
+      },
+      {
+        "label": "First night",
+        "note": "Use one leek and two potatoes in a soup. Put some herbs on the table and ask each person to describe a topping they might add from the cupboard.",
+        "object": "sprout",
+        "items": [
+          { "label": "Leek soup", "icon": "places.food" },
+          { "label": "Two potatoes" },
+          { "label": "Herbs" },
+          { "label": "Topping idea" },
+          { "label": "One leek left" }
+        ]
+      },
+      {
+        "label": "Second night",
+        "note": "Build a rice bowl around beans and half the remaining leek. Add part of the lemon. The herb bunch links the bowl to the first dinner.",
+        "object": "flower",
+        "items": [
+          { "label": "Rice bowl", "icon": "places.food" },
+          { "label": "White beans" },
+          { "label": "Half a leek" },
+          { "label": "Lemon" },
+          { "label": "Shared herbs" }
+        ]
+      },
+      {
+        "label": "Third night",
+        "note": "Combine the final half leek with the last potato in a pasta dish. Finish the menu with the remaining lemon and herbs. Let the household decide which dish earns a repeat.",
+        "object": "star",
+        "items": [
+          { "label": "Pasta", "icon": "places.food" },
+          { "label": "Last potato" },
+          { "label": "Last half leek" },
+          { "label": "Lemon and herbs" },
+          { "label": "Repeat favorite" }
+        ]
+      },
+      {
+        "label": "Review the bag",
+        "note": "Mark each ingredient against the three meals. Check whether any planned quantity was unrealistic for your household. Make one change before the next shop.",
+        "object": "pencil",
+        "items": [
+          { "label": "Used up", "icon": "symbols.tick" },
+          { "label": "Missing item" },
+          { "label": "Too much?" },
+          { "label": "Dinner vote" },
+          {
+            "label": "Next shopping list",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "petals"
+  },
+  {
+    "id": "wardrobe",
+    "field": "living",
+    "title": "The clothes exchange",
+    "purpose": "Host a size-inclusive swap and find a home for the items left over.",
+    "alt": "Two jackets of different colors hang together on wooden hangers.",
+    "art": "wardrobe",
+    "intro": "A library is hosting a clothing exchange with no purchase or donation required to attend. One visitor wants a jacket, another has trousers to mend and a third needs somewhere quiet to try things on. Follow each visit from arrival to departure.",
+    "palette": "Pomegranate",
+    "typography": "Humanist",
+    "profile": 3,
+    "sections": [
+      {
+        "label": "Invitation",
+        "note": "Explain what people can bring and what they can expect to find. Use neutral language for sizes, describe the room and give the time of the quieter session.",
+        "object": "envelope",
+        "items": [
+          { "label": "No entry fee", "icon": "symbols.tick" },
+          { "label": "Bring or browse" },
+          { "label": "Room description" },
+          { "label": "Quieter hour" },
+          { "label": "Contact" }
+        ]
+      },
+      {
+        "label": "Sort by use",
+        "note": "Separate everyday layers, formal clothes and items that need a repair. Display garment measurements where available. Let visitors choose which racks to browse.",
+        "object": "briefcase",
+        "items": [
+          {
+            "label": "Everyday",
+            "children": [
+              { "label": "Shirts" },
+              { "label": "Jackets" }
+            ]
+          },
+          { "label": "Occasions" },
+          {
+            "label": "Measurements",
+            "icon": "documents.checklist",
+            "children": [
+              { "label": "Length" },
+              { "label": "Width" }
+            ]
+          },
+          { "label": "Needs mending" }
+        ]
+      },
+      {
+        "label": "Make space",
+        "note": "Walk the route through the room with a visitor who uses a mobility aid. Check how people reach the rails and how much room they have to turn with a bag.",
+        "object": "house",
+        "items": [
+          { "label": "Clear path", "icon": "symbols.right" },
+          { "label": "Low rail" },
+          { "label": "Turn space" },
+          { "label": "Private booth" },
+          { "label": "Seats" },
+          { "label": "Mirrors" }
+        ]
+      },
+      {
+        "label": "Three visitors",
+        "note": "A visitor looking for a jacket can ask about fit without giving a size. Offer the repair table and a quieter booth as choices. Ask what help is welcome.",
+        "object": "speaker",
+        "items": [
+          {
+            "label": "Jacket seeker",
+            "icon": "people.chat",
+            "children": [
+              { "label": "Measurements" },
+              { "label": "Try on" }
+            ]
+          },
+          {
+            "label": "Trousers",
+            "children": [
+              { "label": "Repair table" }
+            ]
+          },
+          {
+            "label": "Quiet visit",
+            "children": [
+              { "label": "Later arrival" },
+              { "label": "Private booth" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Before closing",
+        "note": "Announce the finishing time and explain what will happen to unclaimed items. Ask the receiving organization which types it has space for before packing a donation.",
+        "object": "clock",
+        "items": [
+          { "label": "Last call", "icon": "hardware.alarmclock" },
+          { "label": "Return items" },
+          {
+            "label": "Partner list",
+            "children": [
+              { "label": "Accepted" },
+              { "label": "No space" }
+            ]
+          },
+          { "label": "Repair pile" },
+          { "label": "Collection time" }
+        ]
+      },
+      {
+        "label": "What changed?",
+        "note": "Count items exchanged and repaired separately. Ask which sizes or types were hard to find. Leave a suggestion box for people who went home without anything.",
+        "object": "chart",
+        "items": [
+          { "label": "Swaps", "icon": "finance.chart" },
+          { "label": "Repairs" },
+          { "label": "Hard to find" },
+          { "label": "Empty-handed visits" },
+          {
+            "label": "Next event",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "cards"
+  },
+  {
+    "id": "watch",
+    "field": "living",
+    "title": "Cup final at home",
+    "purpose": "Invite friends to a football watch party with space for quieter guests.",
+    "alt": "A carton of popcorn and a football sit in front of a televised match.",
+    "art": "watch",
+    "intro": "Four friends want to watch a football final. One likes loud commentary, one needs captions and two want to chat. Arrange two rooms and a shared break so everyone can choose how to enjoy the match.",
+    "palette": "Tangerine",
+    "typography": "Conversation",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "Invite",
+        "note": "Ask guests which parts they want to watch and whether extra time would change their ride home. Share the confirmed local start time when it is available.",
+        "object": "envelope",
+        "items": [
+          { "label": "Kickoff", "icon": "hardware.clock" },
+          { "label": "Guests" },
+          { "label": "Extra time" },
+          { "label": "Ride home" }
+        ]
+      },
+      {
+        "label": "Main room",
+        "note": "Put the chairs where everyone can see the caption area. Test the picture and ask the group to agree on a starting volume.",
+        "object": "monitor",
+        "items": [
+          { "label": "Screen", "icon": "multimedia.tv" },
+          { "label": "Captions" },
+          { "label": "Seating" },
+          { "label": "Volume" }
+        ]
+      },
+      {
+        "label": "Quiet room",
+        "note": "Keep a second space for conversation. Ask before giving score updates to someone taking a break. Leave a clear route between the rooms.",
+        "object": "book",
+        "items": [
+          { "label": "Low sound", "icon": "multimedia.speaker" },
+          { "label": "Chat" },
+          { "label": "Score updates?" },
+          { "label": "Clear path" }
+        ]
+      },
+      {
+        "label": "Half-time",
+        "note": "Bring everyone together for the break if they want to join. Put the snacks in one place and check the departure plan again if the score is tied.",
+        "object": "trophy",
+        "items": [
+          { "label": "Snacks", "icon": "places.food" },
+          { "label": "One highlight" },
+          { "label": "Tied score?" },
+          { "label": "Plan to leave" }
+        ]
+      }
+    ],
+    "composition": "talk"
+  },
+  {
+    "id": "village",
+    "field": "living",
+    "title": "A village sketch walk",
+    "purpose": "Spend a slow afternoon drawing a rural place with respect for residents.",
+    "alt": "A pencil rests across a village sketch, with a crooked tree beyond the page.",
+    "art": "village",
+    "intro": "Choose one public path and a view you can sketch without blocking anyone’s way. Turn a quiet afternoon into a three-page sketchbook. The village, the lane and the tree are yours to imagine.",
+    "palette": "Cliffside",
+    "typography": "Field Notes",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "At the turn",
+        "note": "Look down the public lane and choose a corner where two roof lines meet. Decide what belongs outside the frame. Ask permission before including a recognizable person.",
+        "object": "compass",
+        "items": [
+          { "label": "Public lane", "icon": "places.home" },
+          { "label": "Roof lines" },
+          { "label": "Clear passage" },
+          { "label": "Ask first" }
+        ]
+      },
+      {
+        "label": "Page one",
+        "note": "Fit the whole view inside a matchbox-sized rectangle. Mark the horizon and one large shape before adding the small roof in the distance.",
+        "object": "pencil",
+        "items": [
+          { "label": "Tiny frame", "icon": "documents.picture" },
+          { "label": "Horizon" },
+          { "label": "Roof shape" },
+          { "label": "Distant house" }
+        ]
+      },
+      {
+        "label": "Page two",
+        "note": "Move your attention to a crooked tree. Follow one branch with an unbroken line. Draw the spaces between the leaves as carefully as the leaves themselves.",
+        "object": "tree",
+        "items": [
+          { "label": "Bent trunk", "icon": "places.nature" },
+          { "label": "One branch" },
+          { "label": "Open spaces" }
+        ]
+      },
+      {
+        "label": "Page three",
+        "note": "Choose three colors from the lane. Make a small patch of each beside a sentence about a sound you remember. Leave the path as you found it.",
+        "object": "palette",
+        "items": [
+          { "label": "Three colors", "icon": "art.brush" },
+          { "label": "A remembered sound" },
+          { "label": "Date and place" }
+        ]
+      }
+    ],
+    "composition": "wings"
+  }
+]

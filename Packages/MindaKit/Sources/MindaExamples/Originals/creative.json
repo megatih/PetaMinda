@@ -1,0 +1,648 @@
+[
+  {
+    "id": "film",
+    "field": "creative",
+    "title": "The last ferry",
+    "purpose": "Storyboard a short film around one crossing and a missed connection.",
+    "alt": "A strip of film curls around the bow of a ferry crossing a sunlit bay.",
+    "art": "film",
+    "intro": "A three-minute film follows Lin, a young projectionist carrying a borrowed film reel to a harbor screening. She catches the last ferry. The person with the projector is still on the pier. Tell the story almost entirely through looks and sounds.",
+    "palette": "Firelight",
+    "typography": "Gallery",
+    "profile": 3,
+    "presentation": "Show the empty chair from the first shot again. Ask the audience when they understood who was missing and which sound carried that information.",
+    "sections": [
+      {
+        "label": "Opening image",
+        "note": "A deck chair faces the harbor. Lin sets a round tin on the next seat. Cut to the empty space beside it only after the ferry horn sounds.",
+        "object": "camera",
+        "items": [
+          {
+            "label": "Wide shot",
+            "icon": "multimedia.reel",
+            "children": [
+              { "label": "Two chairs" },
+              { "label": "Harbor lights" }
+            ]
+          },
+          {
+            "label": "Cut in",
+            "children": [
+              { "label": "Reel tin" },
+              { "label": "Handwritten label" }
+            ]
+          },
+          { "label": "Hold the gap" },
+          { "label": "One long horn" }
+        ]
+      },
+      {
+        "label": "The mistake",
+        "note": "A phone vibrates on the metal seat. Lin turns toward the pier. Her friend is waving a projector case as the space between dock and ferry slowly widens.",
+        "object": "clock",
+        "items": [
+          { "label": "Seat vibration", "icon": "hardware.mobile" },
+          { "label": "Turn" },
+          {
+            "label": "Across the water",
+            "children": [
+              { "label": "Red scarf" },
+              { "label": "Heavy case" }
+            ]
+          },
+          { "label": "No dialogue" },
+          { "label": "Slow reveal" }
+        ]
+      },
+      {
+        "label": "Crossing",
+        "note": "Build an unhurried series of details. The tin rolls, a passenger stops it with a shoe and the passengers look at the label. Someone opens a pocket sketchbook.",
+        "object": "boat",
+        "items": [
+          { "label": "Rolling tin", "icon": "symbols.right" },
+          { "label": "A shoe stops it" },
+          {
+            "label": "Three glances",
+            "children": [
+              { "label": "Lin" },
+              { "label": "Passenger" },
+              { "label": "Child" }
+            ]
+          },
+          { "label": "Blank paper" },
+          { "label": "Ferry wake" }
+        ]
+      },
+      {
+        "label": "A new screen",
+        "note": "Lin draws the first frame from memory. A child adds the second. Pass a pencil along the row as the ferry lights come on. Show one hesitant hand before the first laugh.",
+        "object": "pencil",
+        "items": [
+          { "label": "First frame", "icon": "art.brush" },
+          { "label": "Second frame" },
+          { "label": "Pass the pencil" },
+          {
+            "label": "Hesitation",
+            "children": [
+              { "label": "Blank page" },
+              { "label": "Small smile" }
+            ]
+          },
+          { "label": "Shared laugh" }
+        ]
+      },
+      {
+        "label": "Last shot",
+        "note": "On the far side, the audience waits under a sheet hanging between posts. Lin holds up the sketchbook. Cut on the sound of pages flicking past.",
+        "object": "star",
+        "items": [
+          { "label": "Waiting crowd", "icon": "people.group" },
+          { "label": "White sheet" },
+          { "label": "Book held high" },
+          {
+            "label": "Cut to black",
+            "box": true
+          }
+        ]
+      },
+      {
+        "label": "Sound plan",
+        "note": "Record the seat rattle, horn and page turn as separate cues. Decide which one links the last two shots. Use a beat of silence where a spoken explanation might go.",
+        "object": "speaker",
+        "items": [
+          {
+            "label": "Pier",
+            "children": [
+              { "label": "Footsteps" },
+              { "label": "Horn" }
+            ]
+          },
+          {
+            "label": "Deck",
+            "icon": "symbols.comment",
+            "children": [
+              { "label": "Vibration" },
+              { "label": "Tin on steel" }
+            ]
+          },
+          {
+            "label": "Landing",
+            "children": [
+              { "label": "Wind" },
+              { "label": "Pages" }
+            ]
+          },
+          { "label": "One silence" }
+        ]
+      },
+      {
+        "label": "Production notes",
+        "note": "Arrange permission for the harbor and each performer. Give the team an indoor rehearsal with two chairs and a fan before planning the water shots.",
+        "object": "calendar",
+        "items": [
+          { "label": "Access", "icon": "documents.checklist" },
+          { "label": "Two chairs" },
+          {
+            "label": "Continuity",
+            "children": [
+              { "label": "Red scarf" },
+              { "label": "Tin label" },
+              { "label": "Drawing order" }
+            ]
+          },
+          { "label": "Weather option" },
+          { "label": "Picture edit" },
+          { "label": "Caption sounds" }
+        ]
+      }
+    ],
+    "composition": "ribbon"
+  },
+  {
+    "id": "game",
+    "field": "creative",
+    "title": "Post office in the clouds",
+    "purpose": "Design a small original game about delivering letters between floating islands.",
+    "alt": "A sealed letter floats beside a miniature post office on an island in the clouds.",
+    "art": "game",
+    "intro": "A tiny postal hut floats above a sea of clouds. Every morning the islands drift into a new arrangement. The player has one balloon, two letters and just enough daylight to bring a reply home. Prototype the first day with cards.",
+    "palette": "Quartz",
+    "typography": "Humanist",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "The promise",
+        "note": "Give each letter a small human reason to arrive. A baker wants to exchange starters and an astronomer wants someone to hear a new bell. The return trip is part of the job.",
+        "object": "envelope",
+        "items": [
+          { "label": "Baker’s note", "icon": "documents.text" },
+          { "label": "Bell invitation" },
+          { "label": "Bring one reply" },
+          { "label": "End before dusk" }
+        ]
+      },
+      {
+        "label": "Paper sky",
+        "note": "Place three island cards around the post office. One card shows the forecast wind. Leave space to rotate the sky when the evening card is drawn.",
+        "object": "cloud",
+        "items": [
+          { "label": "Home hut", "icon": "places.home" },
+          {
+            "label": "Three islands",
+            "children": [
+              { "label": "Oven Hill" },
+              { "label": "Bell Rock" },
+              { "label": "Cloud Garden" }
+            ]
+          },
+          { "label": "Wind card" },
+          { "label": "Dusk marker" }
+        ]
+      },
+      {
+        "label": "One turn",
+        "note": "First choose the letter you will carry. Follow a wind arrow or spend a ribbon to cross it. Hand over the letter and decide whether to wait for a reply.",
+        "object": "balloon",
+        "items": [
+          {
+            "label": "Load",
+            "icon": "numbers.n1",
+            "children": [
+              { "label": "One letter" },
+              { "label": "One ribbon" }
+            ]
+          },
+          {
+            "label": "Fly",
+            "icon": "numbers.n2",
+            "children": [
+              { "label": "With the wind" },
+              { "label": "Across the wind" }
+            ]
+          },
+          { "label": "Deliver", "icon": "numbers.n3" },
+          { "label": "Wait or leave?" }
+        ]
+      },
+      {
+        "label": "A tricky choice",
+        "note": "A detour through the garden offers a fresh ribbon. The detour uses one of the remaining turns. Ask players to predict the cost before revealing the evening wind.",
+        "object": "compass",
+        "items": [
+          {
+            "label": "Direct flight",
+            "children": [
+              { "label": "Save time" },
+              { "label": "No spare ribbon" }
+            ]
+          },
+          {
+            "label": "Garden stop",
+            "children": [
+              { "label": "Lose a turn" },
+              { "label": "Gain a ribbon" }
+            ]
+          },
+          { "label": "Wind change", "icon": "symbols.bang" },
+          { "label": "Return route" }
+        ]
+      },
+      {
+        "label": "Teach without text",
+        "note": "Give letters different silhouettes and repeat the same mark on the matching mailbox. Use short arrows for wind and a physical stack of daylight cards for time.",
+        "object": "palette",
+        "items": [
+          { "label": "Envelope shape", "icon": "documents.picture" },
+          { "label": "Mailbox mark" },
+          { "label": "Wind arrows" },
+          { "label": "Daylight stack" },
+          { "label": "Sound cue option" }
+        ]
+      },
+      {
+        "label": "Watch a playtest",
+        "note": "Let a player narrate their plan. Write down their first wrong turn and when the return journey became clear. Offer another round after changing a single rule.",
+        "object": "pencil",
+        "items": [
+          { "label": "First move", "icon": "documents.notepad" },
+          { "label": "Wrong turn" },
+          { "label": "Return decision" },
+          { "label": "Too easy?" },
+          {
+            "label": "One rule to try",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "talk"
+  },
+  {
+    "id": "sound",
+    "field": "creative",
+    "title": "A market in stereo",
+    "purpose": "Record an audio postcard with foreground detail and a strong ending.",
+    "alt": "A stereo recorder picks up sounds beside a market stall with a striped awning.",
+    "art": "sound",
+    "intro": "Make a 45-second audio postcard of a weekend fruit market for a friend who has never been there. Build a sense of distance, then bring the listener close to one familiar sound.",
+    "palette": "Boardwalk",
+    "typography": "Workshop",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "Listen first",
+        "note": "Walk the route once with the recorder off. Find a repeated sound that can open and close the piece. Ask permission before recording an identifiable voice.",
+        "object": "speaker",
+        "items": [
+          { "label": "Far crowd", "icon": "people.group" },
+          { "label": "Close sound" },
+          { "label": "Repeated rhythm" },
+          { "label": "Voice permission" }
+        ]
+      },
+      {
+        "label": "Three positions",
+        "note": "Mark the entrance, the stall and a quiet side lane. Describe how the sound changes at each place. Keep the stallholder’s working space clear.",
+        "object": "compass",
+        "items": [
+          {
+            "label": "Gate",
+            "children": [
+              { "label": "Cart wheels" },
+              { "label": "Footsteps" }
+            ]
+          },
+          {
+            "label": "Counter",
+            "icon": "places.food",
+            "children": [
+              { "label": "Paper bag" },
+              { "label": "Fruit on scale" }
+            ]
+          },
+          {
+            "label": "Lane",
+            "children": [
+              { "label": "Distant calls" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Make a take",
+        "note": "Leave a few seconds of quiet before the main action. Record an extra stretch of the market ambience for the edit. Note which side of the stall you stood on.",
+        "object": "clock",
+        "items": [
+          { "label": "Lead-in", "icon": "hardware.stopwatch" },
+          { "label": "One exchange" },
+          { "label": "Room to end" },
+          { "label": "Ambient bed" },
+          { "label": "Position note" }
+        ]
+      },
+      {
+        "label": "Edit the arc",
+        "note": "Budget ten seconds for arrival, twenty for the stall and fifteen to drift back out. Let the bag rustle take over from the wheels, then bring the wheels back.",
+        "object": "monitor",
+        "items": [
+          {
+            "label": "Arrival",
+            "icon": "numbers.n1",
+            "children": [
+              { "label": "10 seconds" }
+            ]
+          },
+          {
+            "label": "Stall",
+            "icon": "numbers.n2",
+            "children": [
+              { "label": "20 seconds" }
+            ]
+          },
+          {
+            "label": "Departure",
+            "icon": "numbers.n3",
+            "children": [
+              { "label": "15 seconds" }
+            ]
+          },
+          { "label": "Last sound" }
+        ]
+      },
+      {
+        "label": "Share a copy",
+        "note": "Play the piece through one small speaker and then headphones. Include a short description for listeners who cannot hear the cues. Let the contributor check their credit.",
+        "object": "envelope",
+        "items": [
+          { "label": "Speaker check", "icon": "multimedia.speaker" },
+          { "label": "Headphones" },
+          { "label": "Sound description" },
+          { "label": "Credit" },
+          {
+            "label": "Final cut",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "wings"
+  },
+  {
+    "id": "mural",
+    "field": "creative",
+    "title": "Four seasons on a wall",
+    "purpose": "Co-design a community mural that changes as you walk past it.",
+    "alt": "A broad brush sweeps a stroke of teal paint across a brick wall.",
+    "art": "mural",
+    "intro": "A courtyard wall has four recessed panels. People walking toward the school see the left edges first. People coming from the market see the right. Make a paper model that tells a different seasonal story in each direction.",
+    "palette": "Wildflower",
+    "typography": "Humanist",
+    "profile": 3,
+    "sections": [
+      {
+        "label": "Meet the wall",
+        "note": "Sketch the wall from the two approaches. Mark doors, fixed signs and places where a passerby can pause. Use photographs made with the site owner’s permission.",
+        "object": "house",
+        "items": [
+          { "label": "School approach", "icon": "art.image" },
+          { "label": "Market approach" },
+          { "label": "Four panels" },
+          { "label": "Existing signs" },
+          { "label": "Pause points" }
+        ]
+      },
+      {
+        "label": "Local seasons",
+        "note": "Ask residents for changes they notice in the yard. Choose four moments that fit their year. The sample follows a tree through rain, new leaves, flowers and fruit.",
+        "object": "sprout",
+        "items": [
+          {
+            "label": "Rain",
+            "icon": "industries.nature",
+            "children": [
+              { "label": "Dark bark" },
+              { "label": "Puddles" }
+            ]
+          },
+          {
+            "label": "New leaves",
+            "children": [
+              { "label": "Green tips" }
+            ]
+          },
+          {
+            "label": "Flowers",
+            "children": [
+              { "label": "Pollinators" }
+            ]
+          },
+          {
+            "label": "Fruit",
+            "children": [
+              { "label": "Birds" },
+              { "label": "Seed fall" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Two readings",
+        "note": "Place the tree on the front faces. Hide the small pollinators along the school-facing edges and birds on the market-facing edges. Test the idea using folded card.",
+        "object": "compass",
+        "items": [
+          {
+            "label": "Straight on",
+            "children": [
+              { "label": "Tree silhouette" }
+            ]
+          },
+          {
+            "label": "From school",
+            "children": [
+              { "label": "Insects" }
+            ]
+          },
+          {
+            "label": "From market",
+            "children": [
+              { "label": "Birds" }
+            ]
+          },
+          { "label": "Folded test", "icon": "art.brush" }
+        ]
+      },
+      {
+        "label": "Work together",
+        "note": "Give each group a common scale and a palette with strong light and dark values. Leave one shared shape across the panel boundaries so the wall reads as a single piece.",
+        "object": "palette",
+        "items": [
+          {
+            "label": "Group roles",
+            "icon": "people.team",
+            "children": [
+              { "label": "Residents" },
+              { "label": "Students" },
+              { "label": "Artist" }
+            ]
+          },
+          { "label": "Value contrast" },
+          { "label": "Shared trunk" },
+          { "label": "Panel joins" },
+          { "label": "Signature space" }
+        ]
+      },
+      {
+        "label": "Test at scale",
+        "note": "Photograph the model from standing and seated heights. Ask a first-time viewer to describe the order they noticed. Decide where a large-print caption belongs.",
+        "object": "camera",
+        "items": [
+          { "label": "Two heights", "icon": "documents.picture" },
+          { "label": "First impression" },
+          { "label": "Legible forms?" },
+          { "label": "Caption location" },
+          { "label": "Second model" }
+        ]
+      },
+      {
+        "label": "Keep it alive",
+        "note": "Agree on who can approve future alterations. Store the color samples alongside a photograph of the finished wall and a list of people who want credit.",
+        "object": "calendar",
+        "items": [
+          { "label": "Site permission", "icon": "symbols.tick" },
+          { "label": "Color record" },
+          { "label": "Artist credits" },
+          { "label": "Care contact" },
+          {
+            "label": "Annual walk",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "petals"
+  },
+  {
+    "id": "stage",
+    "field": "creative",
+    "title": "The traveling stage",
+    "purpose": "Shape a performance from local stories in two languages.",
+    "alt": "Red curtains part around a circle of light on a stage.",
+    "art": "stage",
+    "intro": "A small theater group collects stories about waiting for a bus. The stage fits in a van. At each stop the audience brings a different mix of languages. Plan a twenty-minute show that a newcomer can follow from either side of the room.",
+    "palette": "Rosewood",
+    "typography": "Book Club",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "Collect stories",
+        "note": "Invite one memory of a late bus and one of an unexpected conversation. Confirm how each contributor wants their words used, changed and credited.",
+        "object": "book",
+        "items": [
+          { "label": "Late bus", "icon": "hardware.clock" },
+          { "label": "A stranger speaks" },
+          {
+            "label": "Permission",
+            "children": [
+              { "label": "Use" },
+              { "label": "Adapt" },
+              { "label": "Credit" }
+            ]
+          },
+          { "label": "Keep private" }
+        ]
+      },
+      {
+        "label": "Find the spine",
+        "note": "Follow a paper ticket as it changes hands. One person wants to go home, one is starting a night shift and the third has nowhere in particular to be.",
+        "object": "pencil",
+        "items": [
+          { "label": "Paper ticket", "icon": "documents.text" },
+          {
+            "label": "Three travelers",
+            "children": [
+              { "label": "Going home" },
+              { "label": "Starting work" },
+              { "label": "Passing time" }
+            ]
+          },
+          { "label": "Shared bench" },
+          { "label": "Last departure" }
+        ]
+      },
+      {
+        "label": "Two languages",
+        "note": "Let one performer tell the first memory in their language and a second show the action before answering in another. Give the audience a visual anchor at each change.",
+        "object": "speaker",
+        "items": [
+          { "label": "First memory", "icon": "people.chat" },
+          { "label": "Repeat a gesture" },
+          { "label": "Second voice" },
+          { "label": "Shared refrain" },
+          {
+            "label": "Caption cards",
+            "children": [
+              { "label": "Large type" },
+              { "label": "Clear sightline" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Carry the set",
+        "note": "Pack the bench, timetable and ticket roll in the order they will be unloaded. Mark a second arrangement for rooms with a narrow entrance.",
+        "object": "briefcase",
+        "items": [
+          { "label": "Folding bench", "icon": "hardware.tools" },
+          { "label": "Timetable board" },
+          { "label": "Ticket roll" },
+          { "label": "Narrow room" },
+          { "label": "Load order" }
+        ]
+      },
+      {
+        "label": "Rehearse",
+        "note": "Time the opening at four minutes, the three encounters at four minutes each and the ending at four. Try one rehearsal without speech to see which actions remain clear.",
+        "object": "clock",
+        "items": [
+          {
+            "label": "Opening",
+            "children": [
+              { "label": "4 minutes" }
+            ]
+          },
+          {
+            "label": "Encounters",
+            "icon": "hardware.stopwatch",
+            "children": [
+              { "label": "Three scenes" },
+              { "label": "12 minutes" }
+            ]
+          },
+          {
+            "label": "Ending",
+            "children": [
+              { "label": "4 minutes" }
+            ]
+          },
+          { "label": "Silent run" }
+        ]
+      },
+      {
+        "label": "After the show",
+        "note": "Give audience members a card for a word or drawing they remember. Read the cards with the performers and ask contributors which changes they welcome before the next stop.",
+        "object": "envelope",
+        "items": [
+          { "label": "Audience cards", "icon": "documents.notepad" },
+          { "label": "Performer circle" },
+          { "label": "Contributor check" },
+          { "label": "Next venue" },
+          {
+            "label": "Revise the ending",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "cards"
+  }
+]

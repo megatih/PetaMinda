@@ -37,6 +37,8 @@ struct PictureInspector: View {
     @State private var lock = true
     @State private var caption = ""
     @FocusState private var typing: Bool
+    @State private var alternative = ""
+    @FocusState private var describing: Bool
     var body: some View {
         Form {
             Section("Picture") {
@@ -62,6 +64,14 @@ struct PictureInspector: View {
                     .onChange(of: picture.caption, initial: true) { _, value in caption = value }
                     .onChange(of: typing) { _, focus in if !focus { submit() } }
                     .onSubmit(submit)
+                TextField("Alt text", text: $alternative)
+                    .accessibilityIdentifier("picture-description")
+                    .accessibilityLabel("Alternative text")
+                    .help("Describe the image for people who use a screen reader.")
+                    .focused($describing)
+                    .onChange(of: picture.alternateText, initial: true) { _, value in alternative = value ?? "" }
+                    .onChange(of: describing) { _, focus in if !focus { submitAlternative() } }
+                    .onSubmit(submitAlternative)
                 Button("Replace Image…", systemImage: "photo") { editor.chooseImage(.replace(picture.id)) }
                 Button("Save Image…", systemImage: "square.and.arrow.up") { editor.savePicture(picture) }
             }
@@ -141,6 +151,18 @@ struct PictureInspector: View {
         }
         editor.adjustPicture("Resize Picture") { $0.resize(to: size) }
     }
+    private func submitAlternative() {
+        guard editor.pictureID == picture.id else { return }
+        let text = alternative.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard text.utf8.count <= 4096 else {
+            alternative = picture.alternateText ?? ""
+            editor.issue = "Enter a shorter description."
+            return
+        }
+        alternative = text
+        guard text != (picture.alternateText ?? "") else { return }
+        editor.adjustPicture("Image Description") { $0.alternateText = text.isEmpty ? nil : text }
+    }
     private func submit() {
         guard editor.pictureID == picture.id, caption != picture.caption else { return }
         editor.adjustPicture("Picture Caption") { $0.caption = caption }
@@ -156,7 +178,8 @@ struct MapPictures: View {
                 if !map.pictures.isEmpty {
                     Menu("Select Picture", systemImage: "photo.on.rectangle") {
                         ForEach(Array(map.pictures.enumerated()), id: \.element.id) { index, item in
-                            let title = item.caption.isEmpty ? "Picture \(index+1)" : item.caption
+                            let title =
+                                item.caption.isEmpty ? (item.alternateText ?? "Picture \(index+1)") : item.caption
                             Button(title) { editor.selectPicture(item.id) }
                                 .disabled(editor.scene?.pictureBounds[item.id] == nil)
                         }

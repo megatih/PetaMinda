@@ -1,0 +1,496 @@
+[
+  {
+    "id": "club",
+    "field": "health",
+    "title": "Room at the table",
+    "purpose": "Build a community supper club that welcomes people who arrive alone.",
+    "alt": "A table for two with tea, rolls and chairs drawn close together.",
+    "art": "club",
+    "intro": "The community hall has a table for twelve and two volunteers for a Thursday supper. Follow a first-time guest from the invitation to the trip home. Try the plan with someone who has never visited the hall.",
+    "palette": "Sunrise",
+    "typography": "Book Club",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "An invitation",
+        "note": "Write the invitation in ordinary language. Include the price, what happens at the door and a way to ask a question privately. Say that guests can arrive alone.",
+        "object": "envelope",
+        "items": [
+          { "label": "Thursday", "icon": "calendarweek.thu_cal" },
+          { "label": "Twelve seats" },
+          { "label": "Come on your own" },
+          { "label": "What it costs" },
+          {
+            "label": "Reply options",
+            "children": [
+              { "label": "Phone" },
+              { "label": "Paper slip" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "The journey",
+        "note": "Ask a new visitor to trace the trip from the nearest bus stop. Check whether someone arriving late can still find the right entrance and reach a host.",
+        "object": "compass",
+        "items": [
+          { "label": "Bus stop", "icon": "places.home" },
+          {
+            "label": "Entrance",
+            "children": [
+              { "label": "Step-free path" },
+              { "label": "Visible sign" }
+            ]
+          },
+          { "label": "Late arrival" },
+          {
+            "label": "Way home",
+            "children": [
+              { "label": "Last bus" },
+              { "label": "Pickup point" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "At the door",
+        "note": "One volunteer greets people and the other keeps an eye on the room. Offer an introduction, a seat or a quiet minute without insisting on small talk.",
+        "object": "house",
+        "items": [
+          {
+            "label": "Host pair",
+            "icon": "people.team",
+            "children": [
+              { "label": "Door" },
+              { "label": "Table" }
+            ]
+          },
+          {
+            "label": "Guest choice",
+            "children": [
+              { "label": "Introductions" },
+              { "label": "Quiet seat" }
+            ]
+          },
+          { "label": "Name card?" },
+          { "label": "First visit" }
+        ]
+      },
+      {
+        "label": "Around the table",
+        "note": "Start with a short prompt about a favorite meal. Leave a pause before the next prompt. Make it easy to pass, change seats or take a break.",
+        "object": "flower",
+        "items": [
+          { "label": "First prompt", "icon": "people.chat" },
+          { "label": "Bring a story" },
+          { "label": "Listen" },
+          { "label": "Pass a turn" },
+          { "label": "Break space" }
+        ]
+      },
+      {
+        "label": "Menu questions",
+        "note": "Show the menu in advance and give guests a private way to ask the caterer about ingredients. Keep the host’s role and the caterer’s answers clear.",
+        "object": "book",
+        "items": [
+          { "label": "Advance menu", "icon": "places.food" },
+          { "label": "Ingredient list" },
+          { "label": "Caterer contact" },
+          { "label": "Private questions" },
+          { "label": "Alternatives" }
+        ]
+      },
+      {
+        "label": "Before leaving",
+        "note": "Offer a one-question card asking what would make a return visit easier. Tell guests when the next meal is and ask before adding anyone to a contact list.",
+        "object": "calendar",
+        "items": [
+          { "label": "Return visit?", "icon": "symbols.question" },
+          { "label": "One change" },
+          { "label": "Next date" },
+          {
+            "label": "Contact choice",
+            "children": [
+              { "label": "Yes please" },
+              { "label": "No thanks" }
+            ]
+          },
+          { "label": "Host debrief" }
+        ]
+      }
+    ],
+    "composition": "cards"
+  },
+  {
+    "id": "claims",
+    "field": "health",
+    "title": "Read a health headline",
+    "purpose": "Lead a discussion of evidence, context and unanswered questions.",
+    "alt": "A magnifying glass highlights a line in a newspaper article beside a heart symbol.",
+    "art": "claims",
+    "intro": "Imagine a headline claiming that people who visit parks remember more words. It comes from a fictional one-day community survey. Play editor for an afternoon. Your task is to decide what the survey can support.",
+    "palette": "Newsroom",
+    "typography": "Headline",
+    "profile": 1,
+    "presentation": "Read the revised headline aloud. Ask which word changed the strength of the claim most and what new evidence would justify a stronger statement.",
+    "sections": [
+      {
+        "label": "Headline",
+        "note": "Copy the claim onto a card. Underline the verb and circle the group described. Mark the difference between visiting a park once and having a habit of going there.",
+        "object": "pencil",
+        "items": [
+          { "label": "Who?", "icon": "people.group" },
+          { "label": "What activity?" },
+          { "label": "Which result?" },
+          { "label": "Time period" },
+          { "label": "Strength of claim" }
+        ]
+      },
+      {
+        "label": "Find the study",
+        "note": "The sample report describes 80 volunteers who answered a park-use question and completed a word task on the same day. Ask who chose to take part and who might be missing.",
+        "object": "book",
+        "items": [
+          { "label": "80 volunteers", "icon": "documents.checklist" },
+          {
+            "label": "Recruitment",
+            "children": [
+              { "label": "Noticeboard" },
+              { "label": "Self-selection" }
+            ]
+          },
+          { "label": "One day" },
+          { "label": "Question wording" },
+          { "label": "Word task" }
+        ]
+      },
+      {
+        "label": "Read the measure",
+        "note": "The frequent visitors averaged eight words and the other group averaged seven out of twelve. The fictional article omits the spread of scores. Draw what the means alone can show.",
+        "object": "chart",
+        "items": [
+          { "label": "Score out of 12", "icon": "industries.mathematics" },
+          {
+            "label": "Group means",
+            "children": [
+              { "label": "Eight" },
+              { "label": "Seven" }
+            ]
+          },
+          { "label": "Gap of one" },
+          {
+            "label": "What is missing?",
+            "children": [
+              { "label": "Group sizes" },
+              { "label": "Score range" }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Other explanations",
+        "note": "Brainstorm circumstances that could influence both answers. Ask the group to separate an interesting possibility from something the survey measured.",
+        "object": "bulb",
+        "items": [
+          { "label": "Free time", "icon": "hardware.clock" },
+          { "label": "Access to a park" },
+          { "label": "Language experience" },
+          { "label": "Reason for joining" },
+          { "label": "Unmeasured factors" }
+        ]
+      },
+      {
+        "label": "Editorial choice",
+        "note": "Describe the difference as an association in this sample. Leave the direction of influence open. A reader should be able to tell how the comparison was made.",
+        "object": "speaker",
+        "items": [
+          { "label": "Use survey language", "icon": "documents.notepad" },
+          { "label": "Name the sample" },
+          { "label": "State the gap" },
+          {
+            "label": "Causation open",
+            "box": true
+          },
+          { "label": "Link to the report" }
+        ]
+      },
+      {
+        "label": "Next questions",
+        "note": "Write a follow-up question for the study team, one for the journalist and one for the reader. Ask the journalist what information they need before writing a headline.",
+        "object": "target",
+        "items": [
+          { "label": "Study team", "icon": "people.chat" },
+          { "label": "Reporter" },
+          { "label": "Reader" },
+          { "label": "Larger sample?" },
+          { "label": "Change over time?" }
+        ]
+      }
+    ],
+    "composition": "columns"
+  },
+  {
+    "id": "streets",
+    "field": "health",
+    "title": "An age-friendly block",
+    "purpose": "Ask older neighbors to evaluate an everyday return journey to the shops.",
+    "alt": "A wheeled shopping trolley stands near a shaded bench on the route to the shops.",
+    "art": "streets",
+    "intro": "A neighborhood group is assessing the round trip from an apartment entrance to a grocery shop. Two older residents want different things from the same block. Use their imagined accounts to decide what to observe on a real walk.",
+    "palette": "Seagrass",
+    "typography": "Conversation",
+    "profile": 3,
+    "sections": [
+      {
+        "label": "Leave home",
+        "note": "One resident has a wheeled trolley. The other wants time to check the street sign. Start at the front door and ask what each person notices first.",
+        "object": "house",
+        "items": [
+          { "label": "Building entrance", "icon": "places.home" },
+          { "label": "Steps or ramp" },
+          { "label": "Street sign" },
+          { "label": "Trolley turn" }
+        ]
+      },
+      {
+        "label": "At the crossing",
+        "note": "Ask the residents to describe what signals they use and where they wait. Record the length of the wait, any obstacles to seeing the signal and where the route changes direction.",
+        "object": "clock",
+        "items": [
+          {
+            "label": "Signal",
+            "children": [
+              { "label": "Sight" },
+              { "label": "Sound" }
+            ]
+          },
+          { "label": "Waiting place", "icon": "hardware.clock" },
+          { "label": "Turning traffic" },
+          { "label": "Curb transition" }
+        ]
+      },
+      {
+        "label": "At the shops",
+        "note": "The outward trip ends with an empty trolley. The return starts with a full one. Compare the space at the entrance, beside the shelves and near the checkout.",
+        "object": "briefcase",
+        "items": [
+          { "label": "Doorway", "icon": "documents.checklist" },
+          { "label": "Aisle width" },
+          { "label": "Places to sit" },
+          { "label": "Checkout" },
+          { "label": "Packing space" }
+        ]
+      },
+      {
+        "label": "On the way back",
+        "note": "Pause at a bench in the shade. Ask whether the seat height, approach and location work for both visitors. Record each response without averaging away the difference.",
+        "object": "tree",
+        "items": [
+          { "label": "Bags and trolley" },
+          {
+            "label": "Bench",
+            "icon": "places.nature",
+            "children": [
+              { "label": "Location" },
+              { "label": "Seat height" },
+              { "label": "Space alongside" }
+            ]
+          },
+          { "label": "Rest stop" },
+          { "label": "Preferred route" }
+        ]
+      },
+      {
+        "label": "Pass it on",
+        "note": "Prepare a one-page request for the local street team with a route sketch and two distinct accounts. Ask each participant to check the wording before it leaves the group.",
+        "object": "envelope",
+        "items": [
+          { "label": "Route drawing", "icon": "documents.picture" },
+          { "label": "Two experiences" },
+          { "label": "One small change" },
+          { "label": "Who responds?" },
+          { "label": "Review visit" }
+        ]
+      }
+    ],
+    "composition": "talk"
+  },
+  {
+    "id": "shift",
+    "field": "health",
+    "title": "A better shift change",
+    "purpose": "Listen for avoidable work pressure in a team’s handover routine.",
+    "alt": "Two staff badges overlap below a clock that reads four o’clock.",
+    "art": "shift",
+    "intro": "A fictional service desk loses ten minutes at every shift change looking for the last update. Invite the outgoing and incoming teams to draw the same handover separately. Use the differences to redesign one part of the routine.",
+    "palette": "Fountain Pen",
+    "typography": "Swiss",
+    "profile": 2,
+    "sections": [
+      {
+        "label": "Last hour",
+        "note": "The late shift has two customers waiting, one unresolved order and an incoming call. Mark exactly where a person must interrupt an existing task to prepare the handover.",
+        "object": "clock",
+        "items": [
+          { "label": "Open order", "icon": "documents.checklist" },
+          { "label": "Call in progress" },
+          { "label": "Two waiting" },
+          { "label": "Update due" },
+          { "label": "Interruption point" }
+        ]
+      },
+      {
+        "label": "Two versions",
+        "note": "Lay both sketches on a table. Circle the first point of disagreement. In this example one team trusts a notebook while the other reads a shared board.",
+        "object": "pencil",
+        "items": [
+          {
+            "label": "Outgoing view",
+            "icon": "people.team",
+            "children": [
+              { "label": "Notebook" },
+              { "label": "Spoken update" }
+            ]
+          },
+          {
+            "label": "Incoming view",
+            "children": [
+              { "label": "Board" },
+              { "label": "Last timestamp" }
+            ]
+          },
+          { "label": "First mismatch" }
+        ]
+      },
+      {
+        "label": "Workload",
+        "note": "Keep the conversation about the job. Ask which steps compete for time, what can wait and which questions lack a clear owner.",
+        "object": "chart",
+        "items": [
+          { "label": "Time pressure", "icon": "hardware.alarmclock" },
+          { "label": "Double entry" },
+          { "label": "Unclear priority" },
+          { "label": "Waiting customers" },
+          { "label": "No owner" }
+        ]
+      },
+      {
+        "label": "New handover",
+        "note": "Trial a short entry with three items. The next person repeats the immediate task and chooses a time to follow up. Budget paid overlap in the fictional rota.",
+        "object": "book",
+        "items": [
+          { "label": "Open item", "icon": "documents.text" },
+          { "label": "Next action" },
+          { "label": "Named owner" },
+          { "label": "Read back" },
+          { "label": "Follow-up time" }
+        ]
+      },
+      {
+        "label": "Review next week",
+        "note": "Check how long the handover took and ask both teams whether the same questions kept returning. Document an exception the new format handled poorly.",
+        "object": "calendar",
+        "items": [
+          { "label": "Minutes spent", "icon": "hardware.stopwatch" },
+          { "label": "Repeat questions" },
+          { "label": "Late changes" },
+          { "label": "Staff feedback" },
+          {
+            "label": "Keep one change",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "sequence"
+  },
+  {
+    "id": "cycle",
+    "field": "health",
+    "title": "A city on two wheels",
+    "purpose": "Assess what helps residents choose an active trip to the library.",
+    "alt": "Three books sit in the front basket of a teal city bicycle.",
+    "art": "cycle",
+    "intro": "The public library is redesigning its entrance. A family with a child seat, a person using a handcycle and a visitor carrying several books each describe a trip. Compare where the entrance helps them and where the street still gets in the way.",
+    "palette": "Linden",
+    "typography": "Clear View",
+    "profile": 1,
+    "sections": [
+      {
+        "label": "Three riders",
+        "note": "Give each traveler a card showing their starting point and the space their cycle needs. Let the group add one more user of the entrance.",
+        "object": "compass",
+        "items": [
+          { "label": "Child seat", "icon": "people.childadult" },
+          { "label": "Handcycle" },
+          { "label": "Full basket" },
+          { "label": "Fourth visitor" }
+        ]
+      },
+      {
+        "label": "Map the trip",
+        "note": "Trace the route along the canal and then the route along the main street. Identify the part where a person must change direction, stop or share a narrow space.",
+        "object": "bridge",
+        "items": [
+          { "label": "Canal path", "icon": "art.image" },
+          { "label": "Main street" },
+          {
+            "label": "Crossings",
+            "children": [
+              { "label": "Bridge" },
+              { "label": "Signal" }
+            ]
+          },
+          { "label": "Narrow point" },
+          { "label": "Detour" }
+        ]
+      },
+      {
+        "label": "At the entrance",
+        "note": "Include a route from the last stretch of pavement to the library desk. Compare turning room, parking space and the position of the return box.",
+        "object": "house",
+        "items": [
+          { "label": "Turn in", "icon": "symbols.right" },
+          {
+            "label": "Cycle parking",
+            "children": [
+              { "label": "Length" },
+              { "label": "Width" },
+              { "label": "Reach" }
+            ]
+          },
+          { "label": "Return box" },
+          { "label": "Door clearance" }
+        ]
+      },
+      {
+        "label": "With books",
+        "note": "Use a sample stack of six books. Follow the task of loading them, unlocking a cycle and joining the return route with another person present.",
+        "object": "book",
+        "items": [
+          { "label": "Book stack", "icon": "documents.books" },
+          { "label": "Load the basket" },
+          { "label": "Unlock" },
+          { "label": "Join the route" },
+          { "label": "Rainy day" }
+        ]
+      },
+      {
+        "label": "Test a change",
+        "note": "Sketch two rack positions on the entrance plan. Invite riders and pedestrians to review each version. Record any issue that moving the rack cannot solve.",
+        "object": "target",
+        "items": [
+          { "label": "Rack by door" },
+          { "label": "Rack by wall" },
+          { "label": "Pedestrian route", "icon": "people.pair" },
+          { "label": "Feedback" },
+          {
+            "label": "Second sketch",
+            "box": true
+          }
+        ]
+      }
+    ],
+    "composition": "petals"
+  }
+]

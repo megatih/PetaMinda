@@ -5,6 +5,7 @@ import SwiftUI
 
 struct WelcomeView: View {
     @Environment(\.newDocument) private var newDocument
+    @Environment(\.openWindow) private var openWindow
     @Environment(\.openDocument) private var openDocument
     @Environment(\.dismissWindow) private var dismissWindow
     @State private var libraryPanel: LibraryRoute?
@@ -84,15 +85,21 @@ struct WelcomeView: View {
                 Text("A weekend by rail").font(.headline)
                 Text("Double-click any idea to rename it. Press Tab to grow a new branch.")
                     .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                Button("Try This Map") {
-                    if let starter {
-                        newDocument(MapDocument(starter))
-                        dismissWindow()
+                HStack(spacing: 12) {
+                    Button("Try This Map") {
+                        if let starter {
+                            newDocument(MapDocument(starter))
+                            dismissWindow()
+                        }
                     }
+                    .controlSize(.large)
+                    .disabled(starter == nil)
+                    .accessibilityIdentifier("welcome-sample")
+                    Button("Browse Examples…", systemImage: "square.grid.2x2") { openWindow(id: "examples") }
+                        .controlSize(.large)
+                        .accessibilityIdentifier("welcome-examples")
+                        .help("Explore 60 illustrated example maps")
                 }
-                .controlSize(.large)
-                .disabled(starter == nil)
-                .accessibilityIdentifier("welcome-sample")
             }
             .padding(.horizontal, 30)
             .frame(width: 446, height: 492)

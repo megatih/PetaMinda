@@ -153,7 +153,7 @@ struct WritingSurface: NSViewRepresentable {
         text.importsGraphics = false
         text.isAutomaticTextCompletionEnabled = false
         text.textContainerInset = CGSize(width: 13, height: 14)
-        text.setAccessibilityLabel(title == nil ? "Note" : "Idea title")
+        text.setAccessibilityLabel(title == nil ? String(localized: "Note") : String(localized: "Idea title"))
         text.setAccessibilityIdentifier(title == nil ? "note-text" : "styled-title")
         text.delegate = pad
         if let title {

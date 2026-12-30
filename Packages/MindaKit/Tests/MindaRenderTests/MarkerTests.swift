@@ -13,9 +13,8 @@ struct MarkerTests {
         #expect(MapMarker(key: "a.b.gestures.thumbs_up") == .approval)
         #expect(MapMarker(key: "calendarweek.fri_cal") == .friday)
         #expect(MapMarker(key: "unrecognized.unknown") == nil)
-        let writer = TypeLayout()
         for symbol in symbols {
-            let drawing = MarkerDrawing(symbol, writer: writer)
+            let drawing = MarkerDrawing(symbol)
             #expect(!drawing.bounds.isEmpty, "\(symbol)")
             #expect(
                 CGRect(x: -1, y: -1, width: 34, height: 34).contains(drawing.bounds),

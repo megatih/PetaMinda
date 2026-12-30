@@ -62,7 +62,12 @@ import Testing
         #expect(view.subviews.contains { $0 is NSTextField } && editor.draft?.id == "a")
         editor.commit("New title")
         refresh()
-        try key(48)
+        if NSApp.isFullKeyboardAccessEnabled {
+            let add = try #require(view.accessibilityCustomActions()?.first { $0.name == "Add Branch" })
+            #expect(add.handler?() == true)
+        } else {
+            try key(48)
+        }
         #expect(editor.current?.parent == "a")
         editor.cancel()
         let before = pane.orbit

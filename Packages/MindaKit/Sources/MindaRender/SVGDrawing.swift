@@ -183,12 +183,13 @@ private final class SVGWriter {
             for item in marker.parts { try draw(item) }
             try append("</g>")
         case .shape(let path, let fill, let stroke, let width):
-            try append(SVGPath.element(path, fill: fill, stroke: stroke, width: width))
+            try append(SVGPath.element(path.value, fill: fill, stroke: stroke, width: width))
         case .line(let path, let stroke, let width, let dashed):
             try append(
-                SVGPath.element(path, stroke: stroke, width: max(width, 0.1), pattern: dashed ? .dashed : .solid))
+                SVGPath.element(
+                    path.value, stroke: stroke, width: max(width, 0.1), pattern: dashed ? .dashed : .solid))
         case .patterned(let path, let stroke, let width, let pattern):
-            try append(SVGPath.element(path, stroke: stroke, width: max(width, 0.1), pattern: pattern))
+            try append(SVGPath.element(path.value, stroke: stroke, width: max(width, 0.1), pattern: pattern))
         }
         if shadow || label != nil { try append("</g>") }
     }

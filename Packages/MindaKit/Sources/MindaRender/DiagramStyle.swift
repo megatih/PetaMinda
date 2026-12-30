@@ -109,22 +109,32 @@ extension DiagramPainter {
             if single >= 12 { style.fontSize = min(style.fontSize, single) }
         }
         if title.height >= 11 {
-            var glyphs = writer.box(text, style: style, rect: title)
+            var stamps = [GlyphImage]()
+            var glyphs = writer.box(text, style: style, rect: title) { stamps.append($0) }
             if let sector = node.sector {
                 let angle = sector.midAngle + (cos(sector.midAngle) < 0 ? .pi : 0)
                 var transform = CGAffineTransform(translationX: title.midX, y: title.midY).rotated(by: angle)
                     .translatedBy(x: -title.midX, y: -title.midY)
                 glyphs = glyphs.copy(using: &transform) ?? glyphs
+                stamps = stamps.map { $0.placed(transform) }
             }
             if !glyphs.isEmpty {
                 labels[idea.id] = glyphs.boundingBoxOfPath
                 layers.append(.shape(glyphs, color))
             }
+            for stamp in stamps {
+                let mark = stamp.graphic
+                labels[idea.id] = (labels[idea.id] ?? .null).union(mark.bounds)
+                layers.append(mark)
+            }
         }
         if let caption {
             var detail = IdeaStyle()
             detail.fontSize = 13
-            let path = writer.box(String(idea.diagram.subtitle.prefix(512)), style: detail, rect: caption)
+            let path = writer.box(String(idea.diagram.subtitle.prefix(512)), style: detail, rect: caption) {
+                [self] stamp in
+                layers.append(stamp.graphic)
+            }
             layers.append(.shape(path, .mapColor("#516572")))
         }
     }

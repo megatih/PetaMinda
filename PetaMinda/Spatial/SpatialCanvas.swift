@@ -17,7 +17,8 @@ struct SpatialBridge: NSViewRepresentable {
     }
 }
 
-final class SpatialCanvas: NSView {
+final class SpatialCanvas: WorkspaceSurface {
+    override var targetPane: (EditorSession, Workspace)? { (editor, .spatial) }
     let editor: EditorSession
     var pane: SpatialPane { editor.space }
     private(set) var projection: SpaceFrame?
@@ -41,12 +42,16 @@ final class SpatialCanvas: NSView {
         labels.canvas = self
         labels.setAccessibilityElement(false)
         addSubview(labels)
+        focusRingType = .exterior
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
-        setAccessibilityLabel("3D Map")
+        setAccessibilityLabel(String(localized: "3D Map"))
         setAccessibilityIdentifier("space-canvas")
         setAccessibilityHelp(
-            "Arrows select ideas. Option and arrows rotate. Space edits a title. Tab adds a child. Open the outline to navigate the hierarchy."
+            String(
+                localized:
+                    "Arrows select ideas. Option and arrows rotate. Space edits a title. Shift-Command-B adds a child. Open the outline to navigate the hierarchy."
+            )
         )
     }
     @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
@@ -83,8 +88,8 @@ final class SpatialCanvas: NSView {
         gpu?.smoothing = smooth
         labels.translucent = translucent
         projection = lens.flatMap { scene?.project($0, selected: Set(selected)) }
-        let title = editor.current.map { $0.title.isEmpty ? "Untitled idea" : $0.title }
-        setAccessibilityValue(title ?? "No selection")
+        let title = editor.current.map { $0.title.isEmpty ? String(localized: "Untitled idea") : $0.title }
+        publishSelection(title ?? String(localized: "No selection"))
         var area: CGRect?
         if let draft {
             area = projection?.labels.first { $0.key == draft.id }?.frame
@@ -182,6 +187,7 @@ final class SpatialCanvas: NSView {
     }
     override func selectAll(_ sender: Any?) { editor.select(.all) }
     override func keyDown(with event: NSEvent) {
+        if traverse(event) { return }
         guard editor.draft == nil, !event.modifierFlags.contains(.command) else {
             super.keyDown(with: event); return
         }

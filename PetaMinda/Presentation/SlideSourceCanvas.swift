@@ -3,7 +3,7 @@ import MindaCore
 import MindaGeometry
 import MindaRender
 
-final class SlideSourceCanvas: NSView {
+final class SlideSourceCanvas: WorkspaceSurface {
     let source: SlideSource
     private var camera = Camera()
     private var fitting = true
@@ -17,15 +17,18 @@ final class SlideSourceCanvas: NSView {
         super.init(frame: .zero)
         source.surface = self
         clipsToBounds = true
+        focusRingType = .exterior
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
         setAccessibilityIdentifier("slide-source")
-        setAccessibilityLabel("Map for slides")
-        setAccessibilityHelp("Select with the arrows. Hold Shift to add ideas or use the list to choose by name.")
+        setAccessibilityLabel(String(localized: "Map for slides"))
+        setAccessibilityHelp(
+            String(localized: "Select with the arrows. Hold Shift to add ideas or use the list to choose by name.")
+        )
     }
     @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
     func update(_ ids: [IdeaID]) {
-        setAccessibilityValue(ids.last.map { source.title($0) } ?? "No selection")
+        publishSelection(ids.last.map { source.title($0) } ?? String(localized: "No selection"))
         needsDisplay = true
     }
     override func setFrameSize(_ newSize: NSSize) {
@@ -95,6 +98,7 @@ final class SlideSourceCanvas: NSView {
     }
     override func selectAll(_ sender: Any?) { source.choose(.all) }
     override func keyDown(with event: NSEvent) {
+        if traverse(event) { return }
         guard (123...126).contains(event.keyCode), event.modifierFlags.intersection([.command, .control]).isEmpty
         else { super.keyDown(with: event); return }
         let keys: [EditorSession.Direction] = [.left, .right, .down, .up]

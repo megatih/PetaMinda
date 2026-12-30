@@ -141,15 +141,43 @@ struct ArrangementSessionTests {
             CGSize(width: 870, height: 660), CGSize(width: 400, height: 500), CGSize(width: 1200, height: 390),
         ] {
             editor.resize(size)
-            let scene = try #require(editor.scene)
-            let painted = editor.camera.view(scene.bounds)
-            #expect(!painted.intersects(editor.overviewFrame))
-            #expect(CGRect(origin: .zero, size: size).contains(painted))
+            for onLeft in [false, true] {
+                editor.overviewOnLeft = onLeft
+                #expect(editor.overviewFrame.minX == (onLeft ? 16 : size.width - 212))
+                let scene = try #require(editor.scene)
+                let painted = editor.camera.view(scene.bounds)
+                #expect(!painted.intersects(editor.overviewFrame))
+                #expect(CGRect(origin: .zero, size: size).contains(painted))
+            }
         }
         editor.zoom(1.4)
         let pinned = editor.camera
+        editor.overviewOnLeft = false
+        #expect(editor.camera == pinned)
         editor.overview = false
         #expect(editor.camera == pinned)
+    }
+
+    @Test func compactOverviewNavigation() throws {
+        let editor = make()
+        editor.arrange()
+        editor.overview = true
+        let file = editor.document.file
+        let original = try #require(editor.scene?.regions["a"])
+        for size in [CGSize(width: 340, height: 260), CGSize(width: 380, height: 350)] {
+            editor.resize(size)
+            editor.zoom(1 / editor.camera.scale)
+            for onLeft in [false, true] {
+                editor.overviewOnLeft = onLeft
+                editor.center(on: original.center)
+                #expect(!editor.overviewFrame.intersects(editor.camera.view(original)))
+                editor.pan(CGSize(width: 800, height: 1000))
+                editor.select("a", reveal: true)
+                #expect(!editor.overviewFrame.intersects(editor.camera.view(original)))
+                #expect(CGRect(origin: .zero, size: size).contains(editor.camera.view(original)))
+            }
+        }
+        #expect(editor.document.file == file)
     }
 
     @Test func flowPaletteAndSave() throws {

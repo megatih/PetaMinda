@@ -4,6 +4,42 @@ import MindaGeometry
 import MindaRender
 import SwiftUI
 
+/// A single pending document revision. Large scenes can build without
+/// occupying the main actor. Replies always match an unlocked document.
+@MainActor struct InitialScene {
+    private let document: MapDocument
+    private let revision: Int
+
+    init(document: MapDocument) {
+        self.document = document
+        revision = document.revision
+    }
+
+    var current: Bool {
+        document.revision == revision && !document.isLocked && !document.awaitingRead
+    }
+
+    func open() async throws -> EditorSession {
+        try Task.checkCancellation()
+        guard current else { throw LocalIssue.stale }
+        let file = document.file
+        let scene: MapScene
+        if file.map.ideas.count > 160 || !file.resources.isEmpty {
+            scene = try await Self.prepare(file)
+        } else {
+            scene = try MapScene(file, reusing: nil)
+        }
+        try Task.checkCancellation()
+        guard current else { throw LocalIssue.stale }
+        return EditorSession(document: document, options: Preferences.shared.value, first: scene)
+    }
+
+    @concurrent private static func prepare(_ file: MapFile) async throws -> MapScene {
+        try Task.checkCancellation()
+        return try MapScene(file, reusing: nil)
+    }
+}
+
 @MainActor
 @Observable
 final class EditorSession {
@@ -65,6 +101,9 @@ final class EditorSession {
     var annotation: MapAnnotation? { didSet { if annotation != nil { relatedMarks.removeAll() } } }
     var gridVisible = false
     var overview = false { didSet { if fitting { fit() } } }
+    var overviewOnLeft = false {
+        didSet { if oldValue != overviewOnLeft, overview, fitting { fit() } }
+    }
     var showPins = true
     var showOrder = false
     var showFolds = false
@@ -76,7 +115,11 @@ final class EditorSession {
     @ObservationIgnored weak var canvas: MapCanvas?
 
     let options: AuthoringOptions
-    init(document: MapDocument, options: AuthoringOptions = Preferences.shared.value) {
+    convenience init(document: MapDocument, options: AuthoringOptions = Preferences.shared.value) {
+        self.init(document: document, options: options, first: nil)
+    }
+
+    fileprivate init(document: MapDocument, options: AuthoringOptions, first: MapScene?) {
         self.document = document
         self.options = options
         columns = options.showOutline ? .all : .detailOnly
@@ -86,7 +129,13 @@ final class EditorSession {
         showOrder = options.showOrder
         showPins = options.showPins
         gridVisible = options.showGrid
-        synchronize()
+        if let first {
+            scene = first
+            drawnRevision = document.revision
+            selection = Array(first.layout.index.visible.prefix(1))
+        } else {
+            synchronize()
+        }
     }
 
     var displayFile: MapFile { draft?.file ?? document.file }
@@ -135,7 +184,7 @@ final class EditorSession {
 
     func redraw() {
         do {
-            scene = try MapScene(projected(displayFile))
+            scene = try MapScene(projected(displayFile), reusing: scene)
             refreshDiagrams()
         } catch { scene = nil; issue = error.localizedDescription }
         if !relatedMarks.isEmpty {
@@ -182,7 +231,7 @@ final class EditorSession {
     var readyForDocumentActions: Bool {
         hasCurrentRevision && draft == nil && contentTool == nil && !exportingMap && !printSetup && !quickPrinting
             && sketch == nil
-            && table == nil && titleDraft == nil && branchChoice == nil
+            && table == nil && titleDraft == nil && branchChoice == nil && libraryPanel == nil
     }
     var canSaveAll: Bool {
         readyForDocumentActions && !locking && !document.isLocked && !changingPassword && designSession == nil
@@ -191,6 +240,7 @@ final class EditorSession {
     var branchChoice: BranchChoice?
     var titleDraft: TitleDraft?
     var designSession: DesignSession?
+    var libraryPanel: LibraryRoute?
 
     @discardableResult
     func edit(_ name: String, reflow: Bool = false, _ mutation: (inout MapFile) throws -> Void) -> Bool {
@@ -370,7 +420,30 @@ final class EditorSession {
 
     var overviewFrame: CGRect {
         guard overview, viewport.width >= 340, viewport.height >= 260 else { return .null }
-        return CGRect(x: viewport.width - 212, y: viewport.height - 194, width: 196, height: 134)
+        return CGRect(
+            x: overviewOnLeft ? 16 : viewport.width - 212, y: viewport.height - 194, width: 196, height: 134)
+    }
+
+    private var besideOverview: CGRect {
+        let boundary = overviewFrame
+        let x: CGFloat = overviewOnLeft ? boundary.maxX : 0
+        return CGRect(
+            x: x, y: 0, width: overviewOnLeft ? viewport.width - x : boundary.minX,
+            height: viewport.height)
+    }
+
+    /// In narrow panes the geometric center can itself be behind the overview.
+    func navigationCenter(for extent: CGSize = CGSize(width: 88, height: 44)) -> CGPoint {
+        let center = CGRect(origin: .zero, size: viewport).center
+        let occupied = overviewFrame
+        guard !occupied.isNull, CGRect(center: center, size: extent).intersects(occupied.insetBy(dx: -10, dy: -10))
+        else { return center }
+        let side = besideOverview
+        let top = CGRect(x: 0, y: 0, width: viewport.width, height: occupied.minY)
+        func clearance(_ area: CGRect) -> CGFloat {
+            min(area.width / max(1, extent.width), area.height / max(1, extent.height))
+        }
+        return clearance(side) >= clearance(top) ? side.center : top.center
     }
 
     func fit() {
@@ -379,13 +452,15 @@ final class EditorSession {
         let regular = Camera.fitted(to: scene.bounds, size: viewport, padding: 62, maximumScale: 1.25)
         guard regular.view(scene.bounds).intersects(overviewFrame) else { camera = regular; return }
         // Choose the larger of the two unobstructed canvas areas.
-        let left = Camera.fitted(
-            to: scene.bounds, size: CGSize(width: overviewFrame.minX, height: viewport.height), padding: 42,
+        let side = besideOverview
+        var beside = Camera.fitted(
+            to: scene.bounds, size: side.size, padding: 42,
             maximumScale: 1.25)
         let above = Camera.fitted(
             to: scene.bounds, size: CGSize(width: viewport.width, height: max(1, overviewFrame.minY)), padding: 30,
             maximumScale: 1.25)
-        camera = left.scale >= above.scale ? left : above
+        beside.offset.x += side.minX
+        camera = beside.scale >= above.scale ? beside : above
     }
 
     func pan(_ delta: CGSize) {
@@ -410,7 +485,8 @@ final class EditorSession {
         guard options.centerSelection || !visible.contains(bounds) || bounds.intersects(overviewFrame) else {
             return
         }
-        pan(CGSize(width: visible.midX - bounds.midX, height: visible.midY - bounds.midY))
+        let target = navigationCenter(for: bounds.size)
+        pan(CGSize(width: target.x - bounds.midX, height: target.y - bounds.midY))
     }
 
     func toggleOutline() {

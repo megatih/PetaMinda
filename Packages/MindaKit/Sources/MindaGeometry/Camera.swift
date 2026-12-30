@@ -1,13 +1,23 @@
 import CoreGraphics
+import Foundation
 
 /// A uniform document-to-view transform. Coordinates increase downward in both spaces.
 public struct Camera: Sendable, Equatable {
     public var scale: CGFloat
     public var offset: CGPoint
+    private let minimumScale: CGFloat
+
+    public var percentage: String {
+        let value = Double(scale)
+        return value < 0.01
+            ? value.formatted(.percent.precision(.significantDigits(1...2)))
+            : value.formatted(.percent.precision(.fractionLength(0)))
+    }
 
     public init(scale: CGFloat = 1, offset: CGPoint = .zero) {
         self.scale = scale
         self.offset = offset
+        minimumScale = min(0.01, max(1e-12, scale))
     }
 
     public static func fitted(
@@ -38,8 +48,9 @@ public struct Camera: Sendable, Equatable {
     }
 
     public mutating func zoom(to newScale: CGFloat, around point: CGPoint) {
+        guard newScale.isFinite, newScale > 0 else { return }
         let fixed = world(point)
-        scale = max(0.01, min(16, newScale))
+        scale = max(minimumScale, min(16, newScale))
         offset = CGPoint(x: point.x - scale * fixed.x, y: point.y - scale * fixed.y)
     }
 }

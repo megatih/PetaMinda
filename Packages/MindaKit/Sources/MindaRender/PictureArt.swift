@@ -22,7 +22,7 @@ extension MapMarker {
         guard let context = MapImage.surface(side) else { return nil }
         context.translateBy(x: 0, y: CGFloat(side))
         context.scaleBy(x: 1, y: -1)
-        let drawing = MarkerDrawing(self, writer: TypeLayout())
+        let drawing = MarkerDrawing(self)
         drawing.draw(in: context, rect: CGRect(x: 0, y: 0, width: side, height: side))
         return context.makeImage()
     }
@@ -106,12 +106,15 @@ extension SceneBuilder {
         }
         var style = IdeaStyle()
         style.fontSize = 14
-        let path = text.box(picture.caption, style: style, rect: cell)
-        guard !path.isEmpty else { return }
-        let bounds = path.boundingBoxOfPath.insetBy(dx: -7, dy: -4)
+        var colors = [Graphic]()
+        let path = text.box(picture.caption, style: style, rect: cell) { colors.append($0.graphic) }
+        guard !path.isEmpty || !colors.isEmpty else { return }
+        let ink = colors.reduce(path.boundingBoxOfPath) { $0.union($1.bounds) }
+        let bounds = ink.insetBy(dx: -7, dy: -4)
         let field = CGPath(roundedRect: bounds, cornerWidth: 6, cornerHeight: 6, transform: nil)
         add(.shape(field, .mapColor("#FFFFFF", alpha: 0.92)), at: layer + 1)
-        add(.shape(path, .mapColor("#20314A")), at: layer + 2)
+        if !path.isEmpty { add(.shape(path, .mapColor("#20314A")), at: layer + 2) }
+        for color in colors { add(color, at: layer + 2) }
         pictureCaptions[picture.id] = bounds
         measure.include(bounds, id: picture.id)
     }

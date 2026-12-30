@@ -47,13 +47,13 @@ struct ThemeLayoutTests {
                 {
                     let outline: CGPath
                     switch other.geometry {
-                    case .shape(let shape, _, _, _): outline = shape
+                    case .shape(let shape, _, _, _): outline = shape.value
                     case .line(let line, _, let width, _):
-                        outline = line.copy(
+                        outline = line.value.copy(
                             strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
                     default: continue
                     }
-                    let contact = path.intersects(outline)
+                    let contact = path.value.intersects(outline)
                     let label = file.map.idea(id)?.title ?? ""
                     #expect(!contact, "\(preset.name), branch \(label)")
                 }
@@ -100,13 +100,13 @@ struct ThemeLayoutTests {
                     for other in scene.layers where !other.title && other.bounds.intersects(layer.bounds) {
                         let outline: CGPath
                         switch other.geometry {
-                        case .shape(let shape, _, _, _): outline = shape
+                        case .shape(let shape, _, _, _): outline = shape.value
                         case .line(let path, _, let width, _):
-                            outline = path.copy(
+                            outline = path.value.copy(
                                 strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
                         default: continue
                         }
-                        #expect(!text.intersects(outline))
+                        #expect(!text.value.intersects(outline))
                     }
                 }
             }

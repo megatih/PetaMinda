@@ -56,6 +56,46 @@ def metrics(target, actual):
                 ssim=float(ssim), passed=bool(f1 >= 0.93 and ssim >= 0.95))
 
 
+def source_name(value):
+    path = Path(value)
+    if not path.parts or path.is_absolute() or ".." in path.parts or path.suffix.lower() != ".imx":
+        raise ValueError("Invalid map name")
+    if len(path.parts) == 1:
+        return path.with_suffix(".png")
+    nested = Path(*path.parts[1:])
+    if nested.parts[0] not in ("en", "ja"):
+        nested = Path("en") / nested
+    return nested.with_suffix(".png")
+
+
+def check_records(records, expected=None):
+    if not records or (expected is not None and len(records) != expected):
+        raise ValueError("Wrong number of maps")
+    seen = set()
+    for number, row in enumerate(records, 1):
+        if row["render"] != f"{number:03d}.png" or row["path"] in seen:
+            raise ValueError("Repeated or out-of-order map")
+        source_name(row["path"])
+        seen.add(row["path"])
+
+
+def check_fitted(surface, width, height):
+    if surface.shape != (height, width, 3) or surface.dtype != np.uint8:
+        raise ValueError("Unexpected viewport size or channels")
+    paper = surface[0, 0]
+    if not np.any(surface != paper):
+        raise ValueError("Empty fitted view")
+    for edge in (surface[:4], surface[-4:], surface[:, :4], surface[:, -4:]):
+        if np.any(edge != paper):
+            raise ValueError("Content reaches the edge of the fitted window")
+
+
+def canvas_metrics(target, standard, retina):
+    first = metrics(target, standard)
+    second = metrics(target, retina)
+    return {**first, "retina": second, "passed": first["passed"] and second["passed"]}
+
+
 def report(directory, scores):
     body = ['''<!doctype html><html lang="en"><meta charset="utf-8">
 <title>Private PetaMinda rendering checks</title>
@@ -96,20 +136,26 @@ def main():
     parser.add_argument("previews", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--count", type=int, help="require this many distinct maps")
+    parser.add_argument("--canvas", action="store_true", help="verify both device scales and fitted windows")
     args = parser.parse_args()
     records = json.loads((args.output / "results.json").read_text())
-    if not records:
-        raise ValueError("Missing results")
+    check_records(records, args.count)
 
     def score(pair):
         num, r = pair
-        path = Path(r["path"])
-        nested = Path(*path.parts[1:])
-        if nested.parts[0] not in ("en", "ja"):
-            nested = Path("en") / nested
-        thumbnail = (args.previews / nested.with_suffix(".png")).resolve()
+        thumbnail = (args.previews / source_name(r["path"])).resolve()
+        if not thumbnail.is_relative_to(args.previews.resolve()):
+            raise ValueError("Reference lies outside the selected directory")
+        target = pixels(thumbnail)
         surface = pixels(args.output / r["render"])
-        result = metrics(pixels(thumbnail), surface)
+        if args.canvas:
+            retina = pixels(args.output / "retina-proof" / r["render"])
+            result = canvas_metrics(target, surface, retina)
+            check_fitted(pixels(args.output / "standard" / r["render"]), 740, 490)
+            check_fitted(pixels(args.output / "retina" / r["render"]), 2560, 1600)
+        else:
+            result = metrics(target, surface)
         tile = pixels(args.output / "gallery" / r["render"])
         result["blankRows"] = check_tile(surface, tile)
         return {**r, "num": num, "target": thumbnail.as_uri(), **result}
@@ -122,6 +168,9 @@ def main():
     for m in ("f1", "ssim"):
         values = [r[m] for r in scores]
         print(f"{m}: min {min(values):.4f} median {median(values):.4f} max {max(values):.4f}")
+        if args.canvas:
+            values = [r["retina"][m] for r in scores]
+            print(f"2x {m}: min {min(values):.4f} median {median(values):.4f} max {max(values):.4f}")
     print(f"{passed} of {len(scores)} passed numerical limits")
     exact = sum(r["blankRows"] == 0 for r in scores)
     print(f"{exact} exact intrinsic sizes, {len(scores) - exact} differ by one white row")

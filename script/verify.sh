@@ -1,5 +1,14 @@
 #!/bin/bash
 set -euo pipefail
+usage="usage: $0 [--package|--ui]"
+if [[ $# -gt 1 ]]; then echo "$usage" >&2; exit 2; fi
+if [[ $# == 1 ]]; then
+  case "$1" in
+    --package|--ui) ;;
+    --help) echo "$usage"; exit 0 ;;
+    *) echo "$usage" >&2; exit 2 ;;
+  esac
+fi
 cd "$(dirname "$0")/.."
 mkdir -p build/logs
 run_check() {
@@ -26,12 +35,17 @@ run_check() {
 }
 python3 script/shortcuts.py
 python3 script/test_features.py
-run_check package swift test --package-path Packages/MindaKit --enable-code-coverage
+python3 script/test_response.py
+python3 script/test_release_check.py
+python3 script/test_commands.py
+run_check package swift test --package-path Packages/MindaKit --force-resolved-versions --enable-code-coverage
+python3 script/release_check.py --package
 python3 script/features.py --package build/logs/package.log
-coverage=$(swift test --package-path Packages/MindaKit --show-codecov-path)
+coverage=$(swift test --package-path Packages/MindaKit --force-resolved-versions --show-codecov-path)
 python3 script/coverage.py "$coverage" | tee build/logs/coverage.log
 if [[ "${1:-}" == "--package" ]]; then exit 0; fi
 run_check debug script/xcode.sh Debug build-for-testing
+python3 script/localization.py
 run_check unit script/xcode.sh Debug test-without-building -only-testing:PetaMindaTests
 python3 script/features.py --unit build/logs/unit.log
 if [[ "${1:-}" == "--ui" ]]; then

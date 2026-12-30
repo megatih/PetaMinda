@@ -13,7 +13,7 @@ public struct CurveSample: Sendable {
 }
 
 /// An arc-length table for drawing strokes, shaping curved labels and picking a path.
-public struct Curve: Sendable {
+public struct Curve: Equatable, Sendable {
     public let points: [CGPoint]
     public let length: CGFloat
     private let distances: [CGFloat]

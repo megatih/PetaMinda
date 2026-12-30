@@ -5,6 +5,7 @@ import MindaGeometry
 
 struct SpaceTitle {
     let glyphs: CGPath
+    let colors: [Graphic]
     let image: CGImage?
     let picture: CGRect
     let size: CGSize
@@ -40,6 +41,7 @@ public struct SpaceLabel {
             Graphic.picture(picture, title.picture, 0).draw(in: cg)
         }
         Graphic.shape(title.glyphs, .mapColor(highContrast ? "#000000" : "#112438")).draw(in: cg)
+        for glyph in title.colors { glyph.draw(in: cg) }
     }
 }
 
@@ -82,8 +84,10 @@ final class SpaceTitles {
         let size = CGSize(width: box.maxX + 4, height: box.height)
         let site = CGRect(x: 4, y: (box.height - edge) / 2, width: edge, height: edge)
         let frame = image.map { MapImage.fit(CGSize(width: $0.width, height: $0.height), in: site) } ?? .zero
+        var colors = [Graphic]()
+        let glyphs = types.box(text, style: style, rect: box) { colors.append($0.graphic) }
         let title = SpaceTitle(
-            glyphs: types.box(text, style: style, rect: box), image: image, picture: frame,
+            glyphs: glyphs, colors: colors, image: image, picture: frame,
             size: size, ink: .mapColor(idea.style.ink))
         if store.count >= 2048 { store.removeAll(keepingCapacity: true); types = TypeLayout() }
         store[node.key] = title

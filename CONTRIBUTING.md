@@ -27,3 +27,13 @@ swift run --package-path Packages/MindaKit -c release minda-check "$INPUT" "$OUT
 ```
 
 The optional comparison script uses Python 3, Pillow, NumPy, SciPy and scikit-image. Use `python3 script/compare.py "$REFERENCE_PNGS" "$OUTPUT"` with reference previews in language and category subdirectories. This reads the original and rendered surfaces at their existing sizes. It writes local metrics and a review page. A failed comparison returns a nonzero exit code. This check requires separate reference material. It does not run as part of the public tests.
+
+To repeat the additional **editable canvas** check on the full private corpus, point `INPUT` at the two IMTX catalogs’ directory and `NEW_OUTPUT` at a new directory outside it. The output’s parent must exist. The optimized harness runs on a Mac with a display. It strips each stored picture of the whole map, draws the editor at two backing scales and two fitted sizes, edits the central idea, saves, reopens and undoes. A stored preview can supply the comparison surface dimensions. It never supplies drawing content. No Windows installation is run.
+
+```sh
+python3 script/test_compare.py
+script/bench-map.sh --canvas "$INPUT" "$NEW_OUTPUT"
+python3 script/compare.py --canvas --count 60 "$REFERENCE_PNGS" "$NEW_OUTPUT"
+```
+
+For a different number of private maps, use the known count for your collection. Keep the entire output folder private, including `review.html` and `metrics.json`, which can contain absolute file URLs. Inspect the side-by-side previews, overlays, differences, fitted `standard` and `retina` surfaces and the `retina-proof` images before accepting a renderer change. The [visual checks](specs/VisualFidelity.md) apply to every individual map.

@@ -8,6 +8,38 @@ import Testing
 @testable import PetaMinda
 
 @MainActor struct IllustrationShelfTests {
+    @Test func libraryHasOneOwningEditor() throws {
+        let first = WorkspaceTests().sample()
+        let second = WorkspaceTests().sample()
+        let original = first.document.file
+        first.select("b")
+        first.openIllustrations(in: .web)
+        #expect(first.libraryPanel == nil)
+        first.splitWorkspace(.beside)
+        first.openIllustrations(in: .web)
+        #expect(first.libraryPanel == .illustrations && first.spaces.active == .web)
+        #expect(second.libraryPanel == nil)
+        #expect(!first.canOpenIllustrations)
+        first.libraryPanel = .browse
+        first.openIllustrations()
+        #expect(first.libraryPanel == .browse)
+        first.libraryPanel = nil
+        first.locking = true
+        first.openIllustrations()
+        #expect(first.libraryPanel == nil)
+        first.locking = false
+        first.rename()
+        #expect(first.draft != nil)
+        first.openIllustrations()
+        #expect(first.libraryPanel == nil)
+        first.cancel()
+        first.openIllustrations()
+        #expect(first.libraryPanel == .illustrations)
+        first.libraryPanel = nil
+        #expect(first.primary == "b" && first.document.file == original)
+        #expect(second.canOpenIllustrations)
+    }
+
     @Test func findPictures() async throws {
         let model = IllustrationShelf()
         try await model.load()

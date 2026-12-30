@@ -5,7 +5,11 @@ nonisolated extension HelpBook {
             [
                 .init(
                     "Grow the map",
-                    "Double-click an idea or press Space to edit its title. Typing on a selected idea starts a replacement title. Press Return to confirm or Escape to cancel. With the canvas active, press Tab for a child or Return for a sibling. Hold Option with either key for a box. While naming an idea, Tab finishes the title and starts its first or next child."
+                    "Double-click an idea or press Space to edit its title. Typing on a selected idea starts a replacement title. Press Return to confirm or Escape to cancel. On the canvas, press Shift-Command-B for a child or Return for a sibling. Use Option-Tab for a boxed child or Option-Return for a boxed sibling. With Full Keyboard Access off, Tab also adds a child and can finish the title you’re typing before it does so."
+                ),
+                .init(
+                    "Move keyboard focus",
+                    "Press Control-Tab to leave the canvas or Control-Shift-Tab to go back. With Full Keyboard Access on, Tab and Shift-Tab move focus too. Use Shift-Command-B to add a branch. VoiceOver’s Actions menu lets you step through visible ideas, follow the tree and edit without using the pointer."
                 ),
                 .init(
                     "Select and move",
@@ -17,10 +21,12 @@ nonisolated extension HelpBook {
                 ),
             ],
             keys: [
-                .init("⌃⌘1", "Mind Map"), .init("Tab", "Add a child"), .init("⌥Tab", "Add a box child"),
+                .init("⌃⌘1", "Mind Map"), .init("Tab", "Add a child when full keyboard access is off"),
+                .init("⌥Tab", "Add a box child"),
                 .init("Return", "Add a sibling or finish a title"), .init("⇧Return", "Add a previous sibling"),
                 .init("⌥Return", "Add a boxed sibling"), .init("⌥⇧Return", "Add a previous boxed sibling"),
                 .init("Space", "Edit an idea"),
+                .init("⌃Tab", "Move focus out of the canvas"),
                 .init("Arrows", "Select a nearby idea"), .init("⇧Arrows", "Extend the selection"),
                 .init("⌥Arrows", "Move one point"), .init("⌥⇧Arrows", "Move ten points"),
                 .init("⌘=", "Zoom in"), .init("⌘-", "Zoom out"), .init("⌘0", "Zoom to fit"),
@@ -54,11 +60,11 @@ nonisolated extension HelpBook {
             [
                 .init(
                     "Collect ideas",
-                    "Select a bubble, type a child idea and press Return. Type again for the next idea, or press Tab in the field to continue down a level. Longer phrases become boxes after three words. Use Space to edit the selected bubble."
+                    "Select a bubble, type a child idea and press Return. Type again for the next idea. With Full Keyboard Access off, press Tab in the field to continue down a level. Longer phrases become boxes after three words. Use Space to edit the selected bubble."
                 ),
                 .init(
                     "Explore connections",
-                    "Use Right to follow a child and Left to return to a parent. Up and Down move among siblings. You can also choose Select Bubble by Position in Bubble Web Options, including diagonals. Add an idea with Tab. Drag a bubble to adjust the web, or Option-drag onto a parent to move the branch there."
+                    "Use Right to follow a child and Left to return to a parent. Up and Down move among siblings. You can also choose Select Bubble by Position in Bubble Web Options, including diagonals. Add an idea with Shift-Command-B. Drag a bubble to adjust the web, or Option-drag onto a parent to move the branch there."
                 ),
                 .init(
                     "Follow one path",

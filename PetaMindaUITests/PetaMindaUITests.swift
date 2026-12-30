@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import MindaCore
 import MindaFiles
@@ -22,6 +23,14 @@ struct PetaMindaUITests {
     private func capture(_ app: XCUIApplication, _ name: String) {
         if app.windows.firstMatch.exists {
             Attachment.record(app.windows.firstMatch.screenshot().pngRepresentation, named: "\(name).png")
+        }
+    }
+
+    private func addChild(_ app: XCUIApplication) {
+        if NSApplication.shared.isFullKeyboardAccessEnabled {
+            app.typeKey("b", modifierFlags: [.command, .shift])
+        } else {
+            app.typeKey(.tab, modifierFlags: [])
         }
     }
 
@@ -320,7 +329,7 @@ struct PetaMindaUITests {
         create.click()
         try #require(canvas(app).waitForExistence(timeout: 4))
         for title in ["Route", "Trip"] {
-            app.typeKey(.tab, modifierFlags: [])
+            addChild(app)
             try edit(app, title: title)
         }
         app.typeKey(.leftArrow, modifierFlags: [])
@@ -387,7 +396,7 @@ struct PetaMindaUITests {
         let board = try switchTo("2", "brainstorm")
         app.typeKey(.space, modifierFlags: [])
         try edit(app, title: "Olive grove")
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Rainwater")
         try #require(board.value as? String == "Rainwater")
         app.typeKey(.return, modifierFlags: [])
@@ -502,7 +511,7 @@ struct PetaMindaUITests {
         create.click()
         let map = canvas(app)
         try #require(map.waitForExistence(timeout: 4))
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Sail")
         app.typeKey(.return, modifierFlags: [])
         try edit(app, title: "Anchor")
@@ -544,7 +553,7 @@ struct PetaMindaUITests {
         try #require(create.waitForExistence(timeout: 5))
         create.click()
         try #require(canvas(app).waitForExistence(timeout: 4))
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "A rehearsal")
         app.typeKey("9", modifierFlags: [.command, .control])
         let launch = app.buttons["play-show"].firstMatch
@@ -625,7 +634,7 @@ struct PetaMindaUITests {
         capture(app, "Object Library")
         tree.click()
         try #require(tree.waitForNonExistence(timeout: 4))
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Harvest")
         #expect(space.value as? String == "Harvest")
         app.typeKey(.return, modifierFlags: [])
@@ -929,7 +938,7 @@ struct PetaMindaUITests {
         create.click()
         let surface = canvas(app)
         try #require(surface.waitForExistence(timeout: 5))
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Tide patterns")
         app.typeKey("s", modifierFlags: .command)
         try #require(app.buttons["OKButton"].firstMatch.waitForExistence(timeout: 5))
@@ -1427,7 +1436,7 @@ struct PetaMindaUITests {
         create.click()
         let view = canvas(app)
         try #require(view.waitForExistence(timeout: 5))
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Make it")
         let pencil = app.buttons["branch-art-pencil"].firstMatch
         let regular = app.buttons["branch-art-plain"].firstMatch
@@ -1684,7 +1693,7 @@ struct PetaMindaUITests {
         create.click()
         let map = canvas(app)
         try #require(map.waitForExistence(timeout: 4))
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Opening day")
         let membership = app.checkBoxes["time-membership"].firstMatch
         let save = app.buttons["save-plan"].firstMatch
@@ -1740,10 +1749,16 @@ struct PetaMindaUITests {
         let map = canvas(app)
         try #require(map.waitForExistence(timeout: 5))
         let title = app.textFields["edit-title"].firstMatch
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try #require(title.waitForExistence(timeout: 4))
         title.typeText("Community")
-        title.typeKey(.tab, modifierFlags: [])
+        if NSApplication.shared.isFullKeyboardAccessEnabled {
+            title.typeKey(.return, modifierFlags: [])
+            try #require(title.waitForNonExistence(timeout: 4))
+            addChild(app)
+        } else {
+            title.typeKey(.tab, modifierFlags: [])
+        }
         try edit(app, title: "News")
         #expect(map.value as? String == "News")
         app.typeKey(.return, modifierFlags: .option)
@@ -1754,9 +1769,9 @@ struct PetaMindaUITests {
         app.typeKey(.return, modifierFlags: [.shift, .command])
         try edit(app, title: "Opening")
         capture(app, "Keyboard branches")
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try #require(title.waitForExistence(timeout: 4))
-        title.typeKey(.tab, modifierFlags: [])
+        title.typeKey(NSApplication.shared.isFullKeyboardAccessEnabled ? .escape : .tab, modifierFlags: [])
         #expect(title.waitForNonExistence(timeout: 4))
         #expect(map.value as? String == "Opening")
         app.typeKey(.leftArrow, modifierFlags: [])
@@ -1774,6 +1789,42 @@ struct PetaMindaUITests {
         capture(app, "Condensed topics")
         app.typeKey(.rightArrow, modifierFlags: [])
         #expect(map.value as? String == "Opening")
+    }
+
+    @Test func libraryMenus() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 6))
+        create.click()
+        let map = canvas(app)
+        try #require(map.waitForExistence(timeout: 6))
+        let original = try #require(map.value as? String)
+        let search = app.textFields["art-search"].firstMatch
+        func visit(_ control: XCUIElement) throws {
+            try #require(control.waitForExistence(timeout: 4))
+            control.click()
+            let command = app.menuItems["Illustrations…"].firstMatch
+            try #require(command.waitForExistence(timeout: 4))
+            try #require(command.isEnabled)
+            command.click()
+            try #require(search.waitForExistence(timeout: 5))
+            let close = app.sheets.buttons["Close"].firstMatch
+            try #require(close.waitForExistence(timeout: 4))
+            close.click()
+            try #require(search.waitForNonExistence(timeout: 5))
+        }
+        try visit(app.menuButtons["content-tools"].firstMatch)
+        try visit(app.menuBars.menuBarItems["Content"].firstMatch)
+        try visit(app.menuButtons["content-tools"].firstMatch)
+        for (offset, pane) in ["brainstorm", "web", "groups", "organization"].enumerated() {
+            app.typeKey(String(offset + 2), modifierFlags: [.command, .control])
+            try visit(app.menuButtons["diagram-options-" + pane].firstMatch)
+        }
+        app.typeKey("1", modifierFlags: [.control, .command])
+        try #require(map.waitForExistence(timeout: 4))
+        #expect(map.value as? String == original)
+        #expect(!app.textFields["edit-title"].firstMatch.exists)
     }
 
     @Test func illustrations() throws {
@@ -1897,7 +1948,7 @@ struct PetaMindaUITests {
         try #require(map.waitForExistence(timeout: 4))
         app.typeKey(.space, modifierFlags: [])
         try edit(app, title: "Watershed")
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Reeds")
         app.typeKey(.return, modifierFlags: [])
         try edit(app, title: "Marsh")
@@ -1935,6 +1986,54 @@ struct PetaMindaUITests {
         try #require((slide.value as? String)?.contains("of 4,") == true)
     }
 
+    @Test func accessibility() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let audit = ScreenAudit(app)
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 6))
+        try audit.check("Welcome")
+        create.click()
+        let map = canvas(app)
+        try #require(map.waitForExistence(timeout: 5))
+        try #require(map.label == "Mind map" && map.isEnabled)
+        capture(app, "First steps")
+        try audit.check("Empty map")
+        app.typeKey("b", modifierFlags: [.command, .shift])
+        try edit(app, title: "Rivers")
+        try #require(map.value as? String == "Rivers")
+        capture(app, "Keyboard focus")
+        try audit.check("Map")
+        app.typeKey("o", modifierFlags: [.command, .option])
+        app.typeKey("i", modifierFlags: [.command, .option])
+        let title = app.descendants(matching: .any)["inspector-title"].firstMatch
+        try #require(title.waitForExistence(timeout: 3))
+        let filter = app.textFields["outline-filter"].firstMatch
+        try #require(filter.waitForExistence(timeout: 3))
+        #expect(filter.label == "Filter outline" || filter.title == "Filter outline")
+        try audit.check("Outline and inspector")
+        app.typeKey(.tab, modifierFlags: [.control])
+        capture(app, "Next key view")
+        app.typeKey(.tab, modifierFlags: [.control, .shift])
+        #expect(!app.textFields["edit-title"].firstMatch.exists)
+        #expect(map.value as? String == "Rivers")
+        app.typeKey("i", modifierFlags: [.command, .option])
+        app.typeKey("o", modifierFlags: [.command, .option])
+        let screens = [
+            "brainstorm-canvas", "web-canvas", "groups-canvas", "organization-canvas", "radial-canvas",
+            "time-canvas", "project-canvas", "slide-preview", "space-canvas",
+        ]
+        for (index, name) in screens.enumerated() {
+            app.typeKey(String((index + 2) % 10), modifierFlags: [.command, .control])
+            let surface = app.windows.firstMatch.descendants(matching: .any)[name].firstMatch
+            try #require(surface.waitForExistence(timeout: 6))
+            #expect(!surface.label.isEmpty)
+            #expect(surface.isEnabled)
+            if name == "radial-canvas" || name == "slide-preview" { capture(app, name) }
+            try audit.check(name)
+        }
+    }
+
     @Test func independentWindows() throws {
         let app = launched()
         defer { app.terminate() }
@@ -1948,7 +2047,7 @@ struct PetaMindaUITests {
         view.doubleClick()
         try edit(app, title: "Research")
         #expect(view.value as? String == "Research")
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "People")
         #expect(view.value as? String == "People")
         app.typeKey(.return, modifierFlags: [])
@@ -1979,7 +2078,7 @@ struct PetaMindaUITests {
         create.click()
         let view = canvas(app)
         try #require(view.waitForExistence(timeout: 5))
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Field study")
         app.typeKey(.return, modifierFlags: [.command, .option])
         try edit(app, title: "Method")
@@ -2063,7 +2162,7 @@ struct PetaMindaUITests {
         create.click()
         let view = canvas(app)
         try #require(view.waitForExistence(timeout: 5))
-        app.typeKey(.tab, modifierFlags: [])
+        addChild(app)
         try edit(app, title: "Input")
         app.typeKey(.return, modifierFlags: [])
         try edit(app, title: "Archive")

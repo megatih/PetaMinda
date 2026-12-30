@@ -20,6 +20,36 @@ struct PackageTests {
         #expect(try NativePackage.decode(NativePackage.encode(empty)) == empty)
     }
 
+    @Test func nativeVersionBoundary() throws {
+        let file = makeFile()
+        func manifest(_ data: Data) throws -> [String: Any] {
+            try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        }
+        func version(_ wrapper: FileWrapper) throws -> Int {
+            let raw = try #require(wrapper.fileWrappers?["Manifest.json"]?.regularFileContents)
+            return try #require(manifest(raw)["version"] as? Int)
+        }
+
+        let current = try NativePackage.encode(file)
+        #expect(try version(current) == 2)
+        let old = try #require(current.fileWrappers?["Manifest.json"])
+        let raw = try #require(old.regularFileContents)
+        var previous = try manifest(raw)
+        previous["version"] = 1
+        current.removeFileWrapper(old)
+        current.addRegularFile(
+            withContents: try JSONSerialization.data(withJSONObject: previous), preferredFilename: "Manifest.json")
+        let migrated = try NativePackage.decode(current)
+        #expect(migrated == file)
+        #expect(try version(current) == 1)
+        #expect(try version(NativePackage.encode(migrated)) == 2)
+        for copy in [try TravelPack.write(file).data, try LibraryCapture(template: file).bytes] {
+            let members = try MapArchive.unpack(copy)
+            let raw = try #require(members["Map.petaminda/Manifest.json"])
+            #expect(try manifest(raw)["version"] as? Int == 2)
+        }
+    }
+
     @Test func diskReplacement() throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -59,7 +89,7 @@ struct PackageTests {
         let newer = try corrupt("Manifest.json") { data in
             Data(
                 String(decoding: data, as: UTF8.self).replacingOccurrences(
-                    of: #""version":1"#, with: #""version":2"#
+                    of: #""version":2"#, with: #""version":3"#
                 ).utf8)
         }
         #expect(throws: MapError.unsupportedVersion) { try NativePackage.decode(newer) }

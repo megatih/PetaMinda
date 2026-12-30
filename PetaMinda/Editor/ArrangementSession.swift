@@ -102,7 +102,8 @@ extension EditorSession {
 
     func center(on location: CGPoint) {
         let position = camera.view(location)
-        pan(CGSize(width: viewport.width / 2 - position.x, height: viewport.height / 2 - position.y))
+        let target = navigationCenter()
+        pan(CGSize(width: target.x - position.x, height: target.y - position.y))
     }
 
     func snapped(_ amount: CGSize) -> CGSize {

@@ -3,7 +3,8 @@ import MindaCore
 import MindaGeometry
 import MindaRender
 
-final class ScheduleChart: NSView {
+final class ScheduleChart: WorkspaceSurface {
+    override var targetPane: (EditorSession, Workspace)? { (editor, pane.workspace) }
     private let editor: EditorSession
     private let pane: SchedulePane
     private var drag: ScheduleDrag?
@@ -24,12 +25,17 @@ final class ScheduleChart: NSView {
         self.pane = pane
         super.init(frame: .zero)
         clipsToBounds = true
+        focusRingType = .exterior
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
-        setAccessibilityLabel(pane.mode == .gantt ? "Gantt chart" : "Time Map")
+        setAccessibilityLabel(
+            pane.mode == .gantt ? String(localized: "Gantt chart") : String(localized: "Time Map"))
         setAccessibilityIdentifier(pane.workspace.rawValue + "-canvas")
         setAccessibilityHelp(
-            "Use the arrows to select a task, Space to edit and Option with Left or Right to shift by a day.")
+            String(
+                localized:
+                    "Use the arrows to select a task, Space to edit and Option with Left or Right to shift by a day."
+            ))
     }
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
@@ -55,9 +61,9 @@ final class ScheduleChart: NSView {
         self.chosen = selection
         self.connecting = connecting
         if let scene, let primary = editor.primary {
-            setAccessibilityValue(scene.description(of: primary))
+            publishSelection(scene.description(of: primary))
         } else {
-            setAccessibilityValue("No selection")
+            publishSelection(String(localized: "No selection"))
         }
         updateHint(hover)
         needsDisplay = true
@@ -214,6 +220,7 @@ final class ScheduleChart: NSView {
     override func smartMagnify(with event: NSEvent) { if pane.scale > 1 { pane.fit() } else { pane.zoom(2) } }
     override func selectAll(_ sender: Any?) { editor.setSelection(scene?.layout.order ?? []) }
     override func keyDown(with event: NSEvent) {
+        if traverse(event) { return }
         guard event.modifierFlags.intersection([.command, .control]).isEmpty else {
             super.keyDown(with: event); return
         }

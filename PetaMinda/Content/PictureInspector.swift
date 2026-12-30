@@ -5,11 +5,10 @@ import SwiftUI
 
 struct ImageMenu: View {
     let editor: EditorSession?
-    @FocusedValue(\.libraryPanel) private var library
     var body: some View {
-        Button("Illustrations…", systemImage: "photo.stack") { library?.wrappedValue = .illustrations }
+        Button("Illustrations…", systemImage: "photo.stack") { editor?.openIllustrations() }
             .keyboardShortcut("j", modifiers: [.shift, .command])
-            .disabled(library == nil || library?.wrappedValue != nil || editor?.locking == true)
+            .disabled(editor?.canOpenIllustrations != true)
         Button("Attach Picture…", systemImage: "photo") {
             if let id = editor?.primary { editor?.chooseImage(.attached(id)) }
         }

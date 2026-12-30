@@ -24,10 +24,34 @@ extension CGPath {
     }
 }
 
-enum Graphic {
-    case shape(CGPath, CGColor, CGColor? = nil, CGFloat = 0)
-    case line(CGPath, CGColor, CGFloat, Bool)
-    case patterned(CGPath, CGColor, CGFloat, LinePattern)
+/// Core Graphics can hand a mutable subclass to an API accepting CGPath.
+/// Copy before crossing isolation domains. Only this immutable snapshot
+/// escapes. Swift checks the other fields in every drawing command.
+struct FrozenPath: @unchecked Sendable {
+    let value: CGPath
+
+    init(_ source: CGPath) {
+        value = source.copy() ?? CGPath(rect: .zero, transform: nil)
+    }
+}
+
+enum Graphic: Sendable {
+    case shape(FrozenPath, CGColor, CGColor?, CGFloat)
+    case line(FrozenPath, CGColor, CGFloat, Bool)
+    case patterned(FrozenPath, CGColor, CGFloat, LinePattern)
+
+    static func shape(_ path: CGPath, _ fill: CGColor, _ stroke: CGColor? = nil, _ width: CGFloat = 0) -> Self {
+        .shape(FrozenPath(path), fill, stroke, width)
+    }
+
+    static func line(_ path: CGPath, _ ink: CGColor, _ width: CGFloat, _ dashed: Bool) -> Self {
+        .line(FrozenPath(path), ink, width, dashed)
+    }
+
+    static func patterned(_ path: CGPath, _ ink: CGColor, _ width: CGFloat, _ pattern: LinePattern) -> Self {
+        .patterned(FrozenPath(path), ink, width, pattern)
+    }
+
     case picture(CGImage, CGRect, CGFloat)
     case marker(MarkerDrawing, CGRect)
 
@@ -35,7 +59,7 @@ enum Graphic {
         switch self {
         case .marker(_, let rect): return rect
         case let .shape(path, _, _, width), let .line(path, _, width, _), let .patterned(path, _, width, _):
-            return path.boundingBoxOfPath.insetBy(dx: -width / 2, dy: -width / 2)
+            return path.value.boundingBoxOfPath.insetBy(dx: -width / 2, dy: -width / 2)
         case let .picture(_, rect, angle):
             let affine = CGAffineTransform(translationX: rect.midX, y: rect.midY)
                 .rotated(by: angle).translatedBy(x: -rect.midX, y: -rect.midY)
@@ -47,7 +71,7 @@ enum Graphic {
         switch self {
         case let .marker(figure, rect): figure.draw(in: context, rect: rect)
         case let .shape(path, paint, stroke, width):
-            context.addPath(path)
+            context.addPath(path.value)
             context.setFillColor(paint)
             if let stroke, width > 0 {
                 context.setStrokeColor(stroke)
@@ -62,11 +86,11 @@ enum Graphic {
             context.setLineWidth(unit)
             context.setStrokeColor(ink)
             context.setLineDash(phase: 0, lengths: lengths)
-            context.addPath(path)
+            context.addPath(path.value)
             context.strokePath()
             context.setLineDash(phase: 0, lengths: [])
         case let .line(path, ink, width, dashed):
-            context.addPath(path)
+            context.addPath(path.value)
             context.setStrokeColor(ink)
             context.setLineWidth(max(width, 0.1))
             if dashed { context.setLineDash(phase: 0, lengths: [5 * width, 3 * width]) }

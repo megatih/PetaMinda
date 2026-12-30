@@ -71,6 +71,26 @@ struct CurveTests {
         #expect(try BranchLayout(map).branches[b] == nil)
     }
 
+    @Test func zoomFromOversizedMap() {
+        var camera = Camera.fitted(
+            to: CGRect(x: -50, y: 0, width: 14_000, height: 340_000),
+            size: CGSize(width: 1280, height: 800))
+        let anchor = CGPoint(x: 315, y: 710)
+        let point = camera.world(anchor)
+        let start = camera.scale
+        #expect(start < 0.005)
+        #expect(camera.percentage != Double(0).formatted(.percent))
+        camera.zoom(to: start * 1.1, around: anchor)
+        #expect(abs(camera.scale - start * 1.1) < 1e-10)
+        #expect(camera.view(point).distance(to: anchor) < 1e-9)
+        camera.zoom(to: start * 0.5, around: anchor)
+        #expect(camera.scale == start)
+        let restored = camera
+        camera.zoom(to: .nan, around: anchor)
+        #expect(camera == restored)
+        #expect(Camera().percentage == Double(1).formatted(.percent))
+    }
+
     @Test func fitAndPan() {
         let canvas = CGSize(width: 1000, height: 600)
         let world = CGRect(x: 100, y: 100, width: 400, height: 200)

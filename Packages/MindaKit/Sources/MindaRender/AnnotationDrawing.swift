@@ -157,13 +157,16 @@ extension SceneBuilder {
         let width = min(540, max(46, CGFloat(string.count + 2) * style.fontSize))
         let height = min(200, max(28, style.fontSize * 2.5))
         let area = CGRect(center: center, size: CGSize(width: width, height: height))
-        let label = text.box(string, style: style, rect: area)
-        guard !label.isEmpty else { return }
-        let box = label.boundingBoxOfPath.insetBy(dx: -9, dy: -6)
+        var colors = [Graphic]()
+        let label = text.box(string, style: style, rect: area) { colors.append($0.graphic) }
+        guard !label.isEmpty || !colors.isEmpty else { return }
+        let extent = colors.reduce(label.boundingBoxOfPath) { $0.union($1.bounds) }
+        let box = extent.insetBy(dx: -9, dy: -6)
         annotationLabels[id] = box
         let tag = CGPath(roundedRect: box, cornerWidth: 8, cornerHeight: 8, transform: nil)
         add(.shape(tag, .mapColor(style.fill), ink, 1), at: layer)
-        add(.shape(label, .mapColor(style.text)), at: layer + 1)
+        if !label.isEmpty { add(.shape(label, .mapColor(style.text)), at: layer + 1) }
+        for color in colors { add(color, at: layer + 1) }
         measure.include(box, id: id)
     }
 }

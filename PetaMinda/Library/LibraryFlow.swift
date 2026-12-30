@@ -11,6 +11,24 @@ extension FocusedValues {
     @Entry var libraryPanel: Binding<LibraryRoute?>?
 }
 
+extension EditorSession {
+    // A menu can change the key view as it opens. Use the editor that owns
+    // the control, even when another window or a split pane can take focus.
+    var canOpenIllustrations: Bool {
+        readyForDocumentActions && plan == nil && !changingPassword && designSession == nil
+    }
+
+    func openIllustrations(in mode: Workspace? = nil) {
+        guard canOpenIllustrations else { return }
+        if let mode {
+            guard spaces.displayed.contains(mode) else { return }
+            activate(mode)
+            activeDiagram?.takeFocus()
+        }
+        libraryPanel = .illustrations
+    }
+}
+
 struct LibraryFlow: ViewModifier {
     @Binding var panel: LibraryRoute?
     let editor: EditorSession?

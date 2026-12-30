@@ -109,11 +109,11 @@ struct ExampleLayoutTests {
                 if let owner = map.picture(id)?.owner, layer.owners.first == owner,
                     let node = map.idea(owner), node.kind == .box, BoxGeometry(node).content.contains(rect),
                     case .shape(let background, _, _, _) = layer.geometry,
-                    background.contains(CGPoint(x: rect.midX, y: rect.midY))
+                    background.value.contains(CGPoint(x: rect.midX, y: rect.midY))
                 {
                     continue
                 }
-                if case .shape(let line, _, _, _) = layer.geometry, line.intersects(image) {
+                if case .shape(let line, _, _, _) = layer.geometry, line.value.intersects(image) {
                     let otherName = layer.owners.first.flatMap { map.idea($0)?.title } ?? "art"
                     Issue.record("\(key), \(name) over stroke on \(otherName)")
                 }
@@ -123,9 +123,9 @@ struct ExampleLayoutTests {
             guard case .shape(let text, _, _, _) = layer.geometry, let id = layer.owners.first else { continue }
             let label = map.idea(id)?.title ?? id
             let center = map.idea(id).flatMap { $0.kind == .central ? BoxGeometry($0).content : nil }
-            if let center { #expect(center.contains(text.boundingBoxOfPath)) }
+            if let center { #expect(center.contains(text.value.boundingBoxOfPath)) }
             for rect in art where layer.bounds.intersects(rect) {
-                if text.intersects(CGPath(rect: rect, transform: nil)) {
+                if text.value.intersects(CGPath(rect: rect, transform: nil)) {
                     Issue.record("\(key) picture over \(label)")
                 }
             }
@@ -136,12 +136,12 @@ struct ExampleLayoutTests {
                 if !other.title && other.owners.first == id && map.idea(id)?.kind != .branch { continue }
                 let path: CGPath
                 switch other.geometry {
-                case .shape(let p, _, _, _): path = p
+                case .shape(let p, _, _, _): path = p.value
                 case .line(let p, _, let width, _):
-                    path = p.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
+                    path = p.value.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
                 default: continue
                 }
-                if text.intersects(path) {
+                if text.value.intersects(path) {
                     let otherName = other.owners.first.flatMap { map.idea($0)?.title } ?? "art"
                     Issue.record("\(key) \(label) touches \(other.title ? "text":"line") on \(otherName)")
                 }

@@ -30,7 +30,7 @@ final class ProjectTable: NSTableView, NSTableViewDataSource, NSTableViewDelegat
         allowsEmptySelection = true
         target = self
         doubleAction = #selector(editClicked)
-        setAccessibilityLabel("Project tasks")
+        setAccessibilityLabel(String(localized: "Project tasks"))
         setAccessibilityIdentifier("project-table")
     }
     @available(*, unavailable)
@@ -199,10 +199,13 @@ private final class ProjectCell: NSTableCellView, NSTextFieldDelegate {
         revision = version
         indent = min(9, CGFloat(row.depth)) * 11
         toggle.isHidden = field != .title || !row.hasChildren
-        let action = idea.collapsed ? "Expand" : "Collapse"
+        let action = idea.collapsed ? String(localized: "Expand") : String(localized: "Collapse")
         toggle.image = NSImage(
             systemSymbolName: idea.collapsed ? "chevron.right" : "chevron.down", accessibilityDescription: action)
-        toggle.setAccessibilityLabel(action + " " + idea.title)
+        toggle.setAccessibilityLabel(
+            String(
+                localized: "\(action) \(idea.title)",
+                comment: "Expand or collapse a named task in the project table"))
         warning.isHidden = field != .title || !conflict
         original = field.value(idea, range: row.range)
         label.stringValue = original

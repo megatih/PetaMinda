@@ -33,7 +33,7 @@ struct FanLayoutTests {
                 guard case .shape(let text, _, _, _) = geometry.geometry else { throw MapError.invalidFile }
                 for item in scene.layers where item.bounds.intersects(rect) && item.owners.first != key {
                     guard case .shape(let path, _, _, _) = item.geometry else { continue }
-                    #expect(!text.intersects(path), "Profile \(profile) · \(title)")
+                    #expect(!text.value.intersects(path.value), "Profile \(profile) · \(title)")
                 }
             }
         }

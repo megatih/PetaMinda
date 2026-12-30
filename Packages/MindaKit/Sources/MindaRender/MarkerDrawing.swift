@@ -6,11 +6,9 @@ import MindaGeometry
 /// Original 32-point illustrations. Geometry remains vector at all display scales.
 struct MarkerDrawing {
     private(set) var parts = [Graphic]()
-    let writer: TypeLayout
     var bounds: CGRect { parts.reduce(.null) { $0.union($1.bounds) } }
 
-    init(_ marker: MapMarker, writer: TypeLayout) {
-        self.writer = writer
+    init(_ marker: MapMarker) {
         compose(marker)
     }
 
@@ -69,7 +67,7 @@ struct MarkerDrawing {
         var style = IdeaStyle()
         style.fontFamily = "Arial-BoldMT"
         style.fontSize = 22
-        let shape = writer.box(title, style: style, rect: CGRect(x: -4, y: -4, width: 170, height: 48))
+        let shape = TypeLayout().box(title, style: style, rect: CGRect(x: -4, y: -4, width: 170, height: 48))
         let bounds = shape.boundingBoxOfPath
         let scale = min(w / max(1, bounds.width), h / max(1, bounds.height))
         let offset = CGAffineTransform(translationX: x + w / 2, y: y + h / 2)
@@ -101,7 +99,7 @@ extension MapMarker {
         else { throw MapError.limitExceeded }
         context.translateBy(x: 0, y: CGFloat(side))
         context.scaleBy(x: 1, y: -1)
-        MarkerDrawing(self, writer: TypeLayout()).draw(
+        MarkerDrawing(self).draw(
             in: context, rect: CGRect(x: 0, y: 0, width: side, height: side))
         guard let result = context.makeImage() else { throw MapError.invalidFile }
         return result

@@ -84,6 +84,15 @@ struct PreviewMeasure {
         bounds = bounds.union(item)
     }
 
+    /// Combine extents already measured at the same scale. Keep the original
+    /// front-to-back tie breaking used by include(_:id:).
+    mutating func include(_ part: PreviewMeasure) {
+        guard !part.bounds.isNull else { return }
+        if bounds.isNull || part.bounds.minY < bounds.minY { upper = part.upper }
+        if bounds.isNull || part.bounds.maxY > bounds.maxY { lower = part.lower }
+        bounds = bounds.union(part.bounds)
+    }
+
     mutating func body(_ idea: Idea, box: BoxGeometry) {
         let pad = stroke(idea.style.strokeWidth)
         var rect = box.content.insetBy(dx: -pad, dy: -pad).union(box.envelope)

@@ -54,6 +54,8 @@ final class MapDocument: SwiftUI.Document {
     private(set) var key: DocumentKey?
     private var locked: ProtectedMap?
     private var copyOnUnlock = false
+    @ObservationIgnored private(set) weak var recentUndo: UndoSnapshot?
+    @ObservationIgnored private var historyID = UUID()
     var isLocked: Bool { locked != nil }
     var hasPassword: Bool { locked != nil || key != nil }
     /// Transient overwrite protection only. Never serialized into a native package.
@@ -118,6 +120,7 @@ final class MapDocument: SwiftUI.Document {
             locked = data
         }
         awaitingRead = false
+        invalidateHistory()
         revision += 1
     }
 
@@ -141,6 +144,7 @@ final class MapDocument: SwiftUI.Document {
         try Task.checkCancellation()
         guard before == revision else { throw LocalIssue.stale }
         undo?.removeAllActions()
+        invalidateHistory()
         locked = data
         file = MapFile()
         self.key = nil
@@ -171,13 +175,27 @@ final class MapDocument: SwiftUI.Document {
         replace(with: changed, name: name, undo: undo)
     }
 
-    private func replace(with next: MapFile, name: String, undo: UndoManager?) {
+    private func invalidateHistory() {
+        recentUndo = nil
+        historyID = UUID()
+    }
+
+    private func replace(
+        with next: MapFile, name: String, undo: UndoManager?, destination: UUID = UUID()
+    ) {
         guard !isLocked else { return }
-        let old = file
-        undo?.registerUndo(withTarget: self) { [weak undo] document in
-            document.replace(with: old, name: name, undo: undo)
+        if let undo, undo.isUndoRegistrationEnabled {
+            let original = historyID
+            let restore = UndoSnapshot(file, sharing: recentUndo)
+            recentUndo = restore
+            undo.registerUndo(withTarget: self) { [weak undo] document in
+                // A replacement or lock may invalidate actions in another window.
+                guard document.historyID == destination else { return }
+                document.replace(with: restore.file, name: name, undo: undo, destination: original)
+            }
+            undo.setActionName(name)
         }
-        undo?.setActionName(name)
+        historyID = destination
         file = next
         revision += 1
     }

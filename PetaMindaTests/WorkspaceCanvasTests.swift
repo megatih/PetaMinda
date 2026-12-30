@@ -95,7 +95,12 @@ import Testing
             view.mouseDown(with: try pointer(.leftMouseDown, start, count: 2))
             #expect(editor.draft?.id == "a")
             editor.cancel()
-            try key(48)
+            if NSApp.isFullKeyboardAccessEnabled {
+                let add = try #require(view.accessibilityCustomActions()?.first { $0.name == "Add Branch" })
+                #expect(add.handler?() == true)
+            } else {
+                try key(48)
+            }
             #expect(editor.current?.parent == "a")
             editor.cancel()
             view.selectAll(nil)

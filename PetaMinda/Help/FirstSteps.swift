@@ -10,11 +10,11 @@ nonisolated extension HelpBook {
                 ),
                 .init(
                     "2. Grow a branch",
-                    "With Film night selected, press Tab. Type Venue and press Return to finish the title. Press Return again to add a sibling called Films."
+                    "With Film night selected, press Shift-Command-B. Type Venue and press Return to finish the title. Press Return again to add a sibling called Films."
                 ),
                 .init(
                     "3. Add detail",
-                    "Select Venue. Press Tab to add a child called Check seating. Drag Venue across the map to move both ideas together. Use Command-Z to undo a move."
+                    "Select Venue. Press Shift-Command-B to add a child called Check seating. Drag Venue across the map to move both ideas together. Use Command-Z to undo a move."
                 ),
                 .init(
                     "4. Keep your work",

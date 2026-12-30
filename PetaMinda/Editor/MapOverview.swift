@@ -4,13 +4,46 @@ import MindaCore
 import MindaGeometry
 import MindaRender
 
+/// The viewport and selection can move independently of the small preview.
+nonisolated struct OverviewRequest: Equatable, Sendable {
+    let revision: UUID
+    let camera: Camera
+    let viewport: CGRect
+    let backing: CGFloat
+    let usePage: Bool
+
+    init(_ scene: MapScene, size: CGSize, backing: CGFloat) {
+        revision = scene.revision
+        camera = Camera.fitted(to: scene.bounds, size: size, padding: 12, maximumScale: 1)
+        viewport = CGRect(origin: .zero, size: size)
+        self.backing = backing
+        usePage = scene.layout.index.visible.count >= 160
+    }
+
+    struct Result: Sendable {
+        let request: OverviewRequest
+        let page: CameraPage?
+    }
+
+    @concurrent func render(_ scene: MapScene) async -> Result? {
+        guard usePage, scene.revision == revision, !Task.isCancelled else { return nil }
+        let page = try? CameraPage(scene: scene, camera: camera, viewport: viewport, backing: backing)
+        guard !Task.isCancelled else { return nil }
+        return Result(request: self, page: page)
+    }
+}
+
 struct MapOverview: View {
+    @Environment(\.displayScale) private var backing
+    @State private var saved: OverviewRequest.Result?
     let editor: EditorSession
     let size = CGSize(width: 188, height: 126)
 
     var body: some View {
         if let scene = editor.scene {
-            let miniature = Camera.fitted(to: scene.bounds, size: size, padding: 12, maximumScale: 1)
+            let request = OverviewRequest(scene, size: size, backing: backing)
+            let miniature = request.camera
+            let current = saved?.request == request ? saved : nil
             let camera = editor.camera
             let bounds = CGRect(
                 origin: camera.world(.zero),
@@ -22,7 +55,13 @@ struct MapOverview: View {
                 context.withCGContext { cg in
                     cg.setFillColor(scene.paper)
                     cg.fill(rect)
-                    scene.draw(in: cg, camera: miniature)
+                    if let page = current?.page {
+                        page.draw(in: cg, camera: miniature)
+                    } else if request.usePage && current == nil {
+                        scene.drawWhilePreparing(in: cg, camera: miniature)
+                    } else {
+                        scene.draw(in: cg, camera: miniature)
+                    }
                 }
                 let visible = frame.intersection(rect.insetBy(dx: 1, dy: 1))
                 if !visible.isNull {
@@ -32,6 +71,12 @@ struct MapOverview: View {
                 }
             }
             .frame(width: size.width, height: size.height)
+            .task(id: request) {
+                guard saved?.request != request else { return }
+                let result = await request.render(scene)
+                guard !Task.isCancelled else { return }
+                saved = result
+            }
             .clipShape(RoundedRectangle(cornerRadius: 12))
             .contentShape(Rectangle())
             .gesture(

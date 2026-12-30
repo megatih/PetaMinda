@@ -78,6 +78,10 @@ nonisolated extension HelpBook {
                     "Use File → Duplicate to branch off from the open document. When saving an imported map, choose a new name. Move or rename the complete .petaminda package as one item."
                 ),
                 .init(
+                    "Use an earlier preview",
+                    "PetaMinda 0.2 reads maps from the first preview. After an edit, saving or autosaving upgrades the map to version 2. Earlier previews can’t read that version. Duplicate a map in Finder before editing if you still use the first preview."
+                ),
+                .init(
                     "Look at a saved version",
                     "Choose File → Saved Versions in a saved map. Select Latest on Disk or an earlier local version and click Open Copy. The original stays open. A protected version requires its password. To restore in place, review the Mac options in File → Revert To."
                 ),

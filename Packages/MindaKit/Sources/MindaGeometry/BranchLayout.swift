@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import MindaCore
 
-public struct Branch: Sendable {
+public struct Branch: Equatable, Sendable {
     public let curve: Curve
     public let start: CGFloat
     public let end: CGFloat

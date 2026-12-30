@@ -8,16 +8,16 @@ enum PlanColumn: String, CaseIterable, Identifiable {
     var id: Self { self }
     var name: String {
         switch self {
-        case .title: "Task"
-        case .progress: "Done"
-        case .duration: "Duration"
-        case .start: "Start"
-        case .finish: "Finish"
-        case .assignee: "Assigned to"
-        case .priority: "Priority"
-        case .status: "Status"
-        case .resources: "Resources"
-        case .summary: "Description"
+        case .title: String(localized: "Task")
+        case .progress: String(localized: "Done")
+        case .duration: String(localized: "Duration")
+        case .start: String(localized: "Start")
+        case .finish: String(localized: "Finish")
+        case .assignee: String(localized: "Assigned to")
+        case .priority: String(localized: "Priority")
+        case .status: String(localized: "Status")
+        case .resources: String(localized: "Resources")
+        case .summary: String(localized: "Description")
         }
     }
     var width: CGFloat {
@@ -32,11 +32,11 @@ enum PlanColumn: String, CaseIterable, Identifiable {
     }
     var hint: String {
         switch self {
-        case .duration: "Enter a duration like 2d 4h 15m or 0s for a milestone."
-        case .start, .finish: "Enter a local date and time, for example 2027-03-01 09:00:00."
-        case .progress: "Use a percentage from 0 to 100."
-        case .priority: "Use a priority from 0 to 10."
-        case .status, .resources: "Open the task to change this value."
+        case .duration: String(localized: "Enter a duration like 2d 4h 15m or 0s for a milestone.")
+        case .start, .finish: String(localized: "Enter a local date and time, for example 2027-03-01 09:00:00.")
+        case .progress: String(localized: "Use a percentage from 0 to 100.")
+        case .priority: String(localized: "Use a priority from 0 to 10.")
+        case .status, .resources: String(localized: "Open the task to change this value.")
         default: name
         }
     }

@@ -60,11 +60,11 @@ struct DirectGesture {
         case .handle(let change):
             guard start.distance(to: end) * camera.scale >= 2 else { preview = nil; return }
             let candidate = try editor.proposed(change, to: end)
-            preview = try MapScene(editor.projected(candidate))
+            preview = try MapScene(editor.projected(candidate), reusing: preview ?? editor.scene)
         case .picture(let id, let action):
             guard start.distance(to: end) * camera.scale >= 2 else { preview = nil; return }
             let candidate = try editor.adjusted(id, action: action, start: start, end: end)
-            preview = try MapScene(editor.projected(candidate))
+            preview = try MapScene(editor.projected(candidate), reusing: preview ?? editor.scene)
         case .marquee: break
         }
     }

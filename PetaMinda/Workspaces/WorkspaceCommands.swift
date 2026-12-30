@@ -101,7 +101,6 @@ struct WorkspacePicker: View {
 }
 
 struct DiagramActions: View {
-    @FocusedValue(\.libraryPanel) private var library
     let editor: EditorSession
     let pane: DiagramPane
     private func activate() {
@@ -219,8 +218,8 @@ struct DiagramActions: View {
                 }
             } else {
                 Button("Illustrations…", systemImage: "photo.stack") {
-                    activate(); library?.wrappedValue = .illustrations
-                }.disabled(library == nil || library?.wrappedValue != nil || editor.locking)
+                    editor.openIllustrations(in: pane.workspace)
+                }.disabled(!editor.canOpenIllustrations)
                 Button("Add Image…", systemImage: "photo") {
                     activate()
                     if let id = editor.primary { editor.chooseImage(.attached(id)) }

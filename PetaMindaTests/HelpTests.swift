@@ -20,8 +20,12 @@ struct HelpTests {
         #expect(book.matches("examples worksheets").contains { $0.id == "examples" })
         #expect(book.matches("reconnect").contains { $0.id == "links" })
         #expect(book.matches("zzzmissing123456").isEmpty)
+        #expect(book.matches("full keyboard access").contains { $0.id == "map" })
+        #expect(book.matches("VoiceOver").contains { $0.id == "map" })
         let pairs = book.topics.flatMap(\.keys)
         #expect(pairs.count >= 70)
+        #expect(pairs.first { $0.shortcut == "Tab" }?.action.contains("keyboard access") == true)
+        #expect(pairs.contains { $0.shortcut == "⇧⌘B" })
         #expect(Set(pairs.map(\.shortcut)).count == pairs.count)
         for page in book.topics {
             #expect(!page.summary.isEmpty && !page.parts.isEmpty && !page.related.isEmpty)

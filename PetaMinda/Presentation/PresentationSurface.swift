@@ -183,16 +183,18 @@ struct SlideNavigator: View {
                             .overlay(Rectangle().strokeBorder(.quaternary))
                             .accessibilityHidden(true)
                         HStack(spacing: 4) {
-                            Text("\(index+1)").monospacedDigit().foregroundStyle(.secondary)
+                            Text("\(index+1)").monospacedDigit()
                             Text(scene.title(at: index)).lineLimit(1)
                             Spacer(minLength: 0)
                             if slide.targets.count > 1 { Image(systemName: "rectangle.3.group") }
                             if !slide.style.notes.isEmpty { Image(systemName: "note.text") }
-                        }.font(.caption)
+                        }
+                        .font(.callout).foregroundStyle(.primary)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel("Slide \(index+1), " + scene.title(at: index))
+                        .accessibilityIdentifier("slide-caption-\(index+1)")
                     }
                     .padding(.vertical, 5).tag(slide.id).id(slide.id)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Slide \(index+1), " + scene.title(at: index))
                 }.onMove { picked, target in
                     editor.selectSlides(Set(picked.map { scene.deck.slides[$0].id }))
                     editor.moveSlides(to: target)

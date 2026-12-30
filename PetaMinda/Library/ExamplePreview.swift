@@ -78,10 +78,11 @@ final class ExampleScrollView: NSScrollView {
         picture.image = NSImage(cgImage: proof.map, size: proof.paperSize)
         picture.setAccessibilityElement(true)
         picture.setAccessibilityRole(.image)
-        picture.setAccessibilityLabel(topic.title + " map")
+        picture.setAccessibilityLabel(String(localized: "\(topic.title) map"))
         picture.setAccessibilityValue(topic.purpose)
         picture.setAccessibilityIdentifier("example-preview-" + topic.id)
-        picture.setAccessibilityHelp("Double-click to zoom in or fit the map. Drag or scroll to pan.")
+        picture.setAccessibilityHelp(
+            String(localized: "Double-click to zoom in or fit the map. Drag or scroll to pan."))
         contentView = PaperClip()
         backgroundColor = NSColor(cgColor: proof.paper) ?? .white
         drawsBackground = true

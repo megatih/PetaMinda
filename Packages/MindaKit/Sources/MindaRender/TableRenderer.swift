@@ -65,7 +65,9 @@ public struct TableRenderer {
                 style.italic = cellStyle.italic
                 style.underline = cellStyle.underline
                 style.alignment = cellStyle.alignment ?? (Double(value) == nil ? "left" : "right")
-                let path = writer.box(String(value.prefix(512)), style: style, rect: cell.insetBy(dx: 5, dy: 1))
+                let path = writer.box(String(value.prefix(512)), style: style, rect: cell.insetBy(dx: 5, dy: 1)) {
+                    $0.graphic.draw(in: cg)
+                }
                 cg.setFillColor(.mapColor(cellStyle.text ?? (header ? "#FFFFFF" : "#20314A")))
                 cg.addPath(path)
                 cg.fillPath()

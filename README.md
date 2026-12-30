@@ -1,8 +1,8 @@
 # PetaMinda
 
-A native, offline mind mapping app for macOS. Start a map, press Tab to add ideas, or open an IMX map as an editable copy. Work stays on your Mac.
+A native, offline mind mapping app for macOS. Start a map, press Shift-Command-B to add ideas, or open an IMX map as an editable copy. Work stays on your Mac.
 
-**Source preview · 0.1.0**
+**Source preview · 0.2.0**
 
 The editor includes branch drawing, flowcharts, automatic layout, ten workspaces, 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search and an offline guide. Explore **60 original illustrated maps** or start with five guided activities, 44 themes and a personal template library.
 
@@ -18,6 +18,21 @@ Use a Mac with macOS 27.3 or later and Xcode 27.3 with its command-line tools an
 
 The first build resolves the pinned ZIPFoundation package from GitHub. The app itself runs offline. The build scripts sign locally with no paid developer account or development team. There is no prebuilt or notarized download.
 
+### Install and update a personal copy
+
+To build a signed Release app in `build/Local`, run the following in Terminal from the project folder.
+
+```sh
+./script/install-local.sh
+open "build/Local/PetaMinda.app"
+```
+
+Use `./script/install-local.sh "$HOME/Applications"` to choose your own Applications folder instead. The script verifies the app and stages it next to its destination. No administrator access is needed. Only run code from a source you trust. Keep the project and any local builds on your Mac.
+
+To upgrade, save your work, quit the installed copy, update the source, then run the same command with the same destination. An update retains the previous app in a uniquely named `PetaMinda-….backup` folder. To restore it, quit the app, move the current copy aside, duplicate the backup in Finder and rename that duplicate to `PetaMinda.app`. Choose the copy you want to open. Check the version in **PetaMinda → About PetaMinda**.
+
+**Before editing older maps**, use Finder to duplicate any you still need in the first preview. This version reads both native formats. Saving or autosaving an edit writes version 2. The earlier preview can’t open those new files, including new protected maps and travel copies. Keep independent backups of your maps and personal library. The app backup only contains the program. The installer never updates your documents or personal library.
+
 ## Try it
 
 * Choose **Try This Map** to explore a short journey. Choose **New Mind Map** to begin with a central idea.
@@ -28,7 +43,8 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 
 | On the canvas | Action |
 | --- | --- |
-| Tab, Option-Tab, Return | Add a child, a box, or a sibling |
+| Shift-Command-B, Option-Tab, Return | Add a child, a box, or a sibling |
+| Control-Tab, Control-Shift-Tab | Move keyboard focus out of a canvas, forward or backward |
 | Shift-Return, Option-Command-Return | Insert a previous sibling or a new parent |
 | Option-Return, Option-Shift-Return | Add a next or previous box sibling |
 | Shift-Command-Return, Option-Shift-Command-Return | Insert an intermediate branch or boxed parent |
@@ -51,6 +67,8 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 | Command-F, Option-Command-F | Find content or replace plain title text |
 | Command-G, Shift-Command-G | Next or previous match |
 | Command-Z, Shift-Command-Z | Undo or redo |
+
+On the canvas, Tab also adds a child when full keyboard access is off. With keyboard navigation enabled, Tab and Shift-Tab move focus. To work without pointing, open the outline with Option-Command-O and the inspector with Option-Command-I. Use the Actions menu in VoiceOver to navigate, edit or expand ideas, edit tasks, or change slides. Available actions follow the active workspace and selection.
 
 ### Creating and reusing maps
 
@@ -145,11 +163,25 @@ Every example opens as a new document. Save a copy anywhere on your Mac. The exa
 
 The first command tests the Swift package and enforces the coverage limits. The second also builds Debug and Release, runs app tests and checks local signing and sandbox entitlements. The third includes GUI tests and needs an unlocked Mac with Xcode automation available. The UI tests use temporary, independently authored files. Logs and Xcode results stay under `build/`.
 
+To measure drawing, editing, navigation and memory use, see the [benchmark guide](specs/qa/Performance.md). The same guide covers assistive technology and [preparing for translations](specs/qa/Performance.md#preparing-for-translations).
+
 To render PetaMinda’s 60 new English examples into a folder, run the following command on a Metal-capable Mac. It creates live previews, a contact sheet, editable documents, local IMX copies, single-page PDFs and an index of the maps. Choose a new destination on each run.
 
 ```sh
 swift run --package-path Packages/MindaKit -c release minda-check --examples build/examples
 ```
+
+### Repeat the release checks
+
+After `script/verify.sh`, these checks run independently of a Windows installation. Use a full Git clone for the historical readers and writers.
+
+```sh
+script/build_and_run.sh --verify
+python3 script/test-install.py build/Derived/Build/Products/Release/PetaMinda.app --launch
+python3 script/check-versions.py
+```
+
+The first command launches a Debug build with a fresh library, checks its process and closes that test copy. The second uses temporary directories to exercise installation, replacement, backup recovery and failed writes. It closes its own test app. Omit `--launch` to skip the open-app check. Supply `--previous path/to/PetaMinda.app` to try a different signed build as the starting point. The last check builds readers and writers from 11 public source revisions. It creates synthetic maps and confirms that previous readers reject upgraded copies. Keep a few gigabytes of scratch space available during this check.
 
 Read the [roadmap](specs/Roadmap.md), [offline workflow index](specs/Features.md), [quality gates](specs/Quality.md), [test ledger](specs/qa/Progress.md) and [contribution guide](CONTRIBUTING.md). No Windows installation or proprietary test corpus is needed to build, run or test the published sources.
 

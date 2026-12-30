@@ -10,16 +10,16 @@ nonisolated enum Workspace: String, CaseIterable, Identifiable, Sendable {
     var diagram: DiagramKind? { DiagramKind(rawValue: rawValue) }
     var name: String {
         switch self {
-        case .map: "Mind Map"
-        case .brainstorm: "Brainstorm"
-        case .web: "Bubble Web"
-        case .groups: "Bubble Groups"
-        case .organization: "Organisational Chart"
-        case .radial: "Radial Map"
-        case .time: "Time Map"
-        case .project: "Project Management"
-        case .presentation: "Presentation"
-        case .spatial: "3D Map"
+        case .map: String(localized: "Mind Map")
+        case .brainstorm: String(localized: "Brainstorm")
+        case .web: String(localized: "Bubble Web")
+        case .groups: String(localized: "Bubble Groups")
+        case .organization: String(localized: "Organisational Chart")
+        case .radial: String(localized: "Radial Map")
+        case .time: String(localized: "Time Map")
+        case .project: String(localized: "Project Management")
+        case .presentation: String(localized: "Presentation")
+        case .spatial: String(localized: "3D Map")
         }
     }
     var symbol: String {

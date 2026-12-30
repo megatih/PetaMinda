@@ -118,7 +118,8 @@ public enum SketchArtist {
                 style.bold = mark.paint.bold
                 style.italic = mark.paint.italic
                 style.alignment = "left"
-                cg.addPath(type.box(mark.text, style: style, rect: bounds(mark)))
+                let outline = type.box(mark.text, style: style, rect: bounds(mark)) { $0.graphic.draw(in: cg) }
+                cg.addPath(outline)
                 cg.fillPath()
             case .spray:
                 var phase = CGFloat(mark.seed % 1000) / 100

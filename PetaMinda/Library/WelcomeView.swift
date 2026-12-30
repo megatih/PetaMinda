@@ -83,7 +83,7 @@ struct WelcomeView: View {
                     ProgressView().frame(width: 376, height: 245)
                 }
                 Text("A weekend by rail").font(.headline)
-                Text("Double-click any idea to rename it. Press Tab to grow a new branch.")
+                Text("Double-click an idea to rename it. Press Shift-Command-B to add a branch.")
                     .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 12) {
                     Button("Try This Map") {

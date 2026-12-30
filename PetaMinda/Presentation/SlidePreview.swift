@@ -17,7 +17,8 @@ struct SlidePreview: NSViewRepresentable {
     }
 }
 
-final class SlidePaper: NSView {
+final class SlidePaper: WorkspaceSurface {
+    override var targetPane: (EditorSession, Workspace)? { editor.map { ($0, .presentation) } }
     private weak var editor: EditorSession?
     private var scene: SlideScene?
     private var current = PresentationFrame(index: 0)
@@ -35,10 +36,12 @@ final class SlidePaper: NSView {
         clipsToBounds = true
         if let editor {
             editor.presentation.surface = self
+            focusRingType = .exterior
             setAccessibilityElement(true)
             setAccessibilityRole(.group)
-            setAccessibilityLabel("Slide preview")
-            setAccessibilityHelp("Use the arrows to change slides. Drag to reframe. Press Return to edit notes.")
+            setAccessibilityLabel(String(localized: "Slide preview"))
+            setAccessibilityHelp(
+                String(localized: "Use the arrows to change slides. Drag to reframe. Press Return to edit notes."))
             setAccessibilityIdentifier("slide-preview")
         } else {
             setAccessibilityElement(false)
@@ -72,8 +75,9 @@ final class SlidePaper: NSView {
         zoom = scale
         still = reducedMotion
         if editor != nil {
-            setAccessibilityValue(
-                "\(frame.index+1) of \(scene.deck.slides.count), " + scene.title(at: frame.index))
+            publishSelection(
+                String(
+                    localized: "\(frame.index+1) of \(scene.deck.slides.count), \(scene.title(at: frame.index))"))
         }
         needsDisplay = true
     }
@@ -138,6 +142,7 @@ final class SlidePaper: NSView {
     override func selectAll(_ sender: Any?) { editor?.selectRelatedSlides(.all) }
 
     override func keyDown(with event: NSEvent) {
+        if traverse(event) { return }
         guard let editor, editor.draft == nil, !event.modifierFlags.contains(.command) else {
             super.keyDown(with: event); return
         }

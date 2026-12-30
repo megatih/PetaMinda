@@ -9,15 +9,15 @@ extension MapScene {
         for layer in layers where layer.bounds.intersects(rect) {
             switch layer.geometry {
             case .shape(let path, _, _, let width):
-                if path.intersects(area) || path.contains(rect.center) { return false }
+                if path.value.intersects(area) || path.value.contains(rect.center) { return false }
                 if width > 0
-                    && path.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
+                    && path.value.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
                         .intersects(area)
                 {
                     return false
                 }
             case .line(let path, _, let width, _), .patterned(let path, _, let width, _):
-                if path.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
+                if path.value.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
                     .intersects(area)
                 {
                     return false

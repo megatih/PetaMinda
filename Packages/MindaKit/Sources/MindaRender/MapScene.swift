@@ -35,9 +35,18 @@ private struct IdeaLettering {
     }
 }
 
+/// Read-only boundary paths for interaction and accessibility hit testing.
+public struct BoundaryPaths: Sendable {
+    private let storage: [String: FrozenPath]
+    init(_ paths: [String: CGPath]) { storage = paths.mapValues(FrozenPath.init) }
+    public subscript(id: String) -> CGPath? { storage[id]?.value }
+}
+
 /// Immutable display list, shared by the interactive canvas and offscreen exports.
 /// Spatial bounds refer to document coordinates, irrespective of backing scale.
-public struct MapScene {
+public struct MapScene: Sendable {
+    /// Identifies this exact immutable display list, including resolved resources.
+    public let revision = UUID()
     /// Slot indices in layout always refer to this projection.
     public let map: MindMap
     public let layout: BranchLayout
@@ -47,7 +56,7 @@ public struct MapScene {
     package let upperItem: String?
     package let lowerItem: String?
     public let regions: [IdeaID: CGRect]
-    public let boundaryPaths: [String: CGPath]
+    public let boundaryPaths: BoundaryPaths
     public let relationships: [String: RelationshipPath]
     public let annotationLabels: [String: CGRect]
     let annotationOrder: [MapAnnotation]
@@ -64,6 +73,10 @@ public struct MapScene {
     let layers: [Layer]
     private let hitOrder: [IdeaID]
     private let pixelPreview: Bool
+    // References to the same immutable drawings used by the display list.
+    // No archive or thumbnail data is needed to align a reduced view.
+    private let resolvedImages: [String: CGImage]
+    let ink: [IdeaInk?]
 
     struct Layer {
         let order: Int
@@ -78,19 +91,31 @@ public struct MapScene {
         try self.init(file, resolution: nil)
     }
 
-    init(_ file: MapFile, resolution: CGFloat?) throws {
+    /// Reuse the vector work of an adjacent interactive revision. An empty
+    /// previous scene starts the cache. Standalone renderers never allocate it.
+    public init(_ file: MapFile, reusing previous: MapScene?) throws {
+        try self.init(file, resolution: nil, retainingInk: true, previous: previous)
+    }
+
+    init(
+        _ file: MapFile, resolution: CGFloat?, retainingInk: Bool = false, previous: MapScene? = nil,
+        images: [String: CGImage] = [:]
+    ) throws {
         map = file.map
         pixelPreview = resolution != nil && file.map.metadata["model"] != nil
         layout = try BranchLayout(file.map, resolution: resolution)
         paper = .mapColor(file.map.theme.paper)
         let drawing = SceneBuilder(file: file, layout: layout, resolution: resolution)
-        try drawing.build()
+        drawing.images = images
+        if retainingInk { drawing.ink = .init(repeating: nil, count: map.ideas.count) }
+        try drawing.build(reusing: previous)
+        ink = drawing.ink
         regions = drawing.regions
         hitOrder = layout.index.visible.reversed().sorted {
             (drawing.ideaLayers[$0] ?? 0) > (drawing.ideaLayers[$1] ?? 0)
         }
         labelBounds = drawing.labelBounds
-        boundaryPaths = drawing.boundaryPaths
+        boundaryPaths = BoundaryPaths(drawing.boundaryPaths)
         relationships = drawing.relationships
         annotationLabels = drawing.annotationLabels
         annotationOrder = drawing.annotationOrder.sorted { $0.1 > $1.1 }.map(\.0)
@@ -103,6 +128,7 @@ public struct MapScene {
         } else {
             backdrop = nil
         }
+        resolvedImages = resolution == nil && file.map.metadata["model"] != nil ? drawing.images : [:]
         badgeBounds = drawing.badgeBounds
         details = drawing.details
         layers = drawing.layers.sorted { $0.order < $1.order }
@@ -112,6 +138,17 @@ public struct MapScene {
         previewBounds = drawing.measure.bounds.isNull ? bounds : drawing.measure.bounds
         unresolvedMarkers = drawing.unknown
         unresolvedImages = drawing.missing
+    }
+
+    /// Only imported text has device-sized metrics. Don't promote subpixel
+    /// labels to oversize marks or limit the detail of an enlarged drawing.
+    public func alignsToPixels(at scale: CGFloat) -> Bool {
+        map.metadata["model"] != nil && ((1.0 / 64.0)...1.0).contains(scale)
+    }
+
+    func aligned(to scale: CGFloat) throws -> MapScene {
+        guard alignsToPixels(at: scale), !pixelPreview else { return self }
+        return try MapScene(MapFile(map: map), resolution: scale, images: resolvedImages)
     }
 
     public static func measuredLabels(_ map: MindMap) throws -> [IdeaID: CGSize] {
@@ -152,6 +189,22 @@ public struct MapScene {
         in context: CGContext, camera: Camera = Camera(), including selection: Set<IdeaID>? = nil,
         showBackdrop: Bool = true, omittingLabels: Set<IdeaID> = []
     ) {
+        paint(
+            in: context, camera: camera, including: selection, showBackdrop: showBackdrop,
+            omittingLabels: omittingLabels, cancellable: false)
+    }
+
+    /// Immediate feedback for a dense view awaiting detailed pixels.
+    /// Subpixel decorations and unreadable titles return with the page.
+    public func drawWhilePreparing(in context: CGContext, camera: Camera) {
+        paint(in: context, camera: camera, cancellable: false, quick: true)
+    }
+
+    func paint(
+        in context: CGContext, camera: Camera, including selection: Set<IdeaID>? = nil,
+        showBackdrop: Bool = true, omittingLabels: Set<IdeaID> = [], cancellable: Bool, quick: Bool = false,
+        filterReduction: Bool = false
+    ) {
         context.saveGState()
         context.translateBy(x: camera.offset.x, y: camera.offset.y)
         context.scaleBy(x: camera.scale, y: camera.scale)
@@ -161,16 +214,25 @@ public struct MapScene {
         let clip = context.boundingBoxOfClipPath.insetBy(dx: -1, dy: -1)
         if showBackdrop { backdrop?.draw(context, area: bounds.insetBy(dx: -32, dy: -32)) }
         for layer in layers where layer.bounds.intersects(clip) {
+            if cancellable, Task.isCancelled { break }
+            if quick {
+                let extent = max(layer.bounds.width, layer.bounds.height) * camera.scale
+                if extent < 0.6 { continue }
+                if layer.title, extent < 12 || min(layer.bounds.width, layer.bounds.height) * camera.scale < 3 {
+                    continue
+                }
+            }
             if let selection, layer.owners.isEmpty || !layer.owners.allSatisfy(selection.contains) { continue }
             if layer.title, let key = layer.owners.first, omittingLabels.contains(key) { continue }
-            if layer.shadow {
+            if layer.shadow && !quick {
                 context.saveGState()
                 context.setShadow(
                     offset: CGSize(width: 3 * camera.scale, height: -4 * camera.scale),
                     blur: camera.scale * 2, color: CGColor(gray: 0, alpha: 0.22))
             }
             if pixelPreview, case .picture(let source, let rect, let angle) = layer.geometry,
-                let sample = PictureSampler(source, in: camera.view(rect), angle: angle),
+                let sample = PictureSampler(
+                    source, in: camera.view(rect), angle: angle, filterReduction: filterReduction),
                 let surface = sample.image
             {
                 let origin = camera.world(sample.area.origin)
@@ -180,13 +242,14 @@ public struct MapScene {
             } else {
                 layer.geometry.draw(in: context)
             }
-            if layer.shadow { context.restoreGState() }
+            if layer.shadow && !quick { context.restoreGState() }
         }
         context.restoreGState()
     }
 }
 
 final class SceneBuilder {
+    var ink = [IdeaInk?]()
     var boundaryPaths = [String: CGPath]()
     var relationships = [String: RelationshipPath]()
     var annotationLabels = [String: CGRect]()
@@ -252,8 +315,14 @@ final class SceneBuilder {
         return nil
     }
 
-    func build() throws {
+    func build(reusing previous: MapScene? = nil) throws {
         let map = file.map
+        let prior = previous.flatMap { $0.canShareInk(with: map) ? $0 : nil }
+        let recording = !ink.isEmpty
+        if let prior { layers.reserveCapacity(prior.layers.count) }
+        regions.reserveCapacity(layout.index.visible.count)
+        labelBounds.reserveCapacity(layout.index.visible.count)
+        ideaLayers.reserveCapacity(layout.index.visible.count)
         let imported = map.metadata["model"] != nil
         var pending = [(slot: Int, layer: Int)]()
         func sample(_ rect: CGRect) -> CGRect {
@@ -266,6 +335,19 @@ final class SceneBuilder {
             try Task.checkCancellation()
             guard let slot = layout.index.positions[id] else { continue }
             let idea = map.ideas[slot]
+            let rank = ranks[id]
+            if let prior, let reused = prior.ink(for: idea, rank: rank, in: layout) {
+                apply(reused, to: id, slot: slot)
+                if map.hiddenDetails.count < DetailKind.allCases.count, idea.content.hasDetails || idea.task != nil
+                {
+                    pending.append((slot, reused.layer + 5))
+                }
+                continue
+            }
+            let keep = recording && idea.imageKey == nil && idea.icons.isEmpty && !idea.collapsed
+            var earlier = measure
+            let slice = layers.count
+            if keep { measure = PreviewMeasure(model: map.metadata["model"], scale: 1) }
             owners = [id]
             var style = idea.style
             if let resolution, file.map.metadata["model"] != nil {
@@ -311,6 +393,7 @@ final class SceneBuilder {
             ideaLayers[id] = z
             let label: CGPath
             var colored = [String: CGPath]()
+            var stamps = [GlyphImage]()
             let show = idea.attributes["displayIcons"].flatMap(Bool.init) ?? map.theme.showIcons
             let icons = show ? idea.icons : []
             var frame = CGRect(center: idea.position, size: idea.size)
@@ -324,10 +407,12 @@ final class SceneBuilder {
                     title, style: style, path: branch, iconSpace: gap, resolution: resolution,
                     margin: margin, fragments: fragments ?? [])
                 colored = run.colors
+                stamps = run.images
                 if let delta = idea.labelOffset {
                     var transform = CGAffineTransform(translationX: delta.x, y: delta.y)
                     label = run.path.copy(using: &transform) ?? run.path
                     colored = colored.mapValues { $0.copy(using: &transform) ?? $0 }
+                    stamps = stamps.map { $0.placed(transform) }
                     if !label.isEmpty { measure.include(label.boundingBoxOfPath, id: id) }
                 } else {
                     label = run.path
@@ -400,7 +485,9 @@ final class SceneBuilder {
                 area.origin.x += indent
                 area.size.width = max(0, area.width - indent)
                 if let runs = fragments {
-                    colored = text.styledBox(runs, style: style, rect: area, resolution: resolution)
+                    colored = text.styledBox(runs, style: style, rect: area, resolution: resolution) {
+                        stamps.append($0)
+                    }
                     let footprint = CGMutablePath()
                     for key in colored.keys.sorted() {
                         guard let run = colored[key] else { continue }
@@ -408,7 +495,7 @@ final class SceneBuilder {
                     }
                     label = footprint
                 } else {
-                    label = text.box(title, style: style, rect: area)
+                    label = text.box(title, style: style, rect: area) { stamps.append($0) }
                 }
                 frame = box.envelope
             }
@@ -424,6 +511,14 @@ final class SceneBuilder {
                     }
                 }
             }
+            for stamp in stamps {
+                let art = stamp.graphic
+                let area = art.bounds
+                frame = frame.union(area)
+                labelBounds[id] = (labelBounds[id] ?? .null).union(area)
+                add(art, at: z + 1, title: true)
+                measure.include(area, id: id)
+            }
             regions[id] = frame
             if map.hiddenDetails.count < DetailKind.allCases.count, idea.content.hasDetails || idea.task != nil {
                 pending.append((slot, z + 5))
@@ -431,6 +526,13 @@ final class SceneBuilder {
             if idea.collapsed, layout.index.children[id] != nil {
                 let marker = CGRect(x: idea.position.x + 4, y: idea.position.y - 7, width: 14, height: 14)
                 icon("plus", in: marker, at: z + 3)
+            }
+            if keep {
+                ink[slot] = IdeaInk(
+                    paint: Array(layers[slice...]), layer: z, rank: rank,
+                    area: frame, label: labelBounds[id], measure: measure)
+                earlier.include(measure)
+                measure = earlier
             }
         }
 
@@ -482,7 +584,7 @@ final class SceneBuilder {
         let symbol = MapMarker(key: key)
         if symbol == nil { unknown.insert(key) }
         let marker = symbol ?? .question
-        if markers[marker] == nil { markers[marker] = MarkerDrawing(marker, writer: text) }
+        if markers[marker] == nil { markers[marker] = MarkerDrawing(marker) }
         if let artwork = markers[marker] { add(.marker(artwork, rect), at: z) }
     }
 }

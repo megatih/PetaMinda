@@ -1,7 +1,8 @@
 """Numerical calibration for the corpus QA tool. No application or private fixtures needed."""
 import unittest
 import numpy as np
-from compare import metrics, check_tile
+from pathlib import Path
+from compare import metrics, check_tile, check_fitted, check_records, source_name, canvas_metrics
 
 
 def specimen(label_offset=0, color=(39, 97, 204), branches=4, detail=True):
@@ -51,6 +52,33 @@ class ComparisonTests(unittest.TestCase):
         a[-1, 3] = 0
         with self.assertRaises(ValueError):
             check_tile(a, a[:-1])
+
+    def test_complete_run(self):
+        a = {"path": "both.imtx/ja/School/A.imx", "render": "001.png"}
+        b = {"path": "both.imtx/School/B.imx", "render": "002.png"}
+        check_records([a, b], 2)
+        self.assertEqual(source_name(a["path"]), Path("ja/School/A.png"))
+        self.assertEqual(source_name(b["path"]), Path("en/School/B.png"))
+        self.assertEqual(source_name("plain.imx"), Path("plain.png"))
+        for entries in ([a], [a, a], [b, a], [a, {**b, "render": "../file.png"}],
+                        [a, {**b, "path": "/bad.imx"}], [a, {**b, "path": "outside/../item.imx"}]):
+            with self.assertRaises(ValueError):
+                check_records(entries, 2)
+
+    def test_fitted_edges(self):
+        a = specimen()
+        check_fitted(a, 270, 180)
+        check_fitted(255 - a, 270, 180)
+        for change in (a[1:], np.full_like(a, 255), np.roll(a, 15, axis=1), np.roll(a, -22, axis=0)):
+            with self.assertRaises(ValueError):
+                check_fitted(change, 270, 180)
+
+    def test_both_scales_must_pass(self):
+        a = specimen()
+        bad = specimen(branches=3)
+        self.assertTrue(canvas_metrics(a, a, a)["passed"])
+        self.assertFalse(canvas_metrics(a, bad, a)["passed"])
+        self.assertFalse(canvas_metrics(a, a, bad)["passed"])
 
     def test_invalid(self):
         a = specimen()

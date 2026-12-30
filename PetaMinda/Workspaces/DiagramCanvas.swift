@@ -16,7 +16,8 @@ struct DiagramBridge: NSViewRepresentable {
     }
 }
 
-final class DiagramCanvas: NSView {
+final class DiagramCanvas: WorkspaceSurface {
+    override var targetPane: (EditorSession, Workspace)? { (editor, pane.workspace) }
     let editor: EditorSession
     let pane: DiagramPane
     private lazy var titleEditor = InlineTitle(in: self, editor: editor)
@@ -41,12 +42,16 @@ final class DiagramCanvas: NSView {
         super.init(frame: .zero)
         clipsToBounds = true
         pane.surface = self
+        focusRingType = .exterior
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
         setAccessibilityLabel(pane.workspace.name)
         setAccessibilityIdentifier(pane.kind.rawValue + "-canvas")
         setAccessibilityHelp(
-            "Use arrow keys to select an idea, Space to edit and Tab to add a child. The outline lists all ideas.")
+            String(
+                localized:
+                    "Use arrow keys to select an idea, Space to edit and Shift-Command-B to add a child. The outline lists all ideas."
+            ))
     }
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError() }
@@ -98,9 +103,9 @@ final class DiagramCanvas: NSView {
             window?.invalidateCursorRects(for: self)
         }
         if let idea = editor.current {
-            setAccessibilityValue(idea.title.isEmpty ? "Untitled idea" : idea.title)
+            publishSelection(idea.title.isEmpty ? String(localized: "Untitled idea") : idea.title)
         } else {
-            setAccessibilityValue("No selection")
+            publishSelection(String(localized: "No selection"))
         }
         let area = draft.flatMap { scene?.layout.nodes[$0.id]?.title }
         titleEditor.refresh(draft, in: area.map(camera.view), scale: camera.scale)
@@ -334,6 +339,7 @@ final class DiagramCanvas: NSView {
     }
     override func selectAll(_ sender: Any?) { editor.setSelection(pane.scene?.layout.order ?? []) }
     override func keyDown(with event: NSEvent) {
+        if traverse(event) { return }
         guard event.modifierFlags.intersection([.command, .control]).isEmpty else {
             super.keyDown(with: event); return
         }

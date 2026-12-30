@@ -88,7 +88,9 @@ private struct DiagramSurface: View {
             .onGeometryChange(for: CGSize.self, of: \.size) { value in pane.resize(value) }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .topLeading) { navigation }
-            .overlay(alignment: .bottom) { controls }
+            .overlay(alignment: .bottom) {
+                GlassEffectContainer(spacing: 5) { controls }
+            }
             .overlay {
                 if let error = pane.error {
                     ContentUnavailableView(
@@ -160,7 +162,7 @@ private struct DiagramSurface: View {
         .foregroundStyle(.primary)
         .padding(.horizontal, pane.connecting || pane.focus != nil || editor.focusID != nil ? 12 : 0)
         .frame(height: 32)
-        .background(.regularMaterial, in: Capsule())
+        .canvasControl()
         .padding(12)
         .disabled(editor.draft != nil)
     }
@@ -187,8 +189,8 @@ private struct DiagramSurface: View {
                                 ).monospacedDigit()
                             }.fixedSize().accessibilityLabel("Importance")
                         }
-                    }.font(.callout).padding(.horizontal, 13).frame(height: 32)
-                        .background(.regularMaterial, in: Capsule()).fixedSize()
+                    }.font(.body).foregroundStyle(.primary).padding(.horizontal, 13).frame(height: 32)
+                        .canvasControl().fixedSize()
                 } else if pane.kind == .brainstorm {
                     HStack(spacing: 9) {
                         Button("Card", systemImage: "plus.square") { add(.idea) }
@@ -196,7 +198,7 @@ private struct DiagramSurface: View {
                         Button("List", systemImage: "list.bullet") { add(.list) }
                     }.buttonStyle(.borderless).labelStyle(.titleAndIcon)
                         .font(.callout).padding(.horizontal, 14).frame(height: 32)
-                        .background(.regularMaterial, in: Capsule()).fixedSize()
+                        .canvasControl().fixedSize()
                         .disabled(editor.draft != nil || editor.current?.kind == .flow)
                 }
                 Spacer(minLength: 8)
@@ -234,9 +236,12 @@ private struct DiagramSurface: View {
                     }
                 }
             } label: {
-                Text(Double(pane.camera.scale).formatted(.percent.precision(.fractionLength(0))))
+                Text(pane.camera.percentage)
                     .monospacedDigit().frame(minWidth: 45)
-            }.accessibilityLabel("Zoom level").menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            }.accessibilityLabel("Zoom level").accessibilityValue(pane.camera.percentage)
+                .accessibilityIdentifier(pane.kind.rawValue + "-zoom").menuStyle(.borderlessButton).menuIndicator(
+                    .hidden
+                ).fixedSize()
             Button("Zoom In", systemImage: "plus") {
                 activate(); pane.zoom(1.2)
             }.help("Zoom in")
@@ -248,8 +253,7 @@ private struct DiagramSurface: View {
         .buttonStyle(.borderless)
         .padding(.horizontal, 11)
         .frame(height: 32)
-        .background(.regularMaterial, in: Capsule())
-        .overlay(Capsule().strokeBorder(.quaternary))
+        .canvasControl()
         .fixedSize()
     }
     private func activate() { editor.activate(pane.workspace); pane.takeFocus() }

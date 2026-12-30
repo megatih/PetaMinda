@@ -6,4 +6,4 @@ configuration="${1:-Debug}"
 shift
 exec xcodebuild -project PetaMinda.xcodeproj -scheme PetaMinda -configuration "$configuration" \
   -derivedDataPath "$PWD/build/Derived" -destination "platform=macOS,arch=$(uname -m)" \
-  DEVELOPMENT_TEAM= CODE_SIGN_IDENTITY=- "$@"
+  -onlyUsePackageVersionsFromResolvedFile DEVELOPMENT_TEAM= CODE_SIGN_IDENTITY=- "$@"

@@ -12,7 +12,10 @@ struct MapOutline: View {
             .safeAreaInset(edge: .top) {
                 HStack {
                     Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
                     TextField("Filter outline", text: $editor.search).textFieldStyle(.plain)
+                        .accessibilityIdentifier("outline-filter")
+                        .accessibilityLabel("Filter outline")
                     if !editor.search.isEmpty {
                         Button("Clear outline filter", systemImage: "xmark.circle.fill") { editor.search = "" }
                             .buttonStyle(.plain).labelStyle(.iconOnly)
@@ -90,8 +93,10 @@ private final class IdeaOutline: NSOutlineView, NSOutlineViewDataSource, NSOutli
         autoresizesOutlineColumn = true
         columnAutoresizingStyle = .uniformColumnAutoresizingStyle
         setAccessibilityIdentifier("map-outline")
-        setAccessibilityLabel("Ideas")
-        setAccessibilityHelp("Drag an idea onto another to make it a child. Use the Map menu to change its level.")
+        setAccessibilityLabel(String(localized: "Ideas"))
+        setAccessibilityHelp(
+            String(
+                localized: "Drag an idea onto another to make it a child. Use the Map menu to change its level."))
         target = self
         doubleAction = #selector(renameIdea)
         registerForDraggedTypes([Self.moving])

@@ -56,7 +56,7 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
         input.isEditable = true
         input.isSelectable = true
         input.delegate = self
-        input.setAccessibilityLabel("Idea title")
+        input.setAccessibilityLabel(String(localized: "Idea title"))
         input.setAccessibilityIdentifier("edit-title")
         editingID = draft.id
         field = input
@@ -126,6 +126,10 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
             editor.cancel()
             focus()
         case #selector(NSResponder.insertNewline(_:)), #selector(NSResponder.insertTab(_:)):
+            if commandSelector == #selector(NSResponder.insertTab(_:)), NSApp.isFullKeyboardAccessEnabled {
+                // Let AppKit finish editing and traverse the window's key view loop.
+                return false
+            }
             let value = textView.string
             removeField()
             editor.commit(value, addingChild: commandSelector == #selector(NSResponder.insertTab(_:)))

@@ -12,6 +12,7 @@ final class TypeLayout {
         let origin: CGPoint
         let advance: CGFloat
         let span: Int
+        var color: GlyphImage?
     }
     private struct Line {
         let glyphs: [Glyph]
@@ -20,6 +21,7 @@ final class TypeLayout {
         let descent: CGFloat
     }
 
+    private var colors = ColorGlyphs()
     private var widths: [String: DeviceAdvances?] = [:]
     private var fonts: [String: CTFont] = [:]
     private var outlines: [String: [CGGlyph: CGPath]] = [:]
@@ -94,7 +96,9 @@ final class TypeLayout {
             if fragments.indices.contains(span) { fragments[span].apply(to: &style) }
             let japanese = ["MS UI Gothic", "MS PGothic", "ＭＳ Ｐゴシック"].contains(style.fontFamily)
             let fallback = attributes[kCTFontAttributeName] as! CTFont
-            let cacheKey = (CTFontCopyPostScriptName(fallback) as String) + "/\(CTFontGetSize(fallback))"
+            let family = CTFontCopyPostScriptName(fallback) as String
+            let canDrawColor = CTFontGetSymbolicTraits(fallback).contains(.traitColorGlyphs)
+            let cacheKey = family + "/\(CTFontGetSize(fallback))"
             var measured: DeviceAdvances?
             if let resolution {
                 let pixels = Int((CTFontGetSize(fallback) * resolution).rounded())
@@ -157,7 +161,10 @@ final class TypeLayout {
                     shape = path.copy(using: &transform) ?? path
                 }
                 let corrected = CGPoint(x: origins[i].x + widthDelta, y: origins[i].y)
-                result.append(Glyph(path: shape, origin: corrected, advance: advance, span: span))
+                let color =
+                    canDrawColor && path.isEmpty && advance > 0
+                    ? colors.image(glyph, font: fallback, face: family) : nil
+                result.append(Glyph(path: shape, origin: corrected, advance: advance, span: span, color: color))
                 widthDelta += advance - advances[i].width
             }
         }
@@ -171,7 +178,7 @@ final class TypeLayout {
                 adjusted.append(
                     Glyph(
                         path: glyph.path, origin: CGPoint(x: x, y: glyph.origin.y), advance: quantized,
-                        span: glyph.span))
+                        span: glyph.span, color: glyph.color))
                 cursor += quantized
             }
             // The preview reserves logical height separately from ink height.
@@ -249,7 +256,7 @@ final class TypeLayout {
         return rows
     }
 
-    func box(_ text: String, style: IdeaStyle, rect: CGRect) -> CGPath {
+    func box(_ text: String, style: IdeaStyle, rect: CGRect, color: ((GlyphImage) -> Void)? = nil) -> CGPath {
         guard !text.isEmpty, rect.width > 0, rect.height > 0 else { return CGMutablePath() }
         let margin = min(max(3, style.spacing), min(rect.width, rect.height) / 4)
         let rows = wrapped(text, style: style, width: rect.width - 2 * margin)
@@ -271,7 +278,9 @@ final class TypeLayout {
             }
             let transform = CGAffineTransform(translationX: x, y: y).scaledBy(x: scale, y: -scale)
             for glyph in line.glyphs {
-                path.addPath(glyph.path, transform: transform.translatedBy(x: glyph.origin.x, y: glyph.origin.y))
+                let place = transform.translatedBy(x: glyph.origin.x, y: glyph.origin.y)
+                path.addPath(glyph.path, transform: place)
+                if let image = glyph.color { color?(image.placed(place)) }
             }
             if style.underline {
                 path.addRect(CGRect(x: x, y: y + 2, width: line.width * scale, height: max(0.7, scale)))
@@ -284,7 +293,7 @@ final class TypeLayout {
     /// styled runs. Measure and draw the visible outline for each color.
     func styledBox(
         _ fragments: [LabelRun], style: IdeaStyle, rect: CGRect,
-        resolution: CGFloat? = nil
+        resolution: CGFloat? = nil, color: ((GlyphImage) -> Void)? = nil
     ) -> [String: CGPath] {
         let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
         let text = NSMutableAttributedString(string: "")
@@ -338,8 +347,9 @@ final class TypeLayout {
                 let path = paint[ink.text, default: CGMutablePath()]
                 let transform = CGAffineTransform(translationX: x, y: y).scaledBy(x: factor, y: -factor)
                 for glyph in line.glyphs {
-                    path.addPath(
-                        glyph.path, transform: transform.translatedBy(x: glyph.origin.x, y: glyph.origin.y))
+                    let place = transform.translatedBy(x: glyph.origin.x, y: glyph.origin.y)
+                    path.addPath(glyph.path, transform: place)
+                    if let image = glyph.color { color?(image.placed(place)) }
                 }
                 if ink.underline {
                     path.addRect(CGRect(x: x, y: y + 2, width: line.width * factor, height: max(0.6, factor)))
@@ -356,6 +366,7 @@ final class TypeLayout {
         let extent: CGRect
         let baseline: Curve
         var colors: [String: CGPath] = [:]
+        var images: [GlyphImage] = []
     }
 
     private func branchSpans(_ fragments: [LabelRun], resolution: CGFloat?) -> [LabelRun] {
@@ -378,15 +389,28 @@ final class TypeLayout {
     ) -> CurvedLabel {
         let tapered = path.start != path.end
         let tip = tapered ? path.end / 2 : 0
-        let baseline = path.labelCurve(clearance: 8 + tip)
+        var baseline = path.labelCurve(clearance: 8 + tip)
+        var images = [GlyphImage]()
         var paint = [String: CGMutablePath]()
         let spans = branchSpans(fragments, resolution: resolution)
         let line = shape(
             text.replacingOccurrences(of: "\n", with: " "), style: style, resolution: resolution, fragments: spans)
         let result = CGMutablePath()
         var limits = CGRect.null
-        guard line.width > 0, baseline.length > 0.01 else {
+        guard line.width > 0 else {
             return CurvedLabel(path: result, extent: .null, baseline: baseline)
+        }
+        if baseline.length <= 0.01 {
+            // Preserve a title even if the endpoints coincide. Do not move the
+            // authored ideas or invent a connection in the document.
+            let point = path.curve.at(1).position
+            let clearance = max(style.fontSize * 1.5, path.obstruction?.height ?? 0) + 8
+            let length = min(960, line.width) + iconSpace + desired * 2
+            baseline = Curve(
+                points: [
+                    CGPoint(x: point.x, y: point.y - clearance),
+                    CGPoint(x: point.x + length, y: point.y - clearance),
+                ], smooth: false)
         }
         let margin = min(baseline.length * 0.35, desired)
         var lead = max(path.forkInset, path.labelObstruction(on: baseline) + margin)
@@ -424,6 +448,7 @@ final class TypeLayout {
                 .scaledBy(x: scale, y: -scale)
                 .translatedBy(x: 0, y: glyph.origin.y)
             result.addPath(glyph.path, transform: transform)
+            if let image = glyph.color { images.append(image.placed(transform)) }
             let logical = CGRect(
                 x: 0, y: -line.descent, width: glyph.advance,
                 height: max(0, line.ascent + 2 * line.descent - pixelAllowance - padding))
@@ -439,7 +464,7 @@ final class TypeLayout {
                 paint[ink] = path
             }
         }
-        return CurvedLabel(path: result, extent: limits, baseline: baseline, colors: paint)
+        return CurvedLabel(path: result, extent: limits, baseline: baseline, colors: paint, images: images)
     }
 
 }

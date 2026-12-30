@@ -21,8 +21,10 @@ struct CanvasBridge: NSViewRepresentable {
 }
 
 /// AppKit owns the responder chain and live tracking. Document mutations stay in EditorSession.
-final class MapCanvas: NSView {
+final class MapCanvas: WorkspaceSurface {
+    override var targetPane: (EditorSession, Workspace)? { (editor, .map) }
     let editor: EditorSession
+    private let painting = CanvasPaint()
     private lazy var titleEditor = InlineTitle(in: self, editor: editor)
     private var drag: Tracking?
     private var preview: MapScene?
@@ -72,11 +74,16 @@ final class MapCanvas: NSView {
         super.init(frame: .zero)
         clipsToBounds = true
         editor.canvas = self
+        focusRingType = .exterior
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
-        setAccessibilityLabel("Mind map")
+        setAccessibilityLabel(String(localized: "Mind map"))
         setAccessibilityIdentifier("map-canvas")
-        setAccessibilityHelp("Use the arrow keys to select an idea. Press Space to edit or Tab to add a child.")
+        setAccessibilityHelp(
+            String(
+                localized:
+                    "Use the arrow keys to select an idea. Press Space to edit or Shift-Command-B to add a child.")
+        )
     }
 
     @available(*, unavailable)
@@ -84,7 +91,7 @@ final class MapCanvas: NSView {
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
-        guard window != nil else { return }
+        guard window != nil else { painting.cancel(); return }
         Task { @MainActor [weak self] in
             guard let self, let window, !(window.firstResponder is NSTextView) else { return }
             if editor.spaces.active == .map { window.makeFirstResponder(self) }
@@ -109,27 +116,46 @@ final class MapCanvas: NSView {
     func refresh(scene: MapScene?, camera: Camera, selection: [IdeaID], draft: EditorSession.Draft?) {
         needsDisplay = true
         if let picture = editor.selectedPicture {
-            setAccessibilityHelp("Press Space to inspect the picture or Escape to leave the selection.")
-            setAccessibilityValue(picture.alternateText ?? (picture.caption.isEmpty ? "Picture" : picture.caption))
+            setAccessibilityHelp(
+                String(localized: "Press Space to inspect the picture or Escape to leave the selection."))
+            publishSelection(
+                picture.alternateText ?? (picture.caption.isEmpty ? String(localized: "Picture") : picture.caption)
+            )
         } else if let current = editor.current {
             let map = editor.displayFile.map
             var details = current.content.indicators.filter { !map.hiddenDetails.contains($0) }.map {
-                $0.rawValue.capitalized
+                switch $0 {
+                case .notes: String(localized: "Notes")
+                case .comments: String(localized: "Comments")
+                case .links: String(localized: "Links")
+                case .attachments: String(localized: "Attachments")
+                case .audio: String(localized: "Audio")
+                case .tags: String(localized: "Tags")
+                case .tasks: String(localized: "Tasks")
+                }
             }
             if map.taskBadges.includes(current.task) {
-                details.append(map.taskBadges == .timeMap ? "Time Map task" : "Task")
+                details.append(
+                    map.taskBadges == .timeMap ? String(localized: "Time Map task") : String(localized: "Task"))
             }
             setAccessibilityHelp(
                 details.isEmpty
-                    ? "Use the Map menu to edit this idea."
-                    : "Open the Content menu for " + details.joined(separator: ", ") + ".")
-            setAccessibilityValue(current.title.isEmpty ? "Untitled idea" : current.title)
+                    ? String(localized: "Use the Map menu to edit this idea.")
+                    : String(localized: "Open the Content menu for \(details.formatted(.list(type: .and)))."))
+            publishSelection(current.title.isEmpty ? String(localized: "Untitled idea") : current.title)
         } else {
-            setAccessibilityValue("No selection")
+            publishSelection(String(localized: "No selection"))
         }
         titleEditor.refresh(
             draft, in: draft.flatMap { scene?.regions[$0.id] }.map(camera.view), scale: camera.scale)
     }
+
+    #if MAP_BENCHMARK
+        // Compiled only in the isolated benchmark target. Count completed draws,
+        // independently of the number of inputs or display callbacks.
+        var recordedFrame: ((Camera, UUID) -> Void)?
+        var preparingPage: Task<Void, Never>? { painting.pending }
+    #endif
 
     override func draw(_ dirtyRect: NSRect) {
         guard let cg = NSGraphicsContext.current?.cgContext else { return }
@@ -137,8 +163,13 @@ final class MapCanvas: NSView {
         cg.setFillColor(editor.scene?.paper ?? NSColor.white.cgColor)
         cg.fill(dirtyRect)
         guard let scene = preview ?? editor.scene else { return }
+        #if MAP_BENCHMARK
+            defer { recordedFrame?(editor.camera, scene.revision) }
+        #endif
         if indicators.grid { drawGrid(in: cg, rect: dirtyRect) }
-        scene.draw(in: cg, camera: editor.camera)
+        painting.draw(scene, in: cg, camera: editor.camera, viewport: bounds) { [weak self] in
+            self?.needsDisplay = true
+        }
         if !hitKeys.isEmpty {
             cg.saveGState()
             cg.setStrokeColor(NSColor.systemOrange.cgColor)
@@ -285,7 +316,7 @@ final class MapCanvas: NSView {
             var moved = editor.document.file
             do {
                 try moved.map.translate(Set(editor.selection), by: delta)
-                preview = try MapScene(editor.projected(moved))
+                preview = try MapScene(editor.projected(moved), reusing: preview ?? editor.scene)
                 needsDisplay = true
             } catch {
                 clearTracking()
@@ -343,6 +374,7 @@ final class MapCanvas: NSView {
     override func selectAll(_ sender: Any?) { editor.select(.all) }
 
     override func keyDown(with event: NSEvent) {
+        if traverse(event) { return }
         if event.modifierFlags.contains(.command) || event.modifierFlags.contains(.control) {
             super.keyDown(with: event)
             return

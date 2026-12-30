@@ -22,3 +22,7 @@ For M04 measure foreground F1 at a two-pixel tolerance at original resolution (a
 ## M00 contract
 
 Start with the original Xcode application and test targets. Use one Swift package for independent domain, archive and render modules. SwiftUI owns documents and windows. The custom AppKit view owns drawing and input tracking. The build command must work without a personal team or any legacy installation. An invalid invocation fails with usage before it can affect an existing session. The launcher must preserve unsaved user work. Validate the product version, platform, entitlement and absence of networking in tests or scripts.
+
+## Release signing from M07
+
+Keep debugging available for Debug builds. Even local ad hoc Release builds must omit the debugger entitlement, use the hardened runtime and preserve the sandbox, audio input, scoped bookmarks and user-selected files. Fail the release check if these settings drift. Check the actual signed bundle. See [Apple’s signing settings](https://developer.apple.com/documentation/xcode/build-settings-reference) and [debugger entitlement guidance](https://developer.apple.com/documentation/security/resolving-common-notarization-issues). Source distribution remains independent of a paid membership.

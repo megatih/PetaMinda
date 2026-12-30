@@ -50,7 +50,7 @@ struct AnnotationInspector: View {
             }
             Section {
                 Button("Return to Ideas", systemImage: "arrow.turn.up.left") {
-                    editor.annotation = nil; editor.canvas?.focus()
+                    editor.annotation = nil; editor.focusActive()
                 }
                 Button(
                     editor.selectedBoundary == nil ? "Delete Relationship" : "Delete Boundary",

@@ -45,6 +45,9 @@ struct IdeaInspector: View {
                         }
                     }
                 }
+                if let pane = editor.activeDiagram {
+                    DiagramInspector(editor: editor, idea: idea, pane: pane).id(idea.id)
+                }
                 DetailsInspector(editor: editor, idea: idea)
                 Section("Text") {
                     ColorPicker("Color", selection: swatch(\.text, name: "Text Color"), supportsOpacity: false)
@@ -84,7 +87,7 @@ struct IdeaInspector: View {
     private func submit(_ id: IdeaID) {
         guard id == editor.primary, title != editor.current?.title, editor.selection.count == 1 else { return }
         editor.editSelection("Edit Idea") {
-            $0.title = title; $0.richTitle = nil
+            $0.title = title; $0.richTitle = nil; $0.labelRuns = nil
         }
     }
 

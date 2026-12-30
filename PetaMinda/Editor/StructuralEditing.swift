@@ -37,7 +37,7 @@ extension EditorSession {
         focusID = nil
         redraw()
         fit()
-        canvas?.focus()
+        focusActive()
     }
 
     func foldAll(to level: Int?) {

@@ -4,7 +4,7 @@ from pathlib import Path
 
 
 def key_bindings(source):
-    expression = r'[kK]eyboardShortcut\(\s*("[^"]"|\.\w+)\s*(?:,\s*modifiers:\s*(\[[^\]]*]|\.\w+))?\s*\)'
+    expression = r'[kK]eyboardShortcut\(\s*("(?:[^"\\]|\\.)"|\.\w+)\s*(?:,\s*modifiers:\s*(\[[^\]]*]|\.\w+))?\s*\)'
     for match in re.finditer(expression, source):
         key, flags = match.groups()
         if key in {".cancelAction", ".defaultAction"}:

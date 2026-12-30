@@ -13,6 +13,7 @@ struct PetaMindaApp: App {
         .commands {
             SidebarCommands()
             EditorCommands()
+            WorkspaceCommands()
         }
 
         DocumentGroup { (document: ExchangeDocument) in

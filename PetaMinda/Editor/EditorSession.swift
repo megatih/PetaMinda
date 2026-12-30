@@ -20,7 +20,8 @@ final class EditorSession {
     enum Direction { case left, right, up, down }
 
     let document: MapDocument
-    private(set) var selection: [IdeaID] = []
+    let spaces = WorkspaceSession()
+    private(set) var selection: [IdeaID] = [] { didSet { if selection != oldValue { synchronizePanes() } } }
     private(set) var draft: Draft?
     private(set) var scene: MapScene?
     private(set) var camera = Camera()
@@ -99,6 +100,7 @@ final class EditorSession {
     func redraw() {
         do {
             scene = try MapScene(projected(displayFile))
+            refreshDiagrams()
         } catch { scene = nil; issue = error.localizedDescription }
         if fitting { fit() }
     }
@@ -179,13 +181,19 @@ final class EditorSession {
     }
 
     func insert(
-        _ placement: Insertion = .child, peer: Bool = false, kind: IdeaKind = .branch, at point: CGPoint? = nil
+        _ placement: Insertion = .child, peer: Bool = false, kind: IdeaKind = .branch, at point: CGPoint? = nil,
+        card: BoardCard = .automatic, small: Bool = false
     ) {
         guard draft == nil, let current, current.kind != .flow else { return }
         let operation: Insertion = peer ? .following : placement
         var pending = document.file
         do {
             let id = try pending.map.insert(operation, at: current.id, kind: kind, point: point)
+            if card != .automatic || small {
+                try pending.map.applyDiagram([id]) {
+                    $0.card = card; $0.small = small
+                }
+            }
             let action =
                 switch operation {
                 case .above: "Insert Parent"
@@ -335,6 +343,7 @@ final class EditorSession {
     }
 
     func revealSelection() {
+        if let primary { for pane in spaces.visible { pane.reveal(primary) } }
         guard let primary, let rect = scene?.regions[primary], viewport != .zero else { return }
         let visible = CGRect(origin: .zero, size: viewport).insetBy(dx: 38, dy: 52)
         let bounds = camera.view(rect)

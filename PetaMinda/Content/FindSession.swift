@@ -49,7 +49,7 @@ extension EditorSession {
         find.filtered = false
         revealed = []
         reproject()
-        canvas?.focus()
+        focusActive()
     }
 
     /// Apply view-only changes before constructing the shared display list.

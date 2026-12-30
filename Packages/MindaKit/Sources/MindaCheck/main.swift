@@ -105,6 +105,15 @@ func verify(_ original: Data, path: String, output: URL?, serial: Int) throws ->
         let name = String(format: "%03d.png", serial)
         try png.write(to: output.appending(path: name), options: .atomic)
         try tile.write(to: output.appending(path: "gallery").appending(path: name), options: .atomic)
+        for kind in DiagramKind.allCases {
+            let drawing = try DiagramScene(stripped, kind: kind)
+            guard Set(drawing.layout.nodes.keys) == Set(index.visible) else {
+                throw CheckFailure("Incomplete \(kind.rawValue) view")
+            }
+            let folder = output.appending(path: "diagrams").appending(path: kind.rawValue)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try drawing.png().write(to: folder.appending(path: name), options: .atomic)
+        }
         render = name
     }
     let labels = preview.map { p in p.scene.labelBounds.mapValues { p.camera.view($0) } }

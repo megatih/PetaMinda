@@ -39,7 +39,8 @@ public struct GraphIndex: Sendable {
     public let parents: [IdeaID: IdeaID]
 
     fileprivate init(_ map: MindMap) throws {
-        guard map.filtersValid, map.backdrop?.isValid != false, map.arrangement.isValid, !map.ideas.isEmpty,
+        guard map.diagrams.valid, map.filtersValid, map.backdrop?.isValid != false, map.arrangement.isValid,
+            !map.ideas.isEmpty,
             !map.theme.palette.isEmpty, !map.theme.widths.isEmpty,
             map.theme.widths.allSatisfy({ (0...1000).contains($0) })
         else { throw MapError.invalidGraph }
@@ -62,7 +63,7 @@ public struct GraphIndex: Sendable {
         var origin = [IdeaID: IdeaID]()
         for (offset, idea) in map.ideas.enumerated() {
             try reserve(idea.id)
-            guard idea.supplements?.isValid(tagIDs) != false, idea.icons.count <= 128,
+            guard idea.diagram.valid, idea.supplements?.isValid(tagIDs) != false, idea.icons.count <= 128,
                 idea.icons.allSatisfy(Idea.validIcon),
                 (6...192).contains(idea.iconSize ?? 24), idea.position.isMapPoint, idea.size.isMapSize,
                 idea.labelOffset?.isMapPoint != false,

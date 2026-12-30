@@ -22,52 +22,7 @@ struct ContentView: View {
         } detail: {
             VStack(spacing: 0) {
                 if editor.find.visible { FindBar(editor: editor, state: editor.find) }
-                CanvasBridge(editor: editor)
-                    .onGeometryChange(for: CGSize.self, of: \.size) { size in editor.resize(size) }
-                    .frame(minWidth: 360, maxWidth: .infinity, minHeight: 260, maxHeight: .infinity)
-                    .overlay(alignment: .bottom) { CanvasAccessories(editor: editor) }
-                    .overlay(alignment: .bottomTrailing) {
-                        if !editor.overviewFrame.isNull {
-                            MapOverview(editor: editor).padding(.trailing, 16).padding(.bottom, 60)
-                        }
-                    }
-                    .overlay(alignment: .topLeading) {
-                        if editor.focusID != nil {
-                            Button("Show Entire Map", systemImage: "arrow.up.left.and.arrow.down.right") {
-                                editor.showMap()
-                            }
-                            .accessibilityIdentifier("leave-focus")
-                            .buttonStyle(.borderless)
-                            .foregroundStyle(.primary)
-                            .padding(.horizontal, 13)
-                            .frame(height: 32)
-                            .background(.regularMaterial, in: Capsule())
-                            .overlay(Capsule().strokeBorder(.quaternary))
-                            .padding(14)
-                            .disabled(editor.draft != nil)
-                        }
-                    }
-                    .overlay {
-                        if editor.dropTarget {
-                            RoundedRectangle(cornerRadius: 16).strokeBorder(.tint, lineWidth: 3).padding(6)
-                        }
-                    }
-                    .dropDestination(for: URL.self) { items, location in
-                        guard let url = items.first, url.isFileURL else { return false }
-                        if UTType(filenameExtension: url.pathExtension)?.conforms(to: .image) == true {
-                            let point = editor.camera.world(location)
-                            let target = editor.scene?.hit(point)
-                            Task {
-                                await editor.addImage(
-                                    url, as: target.map(PicturePlacement.attached) ?? .floating(point))
-                            }
-                        } else {
-                            Task { await open(url) }
-                        }
-                        return true
-                    } isTargeted: {
-                        editor.dropTarget = $0
-                    }
+                WorkspaceStack(editor: editor) { mapSurface }
             }
             .inspector(isPresented: $editor.inspector) {
                 Group {
@@ -104,6 +59,55 @@ struct ContentView: View {
         }
     }
 
+    private var mapSurface: some View {
+        CanvasBridge(editor: editor)
+            .onGeometryChange(for: CGSize.self, of: \.size) { size in editor.resize(size) }
+            .frame(minWidth: 236, maxWidth: .infinity, minHeight: 135, maxHeight: .infinity)
+            .overlay(alignment: .bottom) { CanvasAccessories(editor: editor) }
+            .overlay(alignment: .bottomTrailing) {
+                if !editor.overviewFrame.isNull {
+                    MapOverview(editor: editor).padding(.trailing, 16).padding(.bottom, 60)
+                }
+            }
+            .overlay(alignment: .topLeading) {
+                if editor.focusID != nil {
+                    Button("Show Entire Map", systemImage: "arrow.up.left.and.arrow.down.right") {
+                        editor.showMap()
+                    }
+                    .accessibilityIdentifier("leave-focus")
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 13)
+                    .frame(height: 32)
+                    .background(.regularMaterial, in: Capsule())
+                    .overlay(Capsule().strokeBorder(.quaternary))
+                    .padding(14)
+                    .disabled(editor.draft != nil)
+                }
+            }
+            .overlay {
+                if editor.dropTarget {
+                    RoundedRectangle(cornerRadius: 16).strokeBorder(.tint, lineWidth: 3).padding(6)
+                }
+            }
+            .dropDestination(for: URL.self) { items, location in
+                guard let url = items.first, url.isFileURL else { return false }
+                if UTType(filenameExtension: url.pathExtension)?.conforms(to: .image) == true {
+                    let point = editor.camera.world(location)
+                    let target = editor.scene?.hit(point)
+                    Task {
+                        await editor.addImage(
+                            url, as: target.map(PicturePlacement.attached) ?? .floating(point))
+                    }
+                } else {
+                    Task { await open(url) }
+                }
+                return true
+            } isTargeted: {
+                editor.dropTarget = $0
+            }
+    }
+
     private func open(_ url: URL) async {
         let grant = url.startAccessingSecurityScopedResource()
         defer { if grant { url.stopAccessingSecurityScopedResource() } }
@@ -116,6 +120,9 @@ struct ContentView: View {
 private struct EditorTools: CustomizableToolbarContent {
     @Bindable var editor: EditorSession
     var body: some CustomizableToolbarContent {
+        ToolbarItem(id: "workspace", placement: .primaryAction) {
+            WorkspacePicker(editor: editor, mode: editor.spaces.active)
+        }
         ToolbarItem(id: "branch", placement: .primaryAction) {
             Button("Add Branch", systemImage: "plus") { editor.insert() }
                 .help("Add a child branch (Tab)")
@@ -128,16 +135,24 @@ private struct EditorTools: CustomizableToolbarContent {
                 .disabled(!editor.canStructure)
         }
         ToolbarItem(id: "drawing", placement: .primaryAction) {
-            Menu {
-                DrawingMenu(editor: editor)
-            } label: {
-                Label(
-                    "Drawing Tools", systemImage: editor.tool == .select ? "scribble.variable" : editor.tool.symbol
-                )
+            if let pane = editor.activeDiagram {
+                Menu(pane.workspace.name + " Options", systemImage: "slider.horizontal.3") {
+                    DiagramActions(editor: editor, pane: pane)
+                }.help("Change layout and appearance")
+                    .disabled(editor.draft != nil)
+            } else {
+                Menu {
+                    DrawingMenu(editor: editor)
+                } label: {
+                    Label(
+                        "Drawing Tools",
+                        systemImage: editor.tool == .select ? "scribble.variable" : editor.tool.symbol
+                    )
+                }
+                .accessibilityIdentifier("drawing-tools")
+                .help("Choose a drawing tool or edit an annotation")
+                .disabled(editor.draft != nil)
             }
-            .accessibilityIdentifier("drawing-tools")
-            .help("Choose a drawing tool or edit an annotation")
-            .disabled(editor.draft != nil)
         }
         ToolbarItem(id: "content", placement: .primaryAction) {
             Menu("Content", systemImage: "paperclip") { ContentMenu(editor: editor) }
@@ -165,7 +180,9 @@ private struct EditorTools: CustomizableToolbarContent {
                 .disabled(editor.draft != nil)
         }.defaultCustomization(.hidden)
         ToolbarItem(id: "fit", placement: .primaryAction) {
-            Button("Zoom to Fit", systemImage: "arrow.up.left.and.down.right.magnifyingglass") { editor.fit() }
+            Button("Zoom to Fit", systemImage: "arrow.up.left.and.down.right.magnifyingglass") {
+                editor.fitActive()
+            }
         }.defaultCustomization(.hidden)
         ToolbarSpacer(.fixed, placement: .primaryAction)
         ToolbarItem(id: "inspector", placement: .primaryAction) {

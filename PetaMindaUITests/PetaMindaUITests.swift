@@ -349,6 +349,69 @@ struct PetaMindaUITests {
         #expect(canvas(app).value as? String == "Trip")
     }
 
+    @Test func pairedWorkspaces() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        func switchTo(_ code: String, _ name: String) throws -> XCUIElement {
+            app.typeKey(code, modifierFlags: [.command, .control])
+            let element = app.windows.firstMatch.descendants(matching: .any)[name + "-canvas"].firstMatch
+            try #require(element.waitForExistence(timeout: 4))
+            return element
+        }
+        let board = try switchTo("2", "brainstorm")
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Olive grove")
+        app.typeKey(.tab, modifierFlags: [])
+        try edit(app, title: "Rainwater")
+        try #require(board.value as? String == "Rainwater")
+        app.typeKey(.return, modifierFlags: [])
+        try edit(app, title: "Fruit")
+        capture(app, "Brainstorm")
+        let web = try switchTo("3", "web")
+        try #require(web.value as? String == "Fruit")
+        app.typeKey(.upArrow, modifierFlags: [])
+        try #require(web.value as? String == "Rainwater")
+        capture(app, "Bubble Web")
+        app.typeKey("\\", modifierFlags: [.control, .command])
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        let left = web.frame
+        let right = canvas(app).frame
+        #expect(left.maxX <= right.minX + 1)
+        capture(app, "Side by Side")
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Harvest")
+        #expect(canvas(app).value as? String == "Harvest")
+        app.typeKey("z", modifierFlags: .command)
+        #expect(canvas(app).value as? String == "Rainwater")
+        let groups = try switchTo("4", "groups")
+        try #require(groups.value as? String == "Rainwater")
+        try #require(canvas(app).exists)
+        app.typeKey("\\", modifierFlags: [.command, .control, .shift])
+        try #require(groups.waitForExistence(timeout: 4))
+        #expect(groups.frame.maxY <= canvas(app).frame.minY + 1)
+        capture(app, "Bubble Groups")
+        app.buttons["close-map-pane"].firstMatch.click()
+        try #require(canvas(app).waitForNonExistence(timeout: 4))
+        let chart = try switchTo("5", "organization")
+        try #require(chart.value as? String == "Rainwater")
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Water budget")
+        capture(app, "Chart")
+        let ring = try switchTo("6", "radial")
+        try #require(ring.value as? String == "Water budget")
+        app.typeKey(.leftArrow, modifierFlags: [])
+        try #require(ring.value as? String == "Olive grove")
+        ring.doubleClick()
+        try edit(app, title: "Cancelled", commit: false)
+        capture(app, "Radial Map")
+        let map = try switchTo("1", "map")
+        #expect(map.value as? String == "Olive grove")
+    }
+
     @Test func independentWindows() throws {
         let app = launched()
         defer { app.terminate() }

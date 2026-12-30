@@ -59,6 +59,11 @@ public struct Idea: Codable, Equatable, Identifiable, Sendable {
     public var imageKey: String?
     public var icons: [String] = []
     public var iconSize: CGFloat?
+    private var diagramHints: IdeaDiagram?
+    public var diagram: IdeaDiagram {
+        get { diagramHints ?? IdeaDiagram() }
+        set { diagramHints = newValue == IdeaDiagram() ? nil : newValue }
+    }
     public var collapsed = false
     public var pinned = false
     public var richTitle: String?
@@ -158,6 +163,11 @@ public struct MindMap: Codable, Equatable, Sendable {
     }
     public var pictures: [Picture] = []
     public var backdrop: MapBackdrop?
+    private var diagramOptions: DiagramOptions?
+    public var diagrams: DiagramOptions {
+        get { diagramOptions ?? DiagramOptions() }
+        set { diagramOptions = newValue == DiagramOptions() ? nil : newValue }
+    }
     private var arrangementSettings: MapArrangement?
     public var arrangement: MapArrangement {
         get { arrangementSettings ?? MapArrangement() }
@@ -205,6 +215,8 @@ public struct MapFile: Equatable, Sendable {
         var keys = Set(
             map.pictures.map(\.key) + map.ideas.compactMap(\.imageKey) + map.pictures.compactMap(\.workbook))
         if let key = map.backdrop?.key { keys.insert(key) }
+        if let key = map.diagrams.boardBackground?.key { keys.insert(key) }
+        if let key = map.diagrams.webBackground?.key { keys.insert(key) }
         keys.formUnion(map.pictures.compactMap(\.sourceKey))
         for idea in map.ideas {
             if !idea.icons.isEmpty { keys.formUnion(idea.icons.compactMap(Idea.customIconKey)) }

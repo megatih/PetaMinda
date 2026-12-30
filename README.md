@@ -4,7 +4,7 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export, additional workspaces and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
+This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, six workspaces, split editing, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export, scheduling, presentation, 3D and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
 
 ## Build and run
 
@@ -52,6 +52,15 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 * Choose **Draw → Trace Branch** and drag from an idea. Type the new title, then press Return. Choose **Edit Points** to move the tip, caption or bends. Click a relationship or the edge of a boundary for its inspector.
 * To build a flowchart, choose a symbol from **Draw → Flowchart**. Drag it into position. Choose **Draw Relationship** and drag between two symbols.
 * Pin ideas through **Map → Pins**. Use **Arrange** for spacing, automatic layout, alignment, grid and overview controls. Pin ideas before running layout to keep their positions. Layout is manual by default. The document remembers snap settings. The window owns focus, grid visibility and the overview.
+
+### More ways to work
+
+* Open **Workspace** or the workspace picker in the toolbar. Control-Command-1 through 6 switch between Mind Map, Brainstorm, Bubble Web, Bubble Groups, Organisational Chart and Radial Map.
+* Split side by side with Control-Command-Backslash. Add Shift to stack the panes instead. Each pane keeps its own zoom. Use **Switch Panes** to change keyboard focus. Close a pane with its × button.
+* On the brainstorming board, use Card, Group or List to capture a new idea. Use the inspector to change card type, size, colors and text. Drag cards or web bubbles to move them. Option-drag onto a new parent to change the hierarchy.
+* In Bubble Web, Bubble Groups and Radial Map, use Left or Right for a parent or child, Up or Down for a sibling. Choose **Focus Here** in the context menu to isolate a subtree. Escape restores the full view.
+* In Bubble Groups and Organisational Chart, drag onto another idea to change its parent. Open the inspector on a manager to add a subtitle or arrange reports. Use **Connect Ideas** for a dotted relationship that leaves reporting lines intact.
+* In Radial Map, drag a sector onto a sibling to change order, or drag the handle to change its share of the ring. For small sectors, use the outline and the importance control.
 
 ### Working with content
 

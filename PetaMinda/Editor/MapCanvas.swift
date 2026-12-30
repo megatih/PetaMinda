@@ -13,15 +13,16 @@ struct CanvasBridge: NSViewRepresentable {
         view.hitKeys = editor.find.visible ? editor.find.hits.map(\.id) : []
         view.indicators = MapIndicators(
             grid: editor.gridVisible, order: editor.showOrder, pins: editor.showPins, collapse: editor.showFolds)
-        view.refresh(scene: editor.scene, camera: editor.camera, selection: editor.selection, draft: editor.draft)
+        view.refresh(
+            scene: editor.scene, camera: editor.camera, selection: editor.selection,
+            draft: editor.spaces.active == .map ? editor.draft : nil)
     }
 }
 
 /// AppKit owns the responder chain and live tracking. Document mutations stay in EditorSession.
-final class MapCanvas: NSView, NSTextFieldDelegate {
+final class MapCanvas: NSView {
     let editor: EditorSession
-    private var field: NSTextField?
-    private var editingID: IdeaID?
+    private lazy var titleEditor = InlineTitle(in: self, editor: editor)
     private var drag: Tracking?
     private var preview: MapScene?
     private var action: DirectGesture?
@@ -84,13 +85,14 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
         guard window != nil else { return }
         Task { @MainActor [weak self] in
             guard let self, let window, !(window.firstResponder is NSTextView) else { return }
-            window.makeFirstResponder(self)
+            if editor.spaces.active == .map { window.makeFirstResponder(self) }
         }
     }
 
     func focus() { window?.makeFirstResponder(self) }
 
     override func becomeFirstResponder() -> Bool {
+        editor.activate(.map)
         keyboardFocus = true
         needsDisplay = true
         return true
@@ -114,12 +116,8 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
         } else {
             setAccessibilityValue("No selection")
         }
-        if let draft, let frame = scene?.regions[draft.id] {
-            if editingID != draft.id { startField(draft, frame: camera.view(frame)) }
-            positionField(at: camera.view(frame))
-        } else if field != nil {
-            removeField()
-        }
+        titleEditor.refresh(
+            draft, in: draft.flatMap { scene?.regions[$0.id] }.map(camera.view), scale: camera.scale)
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -145,7 +143,7 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
             cg.restoreGState()
         }
         drawIndicators(in: cg, scene: scene, dirty: dirtyRect, options: indicators)
-        guard editingID == nil else { return }
+        guard !titleEditor.editing else { return }
         if let activePicture, let area = scene.pictureBounds[activePicture] {
             let rect = editor.camera.view(area)
             cg.saveGState()
@@ -196,6 +194,7 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
     private func local(_ event: NSEvent) -> CGPoint { convert(event.locationInWindow, from: nil) }
 
     override func mouseDown(with event: NSEvent) {
+        editor.activate(.map)
         focus()
         let location = local(event)
         if let target = hitFold(at: location) { editor.select(target); editor.fold(); return }
@@ -393,84 +392,5 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
                 super.keyDown(with: event)
             }
         }
-    }
-
-    private func startField(_ draft: EditorSession.Draft, frame: CGRect) {
-        if editingID == draft.id { return }
-        removeField()
-        let input = NSTextField(string: draft.initialText)
-        input.placeholderString = "Idea"
-        input.font = .systemFont(
-            ofSize: min(27, max(15, (editor.current?.style.fontSize ?? 17) * editor.camera.scale)),
-            weight: editor.current?.style.bold == true ? .semibold : .regular)
-        input.bezelStyle = .roundedBezel
-        input.alignment = .center
-        input.lineBreakMode = .byTruncatingTail
-        input.isEditable = true
-        input.isSelectable = true
-        input.delegate = self
-        input.setAccessibilityLabel("Idea title")
-        input.setAccessibilityIdentifier("edit-title")
-        editingID = draft.id
-        field = input
-        addSubview(input)
-        positionField(at: frame)
-        // Enter editing after the SwiftUI focus update has finished. Selecting twice
-        // causes AppKit to end the first field editor session synchronously.
-        Task { @MainActor [weak self, weak input] in
-            guard let self, let input, field === input else { return }
-            input.selectText(nil)
-            if draft.replacesText {
-                let end = (input.stringValue as NSString).length
-                input.currentEditor()?.selectedRange = NSRange(location: end, length: 0)
-            }
-        }
-    }
-
-    private func positionField(at area: CGRect) {
-        guard let field else { return }
-        let width = min(
-            max(area.width + 14, 210, field.intrinsicContentSize.width + 55), max(100, bounds.width - 28))
-        let height = max(30, field.intrinsicContentSize.height)
-        let x = min(max(14, area.midX - width / 2), bounds.width - width - 14)
-        let y = min(max(12, area.midY - height / 2), bounds.height - height - 12)
-        field.frame = CGRect(x: x, y: y, width: width, height: height).integral
-    }
-
-    private func removeField() {
-        editingID = nil
-        field?.delegate = nil
-        field?.removeFromSuperview()
-        field = nil
-    }
-
-    func controlTextDidChange(_ obj: Notification) {
-        if let editingID, let area = editor.scene?.regions[editingID] {
-            positionField(at: editor.camera.view(area))
-        }
-    }
-
-    func controlTextDidEndEditing(_ obj: Notification) {
-        guard let field else { return }
-        let text = field.stringValue
-        removeField()
-        editor.commit(text)
-    }
-
-    func control(_ control: NSControl, textView: NSTextView, doCommandBy commandSelector: Selector) -> Bool {
-        switch commandSelector {
-        case #selector(NSResponder.cancelOperation(_:)):
-            removeField()
-            editor.cancel()
-            focus()
-        case #selector(NSResponder.insertNewline(_:)), #selector(NSResponder.insertTab(_:)):
-            let value = textView.string
-            removeField()
-            editor.commit(value)
-            focus()
-            if commandSelector == #selector(NSResponder.insertTab(_:)) { editor.insert() }
-        default: return false
-        }
-        return true
     }
 }

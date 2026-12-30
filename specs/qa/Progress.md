@@ -146,3 +146,35 @@ The full `script/verify.sh --ui` run passed 15 isolated window tests plus Debug,
 ### M06 publication gate
 
 Passed on 30 December 2026. A clean source snapshot also built in Debug and Release, passed 123 package tests and 39 app tests, verified local signing and passed the independent resource and privacy scan. Repeating the window tests on that snapshot stopped before enumeration while macOS was waiting for local authentication for Xcode automation. Those extra runs have no window result. The 15 passing window tests above ran against the main working tree. Only an extra app-test assertion and this report changed after that full run. The app tests passed again on both trees.
+
+## M07 · Workspace candidate
+
+30 December 2026 on the same Mac. Published the audited M06 source at [0423ce2](https://github.com/megatih/PetaMinda/commit/0423ce24477de503d70d22a3a5cef644d741e946). For M07 the private inventory has 119 candidate actions. View switching, capture, styling, editing, relationships, navigation, folding, reporting lines, weighting, pane switching and model notifications overlap. See [the workspace contract](../Workspaces.md).
+
+The first chart trial produced very wide or narrow trees. Choosing row arrangements by area, aspect ratio and height reduced the observed range of chart width divided by height to 1.03–2.07, with a median of 1.57 on the comparison set. Geometry tests include 47 direct reports, line clearance, a 1,000-level tree, disjoint roots, nested group containment, web separation, sector angles, manual offsets and focused layouts. The first split test caught a keyboard focus change when rotating the divider. Two further tests exposed offscreen drafts when creating siblings of focused ideas and stale focus after switching back to a diagram. All three passed after repairs.
+
+Reviewed six local SwiftUI window-content renders including light and dark appearances, both split directions and 650 by 425 points. Improved the compact fit and routed board links around unrelated cards. The new gutter clearance test covers regular and compact boards. Direct AppKit tests use a private window and call view methods without posting desktop events. They exercised keyboard entry, cancellation, pointer drag, context menus, multiple selection, editable text, accessibility labels, painting and both directions of shared selection. These checks are separate from the Xcode window suite.
+
+The package suite passed 44 model, 29 geometry, 19 file and 43 render tests. The standalone Swift test harness passed 48 app logic and view tests. The package harness cannot test the built app’s identifier, which was checked separately on the signed bundle. The Xcode Debug test build succeeded and Release built and verified locally. The new check for a debugger entitlement failed on the first Release build. Turning off Xcode's base entitlement injection in Release removed it. The hardened runtime, scoped bookmarks, user-selected files, microphone and sandbox checks passed. The shortcut check now recognizes escaped backslashes and checked 49 literal assignments.
+
+| Module | Lines | Coverage |
+| --- | --- | --- |
+| Model | 2,675/2,732 | 97.91% |
+| Geometry | 1,455/1,511 | 96.29% |
+| Files | 1,051/1,092 | 96.25% |
+| Aggregate | 5,181/5,335 | 97.11% |
+| Rendering | 3,001/3,111 | 96.46% |
+
+Release-mode corpus tests produced 300 diagram renders, each with the same visible idea IDs as the corresponding imported graph. The reference collection provides thumbnails for Mind Map only. Each of the 60 main renders was byte-identical to M06. Minimum F1 was 0.9623 and minimum structural similarity 0.9517. Both private workbook checks passed. Windows interoperability remains unverified.
+
+The cumulative Xcode test gate is open while the system test service waits for local authentication. No permission was granted by the project. Keep dependent publication pending.
+
+### M07 recovery and visual follow-up
+
+The first Xcode unit run hung before establishing a connection. The separate live window inspector also lost its session. After macOS stopped waiting on local authentication, `script/verify.sh --ui` in a clean snapshot passed all 135 package, 49 application and 16 isolated window tests, plus Debug, Release and signature checks. The new paired-window workflow edited an independent three-idea map, verified active focus and selection, checked Undo and Escape, rotated the split and visited all six workspaces. No interaction with the authorization prompt was made.
+
+Review of the six screenshots found a partially covered control inside the radial center and excessive wrapping of a short group heading. Both failed a new geometric regression before correction. Moving the control inside its circle and measuring group headings before wrapping fixed the assertions. The additional rendering test passed in the 136-test package run. Model and file coverage remained unchanged. Formatted geometry coverage was 1,461/1,517 (96.31%), aggregate 5,187/5,341 (97.12%) and rendering 3,012/3,122 (96.48%).
+
+### M07 publication gate
+
+Passed on 30 December 2026. After the visual corrections the full working tree run of `script/verify.sh --ui` passed 136 package tests, 49 application tests and 16 window scenarios. Model coverage was 97.91%, geometry 96.31%, files 96.43%, aggregate 97.15% and rendering 96.48%. Both follow-up window captures showed the entire radial control and the unbroken group title. A fresh 229-file snapshot passed the package suite, Debug test build, Release build and signing checks. All 60 Release Mind Map images matched M06 byte for byte and the 300 derived diagrams passed identity checks. Private assets remain outside the product. The native views have no Windows runtime comparison.

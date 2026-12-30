@@ -105,7 +105,7 @@ extension MapCanvas: NSMenuItemValidation {
     }
 }
 
-private final class CanvasAction {
+final class CanvasAction {
     let action: @MainActor () -> Void
     init(_ action: @escaping @MainActor () -> Void) { self.action = action }
 }

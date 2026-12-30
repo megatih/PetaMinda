@@ -75,14 +75,14 @@ struct EditorCommands: Commands {
             }.disabled(editor == nil || editor?.draft != nil)
         }
         CommandMenu("Draw") {
-            DrawingMenu(editor: editor).disabled(editor == nil || editor?.draft != nil)
+            DrawingMenu(editor: editor).disabled(editor?.spaces.active != .map || editor?.draft != nil)
         }
         CommandMenu("Content") {
             ContentMenu(editor: editor).disabled(
                 editor == nil || editor?.draft != nil || editor?.contentTool != nil)
         }
         CommandMenu("Arrange") {
-            ArrangementMenus(editor: editor).disabled(editor == nil || editor?.draft != nil)
+            ArrangementMenus(editor: editor).disabled(editor?.spaces.active != .map || editor?.draft != nil)
         }
         CommandGroup(after: .sidebar) {
             Group {
@@ -91,14 +91,14 @@ struct EditorCommands: Commands {
                 Button("Toggle Inspector") { editor?.inspector.toggle() }
                     .keyboardShortcut("i", modifiers: [.command, .option])
                 Divider()
-                Button("Zoom In") { editor?.zoom(1.2) }
+                Button("Zoom In") { editor?.zoomActive(1.2) }
                     .keyboardShortcut("=")
-                Button("Zoom Out") { editor?.zoom(1 / 1.2) }
+                Button("Zoom Out") { editor?.zoomActive(1 / 1.2) }
                     .keyboardShortcut("-")
                 Button("Actual Size") {
-                    if let editor { editor.zoom(1 / editor.camera.scale) }
+                    if let editor { editor.zoomActive(1 / editor.activeScale) }
                 }.keyboardShortcut("1")
-                Button("Zoom to Fit") { editor?.fit() }
+                Button("Zoom to Fit") { editor?.fitActive() }
                     .keyboardShortcut("0")
             }
             .disabled(editor == nil)

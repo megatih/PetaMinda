@@ -4,6 +4,20 @@ import Testing
 @testable import MindaGeometry
 
 struct CurveTests {
+    @Test func roundoffAtSubdivisionDoesNotMoveAnOffsetPin() {
+        func path(_ x: CGFloat) -> Curve {
+            Curve(points: [.zero, CGPoint(x: x, y: 0), CGPoint(x: 160, y: 120)])
+        }
+        let reference = path(135)
+        let a = reference.onChord(0.33).offset(102)
+        for coordinate: CGFloat in [CGFloat(135).nextUp, CGFloat(135).nextDown, 135.00000001, 134.99999999] {
+            let rounded = path(coordinate)
+            #expect(rounded.points.count == reference.points.count)
+            #expect(rounded.onChord(0.33).offset(102).distance(to: a) < 0.00001)
+        }
+        #expect(path(135.01).points.count == reference.points.count + 1)
+    }
+
     @Test func sampleAndNormals() {
         let line = Curve(points: [.zero, CGPoint(x: 100, y: 0)])
         #expect(line.length == 100)

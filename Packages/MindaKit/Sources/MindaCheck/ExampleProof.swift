@@ -12,6 +12,10 @@ func proofExamples(_ topics: [ExampleTopic], output: URL, verifyCopies: Bool) th
     let manager = FileManager.default
     guard !manager.fileExists(atPath: output.path) else { throw CheckFailure("Use a new proof folder.") }
     try manager.createDirectory(at: output, withIntermediateDirectories: true)
+    let copies = output.appending(path: "Reopened", directoryHint: .isDirectory)
+    if verifyCopies {
+        try manager.createDirectory(at: copies, withIntermediateDirectories: false)
+    }
     var manifest = "Field,Key,Branches,Levels,Pictures,Markers,Tasks,Slides,Width,Height\n"
     let columns = 5
     let rows = (topics.count + columns - 1) / columns
@@ -62,12 +66,20 @@ func proofExamples(_ topics: [ExampleTopic], output: URL, verifyCopies: Bool) th
                 else { throw CheckFailure("Shared edit in \(topic.id)") }
                 let exchange = try IMXWriter.write(file) { try MapPreview($0).png() }
                 try write(exchange.data, "imx")
-                let reading = try IMXReader.read(exchange.data)
+                let reading = try IMXReader.read(Data(contentsOf: base.appendingPathExtension("imx")))
+                let converted = try MapScene(reading)
                 let titles = file.map.ideas.map(\.title).sorted()
                 guard reading.map.ideas.map(\.title).sorted() == titles,
                     reading.map.pictures.count == file.map.pictures.count,
-                    try MapScene(reading).unresolvedImages.isEmpty
+                    converted.unresolvedImages.isEmpty, converted.unresolvedMarkers.isEmpty,
+                    converted.layout.branches.keys == scene.layout.branches.keys,
+                    converted.labelBounds.keys == scene.labelBounds.keys,
+                    converted.pictureBounds.keys == scene.pictureBounds.keys
                 else { throw CheckFailure("IMX reread for \(topic.id)") }
+                // Keep the same canvas and fit policy as the native proof.
+                // This makes lost or enlarged content apparent at a glance.
+                try MapImage.encode(converted.image(size: size, padding: 30))
+                    .write(to: copies.appending(path: topic.id + ".png"), options: .withoutOverwriting)
                 let pages = try PaperBook(Artwork(file), settings: PaperSettings())
                 let pdf = try pages.pdf()
                 guard let input = CGDataProvider(data: pdf as CFData), let document = CGPDFDocument(input),

@@ -2,7 +2,7 @@
 
 ## 0.2.0 · Build 2
 
-The English interface and 60 illustrated examples target macOS 27.3 or later. This is a source release for local builds. See [building PetaMinda](README.md#build-and-run) and [what the checks cover](specs/qa/Progress.md).
+The English interface and 60 illustrated examples target macOS 27.3 or later. This is a source preview for local builds. The full window and accessibility checks are still pending. See [building PetaMinda](README.md#build-and-run) and [what the checks cover](specs/qa/Progress.md).
 
 ### Before editing an older map
 
@@ -15,6 +15,7 @@ Opening an IMX or IMTX creates a new editable copy. Save it as a native map, the
 * Open an imported drawing with lettering and artwork aligned to the screen when zoomed out. Fine image detail, full-color emoji and labels at coincident points have new drawing checks.
 * Move through large maps with a live overview. The editor reuses unchanged curves, picture data and undo history. See [measurements](specs/qa/Performance.md).
 * Use keyboard focus, accessibility actions and labels on the custom drawing surfaces. Browse workspace help and use the illustration library from the active pane.
+* Export a map to IMX with editable curve controls and the visible width of each branch. Rearranging or unfolding a branch can leave it at its exported width.
 * Review credits for original example text and images when exporting. Keep the notices you need even if an interchange format drops document metadata.
 
 ### Local builds

@@ -15,6 +15,8 @@ public struct ExchangeFile: Sendable {
 public enum ExchangeNotice: String, Sendable, CaseIterable {
     case localLinks = "Links to files and child maps on this Mac are omitted."
     case attachments = "Some attachments or audio clips are omitted. Use Pack & Go to include local files."
+    case stroke =
+        "This copy fixes branch widths and bends. They can behave differently when you move or unfold ideas."
     case type = "Some shape and line treatments use their nearest available style."
     case layouts = "View-specific arrangements, 3D settings and saved filters stay in the native map."
     case task =

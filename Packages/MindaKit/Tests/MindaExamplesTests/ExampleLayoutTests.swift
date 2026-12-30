@@ -2,6 +2,7 @@ import CoreGraphics
 import Foundation
 import MindaCore
 import MindaGeometry
+import MindaFiles
 import Testing
 @testable import MindaRender
 @testable import MindaExamples
@@ -42,6 +43,55 @@ struct ExampleLayoutTests {
 
     @Test func galleryAndInk() throws {
         try inspect(try ExampleCatalog.bundled().topics)
+    }
+
+    @Test func exchangeDrawing() throws {
+        for topic in try ExampleCatalog.bundled().topics {
+            try autoreleasepool {
+                let file = try topic.makeMap()
+                let original = try MapScene(file)
+                let archive = try IMXWriter.write(file)
+                let copy = try MapScene(IMXReader.read(archive.data))
+                let key = "IMX \(topic.id)"
+                #expect(copy.labelBounds.keys == original.labelBounds.keys, "\(key)")
+                #expect(copy.pictureBounds.keys == original.pictureBounds.keys, "\(key)")
+                #expect(copy.badgeBounds.mapValues(\.count) == original.badgeBounds.mapValues(\.count), "\(key)")
+                #expect(copy.unresolvedImages.isEmpty && copy.unresolvedMarkers.isEmpty, "\(key)")
+                #expect(copy.layout.branches.keys == original.layout.branches.keys)
+                for (id, before) in original.layout.branches {
+                    let after = try #require(copy.layout.branches[id])
+                    #expect(abs(before.forkInset - after.forkInset) < 0.1, "\(key)")
+                    #expect(abs(before.start - after.start) < 0.01, "\(key)")
+                    #expect(abs(before.end - after.end) < 0.01, "\(key)")
+                    let movement =
+                        (0...64).map { i in
+                            let t = CGFloat(i) / 64
+                            return before.curve.at(t).position.distance(to: after.curve.at(t).position)
+                        }.max() ?? .infinity
+                    #expect(movement < 0.1, "\(key)")
+                }
+                for (id, box) in copy.labelBounds {
+                    #expect(copy.bounds.insetBy(dx: -1, dy: -1).contains(box), "\(key)")
+                    #expect(box.width > 1 && box.height > 4, "\(key)")
+                    #expect(copy.hit(CGPoint(x: box.midX, y: box.midY)) == id, "\(key)")
+                }
+                // The target reader uses a small fixed set of marker sizes
+                // and different callout insets. Allow less than a quarter of
+                // a typical body line while keeping every glyph unobscured.
+                for (id, rect) in original.labelBounds {
+                    let box = try #require(copy.labelBounds[id])
+                    let displacement = CGPoint(x: rect.midX, y: rect.midY)
+                        .distance(to: CGPoint(x: box.midX, y: box.midY))
+                    #expect(displacement < 5, "\(key)")
+                }
+                for (id, rect) in original.pictureBounds {
+                    let box = try #require(copy.pictureBounds[id])
+                    #expect(abs(box.minX - rect.minX) < 0.01 && abs(box.minY - rect.minY) < 0.01, "\(key)")
+                    #expect(abs(box.width - rect.width) < 0.01 && abs(box.height - rect.height) < 0.01, "\(key)")
+                }
+                try checkInk(copy, key: key)
+            }
+        }
     }
 
     private func inspect(_ topics: [ExampleTopic]) throws {

@@ -174,7 +174,11 @@ public struct Curve: Equatable, Sendable {
         var cursor: CGFloat = 0
         let budget = max(2, 2048 / n)
         for i in 0..<(n - 1) {
-            let count = min(budget, max(4, Int(min(128, ceil(h[i] / 5)))))
+            // Chord conversions can shift an exact multiple of five by a
+            // few ulps. Keep the same subdivision and normal at an image
+            // anchor, up to the precision of a large map coordinate.
+            let intervals = ceil((h[i] - 1e-7) / 5)
+            let count = min(budget, max(4, Int(min(128, intervals))))
             let factor = h[i] * h[i] / 6
             for k in 1..<count {
                 let t = CGFloat(k) / CGFloat(count)

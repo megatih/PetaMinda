@@ -50,6 +50,44 @@ extension IMXBuilder {
             return key + "=" + value
         }.joined(separator: ";")
     }
+    /// IMX branches use a separate set of values from rectangular labels.
+    private func branchAlignment(_ alignment: String) -> String {
+        switch alignment {
+        case "start", "alignLabelStart": "alignLabelStart"
+        case "end", "alignLabelEnd": "alignLabelEnd"
+        case "fit", "labelSpaced": "labelSpaced"
+        default: "alignLabelMiddle"
+        }
+    }
+
+    /// Save the control polygon, never a set of samples from the spline.
+    /// Both endpoint adjustments for a box have already happened in layout.
+    private func lineCopy(_ idea: Idea, _ branch: Branch, from a: CGPoint, to b: CGPoint) throws -> Idea {
+        guard map.metadata["model"] == nil else { return idea }
+        var line = idea
+        line.attributes["manualStroke"] = "true"
+        line.style.startWidth = branch.start
+        if idea.collapsed, idea.kind == .branch, idea.style.endWidth == nil {
+            line.style.endWidth = map.theme.widths.last
+        } else {
+            line.style.endWidth = branch.end
+        }
+        notices.insert(.stroke)
+        let profile = idea.attributes["organic"].flatMap(Int.init) ?? map.theme.organic
+        if (1...3).contains(profile), idea.guides.isEmpty, let parent = idea.parent {
+            let hub = try owner(parent)
+            let controls = BranchLayout.fan(
+                from: a, to: b, center: hub.parent == nil ? hub.size : nil, profile: profile)
+            line.guides = Array(controls.dropFirst().dropLast())
+            // An oblique short segment with no handles would acquire a default bend.
+            if line.guides.isEmpty, abs(a.x - b.x) > 0.01, abs(a.y - b.y) > 0.01 {
+                line.guides = [a.interpolate(to: b, fraction: 0.5)]
+            }
+            line.attributes["relativeControls"] = nil
+        }
+        return line
+    }
+
     private func style(_ idea: Idea) throws -> String {
         let style = idea.style
         var fields = [String: String]()
@@ -68,9 +106,11 @@ extension IMXBuilder {
         fields["fontVariant"] = style.variant == "normal" ? "default_case" : style.variant
         fields["zIndex"] = String(style.layer)
         fields["strokeWidth"] = scalar(style.strokeWidth)
-        fields[ordinary ? "branchLabelAlign" : "align"] = style.alignment
+        fields[ordinary ? "branchLabelAlign" : "align"] =
+            ordinary ? branchAlignment(style.alignment) : style.alignment
         if ordinary {
             fields["edgeStyle"] = "branchEdgeStyle"
+            if !idea.guides.isEmpty { fields["noEdgeStyle"] = "0" }
             if idea.branchFinish != .plain { fields["branchArt"] = idea.branchFinish.rawValue }
             fields["startWidth"] = style.startWidth.map(scalar)
             fields["endWidth"] = style.endWidth.map(scalar)
@@ -122,11 +162,14 @@ extension IMXBuilder {
         let line = root.add(
             "branch", ["edge": "1", "parent": layer, "source": source, "target": idea.id, "id": key])
         if idea.isHidden { line.attributes["visible"] = "0" }
+        let ink = try lineCopy(idea, branch, from: a, to: b)
         if open {
-            line.attributes["style"] = try ideaStyle(idea, original: old, cell: key)
+            line.attributes["style"] = try ideaStyle(ink, original: old, cell: key)
             try properties(idea, cell: line, prior: old)
         } else if old?.style == idea.style, old?.kind == idea.kind,
-            old?.attributes["branchArt"] == idea.attributes["branchArt"], let stored = retainedStyle(key)
+            old?.attributes["branchArt"] == idea.attributes["branchArt"],
+            old?.attributes["manualStroke"] == ink.attributes["manualStroke"],
+            old?.attributes["organic"] == ink.attributes["organic"], let stored = retainedStyle(key)
         {
             line.attributes["style"] = stored
         } else {
@@ -134,14 +177,17 @@ extension IMXBuilder {
                 "edgeStyle": "branchEdgeStyle", "strokeColor": idea.style.ink, "zIndex": String(idea.style.layer),
             ]
             if idea.branchFinish != .plain { values["branchArt"] = idea.branchFinish.rawValue }
-            values["startWidth"] = idea.style.startWidth.map(scalar)
-            values["endWidth"] = idea.style.endWidth.map(scalar)
+            if !ink.guides.isEmpty { values["noEdgeStyle"] = "0" }
+            values["startWidth"] = ink.style.startWidth.map(scalar)
+            values["endWidth"] = ink.style.endWidth.map(scalar)
+            values["manualStroke"] = ink.attributes["manualStroke"]
+            values["organic"] = ink.attributes["organic"]
             line.attributes["style"] = safeStyle(values)
         }
         let path = line.geometry(CGRect(x: 0.5, y: 0, width: 0, height: 0), relative: true)
         if let point = idea.sourcePoint { path.point(point, as: "sourcePoint") }
         if let point = idea.targetPoint { path.point(point, as: "targetPoint") }
-        path.path(guides(idea.guides, relative: idea.attributes["relativeControls"] == "true", a: a, b: b))
+        path.path(guides(ink.guides, relative: ink.attributes["relativeControls"] == "true", a: a, b: b))
     }
 
     private func retainedStyle(_ id: String) -> String? {

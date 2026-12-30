@@ -43,12 +43,14 @@ struct DocumentTests {
         let document = MapDocument(first)
         let initial = try await document.snapshot(contentType: .petaMinda)
         let next = MapFile(map: MindMap(title: "Map B"))
-        try await document.apply(snapshot: next, previous: initial)
+        try await document.apply(snapshot: .plain(next), previous: initial)
         #expect(document.file == next)
         let bad = MapFile(map: MindMap(title: "Invalid", id: ""))
-        await #expect(throws: MapError.invalidGraph) { try await document.apply(snapshot: bad, previous: nil) }
+        await #expect(throws: MapError.invalidGraph) {
+            try await document.apply(snapshot: .plain(bad), previous: nil)
+        }
         #expect(document.file == next)
-        let native = try NativePackage.encode(initial)
+        let native = try initial.wrapper()
         #expect(try NativePackage.decode(native) == first)
     }
 }

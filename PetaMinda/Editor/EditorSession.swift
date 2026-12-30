@@ -38,6 +38,12 @@ final class EditorSession {
     var revealed = Set<IdeaID>()
     var presentedMap: MindMap { scene?.map ?? displayFile.map }
     var sourceURL: URL?
+    var exportingMap = false
+    var printChoices: PrintRequest?
+    var printSetup = false
+    var quickPrinting = false
+    var changingPassword = false
+    var locking = false
     var contentTool: ContentTool?
     var pictureID: String?
     var sketch: SketchSession?

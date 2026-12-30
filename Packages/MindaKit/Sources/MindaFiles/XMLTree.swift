@@ -5,8 +5,10 @@ import MindaCore
 /// Compact, bounded representation for legacy property lists. Never resolve external resources.
 final class XMLTree {
     let name: String
-    let attributes: [String: String]
+    var attributes: [String: String]
     var text = ""
+    var initialText = ""
+    var followingText = ""
     var children: [XMLTree] = []
 
     init(_ name: String, _ attributes: [String: String] = [:]) {
@@ -85,10 +87,18 @@ final class XMLTree {
             if stack.count > 1 { stack.removeLast() }
         }
 
-        func parser(_ parser: XMLParser, foundCharacters text: String) { stack.last?.text.append(text) }
+        func parser(_ parser: XMLParser, foundCharacters text: String) {
+            guard let node = stack.last else { return }
+            if let previous = node.children.last {
+                previous.followingText.append(text)
+            } else {
+                node.initialText.append(text)
+            }
+            node.text.append(text)
+        }
 
         func parser(_ parser: XMLParser, foundCDATA data: Data) {
-            stack.last?.text.append(String(decoding: data, as: UTF8.self))
+            self.parser(parser, foundCharacters: String(decoding: data, as: UTF8.self))
         }
     }
 }

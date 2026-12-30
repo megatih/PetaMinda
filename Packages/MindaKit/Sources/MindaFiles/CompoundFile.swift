@@ -31,8 +31,8 @@ struct BinaryBlock {
 }
 
 /// The legacy table payloads use CFB 3. A v4 file can also be read when its
-/// allocation table is described completely by the header. No stream is executed.
-struct CompoundFile {
+/// allocation table spans additional DIFAT sectors. No stream is executed.
+package struct CompoundFile {
     private let sectors: BinaryBlock
     private let size: Int
     private let fat: [Int]
@@ -41,14 +41,14 @@ struct CompoundFile {
     private let miniCount: Int
     private static let end = 0xffff_fffe
 
-    init(_ data: Data) throws {
+    package init(_ data: Data) throws {
         guard data.count <= 64 * 1024 * 1024 else { throw MapError.limitExceeded }
         let header = BinaryBlock(data)
         guard data.starts(with: [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]), header.count >= 512,
             try header.word(28) == 0xfffe, try header.word(32) == 6, try header.int(56) == 4096
         else { throw MapError.invalidFile }
         let major = try header.word(26), shift = try header.word(30)
-        guard major == 3 && shift == 9 || major == 4 && shift == 12, try header.int(72) == 0 else {
+        guard major == 3 && shift == 9 || major == 4 && shift == 12 else {
             throw MapError.unsupportedVersion
         }
         let sectorLength = 1 << shift
@@ -56,11 +56,26 @@ struct CompoundFile {
         size = sectorLength
         sectors = try header.slice(sectorLength, data.count - sectorLength)
         let count = try header.int(44)
-        guard (1...109).contains(count) else { throw MapError.unsupportedVersion }
-        var allocation = [Int]()
+        let extra = try header.int(72)
+        let perSector = sectorLength / 4 - 1
+        guard count > 0, count <= sectors.count / sectorLength,
+            extra == (max(0, count - 109) + perSector - 1) / perSector
+        else { throw MapError.invalidFile }
+        var indices = [Int]()
         var seen = Set<Int>()
-        for i in 0..<count {
-            let index = try header.int(76 + i * 4)
+        for i in 0..<min(109, count) { indices.append(try header.int(76 + i * 4)) }
+        var next = try header.int(68)
+        for _ in 0..<extra {
+            guard seen.insert(next).inserted else { throw MapError.invalidFile }
+            let page = try sectors.slice(next * sectorLength, sectorLength)
+            for i in 0..<min(perSector, count - indices.count) {
+                indices.append(try page.int(4 * i))
+            }
+            next = try page.int(perSector * 4)
+        }
+        guard extra == 0 || next == Self.end else { throw MapError.invalidFile }
+        var allocation = [Int]()
+        for index in indices {
             guard seen.insert(index).inserted else { throw MapError.invalidFile }
             let sector = try sectors.slice(index * sectorLength, sectorLength)
             for position in stride(from: 0, to: sectorLength, by: 4) {
@@ -103,7 +118,7 @@ struct CompoundFile {
         return try Self.chain(first, in: store, using: table, width: 64).slice(0, length).bytes
     }
 
-    func read(_ names: Set<String>) throws -> Data {
+    package func read(_ names: Set<String>) throws -> Data {
         for at in stride(from: 128, to: directory.count, by: 128) where try directory.byte(at + 66) == 2 {
             let length = try directory.word(at + 64)
             guard length >= 2, length <= 64, length.isMultiple(of: 2) else { throw MapError.invalidFile }

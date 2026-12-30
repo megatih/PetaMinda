@@ -7,25 +7,38 @@ struct ExchangeView: View {
     let document: ExchangeDocument
     @Environment(\.newDocument) private var newDocument
     @Environment(\.dismissWindow) private var dismissWindow
+    @Environment(\.documentConfiguration) private var configuration
     @State private var query = ""
     @State private var opened = false
     @State private var issue: String?
 
     var body: some View {
+        let source = configuration?.fileURL
         switch document.contents {
         case .none: ProgressView("Reading map…")
+        case .locked(let data):
+            UnlockView(archive: true) { value in
+                let copy = try await MapSnapshot.open(data, password: value)
+                try Task.checkCancellation()
+                guard !opened else { return }
+                opened = true
+                newDocument(MapDocument(copy.file, importedFrom: source, key: copy.key))
+                dismissWindow()
+            }
         case .map(let file):
             ProgressView("Creating an editable copy…")
                 .task {
                     guard !opened else { return }
                     opened = true
-                    newDocument(MapDocument(file))
+                    newDocument(MapDocument(file, importedFrom: source))
                     dismissWindow()
                 }
         case .catalog(let entries):
             let results = entries.filter {
                 query.isEmpty || $0.title.localizedStandardContains(query)
                     || $0.category.localizedStandardContains(query)
+                    || $0.subcategory.localizedStandardContains(query)
+                    || $0.summary.localizedStandardContains(query)
             }
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 225, maximum: 350), spacing: 22)], spacing: 24) {
@@ -34,18 +47,21 @@ struct ExchangeView: View {
                             Task {
                                 do {
                                     let file = try await Self.read(entry.data)
-                                    newDocument(MapDocument(file))
+                                    newDocument(MapDocument(file, importedFrom: source))
                                 } catch is CancellationError {} catch { issue = error.localizedDescription }
                             }
                         } label: {
                             VStack(alignment: .leading, spacing: 7) {
                                 CatalogPreview(entry: entry)
                                 Text(entry.title).font(.headline)
-                                Text(entry.category).font(.subheadline).foregroundStyle(.secondary)
+                                Text(
+                                    [entry.category, entry.subcategory].filter { !$0.isEmpty }.joined(
+                                        separator: " · ")
+                                ).font(.subheadline).foregroundStyle(.secondary)
                             }
                         }
                         .buttonStyle(.plain)
-                        .help("Create a new editable copy")
+                        .help(entry.summary.isEmpty ? "Create a new editable copy" : entry.summary)
                         .accessibilityLabel("New map from \(entry.title)")
                     }
                 }.padding(24)

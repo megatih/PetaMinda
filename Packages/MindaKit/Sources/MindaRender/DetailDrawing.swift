@@ -15,16 +15,16 @@ extension MapScene {
 }
 
 extension SceneBuilder {
-    func showContent(for idea: Idea, in frame: CGRect, at layer: Int) {
+    func showContent(for idea: Idea, in frame: CGRect, at layer: Int, positions: inout DetailPlacement) {
         guard idea.content.hasDetails || idea.task != nil else { return }
         let visible = (idea.content.indicators + (idea.task == nil ? [] : [.tasks])).filter {
             !file.map.hiddenDetails.contains($0)
         }
         guard !visible.isEmpty else { return }
         let pitch: CGFloat = 23
-        let start = frame.midX - CGFloat(visible.count) * pitch / 2 + 1.5
+        let start = positions.locate(for: frame, width: CGFloat(visible.count) * pitch - 3)
         for (index, kind) in visible.enumerated() {
-            let area = CGRect(x: start + CGFloat(index) * pitch, y: frame.maxY + 10, width: 20, height: 20)
+            let area = CGRect(x: start.x + CGFloat(index) * pitch, y: start.y, width: 20, height: 20)
             details.append(ContentIndicator(owner: idea.id, kind: kind, frame: area))
             let tag = idea.content.tagIDs.first.flatMap { id in file.map.tags.first { $0.id == id } }
             let ink: String =

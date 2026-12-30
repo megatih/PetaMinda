@@ -39,10 +39,20 @@ public enum MapArchive {
     }
 
     public static func pack(_ entries: [String: Data]) throws -> Data {
+        try pack(entries, storedFirst: nil)
+    }
+
+    static func pack(_ entries: [String: Data], storedFirst: String?) throws -> Data {
         let archive = try Archive(accessMode: .create)
         var remaining = maximumSize
         var names = Set<String>()
-        for path in entries.keys.sorted() {
+        var order = entries.keys.sorted()
+        if let storedFirst {
+            guard let index = order.firstIndex(of: storedFirst) else { throw MapError.invalidFile }
+            order.remove(at: index)
+            order.insert(storedFirst, at: 0)
+        }
+        for path in order {
             try Task.checkCancellation()
             guard ArchivePath.valid(path), let content = entries[path], names.insert(path.lowercased()).inserted
             else {
@@ -52,7 +62,7 @@ public enum MapArchive {
             guard remaining >= 0, names.count <= 16_384 else { throw MapError.limitExceeded }
             try archive.addEntry(
                 with: path, type: .file, uncompressedSize: Int64(content.count),
-                compressionMethod: content.isEmpty ? .none : .deflate
+                compressionMethod: content.isEmpty || path == storedFirst ? .none : .deflate
             ) { start, size in
                 let offset = Int(start)
                 return content.subdata(in: offset..<min(content.count, offset + size))

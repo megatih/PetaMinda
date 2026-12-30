@@ -1,5 +1,6 @@
 import MindaCore
 import MindaRender
+import MindaFiles
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -17,6 +18,7 @@ struct SlideExportSheet: View {
     @State private var progress = SlideExportProgress()
     @State private var kind = SlideOutputKind.movie
     @State private var movie = MovieOptions()
+    @State private var office = OfficeOptions()
     @State private var selection = false
     @State private var fixedTiming = false
     @State private var hold: Double = 5
@@ -33,6 +35,7 @@ struct SlideExportSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Export Presentation").font(.headline)
+            if editor.document.hasPassword { UnprotectedCopyNotice() }
             HStack(alignment: .center, spacing: 14) {
                 SlidePreview(scene: scene, frame: PresentationFrame(index: index))
                     .frame(width: 144, height: 81).overlay(Rectangle().strokeBorder(.quaternary))
@@ -47,8 +50,15 @@ struct SlideExportSheet: View {
             Form {
                 Picker("Format", selection: $kind) {
                     ForEach(SlideOutputKind.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                }.pickerStyle(.segmented).labelsHidden().accessibilityIdentifier("slide-format")
-                if kind != .pdf {
+                }.pickerStyle(.menu).accessibilityIdentifier("slide-format")
+                if kind.office {
+                    Toggle("Speaker notes", isOn: $office.includeNotes)
+                    OfficeTransitionPicker(transition: $office.transition)
+                    Text(
+                        "Each frame becomes a picture. Use Export a Copy for editable points. Audio and timing are omitted."
+                    )
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                } else if kind != .pdf {
                     Picker("Resolution", selection: $movie.format) {
                         ForEach(MovieOptions.Format.allCases, id: \.self) { Text($0.label).tag($0) }
                     }
@@ -134,7 +144,10 @@ struct SlideExportSheet: View {
             defer { progress.action = nil }
             guard let url = await LocalFiles.destination(name: name, types: [output.type]) else { return }
             do {
-                guard SlideTransfer.valid(url, for: output, source: editor.sourceURL) else {
+                guard
+                    SlideTransfer.valid(
+                        url, for: output, source: editor.sourceURL, importedFrom: editor.document.importedFrom)
+                else {
                     throw LocalIssue.overwrite
                 }
                 try Task.checkCancellation()
@@ -142,7 +155,8 @@ struct SlideExportSheet: View {
                     try await MovieWriter.export(file, deck: deck, options: options, to: url, progress: report)
                 } else {
                     let data = try await SlideTransfer.stills(
-                        file, deck: deck, options: options, kind: output, slots: selected, progress: report)
+                        file, deck: deck, options: options, kind: output, slots: selected, office: office,
+                        progress: report)
                     try Task.checkCancellation()
                     try await LocalFiles.write(data, to: url)
                 }

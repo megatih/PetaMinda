@@ -43,7 +43,13 @@ extension EditorSession {
                 document.file, at: current.id, parentName: parent.lastPathComponent,
                 childName: child.lastPathComponent)
             try bookmarks.remember(parent, as: parts.parentID)
-            do { try await write(parts.child, child) } catch { bookmarks.forget(parts.parentID); throw error }
+            do {
+                if let key = document.key {
+                    try await LocalFiles.writeNewMap(parts.child, to: child, key: key)
+                } else {
+                    try await write(parts.child, child)
+                }
+            } catch { bookmarks.forget(parts.parentID); throw error }
             // Keep the saved copy even if the original changed during the write.
             try Task.checkCancellation()
             try checkRevision()
@@ -59,6 +65,10 @@ extension EditorSession {
 
 extension LocalFiles {
     @concurrent static func writeNewMap(_ file: MapFile, to url: URL) async throws {
+        try await writeNewMap(file, to: url, key: nil)
+    }
+
+    @concurrent static func writeNewMap(_ file: MapFile, to url: URL, key: DocumentKey?) async throws {
         try Task.checkCancellation()
         try access(url) {
             let manager = FileManager.default
@@ -66,9 +76,15 @@ extension LocalFiles {
                 for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: url, create: true)
             defer { try? manager.removeItem(at: stage) }
             let temp = stage.appending(path: "Map.petaminda", directoryHint: .isDirectory)
-            let wrapper = try MapDocument.package(file)
+            let wrapper = try key.map { try ProtectedMap(file, key: $0).package() } ?? MapDocument.package(file)
             try wrapper.write(to: temp, options: [], originalContentsURL: nil)
-            guard try NativePackage.open(temp) == file else { throw MapError.invalidFile }
+            if let key {
+                guard let saved = try ProtectedMap.native(in: FileWrapper(url: temp)),
+                    try saved.read(key: key) == file
+                else { throw MapError.invalidFile }
+            } else {
+                guard try NativePackage.open(temp) == file else { throw MapError.invalidFile }
+            }
             try Task.checkCancellation()
             // A move refuses an existing destination, including one created
             // while we were building and checking the package.

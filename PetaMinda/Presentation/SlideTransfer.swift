@@ -5,13 +5,16 @@ import MindaRender
 import UniformTypeIdentifiers
 
 nonisolated enum SlideOutputKind: String, CaseIterable, Sendable {
-    case movie = "Movie", pdf = "PDF", png = "Slide PNG", images = "All Images"
+    case movie = "Movie", pdf = "PDF", png = "Slide PNG", images = "All Images", powerPoint = "PowerPoint",
+        classic = "PowerPoint 97–2003", openSlides = "OpenDocument Slides"
+    var office: Bool { self == .powerPoint || self == .classic || self == .openSlides }
     var type: UTType {
         switch self {
         case .movie: .mpeg4Movie;
         case .pdf: .pdf;
         case .png: .png;
         case .images: .zip
+        case .powerPoint, .classic, .openSlides: UTType(filenameExtension: suffix) ?? .data
         }
     }
     var suffix: String {
@@ -20,20 +23,22 @@ nonisolated enum SlideOutputKind: String, CaseIterable, Sendable {
         case .pdf: "pdf";
         case .png: "png";
         case .images: "zip"
+        case .powerPoint: "pptx"
+        case .classic: "ppt"
+        case .openSlides: "odp"
         }
     }
 }
 
 nonisolated enum SlideTransfer {
-    static func valid(_ destination: URL, for kind: SlideOutputKind, source: URL?) -> Bool {
-        guard destination.isFileURL, destination.pathExtension.lowercased() == kind.suffix else { return false }
-        guard let source else { return true }
-        let file = destination.resolvingSymlinksInPath().standardizedFileURL.pathComponents
-        let document = source.resolvingSymlinksInPath().standardizedFileURL.pathComponents
-        return !file.starts(with: document, by: { $0.caseInsensitiveCompare($1) == .orderedSame })
+    static func valid(_ destination: URL, for kind: SlideOutputKind, source: URL?, importedFrom: URL? = nil)
+        -> Bool
+    {
+        MapOutput.valid(destination, suffix: kind.suffix, source: source, importedFrom: importedFrom)
     }
     @concurrent static func stills(
         _ file: MapFile, deck: SlideDeck, options: MovieOptions, kind: SlideOutputKind, slots: IndexSet,
+        office: OfficeOptions = OfficeOptions(),
         progress: @escaping MovieWriter.Progress = { _ in }
     ) async throws -> Data {
         try Task.checkCancellation()
@@ -43,6 +48,11 @@ nonisolated enum SlideTransfer {
         let scene = try SlideScene(file, deck: deck)
         switch kind {
         case .movie: throw MapError.invalidFile
+        case .powerPoint, .classic, .openSlides:
+            return try OfficeWriter.presentation(
+                file, deck: deck, format: kind == .powerPoint ? .pptx : (kind == .classic ? .ppt : .odp),
+                selection: slots, options: office
+            ).data
         case .png: return try scene.png(index: first, size: options.format.size)
         case .pdf: return try scene.pdf(only: slots)
         case .images:

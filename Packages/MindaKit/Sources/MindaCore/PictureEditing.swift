@@ -18,6 +18,18 @@ public enum PicturePlacement: Equatable, Sendable {
 }
 
 extension Idea {
+    public static let iconNamespace = "com.thinkbuzan.i18n.iconlibrary.icons."
+    private static func unqualified(_ value: String) -> String {
+        value.hasPrefix(iconNamespace) ? String(value.dropFirst(iconNamespace.count)) : value
+    }
+    public func hasIcon(_ key: String) -> Bool {
+        let simple = Self.unqualified(key)
+        return icons.contains { Self.unqualified($0) == simple }
+    }
+    mutating func removeIcon(_ key: String) {
+        let simple = Self.unqualified(key)
+        icons.removeAll { Self.unqualified($0) == simple }
+    }
     public static func customIconKey(_ value: String) -> String? {
         value.hasPrefix("local:") ? String(value.dropFirst(6)) : nil
     }
@@ -48,11 +60,11 @@ extension MindMap {
         let tree = try index()
         let targets = ids.compactMap { tree.positions[$0] }
         guard !targets.isEmpty, targets.count == ids.count else { throw MapError.missingIdea }
-        let remove = targets.allSatisfy { ideas[$0].icons.contains(key) }
+        let remove = targets.allSatisfy { ideas[$0].hasIcon(key) }
         for slot in targets {
             if remove {
-                ideas[slot].icons.removeAll { $0 == key }
-            } else if !ideas[slot].icons.contains(key) {
+                ideas[slot].removeIcon(key)
+            } else if !ideas[slot].hasIcon(key) {
                 ideas[slot].icons.append(key)
             }
         }

@@ -5,7 +5,7 @@ import MindaGeometry
 
 /// Original 32-point illustrations. Geometry remains vector at all display scales.
 struct MarkerDrawing {
-    private var parts = [Graphic]()
+    private(set) var parts = [Graphic]()
     let writer: TypeLayout
     var bounds: CGRect { parts.reduce(.null) { $0.union($1.bounds) } }
 

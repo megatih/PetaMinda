@@ -44,8 +44,20 @@
 				<string>io.github.megatih.petaminda.imtx</string>
 			</array>
 		</dict>
-	</array>
-	<key>UTExportedTypeDeclarations</key>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>PetaMinda Travel Pack</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>io.github.megatih.petaminda.pack</string>
+            </array>
+        </dict>
+    </array>
+    <key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
@@ -64,8 +76,24 @@
 				</array>
 			</dict>
 		</dict>
-	</array>
-	<key>UTImportedTypeDeclarations</key>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>io.github.megatih.petaminda.pack</string>
+            <key>UTTypeDescription</key>
+            <string>PetaMinda Travel Pack</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.data</string>
+                <string>public.content</string>
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array><string>petapack</string></array>
+            </dict>
+        </dict>
+    </array>
+    <key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>

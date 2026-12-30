@@ -66,7 +66,7 @@ public enum NativePackage {
             guard contents.count <= limit else { throw MapError.limitExceeded }
             return contents
         }
-        guard package.isDirectory, let children = package.fileWrappers,
+        guard package.isDirectory, let children = package.fileWrappers, children[ProtectedMap.member] == nil,
             let folder = children["Resources"], folder.isDirectory, let assets = folder.fileWrappers
         else {
             throw MapError.invalidFile
@@ -96,7 +96,9 @@ public enum NativePackage {
     }
 
     public static func open(_ url: URL) throws -> MapFile {
-        try decode(FileWrapper(url: url, options: []))
+        let wrapper = try FileWrapper(url: url, options: [])
+        if try ProtectedMap.native(in: wrapper) != nil { throw ProtectionError.locked }
+        return try decode(wrapper)
     }
 
     public static func write(_ file: MapFile, to url: URL, preview: Data? = nil) throws {

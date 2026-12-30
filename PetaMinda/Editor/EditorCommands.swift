@@ -5,6 +5,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct EditorCommands: Commands {
+    @FocusedBinding(\.importOutline) private var outline
     @FocusedValue(EditorSession.self) private var editor
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openDocument) private var openDocument
@@ -15,6 +16,32 @@ struct EditorCommands: Commands {
                 ImportPanel.choose(openDocument)
             }
             .keyboardShortcut("i", modifiers: [.command, .shift])
+            Button("Import Other Format…", systemImage: "doc.badge.plus") {
+                outline = true
+            }.keyboardShortcut("i", modifiers: [.control, .command])
+                .disabled(outline != false || editor?.draft != nil)
+            Button("Export a Copy…", systemImage: "square.and.arrow.up") {
+                editor?.exportingMap = true
+            }.keyboardShortcut("e", modifiers: [.control, .command])
+                .disabled(
+                    editor == nil || editor?.draft != nil || editor?.contentTool != nil
+                        || editor?.exportingMap == true)
+            Divider()
+            Button(editor?.document.hasPassword == true ? "Change Password…" : "Set Password…", systemImage: "key")
+            {
+                editor?.changingPassword = true
+            }.disabled(editor?.canProtect != true)
+            Button("Lock Map", systemImage: "lock") { editor?.lockDocument() }
+                .disabled(editor?.canProtect != true || editor?.document.hasPassword != true)
+                .help("Lock this map and clear its undo history")
+        }
+        CommandGroup(replacing: .printItem) {
+            Button("Print…", systemImage: "printer") { editor?.printSetup = true }
+                .keyboardShortcut("p")
+                .disabled(editor?.canPrint != true)
+            Button("Quick Print…") { editor?.quickPrint() }
+                .keyboardShortcut("p", modifiers: [.control, .command])
+                .disabled(editor?.canPrint != true)
         }
         CommandGroup(after: .pasteboard) {
             Group {

@@ -6,25 +6,56 @@ public struct TemplateEntry: Identifiable, Sendable {
     public let id: String
     public let title: String
     public let category: String
+    public let subcategory: String
+    public let summary: String
     public let data: Data
 }
 
 public enum IMXReader {
     public static func collection(_ data: Data) throws -> [TemplateEntry] {
         let entries = try MapArchive.unpack(data)
+        var categories = [String: String]()
+        var groups = [String: String]()
+        var templates = [String: XMLTree]()
+        if let manifest = entries["templates.xml"], let root = try? XMLTree.read(manifest),
+            root.name == "Templates"
+        {
+            for category in root.child("Categories")?.children ?? [] {
+                if let id = category["id"] { categories[id] = category["name"] }
+                for group in category.children where group.name == "SubCategory" {
+                    if let id = group["id"] { groups[id] = group["name"] }
+                }
+            }
+            for file in root.child("TemplateFiles")?.children ?? [] where file.name == "TemplateFile" {
+                guard let path = file["filename"], entries[path] != nil, templates[path] == nil else { continue }
+                templates[path] = file
+            }
+        }
         let items = entries.keys.sorted().compactMap { path -> TemplateEntry? in
             guard path.lowercased().hasSuffix(".imx"), let data = entries[path] else { return nil }
             let name = path as NSString
+            let file = templates[path]
+            let title =
+                file?["name"].flatMap { $0.isEmpty ? nil : $0 }
+                ?? (name.lastPathComponent as NSString).deletingPathExtension
+            let category =
+                categories[file?["category"] ?? ""]
+                ?? (name.deletingLastPathComponent as NSString).lastPathComponent
             return TemplateEntry(
-                id: path, title: (name.lastPathComponent as NSString).deletingPathExtension,
-                category: (name.deletingLastPathComponent as NSString).lastPathComponent, data: data)
+                id: path, title: title, category: category,
+                subcategory: groups[file?["subcategory"] ?? ""] ?? "", summary: file?["description"] ?? "",
+                data: data)
         }
         guard !items.isEmpty else { throw MapError.invalidFile }
         return items
     }
 
     public static func read(_ data: Data) throws -> MapFile {
-        var entries = try MapArchive.unpack(data)
+        try read(members: MapArchive.unpack(data))
+    }
+
+    static func read(members: [String: Data]) throws -> MapFile {
+        var entries = members
         guard entries[".protected"] == nil else { throw MapError.unsupportedVersion }
         guard let graph = entries["data.xml"], let metadata = entries["mapmeta.xml"] else {
             throw MapError.invalidFile
@@ -135,6 +166,7 @@ public enum IMXReader {
             let style = IMXStyle(owner["style"])
             style.apply(to: &result.style)
             result.attributes = style.values
+            result.collapsed = node["collapsed"] == "1" || node["collapsed"] == "true"
             result.isHidden = node["visible"] == "0" || edge?["visible"] == "0"
             if kind == .branch, !title.isEmpty {
                 // A rich editor paragraph can contribute a final advance. Keep

@@ -39,6 +39,31 @@ struct DetailDrawingTests {
 }
 
 extension DetailDrawingTests {
+    @Test func indicatorsAvoidTextAndPictures() throws {
+        var map = MindMap(title: "Station", id: "r")
+        map.ideas[0].content.note = MapNote("Main note")
+        let base = try MapScene(MapFile(map: map))
+        let indicator = try #require(base.details.first?.frame)
+        var obstacle = Idea(
+            id: "room", parent: nil, title: "Booked", position: CGPoint(x: indicator.midX, y: indicator.midY))
+        obstacle.size = CGSize(width: 132, height: 36)
+        obstacle.content.note = MapNote("Second note")
+        map.ideas.append(obstacle)
+        let image = try base.png(size: CGSize(width: 160, height: 64))
+        let art = Picture(owner: nil, key: "media/preview", frame: CGRect(x: -75, y: -128, width: 150, height: 72))
+        map.pictures = [art]
+        let document = MapFile(map: map, resources: [art.key: image])
+        let scene = try MapScene(document)
+        #expect(scene.details.count == 2)
+        for detail in scene.details {
+            #expect(!scene.regions.values.contains { $0.intersects(detail.frame) })
+            #expect(!scene.pictureBounds.values.contains { $0.intersects(detail.frame) })
+            #expect(!scene.details.contains { $0.owner != detail.owner && $0.frame.intersects(detail.frame) })
+            #expect(scene.detail(at: CGPoint(x: detail.frame.midX, y: detail.frame.midY)) == detail)
+        }
+        #expect(try MapScene(document).details == scene.details)
+    }
+
     @Test func taskTimelineVisibility() throws {
         var file = MapFile(map: MindMap(title: "Calendar", id: "r"))
         let baseline = try MapScene(file).png()

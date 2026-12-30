@@ -13,6 +13,10 @@ from zipfile import ZipFile, ZIP_DEFLATED
 def create(directory):
     (directory / "Badge.png").write_bytes(Path("PetaMinda/PetaMinda.icon/Assets/Canopy.png").read_bytes())
     (directory / "Reading.txt").write_text("A field note", encoding="utf-8")
+    (directory / "Field.opml").write_text(
+        '<opml version="2.0"><head><title>Fieldwork</title></head><body>'
+        '<outline text="Fieldwork"><outline text="Notebook" note="Log dates"/>'
+        '<outline text="Equipment"/><outline text="Safety"/></outline></body></opml>', encoding="utf-8")
     with wave.open(str(directory / "Silence.wav"), "wb") as audio:
         audio.setparams((1, 2, 16000, 0, "NONE", "PCM"))
         audio.writeframes(bytes(96000))

@@ -4,9 +4,9 @@ import SwiftUI
 struct PetaMindaApp: App {
     var body: some Scene {
         DocumentGroup { (document: MapDocument) in
-            ContentView(document: document)
-        } makeDocument: { _, _ in
-            MapDocument()
+            DocumentView(document: document)
+        } makeDocument: { configuration, _ in
+            MapDocument(awaitingRead: configuration.fileURL != nil)
         }
         .defaultSize(width: 1160, height: 760)
         .defaultLaunchBehavior(.suppressed)

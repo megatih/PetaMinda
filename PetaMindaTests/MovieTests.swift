@@ -122,12 +122,24 @@ import Testing
             file, deck: deck, options: options, kind: .png, slots: IndexSet(integer: 1))
         #expect(png == contents["Slide 0002.png"])
         let pdf = try await SlideTransfer.stills(file, deck: deck, options: options, kind: .pdf, slots: chosen)
+        let binary = try await SlideTransfer.stills(
+            file, deck: deck, options: options, kind: .classic, slots: IndexSet(integer: 1))
+        #expect(binary.starts(with: [0xd0, 0xcf, 0x11, 0xe0]))
+        for format: SlideOutputKind in [.powerPoint, .openSlides] {
+            let fileData = try await SlideTransfer.stills(
+                file, deck: deck, options: options, kind: format, slots: IndexSet(integer: 1))
+            let parts = try MapArchive.unpack(fileData)
+            #expect(parts.keys.filter { $0.hasSuffix(".png") }.count == 1)
+        }
         let source = try #require(CGDataProvider(data: pdf as CFData))
         #expect(CGPDFDocument(source)?.numberOfPages == 2)
         let dir = FileManager.default.temporaryDirectory
         let root = dir.appending(path: "Local.petaminda")
         #expect(!SlideTransfer.valid(root.appending(path: "Preview.png"), for: .png, source: root))
         #expect(!SlideTransfer.valid(dir.appending(path: "Map.imx"), for: .png, source: nil))
+        let original = dir.appending(path: "Presentation.pptx")
+        #expect(!SlideTransfer.valid(original, for: .powerPoint, source: root, importedFrom: original))
+        #expect(!SlideTransfer.valid(dir.appending(path: "Other.petaminda/Picture.png"), for: .png, source: nil))
         #expect(SlideTransfer.valid(dir.appending(path: "Page.PNG"), for: .png, source: root))
         await #expect(throws: PresentationError.invalidSelection) {
             try await SlideTransfer.stills(

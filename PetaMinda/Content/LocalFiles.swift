@@ -79,8 +79,9 @@ enum LocalFiles {
         return data
     }
 
-    static func destination(name: String, types: [UTType] = []) async -> URL? {
+    static func destination(name: String, types: [UTType] = [], message: String? = nil) async -> URL? {
         let panel = NSSavePanel()
+        if let message { panel.message = message }
         panel.nameFieldStringValue = MapLink.safe(name) ? name : "Untitled"
         if !types.isEmpty { panel.allowedContentTypes = types }
         panel.canCreateDirectories = true
@@ -110,6 +111,7 @@ enum LocalFiles {
     }
 
     @concurrent static func write(_ data: Data, to url: URL) async throws {
+        try Task.checkCancellation()
         try access(url) { try data.write(to: url, options: .atomic) }
     }
 }

@@ -1,5 +1,6 @@
 import AppKit
 import MindaCore
+import MindaFiles
 import QuickLook
 import SwiftUI
 import UniformTypeIdentifiers
@@ -8,6 +9,7 @@ struct LinkView: View {
     let editor: EditorSession
     let idea: Idea
     @Environment(\.openDocument) private var openDocument
+    @Environment(\.newDocument) private var newDocument
     @State private var kind: MapLink.Kind = .web
     @State private var address = ""
     @State private var name = ""
@@ -131,6 +133,15 @@ struct LinkView: View {
                 address = link.address
             }.labelStyle(.iconOnly).help("Edit link")
         } else if let key = link.resourceKey, let data = editor.displayFile.resources[key] {
+            if link.name.lowercased().hasSuffix(".petapack") {
+                Button("Open a Copy") {
+                    perform {
+                        let child = try await Self.openPack(data)
+                        let protection = editor.document.key
+                        newDocument(MapDocument(child, key: protection))
+                    }
+                }
+            }
             if LocalFiles.canPreview(link.name) {
                 Button("Quick Look", systemImage: "eye") { preview(data, name: link.name) }
                     .labelStyle(.iconOnly).help("Quick Look")
@@ -145,6 +156,10 @@ struct LinkView: View {
         }
     }
 
+    @concurrent private static func openPack(_ data: Data) async throws -> MapFile {
+        try TravelPack.read(data)
+    }
+
     private func openLocal(_ id: UUID, show: Bool) async throws {
         let url = try LocalBookmarks.shared.resolve(id)
         let grant = url.startAccessingSecurityScopedResource()
@@ -152,7 +167,7 @@ struct LinkView: View {
         guard FileManager.default.fileExists(atPath: url.path) else { throw LocalIssue.reconnect }
         if show {
             NSWorkspace.shared.activateFileViewerSelecting([url])
-        } else if ["petaminda", "imx", "imtx"].contains(url.pathExtension.lowercased()) {
+        } else if ["petaminda", "petapack", "imx", "imtx"].contains(url.pathExtension.lowercased()) {
             try await openDocument(at: url)
         } else if LocalFiles.canPreview(url.lastPathComponent) {
             _ = try await NSWorkspace.shared.open(url, configuration: NSWorkspace.OpenConfiguration())

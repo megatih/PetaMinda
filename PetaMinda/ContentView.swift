@@ -5,6 +5,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ContentView: View {
+    @State private var choosingOutline = false
     @State private var editor: EditorSession
     @Environment(\.documentConfiguration) private var documentConfiguration
     @Environment(\.undoManager) private var undo
@@ -41,8 +42,13 @@ struct ContentView: View {
             .toolbar(id: "map-editor") { EditorTools(editor: editor) }
         }
         .frame(minWidth: 650, minHeight: 425)
+        .disabled(editor.locking)
         .focusedSceneValue(editor)
+        .modifier(OutlineImportFlow(choosing: $choosingOutline))
         .modifier(PlanDialogs(editor: editor))
+        .sheet(isPresented: $editor.changingPassword) { PasswordSheet(editor: editor) }
+        .sheet(isPresented: $editor.printSetup) { PrintSheet(editor: editor).presentationSizing(.fitted) }
+        .sheet(isPresented: $editor.exportingMap) { MapExportSheet(editor: editor) }
         .sheet(item: $editor.spelling) { review in SpellingSheet(review: review) }
         .sheet(item: $editor.table) { grid in TableSheet(editor: editor, grid: grid) }
         .sheet(item: $editor.sketch) { pad in SketchSheet(editor: editor, pad: pad) }

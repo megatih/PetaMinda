@@ -58,13 +58,7 @@ enum Graphic {
             }
         case let .patterned(path, ink, width, pattern):
             let unit = max(0.1, width)
-            let lengths: [CGFloat] =
-                switch pattern {
-                case .solid: []
-                case .dashed: [5 * unit, 3 * unit]
-                case .dots: [unit * 0.05, unit * 2.4]
-                case .dashDot: [6 * unit, unit * 2, unit * 0.1, unit * 2]
-                }
+            let lengths = pattern.dashes(unit)
             context.setLineWidth(unit)
             context.setStrokeColor(ink)
             context.setLineDash(phase: 0, lengths: lengths)

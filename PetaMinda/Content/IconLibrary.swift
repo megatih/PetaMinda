@@ -45,7 +45,7 @@ struct IconLibrary: View {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 6) {
                     ForEach(visible) { item in
-                        let applied = editor.current?.icons.contains(item.id) == true
+                        let applied = editor.current?.hasIcon(item.id) == true
                         Button {
                             toggle(item.id)
                         } label: {

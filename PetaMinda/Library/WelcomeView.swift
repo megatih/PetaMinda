@@ -7,6 +7,7 @@ struct WelcomeView: View {
     @Environment(\.newDocument) private var newDocument
     @Environment(\.openDocument) private var openDocument
     @Environment(\.dismissWindow) private var dismissWindow
+    @State private var choosingOutline = false
     @State private var starter: MapFile?
     @State private var preview: CGImage?
     @State private var issue: String?
@@ -41,7 +42,7 @@ struct WelcomeView: View {
                         ImportPanel.choose(openDocument, allowNative: true) { dismissWindow() }
                     } label: {
                         Label("Open…", systemImage: "folder").frame(maxWidth: .infinity)
-                    }
+                    }.accessibilityIdentifier("welcome-open")
                     Button {
                         ImportPanel.choose(openDocument) { dismissWindow() }
                     } label: {
@@ -49,6 +50,12 @@ struct WelcomeView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .accessibilityIdentifier("welcome-import")
+                    Button {
+                        choosingOutline = true
+                    } label: {
+                        Label("Import Other Format…", systemImage: "doc.badge.plus").frame(maxWidth: .infinity)
+                    }.accessibilityIdentifier("welcome-other")
+                        .help("Import an outline or another mind map format")
                 }
                 .buttonStyle(.bordered)
                 .controlSize(.large)
@@ -85,6 +92,7 @@ struct WelcomeView: View {
             .background(.background.secondary)
         }
         .frame(height: 492)
+        .modifier(OutlineImportFlow(choosing: $choosingOutline) { dismissWindow() })
         .task {
             do {
                 let file = try Starter.rail()

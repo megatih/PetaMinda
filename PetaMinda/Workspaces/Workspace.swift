@@ -4,7 +4,7 @@ import MindaGeometry
 import MindaRender
 import SwiftUI
 
-enum Workspace: String, CaseIterable, Identifiable {
+nonisolated enum Workspace: String, CaseIterable, Identifiable, Sendable {
     case map, brainstorm, web, groups, organization, radial, time, project, presentation, spatial
     var id: Self { self }
     var diagram: DiagramKind? { DiagramKind(rawValue: rawValue) }

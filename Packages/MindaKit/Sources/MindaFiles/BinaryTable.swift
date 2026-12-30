@@ -17,20 +17,27 @@ public enum BinaryTable {
         let content = try file.read(["Workbook", "Book"])
         let stream = BinaryBlock(content)
         var sheets = [(index: Int, title: String)]()
-        var strings = [String]()
+        var table = [BinaryBlock]()
+        var continuing = false
         try records(stream, from: 0) { type, record in
+            let follow = continuing && type == 0x3c
+            continuing = type == 0xfc || follow
+            if follow { table.append(record); return }
             switch type {
             case 0x85:
                 guard sheets.count < 16 else { throw MapError.limitExceeded }
                 guard try record.byte(5) == 0 else { return }
                 let name = try record.string(8, length: record.byte(6), wide: record.byte(7) & 1 == 1)
                 sheets.append((try record.int(0), name))
-            case 0xfc: strings = try shared(record)
+            case 0xfc:
+                guard table.isEmpty else { throw MapError.invalidFile }
+                table.append(record)
             case 0x2f: throw MapError.unsupportedVersion
             default: break
             }
         }
         guard !sheets.isEmpty else { throw MapError.invalidFile }
+        let strings = table.isEmpty ? [] : try StringTableReader.read(table)
         var book = TableBook()
         book.sheets.removeAll()
         book.notices = [
@@ -61,26 +68,6 @@ public enum BinaryTable {
             index += 4 + size
         }
         throw MapError.invalidFile
-    }
-
-    private static func shared(_ record: BinaryBlock) throws -> [String] {
-        let count = try record.int(4)
-        guard count <= 65536 else { throw MapError.limitExceeded }
-        var offset = 8
-        var result = [String]()
-        for _ in 0..<count {
-            let length = try record.word(offset), flags = try record.byte(offset + 2)
-            offset += 3
-            let runs = flags & 8 == 0 ? 0 : try record.word(offset)
-            if flags & 8 != 0 { offset += 2 }
-            let extended = flags & 4 == 0 ? 0 : try record.int(offset)
-            if flags & 4 != 0 { offset += 4 }
-            let wide = flags & 1 != 0
-            result.append(try record.string(offset, length: length, wide: wide))
-            offset += length * (wide ? 2 : 1) + 4 * runs + extended
-            guard offset <= record.count else { throw MapError.unsupportedVersion }
-        }
-        return result
     }
 
     private static func number(_ value: Double) -> String {

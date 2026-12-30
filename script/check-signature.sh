@@ -8,7 +8,7 @@ codesign -dv "$app" 2>&1 | grep -E 'flags=.*runtime' >/dev/null
 codesign -d --entitlements - --xml "$app" 2>/dev/null | python3 -c '
 import sys, plistlib
 entitlements = plistlib.loads(sys.stdin.buffer.read())
-for key in ("app-sandbox", "files.user-selected.read-write", "files.bookmarks.app-scope", "device.audio-input"):
+for key in ("app-sandbox", "files.user-selected.read-write", "files.bookmarks.app-scope", "device.audio-input", "print"):
     if not entitlements.get("com.apple.security." + key):
         sys.exit("Missing entitlement " + key)
 if entitlements.get("com.apple.security.get-task-allow") or entitlements.get("get-task-allow"):
@@ -17,5 +17,5 @@ if any(k.startswith("com.apple.security.network") and v for k,v in entitlements.
     sys.exit("Network entitlement found")
 if any("temporary-exception" in k and v for k,v in entitlements.items()):
     sys.exit("Temporary sandbox exception in Release")
-print("Sandbox, scoped file and audio entitlements passed")'
+print("Sandbox, scoped file, audio and printing entitlements passed")'
 /usr/libexec/PlistBuddy -c 'Print :NSMicrophoneUsageDescription' "$app/Contents/Info.plist" | grep -q 'audio'

@@ -632,6 +632,339 @@ struct PetaMindaUITests {
         capture(app, "3D Companion")
     }
 
+    @Test func exportMap() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let dir = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let source = dir.appending(path: "NewCity.imx")
+        let bytes = try Data(contentsOf: source)
+        let open = app.buttons["welcome-import"].firstMatch
+        try #require(open.waitForExistence(timeout: 5))
+        open.click()
+        choosePath(source, app: app)
+        app.typeKey(.return, modifierFlags: [])
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 6))
+        app.typeKey(.rightArrow, modifierFlags: [])
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Station")
+        app.menuBars.menuBarItems["File"].click()
+        let export = app.menuItems["Export a Copy…"].firstMatch
+        capture(app, "Export Menu")
+        try #require(export.waitForExistence(timeout: 3) && export.isEnabled)
+        export.click()
+        let save = app.buttons["save-copy"].firstMatch
+        try #require(save.waitForExistence(timeout: 5))
+        capture(app, "Map Export")
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(save.waitForNonExistence(timeout: 3))
+        app.typeKey("e", modifierFlags: [.control, .command])
+        try #require(save.waitForExistence(timeout: 5))
+        try #require(save.wait(for: \.isEnabled, toEqual: true, timeout: 4))
+        save.click()
+        try #require(app.buttons["OKButton"].firstMatch.waitForExistence(timeout: 4))
+        choosePath(dir, app: app)
+        let name = "Export-\(UUID().uuidString.prefix(8))"
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(name)
+        app.typeKey(.return, modifierFlags: [])
+        try #require(save.waitForNonExistence(timeout: 5))
+        let result = try Data(contentsOf: dir.appending(path: name + ".imx"))
+        #expect(try Data(contentsOf: source) == bytes)
+        let map = try IMXReader.read(result).map
+        #expect(map.idea("3")?.title == "Station")
+        #expect(map.title == "都市計画")
+        #expect(view.value as? String == "Station")
+        app.typeKey("z", modifierFlags: .command)
+        #expect(view.value as? String == "Transport")
+    }
+
+    @Test func importOutline() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let dir = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let source = dir.appending(path: "Field.opml")
+        let bytes = try Data(contentsOf: source)
+        let welcome = app.buttons["welcome-other"].firstMatch
+        try #require(welcome.waitForExistence(timeout: 5))
+        let accept = app.buttons["open-outline-copy"].firstMatch
+        for commit in [false, true] {
+            if commit { app.typeKey("i", modifierFlags: [.control, .command]) } else { welcome.click() }
+            choosePath(source, app: app)
+            app.typeKey(.return, modifierFlags: [])
+            try #require(accept.waitForExistence(timeout: 5))
+            try #require(accept.wait(for: \.isEnabled, toEqual: true, timeout: 5))
+            if commit {
+                accept.click()
+            } else {
+                capture(app, "Outline Preview")
+                app.typeKey(.escape, modifierFlags: [])
+                try #require(accept.waitForNonExistence(timeout: 4))
+                #expect(welcome.exists)
+            }
+        }
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 5))
+        #expect(view.value as? String == "Fieldwork")
+        app.typeKey(.rightArrow, modifierFlags: [])
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Paper")
+        #expect(view.value as? String == "Paper")
+        #expect(try Data(contentsOf: source) == bytes)
+    }
+
+    @Test func officeCopy() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let dir = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let start = app.buttons["welcome-sample"].firstMatch
+        try #require(start.waitForExistence(timeout: 5))
+        start.click()
+        try #require(canvas(app).waitForExistence(timeout: 5))
+        app.typeKey("e", modifierFlags: [.control, .command])
+        let picker = app.popUpButtons["map-file-format"].firstMatch
+        try #require(picker.waitForExistence(timeout: 5))
+        picker.click()
+        let item = app.menuItems["Word Document (.docx)"].firstMatch
+        try #require(item.waitForExistence(timeout: 4))
+        item.click()
+        let check = app.checkBoxes["Number headings"].firstMatch
+        try #require(check.waitForExistence(timeout: 4))
+        check.click()
+        let export = app.buttons["save-copy"].firstMatch
+        try #require(export.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        capture(app, "Word Copy")
+        export.click()
+        try #require(app.buttons["OKButton"].firstMatch.waitForExistence(timeout: 4))
+        choosePath(dir, app: app)
+        let name = "Office-\(UUID().uuidString.prefix(8))"
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(name)
+        app.typeKey(.return, modifierFlags: [])
+        try #require(export.waitForNonExistence(timeout: 6))
+        let data = try Data(contentsOf: dir.appending(path: name + ".docx"))
+        let copy = try OutlineReader.read(data, pathExtension: "docx")
+        #expect(copy.file.map.ideas.count == 25 && copy.file.map.title == "A weekend\nby rail")
+    }
+
+    @Test func vectorCopy() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let dir = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let start = app.buttons["welcome-sample"].firstMatch
+        try #require(start.waitForExistence(timeout: 5))
+        start.click()
+        try #require(canvas(app).waitForExistence(timeout: 5))
+        app.typeKey("e", modifierFlags: [.control, .command])
+        let picker = app.popUpButtons["map-file-format"].firstMatch
+        try #require(picker.waitForExistence(timeout: 5))
+        picker.click()
+        let item = app.menuItems["Compressed SVG (.svgz)"].firstMatch
+        try #require(item.waitForExistence(timeout: 4))
+        item.click()
+        let check = app.checkBoxes["Transparent background"].firstMatch
+        try #require(check.waitForExistence(timeout: 4))
+        check.click()
+        let export = app.buttons["save-copy"].firstMatch
+        try #require(export.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        capture(app, "Vector Copy")
+        export.click()
+        try #require(app.buttons["OKButton"].firstMatch.waitForExistence(timeout: 4))
+        choosePath(dir, app: app)
+        let name = "Vector-\(UUID().uuidString.prefix(8))"
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(name)
+        app.typeKey(.return, modifierFlags: [])
+        try #require(export.waitForNonExistence(timeout: 6))
+        let data = try Data(contentsOf: dir.appending(path: name + ".svgz"))
+        #expect(data.starts(with: [31, 139, 8]))
+    }
+
+    @Test func travelCopy() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let dir = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let start = app.buttons["welcome-sample"].firstMatch
+        try #require(start.waitForExistence(timeout: 5))
+        start.click()
+        try #require(canvas(app).waitForExistence(timeout: 5))
+        app.typeKey("e", modifierFlags: [.control, .command])
+        let picker = app.popUpButtons["map-file-format"].firstMatch
+        try #require(picker.waitForExistence(timeout: 5))
+        picker.click()
+        let item = app.menuItems["Pack & Go (.petapack)"].firstMatch
+        try #require(item.waitForExistence(timeout: 4))
+        item.click()
+        let export = app.buttons["save-copy"].firstMatch
+        try #require(export.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        capture(app, "Travel Copy")
+        export.click()
+        try #require(app.buttons["OKButton"].firstMatch.waitForExistence(timeout: 4))
+        choosePath(dir, app: app)
+        let name = "Tour-\(UUID().uuidString.prefix(8))"
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(name)
+        app.typeKey(.return, modifierFlags: [])
+        try #require(export.waitForNonExistence(timeout: 6))
+        let url = dir.appending(path: name + ".petapack")
+        let data = try Data(contentsOf: url)
+        #expect(try TravelPack.read(data).map.ideas.count == 25)
+        app.terminate()
+        app.launch()
+        let open = app.buttons["welcome-open"].firstMatch
+        try #require(open.waitForExistence(timeout: 5))
+        open.click()
+        choosePath(url, app: app)
+        app.typeKey(.return, modifierFlags: [])
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 6))
+        app.typeKey(.rightArrow, modifierFlags: [])
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Transit")
+        #expect(view.value as? String == "Transit")
+        #expect(try Data(contentsOf: url) == data)
+    }
+
+    @Test func printPreview() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let dir = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let start = app.buttons["welcome-sample"].firstMatch
+        try #require(start.waitForExistence(timeout: 5))
+        start.click()
+        try #require(canvas(app).waitForExistence(timeout: 5))
+        app.typeKey("p", modifierFlags: .command)
+        let picker = app.popUpButtons["paper-scale"].firstMatch
+        try #require(picker.waitForExistence(timeout: 6))
+        picker.click()
+        let grid = app.menuItems["Poster Grid"].firstMatch
+        try #require(grid.waitForExistence(timeout: 3))
+        grid.click()
+        let next = app.buttons["paper-next"].firstMatch
+        try #require(next.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        next.click()
+        let save = app.buttons["paper-pdf"].firstMatch
+        try #require(save.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        capture(app, "Paper preview")
+        save.click()
+        try #require(app.buttons["OKButton"].firstMatch.waitForExistence(timeout: 4))
+        choosePath(dir, app: app)
+        let name = "Print-\(UUID().uuidString.prefix(8))"
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(name)
+        app.typeKey(.return, modifierFlags: [])
+        try #require(save.waitForNonExistence(timeout: 6))
+        let data = try Data(contentsOf: dir.appending(path: name + ".pdf"))
+        #expect(data.starts(with: Data("%PDF".utf8)))
+        app.typeKey("p", modifierFlags: [.control, .command])
+        let cancel = app.sheets["PDPrintPanel"].buttons["PDCancel"].firstMatch
+        try #require(cancel.waitForExistence(timeout: 18))
+        try #require(cancel.wait(for: \.isHittable, toEqual: true, timeout: 15))
+        cancel.click()
+        try #require(cancel.waitForNonExistence(timeout: 15))
+        app.typeKey("p", modifierFlags: .command)
+        try #require(next.waitForExistence(timeout: 6))
+        try #require(next.wait(for: \.isEnabled, toEqual: true, timeout: 6))
+        app.typeKey(.escape, modifierFlags: [])
+        #expect(save.waitForNonExistence(timeout: 4))
+    }
+
+    @Test func protectMap() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let base = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        let surface = canvas(app)
+        try #require(surface.waitForExistence(timeout: 5))
+        app.typeKey(.tab, modifierFlags: [])
+        try edit(app, title: "Tide patterns")
+        app.typeKey("s", modifierFlags: .command)
+        try #require(app.buttons["OKButton"].firstMatch.waitForExistence(timeout: 5))
+        choosePath(base, app: app)
+        let name = "Coast-\(UUID().uuidString.prefix(8))"
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(name)
+        app.typeKey(.return, modifierFlags: [])
+        let url = base.appending(path: name + ".petaminda")
+        let end = Date().addingTimeInterval(6)
+        while Date() < end && (try? NativePackage.open(url)) == nil {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        let original = try NativePackage.open(url)
+        #expect(original.map.ideas.count == 2)
+        func fileMenu(_ title: String) throws {
+            app.menuBars.menuBarItems["File"].click()
+            let item = app.menuItems[title].firstMatch
+            try #require(item.waitForExistence(timeout: 4))
+            item.click()
+        }
+        let phrase = "garden walk test value"
+        func enter(_ id: String, _ sample: String) throws {
+            let field = app.secureTextFields[id].firstMatch
+            try #require(field.waitForExistence(timeout: 6))
+            field.click()
+            app.typeText(sample)
+        }
+        try fileMenu("Set Password…")
+        try enter("new-map-password", phrase)
+        try enter("confirm-map-password", phrase)
+        let apply = app.buttons["apply-password"].firstMatch
+        try #require(apply.wait(for: \.isEnabled, toEqual: true, timeout: 4))
+        capture(app, "Set Password")
+        apply.click()
+        try #require(apply.waitForNonExistence(timeout: 6))
+        app.typeKey("s", modifierFlags: .command)
+        func checkOnDisk() throws {
+            let deadline = Date().addingTimeInterval(8)
+            while Date() < deadline {
+                if let box = try? ProtectedMap.native(in: FileWrapper(url: url)) {
+                    #expect(try box.unlock(password: phrase).file == original)
+                    return
+                }
+                RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+            }
+            Issue.record("No protected snapshot")
+            throw MapError.invalidFile
+        }
+        try checkOnDisk()
+        try fileMenu("Lock Map")
+        try #require(surface.waitForNonExistence(timeout: 6))
+        try enter("unlock-password", phrase)
+        app.buttons["unlock-map"].firstMatch.click()
+        try #require(surface.waitForExistence(timeout: 6))
+        app.terminate()
+        app.launch()
+        let open = app.buttons["welcome-open"].firstMatch
+        try #require(open.waitForExistence(timeout: 6))
+        open.click()
+        choosePath(url, app: app)
+        app.typeKey(.return, modifierFlags: [])
+        try enter("unlock-password", phrase)
+        #expect(!canvas(app).exists)
+        capture(app, "Unlock")
+        app.buttons["unlock-map"].firstMatch.click()
+        try #require(canvas(app).waitForExistence(timeout: 6))
+        app.typeKey(.rightArrow, modifierFlags: [])
+        #expect(canvas(app).value as? String == "Tide patterns")
+        try checkOnDisk()
+    }
+
     @Test func independentWindows() throws {
         let app = launched()
         defer { app.terminate() }

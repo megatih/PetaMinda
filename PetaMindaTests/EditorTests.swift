@@ -120,8 +120,9 @@ struct EditorTests {
         let editor = EditorSession(document: doc)
         editor.rename()
         editor.commit("研究計画")
-        let changed = try await doc.snapshot(contentType: .petaMinda)
-        let wrapper = try MapDocument.package(changed)
+        let snapshot = try await doc.snapshot(contentType: .petaMinda)
+        guard case .plain(let changed) = snapshot else { Issue.record("Unexpected protection"); return }
+        let wrapper = try snapshot.wrapper()
         let saved = try #require(wrapper.fileWrappers?["Preview.png"]?.regularFileContents)
         #expect(try saved == MapPreview(changed).png())
         #expect(try saved != opening.png())

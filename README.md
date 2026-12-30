@@ -4,7 +4,7 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, ten workspaces, illustrated 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
+This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, ten workspaces, illustrated 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX copies, local publishing, printing and optional password protection are included. The full example library remains in development. Windows interoperability is unverified. Keep the originals of important files.
 
 ## Build and run
 
@@ -90,7 +90,22 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 * Use **Edit → Find** to search the entire map, including folded ideas. Choose Find Options for multiple rules, regular expressions, saved searches and filtering. Closing Find restores visibility. Replacing text in titles resets rich formatting on changed titles.
 * To move part of a saved map into its own document, select a branch with children and choose **Content → Move Branch to Child Map…**. Choose a new filename. Both documents get links. Undo in the parent restores the branch and leaves the child file on disk.
 
-The English interface supports Unicode map text. See the [font substitutions](specs/VisualFidelity.md) and [original icon equivalents](specs/MarkerTable.md). The editor supports a subset of legacy styling. Unsupported data can be retained for future work without becoming editable. Protected files are unsupported.
+The English interface supports Unicode map text. See the [font substitutions](specs/VisualFidelity.md) and [original icon equivalents](specs/MarkerTable.md). The editor supports a subset of legacy styling. Unsupported data can be retained for future work without becoming editable. Password-protected files from other applications are unsupported.
+
+### Importing and sharing
+
+* Choose **File → Import Other Format…** with Control-Command-I. Review the outline and limitations before creating a document. Read supported outlines from Word, OPML, indented text, FreeMind, MindManager, NovaMind and XMind files. The additional legacy adapters are experimental. Recognized fields and variants are listed in the [file exchange notes](specs/Exchange.md).
+* Choose **File → Export a Copy…** with Control-Command-E. Check the preview and changes before selecting a destination. For iMindMap choose IMX or IMTX. The local round-trip tests cover editable copies of two collections and all 60 of their examples. Some data has no interchange equivalent. Prefer the native document for continued editing.
+* Export a Word, Excel, PowerPoint or OpenDocument file to edit a report elsewhere. The Office formats were tested with local readers and LibreOffice. Microsoft Office interoperability remains unverified.
+* For a drawing, choose the view, range and size. PNG, JPEG and PDF include timeline, task, presentation and 3D options. SVG and compressed SVG support the flat diagrams. For interactive reading, create an offline web page. External links are disabled by default.
+* **Pack & Go** creates a portable .petapack with attachments. Select which linked files to embed. Remaining links can be reconnected on another Mac. Choose **Audio Notes** for numbered clips or Wave files.
+* Use Command-P to print or save selected pages to PDF. Adjust paper, scale, margins, captions, poster grid and handouts in the preview. Control-Command-P reuses this window’s most recent layout and opens the Mac print panel.
+
+### Protecting a file
+
+Choose **File → Set Password…** and save. The protected .petaminda package has one encrypted file without an exposed preview. **File → Lock Map** clears the undo history and requires the password to return to editing. Use **Change Password…** to change or remove protection, then save. Pack & Go has its own password option. Opening a protected pack starts a protected editable copy.
+
+Save the password somewhere safe. The app can’t recover it. Earlier versions, original imports, the filename, files outside the package, the clipboard and ordinary exports can remain readable. Locking an open window doesn’t erase those copies.
 
 ## Development
 

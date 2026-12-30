@@ -21,8 +21,8 @@ public struct DiagramScene {
     public let bounds: CGRect
     public let paper: CGColor
     public let stationery: DiagramPaper
-    private let backdrop: BackdropLayer?
-    private let layers: [Graphic]
+    let backdrop: BackdropLayer?
+    let layers: [Graphic]
 
     public init(_ file: MapFile, kind: DiagramKind, focus: IdeaID? = nil, includeAncestors: Bool = false) throws {
         let layout = try DiagramLayout(file.map, kind: kind, focus: focus, includeAncestors: includeAncestors)
@@ -54,14 +54,13 @@ public struct DiagramScene {
         }
     }
 
-    public func draw(in context: CGContext, camera: Camera, viewport: CGRect) {
+    public func draw(in context: CGContext, camera: Camera, viewport: CGRect, transparent: Bool = false) {
         guard camera.scale > 0, !viewport.isEmpty else { return }
         context.saveGState()
         defer { context.restoreGState() }
         context.clip(to: viewport)
-        context.setFillColor(paper)
-        context.fill(viewport)
-        if stationery == .grid || stationery == .dotted {
+        if !transparent { context.setFillColor(paper); context.fill(viewport) }
+        if !transparent && (stationery == .grid || stationery == .dotted) {
             let spacing = max(14, min(100, camera.scale * 28))
             let x0 = camera.offset.x.truncatingRemainder(dividingBy: spacing) - spacing
             let y0 = camera.offset.y.truncatingRemainder(dividingBy: spacing) - spacing
@@ -88,7 +87,7 @@ public struct DiagramScene {
         context.scaleBy(x: camera.scale, y: camera.scale)
         context.setLineCap(.round)
         context.setLineJoin(.round)
-        backdrop?.draw(context, area: bounds.insetBy(dx: -40, dy: -40))
+        if !transparent { backdrop?.draw(context, area: bounds.insetBy(dx: -40, dy: -40)) }
         let clip = context.boundingBoxOfClipPath.insetBy(dx: -4, dy: -4)
         for layer in layers where clip.intersects(layer.bounds) { layer.draw(in: context) }
     }

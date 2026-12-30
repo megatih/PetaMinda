@@ -23,13 +23,13 @@ public struct MapScene {
     public let labelBounds: [IdeaID: CGRect]
     public let pictureBounds: [String: CGRect]
     let pictureOrder: [PictureTarget]
-    private let backdrop: BackdropLayer?
+    let backdrop: BackdropLayer?
     public let pictureCaptions: [String: CGRect]
     public let details: [ContentIndicator]
     public let badgeBounds: [IdeaID: [CGRect]]
     public let unresolvedMarkers: Set<String>
     public let unresolvedImages: Set<String>
-    private let layers: [Layer]
+    let layers: [Layer]
     private let hitOrder: [IdeaID]
     private let pixelPreview: Bool
 
@@ -202,6 +202,7 @@ final class SceneBuilder {
     func build() throws {
         let map = file.map
         let imported = map.metadata["model"] != nil
+        var pending = [(slot: Int, layer: Int)]()
         func sample(_ rect: CGRect) -> CGRect {
             if let resolution, imported { return MapPreview.sampleRect(rect, scale: resolution) }
             return rect
@@ -349,7 +350,9 @@ final class SceneBuilder {
                 if colored.isEmpty { add(.shape(label, .mapColor(style.text)), at: z + 1, title: true) }
             }
             regions[id] = frame
-            showContent(for: idea, in: frame, at: z + 5)
+            if map.hiddenDetails.count < DetailKind.allCases.count, idea.content.hasDetails || idea.task != nil {
+                pending.append((slot, z + 5))
+            }
             if idea.collapsed, layout.index.children[id] != nil {
                 let marker = CGRect(x: idea.position.x + 4, y: idea.position.y - 7, width: 14, height: 14)
                 icon("plus", in: marker, at: z + 3)
@@ -374,6 +377,21 @@ final class SceneBuilder {
             pictureBounds[picture.id] = graphic.bounds
         }
         try drawAnnotations()
+        if !pending.isEmpty {
+            var positions = DetailPlacement()
+            for rect in regions.values { positions.reserve(rect) }
+            for rect in pictureBounds.values { positions.reserve(rect) }
+            for rect in pictureCaptions.values { positions.reserve(rect) }
+            for rect in annotationLabels.values { positions.reserve(rect) }
+            for (slot, order) in pending {
+                try Task.checkCancellation()
+                let idea = map.ideas[slot]
+                owners = [idea.id]
+                if let frame = regions[idea.id] {
+                    showContent(for: idea, in: frame, at: order, positions: &positions)
+                }
+            }
+        }
     }
 
     func icon(_ key: String, in rect: CGRect, at z: Int) {

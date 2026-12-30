@@ -176,8 +176,28 @@ func check(_ args: [String]) throws {
     guard let directory = args.first else {
         throw CheckFailure("Usage: minda-check <directory-with-imtx-or-imx> [output]")
     }
+    if directory == "--paper", args.count == 2 {
+        try checkPaper(output: URL(filePath: args[1]))
+        return
+    }
+    if directory == "--graphics", args.count == 3 {
+        try graphicCopies(originals: URL(filePath: args[1]), output: URL(filePath: args[2]))
+        return
+    }
+    if directory == "--office-collections", args.count == 2 {
+        try checkOfficeCollections(URL(filePath: args[1], directoryHint: .isDirectory))
+        return
+    }
+    if directory == "--office", args.count == 2 {
+        try checkOffice(output: URL(filePath: args[1], directoryHint: .isDirectory))
+        return
+    }
     if directory == "--spatial-bench", args.count == 1 {
         try spatialBench()
+        return
+    }
+    if directory == "--copies", args.count == 3 {
+        try checkCopies(originals: URL(filePath: args[1]), output: URL(filePath: args[2]))
         return
     }
     if directory == "--objects", args.count == 2 {

@@ -56,10 +56,17 @@ extension EditorSession {
     func exportPlanning(_ output: PlanOutput, selectionOnly: Bool) async {
         let only = selectionOnly ? Set(selection) : nil
         let view = selectionOnly || output == .csv ? document.file.map : presentedMap
-        guard let url = await LocalFiles.destination(name: output.filename, types: [output.type]) else { return }
+        let revision = document.revision
+        let note = document.hasPassword ? "This report won’t have the map’s password protection." : nil
+        guard let url = await LocalFiles.destination(name: output.filename, types: [output.type], message: note)
+        else { return }
         do {
+            let suffix = (output.filename as NSString).pathExtension
+            guard MapOutput.valid(url, suffix: suffix, source: sourceURL, importedFrom: document.importedFrom)
+            else { throw LocalIssue.overwrite }
             let data = try await output.data(from: view, only: only)
             try Task.checkCancellation()
+            guard revision == document.revision else { throw LocalIssue.stale }
             try await LocalFiles.write(data, to: url)
         } catch is CancellationError {} catch { issue = error.localizedDescription }
     }

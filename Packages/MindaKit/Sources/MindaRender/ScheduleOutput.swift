@@ -5,8 +5,8 @@ import MindaGeometry
 
 extension ScheduleScene {
     public static let pageChartWidth: CGFloat = 394
-    private static let compactWidth: CGFloat = 400
-    private static let tableWidth: CGFloat = 1270
+    static let compactWidth: CGFloat = 400
+    static let tableWidth: CGFloat = 1270
 
     public func png(tableOnly: Bool = false) throws -> Data {
         try Task.checkCancellation()
@@ -79,8 +79,7 @@ extension ScheduleScene {
         return data as Data
     }
 
-    private func drawSection(_ cg: CGContext, table: CGFloat, chart: Bool, offset: CGFloat, height: CGFloat) throws
-    {
+    func drawSection(_ cg: CGContext, table: CGFloat, chart: Bool, offset: CGFloat, height: CGFloat) throws {
         let painter = SchedulePainter(cg)
         let head = Self.headerHeight
         if table > 0 {

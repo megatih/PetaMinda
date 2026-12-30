@@ -35,7 +35,7 @@ public enum IMXReader {
         guard root.name == "mmGraphModel", let cells = root.child("root")?.children, meta.name == "MapMeta" else {
             throw MapError.invalidFile
         }
-        let contents = try Assembly(cells)
+        let contents = try Assembly(cells, keys: Set(entries.keys))
         let map = try contents.makeMap(metadata: meta)
         let file = MapFile(map: map, resources: entries)
         try file.validate()
@@ -48,7 +48,9 @@ public enum IMXReader {
         var byID: [String: XMLTree] = [:]
         var incoming: [String: XMLTree] = [:]
 
-        init(_ cells: [XMLTree]) throws {
+        let content: IMXContent
+        init(_ cells: [XMLTree], keys: Set<String>) throws {
+            content = try IMXContent(keys: keys, cells: cells)
             self.cells = cells
             for cell in cells {
                 let id = try cell.required("id")
@@ -69,6 +71,8 @@ public enum IMXReader {
             var map = MindMap()
             map.ideas.removeAll()
             map.theme = .read(metadata)
+            map.tags = content.library
+            map.hiddenDetails = Set(DetailKind.allCases.filter { metadata[$0.rawValue + "Visible"] == "false" })
             map.metadata["model"] =
                 metadata["MindMapModelVersion"] ?? metadata.child("MindMapModelVersion")?["value"]
             map.metadata["title"] = metadata.child("Title")?["value"]
@@ -105,6 +109,7 @@ public enum IMXReader {
                 id: id, parent: try edge?.required("source"), kind: kind,
                 title: title, position: kind == .branch ? frame.origin : center)
             result.size = frame.size
+            result.content = content.read(values.fields)
             result.incomingID = edge?["id"]
             result.richTitle = values.fields.compactMap { $0.child("HTMLLabel")?.text }.first
             result.order = values.text("com.thinkbuzan.gaia.cell.order").flatMap(Int.init) ?? 0

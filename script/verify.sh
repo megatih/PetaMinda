@@ -24,6 +24,7 @@ run_check() {
   fi
   tail -3 "$log"
 }
+python3 script/shortcuts.py
 run_check package swift test --package-path Packages/MindaKit --enable-code-coverage
 coverage=$(swift test --package-path Packages/MindaKit --show-codecov-path)
 python3 script/coverage.py "$coverage" | tee build/logs/coverage.log
@@ -45,10 +46,13 @@ codesign --verify --strict --verbose "$app"
 codesign -d --entitlements - --xml "$app" 2>/dev/null | python3 -c '
 import sys, plistlib
 entitlements = plistlib.loads(sys.stdin.buffer.read())
-for key in ("app-sandbox", "files.user-selected.read-write"):
+for key in ("app-sandbox", "files.user-selected.read-write", "files.bookmarks.app-scope", "device.audio-input"):
     if not entitlements.get("com.apple.security." + key):
         sys.exit("Missing entitlement " + key)
 if any(k.startswith("com.apple.security.network") and v for k,v in entitlements.items()):
     sys.exit("Network entitlement found")
-print("Sandbox and selected-file entitlements passed")'
+if any("temporary-exception" in k and v for k,v in entitlements.items()):
+    sys.exit("Temporary sandbox exception in Release")
+print("Sandbox, scoped file and audio entitlements passed")'
+/usr/libexec/PlistBuddy -c 'Print :NSMicrophoneUsageDescription' "$app/Contents/Info.plist" | grep -q 'audio'
 echo "Selected checks passed."

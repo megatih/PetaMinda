@@ -7,6 +7,7 @@ struct DirectGesture {
     enum Operation {
         case trace(IdeaID, CanvasTool)
         case handle(HandleEdit)
+        case picture(String, PictureAction)
         case marquee([IdeaID])
     }
 
@@ -20,6 +21,7 @@ struct DirectGesture {
     var target: IdeaID?
     var editing: Bool {
         if case .handle = operation { return true }
+        if case .picture = operation { return true }
         return false
     }
 
@@ -58,7 +60,11 @@ struct DirectGesture {
         case .handle(let change):
             guard start.distance(to: end) * camera.scale >= 2 else { preview = nil; return }
             let candidate = try editor.proposed(change, to: end)
-            preview = try MapScene(candidate.focused(on: editor.focusID))
+            preview = try MapScene(editor.projected(candidate))
+        case .picture(let id, let action):
+            guard start.distance(to: end) * camera.scale >= 2 else { preview = nil; return }
+            let candidate = try editor.adjusted(id, action: action, start: start, end: end)
+            preview = try MapScene(editor.projected(candidate))
         case .marquee: break
         }
     }
@@ -72,6 +78,15 @@ struct DirectGesture {
             editor.drawBranch(tool, from: id, points: trace + [end])
         case .handle(let change):
             if preview != nil { editor.commitHandle(change, to: end, revision: revision) }
+        case .picture(let id, let action):
+            guard preview != nil else { editor.selectPicture(id); return }
+            let name =
+                switch action {
+                case .move: "Move Picture"
+                case .resize: "Resize Picture"
+                case .rotate: "Rotate Picture"
+                }
+            editor.edit(name) { file in file = try editor.adjusted(id, action: action, start: start, end: end) }
         case .marquee(let previous):
             guard let scene = editor.scene else { return }
             let inside = scene.layout.index.visible.filter { scene.regions[$0]?.intersects(frame) == true }
@@ -83,6 +98,26 @@ struct DirectGesture {
 extension MapCanvas {
     func directGesture(at point: CGPoint, hit id: IdeaID?, extend: Bool) -> DirectGesture? {
         guard editor.draft == nil else { return nil }
+        if editor.tool == .select, !extend {
+            if let id = editor.pictureID, let area = editor.scene?.pictureBounds[id] {
+                let screen = editor.camera.view(area)
+                let position = editor.camera.view(point)
+                if position.distance(to: CGPoint(x: screen.maxX, y: screen.maxY)) < 11 {
+                    return DirectGesture(.picture(id, .resize), at: point, editor: editor)
+                }
+                let grip = PictureGrip(
+                    area: screen, caption: editor.scene?.pictureCaptions[id].map(editor.camera.view))
+                if position.distance(to: grip.end) < 11 {
+                    return DirectGesture(.picture(id, .rotate), at: point, editor: editor)
+                }
+            }
+            if let picked = editor.scene?.picture(at: point),
+                id == nil || editor.displayFile.map.picture(picked)?.layer ?? 0 >= 0
+            {
+                editor.selectPicture(picked, inspect: false)
+                return DirectGesture(.picture(picked, .move), at: point, editor: editor)
+            }
+        }
         if let handle = editor.handles.first(where: { $0.position.distance(to: point) * editor.camera.scale <= 10 }
         ) {
             return DirectGesture(.handle(handle.edit), at: point, editor: editor)
@@ -180,7 +215,7 @@ extension MapCanvas {
                     CGPath(roundedRect: camera.view(area), cornerWidth: 10, cornerHeight: 10, transform: nil),
                     fill: true)
             }
-        case .handle: break
+        case .handle, .picture: break
         }
     }
 }

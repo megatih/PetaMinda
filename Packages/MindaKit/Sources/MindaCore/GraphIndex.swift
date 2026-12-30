@@ -39,7 +39,8 @@ public struct GraphIndex: Sendable {
     public let parents: [IdeaID: IdeaID]
 
     fileprivate init(_ map: MindMap) throws {
-        guard map.arrangement.isValid, !map.ideas.isEmpty, !map.theme.palette.isEmpty, !map.theme.widths.isEmpty,
+        guard map.filtersValid, map.backdrop?.isValid != false, map.arrangement.isValid, !map.ideas.isEmpty,
+            !map.theme.palette.isEmpty, !map.theme.widths.isEmpty,
             map.theme.widths.allSatisfy({ (0...1000).contains($0) })
         else { throw MapError.invalidGraph }
         guard map.ideas.count <= 200_000,
@@ -47,6 +48,7 @@ public struct GraphIndex: Sendable {
         else {
             throw MapError.limitExceeded
         }
+        let tagIDs = try map.validTags()
         var used = Set<String>()
         func reserve(_ key: String) throws {
             guard !key.isEmpty, key.utf8.count <= 1024, used.insert(key).inserted else {
@@ -60,7 +62,10 @@ public struct GraphIndex: Sendable {
         var origin = [IdeaID: IdeaID]()
         for (offset, idea) in map.ideas.enumerated() {
             try reserve(idea.id)
-            guard idea.position.isMapPoint, idea.size.isMapSize, idea.labelOffset?.isMapPoint != false,
+            guard idea.supplements?.isValid(tagIDs) != false, idea.icons.count <= 128,
+                idea.icons.allSatisfy(Idea.validIcon),
+                (6...192).contains(idea.iconSize ?? 24), idea.position.isMapPoint, idea.size.isMapSize,
+                idea.labelOffset?.isMapPoint != false,
                 (1...4096).contains(idea.style.fontSize), (0...1000).contains(idea.style.strokeWidth),
                 [idea.style.startWidth, idea.style.endWidth].compactMap({ $0 }).allSatisfy({
                     (0...1000).contains($0)

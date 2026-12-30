@@ -9,7 +9,8 @@ struct CanvasBridge: NSViewRepresentable {
 
     func makeNSView(context: Context) -> MapCanvas { MapCanvas(editor: editor) }
     func updateNSView(_ view: MapCanvas, context: Context) {
-        view.updateTools(editor.tool, annotation: editor.annotation)
+        view.updateTools(editor.tool, annotation: editor.annotation, picture: editor.pictureID)
+        view.hitKeys = editor.find.visible ? editor.find.hits.map(\.id) : []
         view.indicators = MapIndicators(
             grid: editor.gridVisible, order: editor.showOrder, pins: editor.showPins, collapse: editor.showFolds)
         view.refresh(scene: editor.scene, camera: editor.camera, selection: editor.selection, draft: editor.draft)
@@ -24,11 +25,14 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
     private var drag: Tracking?
     private var preview: MapScene?
     private var action: DirectGesture?
+    var hitKeys = [IdeaID]()
     var indicators = MapIndicators(grid: false, order: false, pins: true, collapse: false)
     private var activeTool = CanvasTool.select
     private var activeAnnotation: MapAnnotation?
+    private var activePicture: String?
 
-    func updateTools(_ tool: CanvasTool, annotation: MapAnnotation?) {
+    func updateTools(_ tool: CanvasTool, annotation: MapAnnotation?, picture: String?) {
+        activePicture = picture
         if activeTool != tool {
             activeTool = tool
             window?.invalidateCursorRects(for: self)
@@ -63,6 +67,7 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
     init(editor: EditorSession) {
         self.editor = editor
         super.init(frame: .zero)
+        clipsToBounds = true
         editor.canvas = self
         setAccessibilityElement(true)
         setAccessibilityRole(.group)
@@ -100,6 +105,11 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
     func refresh(scene: MapScene?, camera: Camera, selection: [IdeaID], draft: EditorSession.Draft?) {
         needsDisplay = true
         if let current = editor.current {
+            let details = current.content.indicators.map { $0.rawValue.capitalized }
+            setAccessibilityHelp(
+                details.isEmpty
+                    ? "Use the Map menu to edit this idea."
+                    : "Open the Content menu for " + details.joined(separator: ", ") + ".")
             setAccessibilityValue(current.title.isEmpty ? "Untitled idea" : current.title)
         } else {
             setAccessibilityValue("No selection")
@@ -114,13 +124,49 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
 
     override func draw(_ dirtyRect: NSRect) {
         guard let cg = NSGraphicsContext.current?.cgContext else { return }
+        cg.clip(to: bounds)
         cg.setFillColor(editor.scene?.paper ?? NSColor.white.cgColor)
         cg.fill(dirtyRect)
         guard let scene = preview ?? editor.scene else { return }
         if indicators.grid { drawGrid(in: cg, rect: dirtyRect) }
         scene.draw(in: cg, camera: editor.camera)
+        if !hitKeys.isEmpty {
+            cg.saveGState()
+            cg.setStrokeColor(NSColor.systemOrange.cgColor)
+            cg.setLineWidth(2.5)
+            cg.setLineDash(phase: 0, lengths: [6, 3])
+            for id in hitKeys {
+                guard let area = scene.labelBounds[id] ?? scene.regions[id] else { continue }
+                let rect = editor.camera.view(area).insetBy(dx: -3, dy: -3)
+                guard rect.intersects(dirtyRect) else { continue }
+                cg.addPath(CGPath(roundedRect: rect, cornerWidth: 6, cornerHeight: 6, transform: nil))
+                cg.strokePath()
+            }
+            cg.restoreGState()
+        }
         drawIndicators(in: cg, scene: scene, dirty: dirtyRect, options: indicators)
         guard editingID == nil else { return }
+        if let activePicture, let area = scene.pictureBounds[activePicture] {
+            let rect = editor.camera.view(area)
+            cg.saveGState()
+            cg.setLineWidth(1.5)
+            cg.setStrokeColor(highlight.cgColor)
+            cg.setFillColor(NSColor.white.cgColor)
+            cg.stroke(rect)
+            let grip = PictureGrip(
+                area: rect, caption: scene.pictureCaptions[activePicture].map(editor.camera.view))
+            cg.move(to: grip.start)
+            cg.addLine(to: grip.end)
+            cg.strokePath()
+            let knob = CGRect(x: grip.end.x - 5, y: grip.end.y - 5, width: 10, height: 10)
+            cg.fillEllipse(in: knob)
+            cg.strokeEllipse(in: knob)
+            let size = CGRect(x: rect.maxX - 5, y: rect.maxY - 5, width: 10, height: 10)
+            cg.fill(size)
+            cg.stroke(size)
+            cg.restoreGState()
+            return
+        }
         drawToolOverlay(in: cg, scene: scene, gesture: action)
         if editor.annotation != nil || editor.tool == .reshape || action?.editing == true { return }
         for id in editor.selection {
@@ -154,6 +200,25 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
         let location = local(event)
         if let target = hitFold(at: location) { editor.select(target); editor.fold(); return }
         let position = editor.camera.world(location)
+        if editor.tool == .select, let detail = editor.scene?.detail(at: position) {
+            editor.select(detail.owner)
+            let tool: ContentTool =
+                switch detail.kind {
+                case .notes: .notes
+                case .comments: .comments
+                case .links, .attachments: .files
+                case .audio: .audio
+                case .tags: .tags
+                }
+            editor.showContent(tool)
+            return
+        }
+        if event.clickCount == 2, editor.tool == .select, let image = editor.scene?.picture(at: position),
+            let source = editor.displayFile.map.picture(image)
+        {
+            if source.sourceType == .sketch { editor.startSketch(source); return }
+            if source.sourceType == .table || source.workbook != nil { editor.startTable(source); return }
+        }
         let id = editor.scene?.hit(position, tolerance: 7 / editor.camera.scale)
         let extend = !event.modifierFlags.intersection([.shift, .command]).isEmpty
         if let tracking = directGesture(at: position, hit: id, extend: extend) {
@@ -169,7 +234,9 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
             return
         }
         if let id {
-            if extend || !editor.selection.contains(id) { editor.select(id, extending: extend) }
+            if editor.pictureID != nil || extend || !editor.selection.contains(id) {
+                editor.select(id, extending: extend)
+            }
             if event.clickCount == 2 {
                 editor.select(id)
                 editor.rename()
@@ -207,7 +274,7 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
             var moved = editor.document.file
             do {
                 try moved.map.translate(Set(editor.selection), by: delta)
-                preview = try MapScene(moved.focused(on: editor.focusID))
+                preview = try MapScene(editor.projected(moved))
                 needsDisplay = true
             } catch {
                 clearTracking()
@@ -267,6 +334,21 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
     override func keyDown(with event: NSEvent) {
         if event.modifierFlags.contains(.command) || event.modifierFlags.contains(.control) {
             super.keyDown(with: event)
+            return
+        }
+        if editor.pictureID != nil {
+            let step: CGFloat = event.modifierFlags.contains(.shift) ? 10 : 1
+            switch event.keyCode {
+            case 123...126:
+                let delta = CGSize(
+                    width: event.keyCode == 123 ? -step : event.keyCode == 124 ? step : 0,
+                    height: event.keyCode == 125 ? step : event.keyCode == 126 ? -step : 0)
+                editor.adjustPicture("Move Picture") { $0.move(by: delta) }
+            case 49, 36, 76: editor.inspector = true
+            case 51, 117: editor.delete()
+            case 53: if action != nil { clearTracking() } else { editor.pictureID = nil }
+            default: super.keyDown(with: event)
+            }
             return
         }
         if event.modifierFlags.contains(.option), [123, 124, 125, 126].contains(event.keyCode) {

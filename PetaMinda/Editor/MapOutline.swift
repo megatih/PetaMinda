@@ -9,10 +9,19 @@ struct MapOutline: View {
 
     var body: some View {
         OutlineBridge(editor: editor)
-            .searchable(text: $editor.search, placement: .sidebar, prompt: "Find an idea")
+            .safeAreaInset(edge: .top) {
+                HStack {
+                    Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                    TextField("Filter outline", text: $editor.search).textFieldStyle(.plain)
+                    if !editor.search.isEmpty {
+                        Button("Clear outline filter", systemImage: "xmark.circle.fill") { editor.search = "" }
+                            .buttonStyle(.plain).labelStyle(.iconOnly)
+                    }
+                }.padding(7).background(.quinary, in: RoundedRectangle(cornerRadius: 8)).padding(9)
+            }
             .overlay {
                 if !editor.search.isEmpty
-                    && !editor.displayFile.map.ideas.contains(where: {
+                    && !editor.presentedMap.ideas.contains(where: {
                         $0.title.localizedStandardContains(editor.search)
                     })
                 {
@@ -34,7 +43,7 @@ private struct OutlineBridge: NSViewRepresentable {
     }
     func updateNSView(_ scroll: NSScrollView, context: Context) {
         (scroll.documentView as? IdeaOutline)?.present(
-            file: editor.displayFile, tree: editor.scene?.layout.index,
+            map: editor.presentedMap, tree: editor.scene?.layout.index,
             revision: editor.document.revision, focus: editor.focusID, draft: editor.draft?.id,
             filter: editor.search, selection: editor.selection)
     }
@@ -58,6 +67,7 @@ private final class IdeaOutline: NSOutlineView, NSOutlineViewDataSource, NSOutli
     private var draft: IdeaID?
     private var focus: IdeaID?
     private var query = ""
+    private var displayed = [IdeaID]()
     private let key = NSUserInterfaceItemIdentifier("Idea")
 
     init(editor: EditorSession) {
@@ -95,23 +105,26 @@ private final class IdeaOutline: NSOutlineView, NSOutlineViewDataSource, NSOutli
     required init?(coder: NSCoder) { fatalError() }
 
     func present(
-        file: MapFile, tree: GraphIndex?, revision: Int, focus: IdeaID?, draft: IdeaID?, filter: String,
+        map: MindMap, tree: GraphIndex?, revision: Int, focus: IdeaID?, draft: IdeaID?, filter: String,
         selection: [IdeaID]
     ) {
         guard let tree else { return }
         applying = true
         defer { applying = false }
-        let rebuild = version != revision || self.draft != draft || self.focus != focus || filter != query
+        let rebuild =
+            version != revision || self.draft != draft || self.focus != focus || filter != query
+            || tree.visible != displayed
         if rebuild {
             version = revision
             self.focus = focus
             self.draft = draft
             query = filter
+            displayed = tree.visible
             var allowed = Set(tree.visible)
             if !query.isEmpty {
                 let matching = allowed.filter { id in
                     guard let i = tree.positions[id] else { return false }
-                    return file.map.ideas[i].title.localizedStandardContains(filter)
+                    return map.ideas[i].title.localizedStandardContains(filter)
                 }
                 allowed = matching.union(tree.ancestors(of: matching))
             }
@@ -123,7 +136,7 @@ private final class IdeaOutline: NSOutlineView, NSOutlineViewDataSource, NSOutli
                 guard let slot = tree.positions[id] else { continue }
                 let row = rows[id] ?? Row(id)
                 rows[id] = row
-                items[id] = file.map.ideas[slot]
+                items[id] = map.ideas[slot]
                 if let parent = tree.parents[id] {
                     children[parent, default: []].append(row)
                 } else {

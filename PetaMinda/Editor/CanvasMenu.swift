@@ -11,10 +11,11 @@ extension MapCanvas: NSMenuItemValidation {
 
     func validateMenuItem(_ item: NSMenuItem) -> Bool {
         switch item.action {
-        case #selector(copy(_:)): return editor.ready
+        case #selector(copy(_:)): return editor.ready || editor.pictureID != nil
         case #selector(cut(_:)): return editor.canDelete
         case #selector(paste(_:)), #selector(pasteAsPlainText(_:)):
-            return editor.draft == nil && NSPasteboard.general.availableType(from: [.mapFragment, .string]) != nil
+            return editor.draft == nil
+                && NSPasteboard.general.availableType(from: [.mapFragment, .string, .png, .tiff]) != nil
         default: return true
         }
     }
@@ -37,7 +38,17 @@ extension MapCanvas: NSMenuItemValidation {
             item.representedObject = CanvasAction(action)
             menu.addItem(item)
         }
+        if let id = editor.scene?.picture(at: at), let picture = editor.displayFile.map.picture(id) {
+            editor.selectPicture(id, inspect: false)
+            add("Show Picture Inspector", "sidebar.right") { [weak editor] in editor?.inspector = true }
+            add("Replace Image…", "photo") { [weak editor] in editor?.chooseImage(.replace(id)) }
+            add("Save Image…", "square.and.arrow.up") { [weak editor] in editor?.savePicture(picture) }
+            add("Copy", "doc.on.doc") { [weak editor] in editor?.copy() }
+            add("Delete Picture", "trash") { [weak editor] in editor?.delete() }
+            return menu
+        }
         if let hit {
+            editor.pictureID = nil
             add("Edit Idea", "pencil") { [weak editor] in
                 editor?.select(hit); editor?.rename()
             }
@@ -65,6 +76,8 @@ extension MapCanvas: NSMenuItemValidation {
             if editor.canSwap {
                 add("Swap Locations", "arrow.left.arrow.right") { [weak editor] in editor?.swap() }
             }
+            add("Notes…", "note.text") { [weak editor] in editor?.showContent(.notes) }
+            add("Links and Files…", "paperclip") { [weak editor] in editor?.showContent(.files) }
             add("Show Inspector", "sidebar.right") { [weak editor] in editor?.inspector = true }
             add("Focus on Branch", "scope") { [weak editor] in editor?.focusSelection() }
             menu.addItem(.separator())

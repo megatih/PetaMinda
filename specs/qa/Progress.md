@@ -98,3 +98,51 @@ On 30 December 2026 the complete run of `script/verify.sh --ui` passed 96 packag
 The layout pass included a 10,000-level graph, automatic placement under undo, visibility, pins, sizing, precision, alignment and grid behavior. Shape tests and a visual sheet covered eleven flow symbols, their labels and connectors. The initial overview obscured two end labels. Camera tests now keep the fitted map clear at three aspect ratios. The first real outline drop failed even though the model tests passed. A native outline subsequently passed drag, changed indentation, undo, redo, collapse and expansion. A placement correction made the new child legible after moving it under a sibling. A system automation prompt was visible above the test app during some captures. The tests still completed. Project code does not accept permission prompts.
 
 The Release drawing executable rechecked both collections. All 60 passed structural, stripped-input, intrinsic gallery and comparison checks. All 60 full reference-size output files matched M04 byte for byte. The candidate sources and local bundle were checked against the private inventory. Test result storage now assigns each isolated UI run its own result path to avoid Xcode evicting earlier screenshots. The clean checkout checks this change before publication.
+
+## M05 · Published
+
+The independent checkout passed the same package, app, eight-window, Release and sandbox checks. All eight isolated results remained available. The revised overview and boundary screenshots showed clear labels. The final source audit checked 145 files and 184 historical path versions. GitHub main matched [0b310c8](https://github.com/megatih/PetaMinda/commit/0b310c83890360868bc8adf69460df54a1c0ed2b).
+
+## M06a · Content checks
+
+On 30 December 2026 the standalone package suite passed with the new content, interchange and indicator tests. Xcode passed 26 app tests including private bookmark resolution and loss, style conversions, Japanese RTF, undo, redo and empty notes. The focused ideaContent UI test formatted text, applied it, reopened and cancelled, added a web destination, chose the same temporary file twice through the system panel for an embedded copy and a linked file, and posted a comment. The 42.7-second run passed. Four dark appearance captures showed the sheet layouts, distinct attachment actions and unobstructed indicators. No destination was visited. The private collection contains no populated comments, notes or file links, so independent IMX fixtures cover these cases. Windows interoperability remains unverified.
+
+## M06b · Pictures and tags
+
+The package run for picture manipulation passed with 97.74% aggregate executable line coverage. A separate private corpus run passed all 60 documents, with unchanged minimum scores of 0.9623 (foreground F1) and 0.9517 (structural similarity). Xcode passed 28 app tests including rotation, clipboard, undo, resizing, corrupt data and spread of media across documents. The visualContent window test exposed a shortcut that did not open the library. Option-Command-6 subsequently passed search, adding a tree symbol, creating a tag and choosing artwork. Review showed that a caption could sit under its owner and a rotation control could cover the revised caption. Added regression checks for both. The final 28.3-second focused run showed a clear caption with a side handle, followed by deletion and undo.
+
+The app now has a scoped bookmark entitlement for user-selected linked files. A local reference stores an opaque identifier in the graph. When opening a map on a different Mac use Reconnect to select the local copy. Embedded files travel with the document.
+
+## M06c · Sketch and table checks
+
+The package suite passed 119 tests (38 core, 22 geometry, 19 files, 40 rendering) at 97.79% aggregate coverage, with 32 passing app tests. The sketch window drew two marks with simulated pointer input. Applying and reopening showed both objects unchanged. Xcode’s default interruption monitor reported handling a system automation dialog by choosing Don’t Allow. No automation access was granted by project code. The separate table window entered a label, 12 and a formula. The displayed result was 48. Reopening showed the original expression. The app tests include independent history, stale revisions, malformed source and disk persistence.
+
+The private calculation compared digests of independently transcribed sheets with the decoded worksheet names, every value and empty location. Both workbooks matched, including five zeroes and both empty companion sheets. The corpus checker edited a cell in a copy of each, re-rendered and reopened the native copy, and checked that the original workbook was still byte-identical. Unmodified maps passed all 60 reference comparisons again. Local table support is bounded to 16 sheets, 256 rows and 64 columns per sheet. The Excel adapter reads a subset of BIFF8 cell types. It preserves the original source. It does not execute imported code, recover general formula definitions or promise Excel formatting fidelity after an edit.
+
+The audio input adapter requested no microphone access in testing. Three additional app tests used synthetic PCM and injected sources to check refusal, missing hardware, an interrupted session with and without a playable result, pause and resume, delayed permission after cancellation and persistence. A focused 22-second window run chose a three-second silent WAV through Open, verified Play, Pause and Remove, then dismissed the sheet. Live microphone capture remains unverified. Debug entitlements showed the microphone purpose and Xcode test runner exceptions. The Release gate explicitly excludes temporary exceptions.
+
+## M06d · Search and linked maps
+
+Search tests cover mixed languages, hidden and folded branches, title, note, tag, icon, picture, attachment, audio, address and comment fields. The state tests passed all four filter projections, invalid expression recovery, named searches, undo after replacement and an injected spelling correction after a composed character. The macOS text service supplies the active dictionary. The dictionary contents are not part of the test. The first interactive search test passed its key events, but the canvas drew over the search bar. Explicit clipping and a repeat visual review verified the fix.
+
+Child map tests covered cancel, concurrent editing, same-file refusal, earlier and later failures, embedded data and connections crossing the cut. The first real save test exposed a shortcut conflict with Show Overview. The revised Control-Command-K test passed both save panels and verified the child’s central idea, return link, parent link and Undo. The build now checks 41 distinct literal menu shortcuts. Undo restores the parent and keeps the written child. Linked documents do not synchronize later edits automatically.
+
+The private content inventory has 98 action candidates. Menu actions and lower-level model updates overlap. File links, notes, comments, audio, icons, images, tags, sketch operations, spelling, search and visibility have local workflows. Media playback uses AVFoundation or an explicit Quick Look action on an embedded copy. The general image browser and in-app help belong to M11. Online feedback, support and contact lookup are excluded. M08 adds schedule criteria. M10 checks interchange of authored content.
+
+On 30 December 2026 the package run passed 42 core, 22 geometry, 19 files and 40 rendering tests. All 39 application tests passed. Release-mode corpus testing checked 5,818 graph elements, 2,673 branches, 348 embedded entries, 391 icon references and six relationships. All 60 renderings were byte-identical to M05. Minimum F1 remained 0.9623 and minimum structural similarity 0.9517. Both private workbook checks passed.
+
+| Module | Lines | Coverage |
+| --- | --- | --- |
+| Model | 2,569/2,626 | 97.83% |
+| Geometry | 819/839 | 97.62% |
+| Files | 1,054/1,092 | 96.52% |
+| Aggregate | 4,442/4,557 | 97.48% |
+| Rendering | 2,583/2,680 | 96.38% |
+
+### M06 cumulative candidate
+
+The full `script/verify.sh --ui` run passed 15 isolated window tests plus Debug, Release, local signature and entitlement checks. Release has scoped bookmarks, microphone and user-selected file access, with no networking or temporary exceptions. Xcode again reported selecting Don’t Allow on a system automation dialog. The additional test of a second edit after a successful child save first hit an assertion in a test undo manager set to manual grouping. Detaching that test manager before simulating the other window fixed the fixture. The 39 app tests passed again, including the stale revision check after the write. Both documents retained the expected contents. Live recording and Windows operation remain unverified.
+
+### M06 publication gate
+
+Passed on 30 December 2026. A clean source snapshot also built in Debug and Release, passed 123 package tests and 39 app tests, verified local signing and passed the independent resource and privacy scan. Repeating the window tests on that snapshot stopped before enumeration while macOS was waiting for local authentication for Xcode automation. Those extra runs have no window result. The 15 passing window tests above ran against the main working tree. Only an extra app-test assertion and this report changed after that full run. The app tests passed again on both trees.

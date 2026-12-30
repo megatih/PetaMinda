@@ -58,6 +58,7 @@ public struct Idea: Codable, Equatable, Identifiable, Sendable {
     public var targetPoint: CGPoint?
     public var imageKey: String?
     public var icons: [String] = []
+    public var iconSize: CGFloat?
     public var collapsed = false
     public var pinned = false
     public var richTitle: String?
@@ -68,6 +69,11 @@ public struct Idea: Codable, Equatable, Identifiable, Sendable {
         return runs
     }
     public var attributes: [String: String] = [:]
+    var supplements: IdeaContent?
+    public var content: IdeaContent {
+        get { supplements ?? IdeaContent() }
+        set { supplements = newValue.hasDetails ? newValue : nil }
+    }
     public var isHidden: Bool {
         get { attributes["isHidden"] == "true" }
         set { attributes["isHidden"] = newValue ? "true" : nil }
@@ -130,6 +136,8 @@ public struct Picture: Codable, Equatable, Identifiable, Sendable {
     public var caption = ""
     public var editor: String?
     public var workbook: String?
+    public var sourceKey: String?
+    public var followsBranch: Bool?
 
     public init(id: String = UUID().uuidString, owner: IdeaID?, key: String, frame: CGRect) {
         self.id = id
@@ -149,10 +157,26 @@ public struct MindMap: Codable, Equatable, Sendable {
         set { groups = newValue.isEmpty ? nil : newValue }
     }
     public var pictures: [Picture] = []
+    public var backdrop: MapBackdrop?
     private var arrangementSettings: MapArrangement?
     public var arrangement: MapArrangement {
         get { arrangementSettings ?? MapArrangement() }
         set { arrangementSettings = newValue == MapArrangement() ? nil : newValue }
+    }
+    private var filters: [SavedFilter]?
+    public var savedFilters: [SavedFilter] {
+        get { filters ?? [] }
+        set { filters = newValue.isEmpty ? nil : newValue }
+    }
+    private var tagLibrary: [MapTag]?
+    public var tags: [MapTag] {
+        get { tagLibrary ?? [] }
+        set { tagLibrary = newValue.isEmpty ? nil : newValue }
+    }
+    private var hiddenContent: Set<DetailKind>?
+    public var hiddenDetails: Set<DetailKind> {
+        get { hiddenContent ?? [] }
+        set { hiddenContent = newValue.isEmpty ? nil : newValue }
     }
     public var theme = MapTheme()
     public var metadata: [String: String] = [:]
@@ -178,7 +202,17 @@ public struct MapFile: Equatable, Sendable {
     }
 
     public var referencedKeys: Set<String> {
-        Set(map.pictures.map(\.key) + map.ideas.compactMap(\.imageKey) + map.pictures.compactMap(\.workbook))
+        var keys = Set(
+            map.pictures.map(\.key) + map.ideas.compactMap(\.imageKey) + map.pictures.compactMap(\.workbook))
+        if let key = map.backdrop?.key { keys.insert(key) }
+        keys.formUnion(map.pictures.compactMap(\.sourceKey))
+        for idea in map.ideas {
+            if !idea.icons.isEmpty { keys.formUnion(idea.icons.compactMap(Idea.customIconKey)) }
+            if let content = idea.supplements {
+                keys.formUnion(content.links.compactMap(\.resourceKey))
+            }
+        }
+        return keys
     }
 
     public func validate() throws {
@@ -191,6 +225,13 @@ public struct MapFile: Equatable, Sendable {
     public func edited(_ change: (inout MapFile) throws -> Void) throws -> MapFile {
         var candidate = self
         try change(&candidate)
+        // Keep legacy package members intact. Only collect unreferenced bytes
+        // that PetaMinda itself added as user media.
+        if !resources.isEmpty {
+            for key in referencedKeys.subtracting(candidate.referencedKeys) where key.hasPrefix("media/") {
+                candidate.resources[key] = nil
+            }
+        }
         try candidate.validate()
         return candidate
     }

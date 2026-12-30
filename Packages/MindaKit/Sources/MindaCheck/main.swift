@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 import CoreGraphics
 import MindaCore
 import MindaFiles
@@ -29,6 +30,7 @@ struct Record: Codable {
     var bodyFrames: [String: CGRect]?
     var markerFrames: [CGRect]?
     var pictureFrames: [String: CGRect]?
+    var workbookDigests: [String]?
     var render: String?
 }
 
@@ -44,6 +46,30 @@ func verify(_ original: Data, path: String, output: URL?, serial: Int) throws ->
     strippedGraph.id = map.id
     guard strippedGraph == map else { throw CheckFailure("Preview affected import") }
 
+    var workbookDigests = [String]()
+    for item in map.pictures where item.workbook != nil {
+        let book = try file.table(for: item)
+        guard try TableBook.read(book.encoded()) == book else { throw CheckFailure("Spreadsheet cells changed") }
+        var revised = book
+        revised.sheets[book.active][0, 0] = "Edited"
+        let newImage = try TableRenderer(revised.sheets[revised.active])
+        let editedTable = try file.edited { candidate in
+            try candidate.saveDrawing(
+                .table, source: revised.encoded(), render: newImage.png(), size: newImage.size,
+                placement: .replace(item.id))
+        }
+        let reopened = try NativePackage.decode(NativePackage.encode(editedTable))
+        guard let target = reopened.map.picture(item.id),
+            try reopened.table(for: target) == revised,
+            target.workbook == item.workbook, target.key != item.key,
+            let originalSource = item.workbook,
+            reopened.resources[originalSource] == file.resources[originalSource]
+        else { throw CheckFailure("Editable workbook recovery failed") }
+        workbookDigests += book.sheets.map { grid in
+            let bytes = Data((grid.name + "\n" + grid.export(separator: "\t")).utf8)
+            return SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
+        }
+    }
     let root = index.roots[0]
     let changed = try file.edited { next in
         try next.map.modify(root) { $0.title += " · 編集" }
@@ -100,7 +126,8 @@ func verify(_ original: Data, path: String, output: URL?, serial: Int) throws ->
         projection: preview?.unscaledBounds, previewScale: preview?.camera.scale,
         paperOrigin: preview?.camera.offset, upperItem: preview?.scene.upperItem,
         lowerItem: preview?.scene.lowerItem,
-        labelFrames: labels, bodyFrames: bodies, markerFrames: markers, pictureFrames: pictures, render: render)
+        labelFrames: labels, bodyFrames: bodies, markerFrames: markers, pictureFrames: pictures,
+        workbookDigests: workbookDigests.isEmpty ? nil : workbookDigests, render: render)
 }
 
 func check(_ args: [String]) throws {

@@ -66,12 +66,14 @@ extension EditorSession {
         guard draft == nil else { return }
         canvas?.cancelTracking()
         if next != .reshape { annotation = nil }
+        pictureID = nil
         tool = next
         canvas?.focus()
     }
 
     func inspect(_ object: MapAnnotation) {
         guard draft == nil, let scene, !scene.frame(for: object).isNull else { return }
+        pictureID = nil
         annotation = object
         tool = .select
         inspector = true

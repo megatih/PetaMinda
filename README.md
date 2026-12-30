@@ -4,7 +4,7 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export, additional workspaces and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
+This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export, additional workspaces and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
 
 ## Build and run
 
@@ -39,6 +39,11 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 | Pinch, Command-Plus, Command-Minus | Zoom |
 | Command-0, Command-1 | Fit the map or use actual size |
 | Option-Command-O, Option-Command-I | Toggle the outline or inspector |
+| Option-Command-N, Shift-Command-K | Write notes or manage links and attachments |
+| Control-Command-K | Move the selected branch to a child map |
+| Option-Command-6, 7, 8, 9 | Open icons, a sketch, a table or audio notes |
+| Command-F, Option-Command-F | Find content or replace plain title text |
+| Command-G, Shift-Command-G | Next or previous match |
 | Command-Z, Shift-Command-Z | Undo or redo |
 
 ### Working with a larger map
@@ -47,6 +52,14 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 * Choose **Draw → Trace Branch** and drag from an idea. Type the new title, then press Return. Choose **Edit Points** to move the tip, caption or bends. Click a relationship or the edge of a boundary for its inspector.
 * To build a flowchart, choose a symbol from **Draw → Flowchart**. Drag it into position. Choose **Draw Relationship** and drag between two symbols.
 * Pin ideas through **Map → Pins**. Use **Arrange** for spacing, automatic layout, alignment, grid and overview controls. Pin ideas before running layout to keep their positions. Layout is manual by default. The document remembers snap settings. The window owns focus, grid visibility and the overview.
+
+### Working with content
+
+* Select an idea and open **Content**. Add a picture, comment or colored tag. Use the inspector to change image size, caption and rotation. Sketches and tables keep editable sources and a rendered image. Table arithmetic supports a subset of spreadsheet formulas.
+* **Links and Files** lets you attach a copy or link to a local file. Attached copies travel inside the map. Linked files may need to be reconnected on another Mac. Opening a web or email address is an explicit action in an external app.
+* Import an audio file or press Record to request microphone access. When recording is unavailable, importing still works.
+* Use **Edit → Find** to search the entire map, including folded ideas. Choose Find Options for multiple rules, regular expressions, saved searches and filtering. Closing Find restores visibility. Replacing text in titles resets rich formatting on changed titles.
+* To move part of a saved map into its own document, select a branch with children and choose **Content → Move Branch to Child Map…**. Choose a new filename. Both documents get links. Undo in the parent restores the branch and leaves the child file on disk.
 
 The English interface supports Unicode map text. See the [font substitutions](specs/VisualFidelity.md) and [original icon equivalents](specs/MarkerTable.md). The editor supports a subset of legacy styling. Unsupported data can be retained for future work without becoming editable. Protected files are unsupported.
 

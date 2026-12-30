@@ -18,11 +18,11 @@ extension EditorSession {
     func allowedTransfer(_ items: [IdeaTransfer], onto target: IdeaID) -> [IdeaID]? {
         guard !items.isEmpty, items.allSatisfy({ $0.window == dragSessionID && $0.revision == document.revision }),
             draft == nil, let tree = scene?.layout.index, let index = tree.positions[target],
-            displayFile.map.ideas[index].kind != .flow
+            presentedMap.ideas[index].kind != .flow
         else { return nil }
         let ids = Set(items.flatMap(\.ids))
         guard !ids.isEmpty, !tree.descendants(of: ids).contains(target), scene?.regions[target] != nil,
-            ids.allSatisfy({ id in tree.positions[id].map { displayFile.map.ideas[$0].kind != .flow } == true })
+            ids.allSatisfy({ id in tree.positions[id].map { presentedMap.ideas[$0].kind != .flow } == true })
         else { return nil }
         return tree.topmost(in: ids)
     }

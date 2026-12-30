@@ -30,6 +30,23 @@ struct EditorCommands: Commands {
                 }
             }.disabled(editor == nil || editor?.draft != nil)
         }
+        CommandGroup(after: .textEditing) {
+            Group {
+                Menu("Find") {
+                    Button("Find in Map…", systemImage: "magnifyingglass") { editor?.openFind() }.keyboardShortcut(
+                        "f")
+                    Button("Find and Replace…") { editor?.openFind(replace: true) }.keyboardShortcut(
+                        "f", modifiers: [.command, .option])
+                    Button("Find Next") { editor?.stepHit(1) }.keyboardShortcut("g")
+                    Button("Find Previous") { editor?.stepHit(-1) }.keyboardShortcut(
+                        "g", modifiers: [.command, .shift])
+                    Button("Select Matches") { editor?.selectMatches() }.disabled(
+                        editor?.find.hits.isEmpty != false)
+                }
+                Button("Check Spelling in Titles…") { editor?.checkSpelling() }
+            }.disabled(
+                editor == nil || editor?.draft != nil || editor?.contentTool != nil || editor?.spelling != nil)
+        }
         CommandMenu("Map") {
             Group {
                 Button("Add Branch", systemImage: "plus") { editor?.insert() }
@@ -59,6 +76,10 @@ struct EditorCommands: Commands {
         }
         CommandMenu("Draw") {
             DrawingMenu(editor: editor).disabled(editor == nil || editor?.draft != nil)
+        }
+        CommandMenu("Content") {
+            ContentMenu(editor: editor).disabled(
+                editor == nil || editor?.draft != nil || editor?.contentTool != nil)
         }
         CommandMenu("Arrange") {
             ArrangementMenus(editor: editor).disabled(editor == nil || editor?.draft != nil)

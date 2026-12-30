@@ -6,6 +6,8 @@ import MindaGeometry
 /// Immutable display list, shared by the interactive canvas and offscreen exports.
 /// Spatial bounds refer to document coordinates, irrespective of backing scale.
 public struct MapScene {
+    /// Slot indices in layout always refer to this projection.
+    public let map: MindMap
     public let layout: BranchLayout
     public let paper: CGColor
     public let bounds: CGRect
@@ -20,6 +22,10 @@ public struct MapScene {
     let annotationStrokes: [String: CGFloat]
     public let labelBounds: [IdeaID: CGRect]
     public let pictureBounds: [String: CGRect]
+    let pictureOrder: [PictureTarget]
+    private let backdrop: BackdropLayer?
+    public let pictureCaptions: [String: CGRect]
+    public let details: [ContentIndicator]
     public let badgeBounds: [IdeaID: [CGRect]]
     public let unresolvedMarkers: Set<String>
     public let unresolvedImages: Set<String>
@@ -39,6 +45,7 @@ public struct MapScene {
     }
 
     init(_ file: MapFile, resolution: CGFloat?) throws {
+        map = file.map
         pixelPreview = resolution != nil && file.map.metadata["model"] != nil
         layout = try BranchLayout(file.map, resolution: resolution)
         paper = .mapColor(file.map.theme.paper)
@@ -55,7 +62,15 @@ public struct MapScene {
         annotationOrder = drawing.annotationOrder.sorted { $0.1 > $1.1 }.map(\.0)
         annotationStrokes = drawing.annotationStrokes
         pictureBounds = drawing.pictureBounds
+        pictureOrder = drawing.pictureOrder.sorted { $0.layer < $1.layer }
+        pictureCaptions = drawing.pictureCaptions
+        if let style = file.map.backdrop, let image = drawing.image(style.key) {
+            backdrop = BackdropLayer(image: image, style: style)
+        } else {
+            backdrop = nil
+        }
         badgeBounds = drawing.badgeBounds
+        details = drawing.details
         layers = drawing.layers.sorted { $0.order < $1.order }
         bounds = drawing.bounds.isNull ? CGRect(x: -50, y: -20, width: 100, height: 40) : drawing.bounds
         upperItem = drawing.measure.upper
@@ -95,6 +110,7 @@ public struct MapScene {
         context.setLineCap(.round)
         context.interpolationQuality = pixelPreview ? .low : .high
         let clip = context.boundingBoxOfClipPath.insetBy(dx: -1, dy: -1)
+        backdrop?.draw(context, area: bounds.insetBy(dx: -32, dy: -32))
         for layer in layers where layer.bounds.intersects(clip) {
             if layer.shadow {
                 context.saveGState()
@@ -131,7 +147,10 @@ final class SceneBuilder {
     var ideaLayers = [IdeaID: Int]()
     var regions: [IdeaID: CGRect] = [:]
     var labelBounds: [IdeaID: CGRect] = [:]
+    var pictureOrder = [PictureTarget]()
+    var pictureCaptions = [String: CGRect]()
     var pictureBounds: [String: CGRect] = [:]
+    var details = [ContentIndicator]()
     var badgeBounds: [IdeaID: [CGRect]] = [:]
     var layers: [MapScene.Layer] = []
     var bounds = CGRect.null
@@ -226,7 +245,8 @@ final class SceneBuilder {
             var frame = CGRect(center: idea.position, size: idea.size)
             if idea.kind == .branch, let branch {
                 let classic = measure.classic
-                let stride: CGFloat = classic ? 28 : 36
+                let iconSize = idea.iconSize ?? (classic ? CGFloat(24) : 32)
+                let stride = iconSize + 4
                 let gap = CGFloat(icons.count) * stride
                 let margin: CGFloat = classic ? ceil(idea.style.fontSize * 4 / 3) : 15
                 let suffix = title.isEmpty ? "" : idea.attributes["labelSuffix"] ?? ""
@@ -244,7 +264,7 @@ final class SceneBuilder {
                 frame = CGRect(center: idea.position, size: CGSize(width: 10, height: 10))
                 for (i, key) in icons.enumerated() {
                     let scale = resolution ?? 1
-                    let side = max(1, floor((classic ? 24 : 32) * scale)) / scale
+                    let side = max(1, floor(iconSize * scale)) / scale
                     let inset = (classic ? 30 : 20) + CGFloat(i) * stride
                     let fraction = min(1, inset / max(1, run.baseline.length))
                     let anchor = run.baseline.at(branch.reversed ? fraction : 1 - fraction)
@@ -255,6 +275,7 @@ final class SceneBuilder {
                     badgeBounds[id, default: []].append(badge)
                     icon(key, in: badge, at: z + 2)
                     frame = frame.union(badge)
+                    if idea.iconSize != nil || !imported { measure.include(badge, id: id) }
                 }
             } else {
                 let box = BoxGeometry(idea)
@@ -285,12 +306,15 @@ final class SceneBuilder {
                             shadow: true)
                     }
                 }
-                let indent = CGFloat(icons.count) * 28
+                let iconSide = idea.iconSize ?? 24
+                let indent = CGFloat(icons.count) * (iconSide + 4)
                 for (i, key) in icons.enumerated() {
-                    icon(
-                        key,
-                        in: CGRect(x: frame.minX + 5 + CGFloat(i) * 28, y: frame.midY - 12, width: 24, height: 24),
-                        at: z + 2)
+                    let rect = CGRect(
+                        x: frame.minX + 5 + CGFloat(i) * (iconSide + 4), y: frame.midY - iconSide / 2,
+                        width: iconSide, height: iconSide)
+                    icon(key, in: rect, at: z + 2)
+                    badgeBounds[id, default: []].append(rect)
+                    if idea.iconSize != nil || !imported { measure.include(rect, id: id) }
                 }
                 var area = box.labelArea(for: idea, legacy: imported)
                 area.origin.x += indent
@@ -315,6 +339,7 @@ final class SceneBuilder {
                 if colored.isEmpty { add(.shape(label, .mapColor(style.text)), at: z + 1) }
             }
             regions[id] = frame
+            showContent(for: idea, in: frame, at: z + 5)
             if idea.collapsed, layout.index.children[id] != nil {
                 let marker = CGRect(x: idea.position.x + 4, y: idea.position.y - 7, width: 14, height: 14)
                 icon("plus", in: marker, at: z + 3)
@@ -325,17 +350,31 @@ final class SceneBuilder {
             if let owner = picture.owner, regions[owner] == nil { continue }
             guard let asset = image(picture.key) else { continue }
             let rect = layout.frame(for: picture, in: map)
-            let graphic = Graphic.picture(asset, sample(rect), picture.rotation * .pi / 180)
-            add(
-                graphic,
-                at: imported ? layer(picture.layer) + 8 : (picture.layer < 0 ? -5 : 20 + min(10, picture.layer)))
-            measure.picture(picture, in: rect)
+            let angle = layout.angle(for: picture, in: map)
+            let graphic = Graphic.picture(asset, sample(rect), angle)
+            let order =
+                imported ? layer(picture.layer) + 8 : (picture.layer < 0 ? -5 : 20 + min(10, picture.layer))
+            add(graphic, at: order)
+            var measured = picture
+            if picture.followsBranch == true { measured.rotation = angle * 180 / .pi }
+            measure.picture(measured, in: rect)
+            pictureOrder.append(PictureTarget(id: picture.id, frame: rect, angle: angle, layer: order))
+            caption(picture, frame: graphic.bounds, layer: order)
             pictureBounds[picture.id] = graphic.bounds
         }
         try drawAnnotations()
     }
 
     func icon(_ key: String, in rect: CGRect, at z: Int) {
+        if let resource = Idea.customIconKey(key), let art = image(resource) {
+            let box = MapImage.fit(CGSize(width: art.width, height: art.height), in: rect)
+            add(.picture(art, box, 0), at: z)
+            return
+        }
+        if key.hasPrefix("emoji:") {
+            if images[key] == nil { images[key] = MapImage.emoji(String(key.dropFirst(6))) }
+            if let emoji = images[key] { add(.picture(emoji, rect, 0), at: z); return }
+        }
         let symbol = MapMarker(key: key)
         if symbol == nil { unknown.insert(key) }
         let marker = symbol ?? .question

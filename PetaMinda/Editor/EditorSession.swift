@@ -30,6 +30,15 @@ final class EditorSession {
     var columns = NavigationSplitViewVisibility.detailOnly
     var inspector = false
     var search = ""
+    let find = FindState()
+    var spelling: SpellingReview?
+    var revealed = Set<IdeaID>()
+    var presentedMap: MindMap { scene?.map ?? displayFile.map }
+    var sourceURL: URL?
+    var contentTool: ContentTool?
+    var pictureID: String?
+    var sketch: SketchSession?
+    var table: TableSession?
     var focusID: IdeaID?
     var tool = CanvasTool.select
     var annotation: MapAnnotation?
@@ -54,7 +63,7 @@ final class EditorSession {
     var current: Idea? { primary.flatMap { displayFile.map.idea($0) } }
     var hasSelection: Bool { !selection.isEmpty }
     var canDelete: Bool {
-        if annotation != nil { return draft == nil }
+        if annotation != nil || pictureID != nil { return draft == nil }
         guard let index = scene?.layout.index, hasSelection, draft == nil else { return false }
         return !index.roots.allSatisfy(selection.contains)
     }
@@ -71,6 +80,7 @@ final class EditorSession {
         let oldIndex = scene?.layout.index
         redraw()
         drawnRevision = document.revision
+        if let pictureID, scene?.pictureBounds[pictureID] == nil { self.pictureID = nil }
         if let annotation, scene?.frame(for: annotation).isNull != false { self.annotation = nil }
         guard let index = scene?.layout.index else { selection = []; return }
         let visible = Set(index.visible)
@@ -88,9 +98,7 @@ final class EditorSession {
 
     func redraw() {
         do {
-            let source = displayFile
-            if let focusID, try !source.map.index().visible.contains(focusID) { self.focusID = nil }
-            scene = try MapScene(source.focused(on: focusID))
+            scene = try MapScene(projected(displayFile))
         } catch { scene = nil; issue = error.localizedDescription }
         if fitting { fit() }
     }
@@ -98,6 +106,7 @@ final class EditorSession {
     func setSelection(_ ids: [IdeaID], reveal: Bool = false) {
         guard draft == nil, let visible = scene?.layout.index.visible else { return }
         annotation = nil
+        pictureID = nil
         let allowed = Set(visible)
         var present = Set<IdeaID>()
         selection = ids.filter { allowed.contains($0) && present.insert($0).inserted }
@@ -107,6 +116,7 @@ final class EditorSession {
     func select(_ id: IdeaID?, extending: Bool = false, reveal: Bool = false) {
         guard draft == nil else { return }
         annotation = nil
+        pictureID = nil
         guard let id, scene?.regions[id] != nil else { selection = []; return }
         if extending {
             if selection.contains(id) { selection.removeAll { $0 == id } } else { selection.append(id) }
@@ -132,7 +142,7 @@ final class EditorSession {
         var best: (distance: CGFloat, id: IdeaID)?
         for id in scene.layout.index.visible where id != current.id {
             guard let index = scene.layout.index.positions[id] else { continue }
-            let point = displayFile.map.ideas[index].position
+            let point = scene.map.ideas[index].position
             let dx = point.x - origin.x, dy = point.y - origin.y
             let along = dx * directionVector.x + dy * directionVector.y
             guard along > 1 else { continue }
@@ -199,6 +209,8 @@ final class EditorSession {
     func beginCreation(_ id: IdeaID, in pending: MapFile, name: String, automatic: Bool = false) {
         guard draft == nil else { return }
         annotation = nil
+        pictureID = nil
+        if find.visible { closeFind() }
         if let focusID, let focused = try? pending.focused(on: focusID),
             (try? focused.map.index().visible.contains(id)) != true
         {
@@ -232,6 +244,7 @@ final class EditorSession {
                 if idea.title != cleaned {
                     idea.title = cleaned
                     idea.richTitle = nil
+                    idea.labelRuns = nil
                 }
             }
             if active.automatic && value != document.file { try Self.placeIfEnabled(&value) }
@@ -256,6 +269,7 @@ final class EditorSession {
 
     func delete() {
         guard canDelete else { return }
+        if let pictureID { edit("Delete Picture") { try $0.map.deletePicture(pictureID) }; return }
         if annotation != nil { deleteAnnotation(); return }
         let ids = Set(selection)
         let parent = current?.parent

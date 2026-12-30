@@ -49,6 +49,8 @@ public struct MapFragment: Equatable, Sendable {
             }
             portion.ideas.append(idea)
         }
+        let referencedTags = Set(portion.ideas.flatMap { $0.content.tagIDs })
+        portion.tags = source.map.tags.filter { referencedTags.contains($0.id) }
         portion.boundaries = source.map.boundaries.filter { $0.members.allSatisfy(keep.contains) }
         portion.pictures = source.map.pictures.filter { $0.owner.map(keep.contains) == true }
         portion.connections = source.map.connections.filter { keep.contains($0.from) && keep.contains($0.to) }
@@ -147,10 +149,12 @@ extension MapFile {
         let ids = Dictionary(uniqueKeysWithValues: fragment.map.ideas.map { ($0.id, UUID().uuidString) })
         var assets = [String: String]()
         for (old, data) in fragment.resources {
-            let key = resources[old].map { $0 != data } == true ? "data/" + UUID().uuidString : old
+            let prefix = old.hasPrefix("media/") ? "media/" : "data/"
+            let key = resources[old].map { $0 != data } == true ? prefix + UUID().uuidString : old
             assets[old] = key
             resources[key] = data
         }
+        let tags = map.mergeTags(fragment.map.tags)
         var roots: [IdeaID] = []
         map.number(peers, using: tree.positions)
         for original in source.traversal {
@@ -164,6 +168,18 @@ extension MapFile {
             item.targetPoint = item.targetPoint?.offset(by: delta)
             if item.attributes["relativeControls"] != "true" {
                 item.guides = item.guides.map { $0.offset(by: delta) }
+            }
+            if var details = item.supplements {
+                details.tagIDs = details.tagIDs.compactMap { tags[$0] }
+                for i in details.links.indices {
+                    details.links[i].resourceKey = details.links[i].resourceKey.flatMap { assets[$0] }
+                }
+                item.content = details
+            }
+            for i in item.icons.indices {
+                if let key = Idea.customIconKey(item.icons[i]), let asset = assets[key] {
+                    item.icons[i] = "local:" + asset
+                }
             }
             item.imageKey = item.imageKey.flatMap { assets[$0] }
             if let owner = item.parent {
@@ -188,6 +204,7 @@ extension MapFile {
             image.owner = image.owner.flatMap { ids[$0] }
             image.key = assets[image.key] ?? image.key
             image.workbook = image.workbook.flatMap { assets[$0] }
+            image.sourceKey = image.sourceKey.flatMap { assets[$0] }
             map.pictures.append(image)
         }
         let copied = fragment.map.boundaries.map { original in

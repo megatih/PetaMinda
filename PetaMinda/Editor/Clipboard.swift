@@ -12,6 +12,7 @@ enum PasteMode { case best, text, style, separate }
 extension EditorSession {
     @discardableResult
     func copy(to board: NSPasteboard = .general, subtrees: Bool = true) -> Bool {
+        if pictureID != nil { return copyPicture(to: board) }
         guard ready else { return false }
         do {
             let part = try MapFragment(document.file, ids: Set(selection), subtrees: subtrees)
@@ -30,6 +31,7 @@ extension EditorSession {
 
     func cut(to board: NSPasteboard = .general) {
         guard canDelete, copy(to: board) else { return }
+        if pictureID != nil { delete(); return }
         let ids = Set(selection)
         edit("Cut Ideas", reflow: true) { try $0.map.remove(ids) }
     }
@@ -40,6 +42,9 @@ extension EditorSession {
             let part: MapFragment
             if mode != .text, let data = board.data(forType: .mapFragment) {
                 part = try MapFragment.decode(data)
+            } else if mode == .best, let bytes = board.data(forType: .png) ?? board.data(forType: .tiff) {
+                try placeImage(bytes, as: .floating(defaultImagePoint))
+                return
             } else {
                 guard mode != .style, let text = board.string(forType: .string) else { return }
                 part = try MapFragment(outline: text)

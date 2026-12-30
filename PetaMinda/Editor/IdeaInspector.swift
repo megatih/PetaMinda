@@ -45,6 +45,7 @@ struct IdeaInspector: View {
                         }
                     }
                 }
+                DetailsInspector(editor: editor, idea: idea)
                 Section("Text") {
                     ColorPicker("Color", selection: swatch(\.text, name: "Text Color"), supportsOpacity: false)
                     Stepper(value: style(\.fontSize, default: 17, name: "Text Size"), in: 6...240) {
@@ -66,6 +67,7 @@ struct IdeaInspector: View {
                     Button(idea.collapsed ? "Expand Branch" : "Collapse Branch") { editor.fold() }
                 }
             }
+            MapPictures(editor: editor)
             Section("Map") {
                 LabeledContent("Ideas", value: editor.displayFile.map.ideas.count.formatted())
                 LabeledContent("Pictures", value: editor.displayFile.map.pictures.count.formatted())

@@ -36,6 +36,319 @@ struct PetaMindaUITests {
         app.windows.firstMatch.descendants(matching: .any)["map-canvas"].firstMatch
     }
 
+    @Test func ideaContent() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey("n", modifierFlags: [.command, .option])
+        let note = app.textViews["note-text"].firstMatch
+        try #require(note.waitForExistence(timeout: 4))
+        note.click()
+        note.typeText("Collect local stories")
+        note.typeKey("a", modifierFlags: .command)
+        app.buttons["note-bold"].firstMatch.click()
+        capture(app, "Notes")
+        app.buttons["note-apply"].firstMatch.click()
+        try #require(note.waitForNonExistence(timeout: 4))
+        app.typeKey("n", modifierFlags: [.command, .option])
+        try #require(note.waitForExistence(timeout: 3))
+        #expect(note.value as? String == "Collect local stories")
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(note.waitForNonExistence(timeout: 3))
+        app.typeKey("k", modifierFlags: [.command, .shift])
+        let address = app.textFields["link-address"].firstMatch
+        try #require(address.waitForExistence(timeout: 4))
+        address.click()
+        address.typeText("https://example.org")
+        app.buttons["save-link"].firstMatch.click()
+        try #require(app.buttons["remove-link"].firstMatch.waitForExistence(timeout: 3))
+        let path = try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"])
+        let reading = URL(filePath: path).appending(path: "Reading.txt")
+        let panel = app.descendants(matching: .any)["open-panel"].firstMatch
+        for button in ["attach-copy", "link-file"] {
+            app.buttons[button].firstMatch.click()
+            try #require(panel.waitForExistence(timeout: 4))
+            choosePath(reading, app: app)
+            app.typeKey(.return, modifierFlags: [])
+            try #require(panel.waitForNonExistence(timeout: 5))
+            let action = button == "attach-copy" ? "Save As…" : "Show in Finder"
+            try #require(app.buttons[action].firstMatch.waitForExistence(timeout: 5))
+        }
+        capture(app, "Links")
+        app.buttons["content-done"].firstMatch.click()
+        try #require(address.waitForNonExistence(timeout: 3))
+        app.typeKey("c", modifierFlags: [.command, .option, .shift])
+        let comment = app.textFields["new-comment"].firstMatch
+        try #require(comment.waitForExistence(timeout: 3))
+        comment.click()
+        comment.typeText("Which places?")
+        app.buttons["add-comment"].firstMatch.click()
+        try #require(app.staticTexts["Which places?"].firstMatch.waitForExistence(timeout: 3))
+        capture(app, "Conversation")
+        app.buttons["content-done"].firstMatch.click()
+        try #require(comment.waitForNonExistence(timeout: 3))
+        capture(app, "Indicators")
+    }
+
+    @Test func visualContent() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let root = try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"])
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey("6", modifierFlags: [.option, .command])
+        let search = app.textFields["icon-search"].firstMatch
+        try #require(search.waitForExistence(timeout: 4))
+        capture(app, "Icon Library")
+        search.click()
+        search.typeText("Tree")
+        let tree = app.buttons["icon-places.nature"].firstMatch
+        try #require(tree.waitForExistence(timeout: 3))
+        tree.click()
+        app.buttons["content-done"].firstMatch.click()
+        try #require(search.waitForNonExistence(timeout: 4))
+        app.typeKey("t", modifierFlags: [.option, .command, .shift])
+        let tag = app.textFields["tag-name"].firstMatch
+        try #require(tag.waitForExistence(timeout: 4))
+        tag.click()
+        tag.typeText("Research")
+        app.buttons["save-tag"].firstMatch.click()
+        try #require(app.buttons["Research"].firstMatch.waitForExistence(timeout: 4))
+        capture(app, "Tags")
+        app.buttons["content-done"].firstMatch.click()
+        try #require(tag.waitForNonExistence(timeout: 3))
+        app.typeKey("i", modifierFlags: [.option, .command, .shift])
+        let panel = app.descendants(matching: .any)["open-panel"].firstMatch
+        try #require(panel.waitForExistence(timeout: 4))
+        choosePath(URL(filePath: root).appending(path: "Badge.png"), app: app)
+        app.typeKey(.return, modifierFlags: [])
+        try #require(panel.waitForNonExistence(timeout: 4))
+        let caption = app.textFields["picture-caption"].firstMatch
+        try #require(caption.waitForExistence(timeout: 5))
+        caption.click()
+        caption.typeText("Forest")
+        caption.typeKey(.return, modifierFlags: [])
+        capture(app, "Picture Tools")
+        app.buttons["delete-picture"].firstMatch.click()
+        try #require(caption.waitForNonExistence(timeout: 3))
+        app.typeKey("z", modifierFlags: .command)
+        capture(app, "Restored Picture")
+    }
+
+    @Test func sketchEditing() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 4))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey("7", modifierFlags: [.command, .option])
+        let area = app.descendants(matching: .any)["sketch-surface"].firstMatch
+        try #require(area.waitForExistence(timeout: 4))
+        func draw(_ x: Double, _ y: Double, _ u: Double, _ v: Double) {
+            area.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y)).click(
+                forDuration: 0.14,
+                thenDragTo: area.coordinate(withNormalizedOffset: CGVector(dx: u, dy: v)))
+        }
+        app.buttons["sketch-ellipse"].firstMatch.click()
+        draw(0.13, 0.12, 0.59, 0.74)
+        app.buttons["sketch-line"].firstMatch.click()
+        draw(0.48, 0.43, 0.78, 0.29)
+        capture(app, "Sketch")
+        app.buttons["sketch-apply"].firstMatch.click()
+        try #require(area.waitForNonExistence(timeout: 4))
+        let edit = app.buttons["edit-sketch"].firstMatch
+        try #require(edit.waitForExistence(timeout: 4))
+        capture(app, "Embedded Sketch")
+        edit.click()
+        try #require(area.waitForExistence(timeout: 4))
+        capture(app, "Reopened Sketch")
+        app.typeKey(.escape, modifierFlags: [])
+        #expect(area.waitForNonExistence(timeout: 4))
+    }
+
+    @Test func tableEditing() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 4))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey("8", modifierFlags: [.command, .option])
+        let field = app.textFields["table-input"].firstMatch
+        try #require(field.waitForExistence(timeout: 4))
+        field.click()
+        field.typeText("Copies")
+        field.typeKey(.return, modifierFlags: [])
+        field.typeText("12")
+        field.typeKey(.return, modifierFlags: [])
+        field.typeText("=A2*4")
+        field.typeKey(.return, modifierFlags: [])
+        let value = app.buttons["cell-A3"].firstMatch
+        try #require(value.waitForExistence(timeout: 4))
+        #expect(value.value as? String == "48")
+        capture(app, "Work Table")
+        app.buttons["table-apply"].firstMatch.click()
+        try #require(field.waitForNonExistence(timeout: 5))
+        let edit = app.buttons["edit-table"].firstMatch
+        try #require(edit.waitForExistence(timeout: 4))
+        capture(app, "Map Table")
+        edit.click()
+        try #require(value.waitForExistence(timeout: 4))
+        value.click()
+        #expect(field.value as? String == "=A2*4")
+        app.buttons["table-cancel"].firstMatch.click()
+        #expect(field.waitForNonExistence(timeout: 4))
+    }
+
+    @Test func audioImport() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let path = try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"])
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 4))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey("9", modifierFlags: [.command, .option])
+        let choose = app.buttons["audio-import"].firstMatch
+        try #require(choose.waitForExistence(timeout: 4))
+        choose.click()
+        let panel = app.descendants(matching: .any)["open-panel"].firstMatch
+        try #require(panel.waitForExistence(timeout: 4))
+        choosePath(URL(filePath: path).appending(path: "Silence.wav"), app: app)
+        app.typeKey(.return, modifierFlags: [])
+        try #require(panel.waitForNonExistence(timeout: 4))
+        let play = app.buttons["play-audio"].firstMatch
+        try #require(play.waitForExistence(timeout: 4))
+        capture(app, "Audio Notes")
+        play.click()
+        let pause = app.buttons["pause-audio"].firstMatch
+        try #require(pause.waitForExistence(timeout: 2))
+        pause.click()
+        try #require(play.waitForExistence(timeout: 3))
+        app.buttons["delete-audio"].firstMatch.click()
+        try #require(play.waitForNonExistence(timeout: 3))
+        app.buttons["content-done"].firstMatch.click()
+        #expect(choose.waitForNonExistence(timeout: 3))
+    }
+
+    @Test func findAndFilter() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Planting")
+        for item in ["Seeds", "Saplings"] {
+            app.typeKey(item == "Seeds" ? .tab : .return, modifierFlags: [])
+            try edit(app, title: item)
+        }
+        app.typeKey("f", modifierFlags: .command)
+        let field = app.textFields["map-find"].firstMatch
+        try #require(field.waitForExistence(timeout: 4))
+        field.typeText("seed")
+        try #require(
+            app.descendants(matching: .any).matching(
+                NSPredicate(format: "identifier == %@ AND value == %@", "map-canvas", "Seeds")
+            ).firstMatch.waitForExistence(timeout: 4))
+        app.buttons["filter-results"].firstMatch.click()
+        #expect(field.frame.maxY < canvas(app).frame.minY)
+        capture(app, "Filtered Map")
+        app.buttons["find-options"].firstMatch.click()
+        let rule = app.buttons["add-filter-rule"].firstMatch
+        try #require(rule.waitForExistence(timeout: 4))
+        rule.click()
+        if app.popovers.firstMatch.exists {
+            Attachment.record(app.popovers.firstMatch.screenshot().pngRepresentation, named: "Options.png")
+        }
+        capture(app, "Filter Rules")
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(rule.waitForNonExistence(timeout: 3))
+        app.buttons["close-find"].firstMatch.click()
+        try #require(field.waitForNonExistence(timeout: 3))
+        app.typeKey("f", modifierFlags: [.command, .option])
+        let new = app.textFields["map-replace"].firstMatch
+        try #require(new.waitForExistence(timeout: 4))
+        new.click()
+        new.typeText("Bean")
+        let replace = app.buttons["replace-titles"].firstMatch
+        try #require(replace.wait(for: \.isEnabled, toEqual: true, timeout: 3))
+        replace.click()
+        app.buttons["close-find"].firstMatch.click()
+        try #require(field.waitForNonExistence(timeout: 3))
+        #expect(canvas(app).value as? String == "Beans")
+        app.typeKey("z", modifierFlags: .command)
+        #expect(canvas(app).value as? String == "Seeds")
+    }
+
+    @Test func linkedChild() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let base = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        for title in ["Route", "Trip"] {
+            app.typeKey(.tab, modifierFlags: [])
+            try edit(app, title: title)
+        }
+        app.typeKey(.leftArrow, modifierFlags: [])
+        try #require(canvas(app).value as? String == "Route")
+        func saveAs(_ title: String) throws -> MapFile {
+            let button = app.buttons["OKButton"].firstMatch
+            if !button.waitForExistence(timeout: 4) {
+                capture(app, "Missing " + title + " Panel")
+                let detail = app.windows.firstMatch.staticTexts.allElementsBoundByIndex.compactMap {
+                    $0.value as? String
+                }
+                Issue.record("No save panel for \(title). \(detail)")
+                throw MapError.invalidFile
+            }
+            choosePath(base, app: app)
+            let name = "\(title)-\(UUID().uuidString.prefix(6))"
+            app.typeKey("a", modifierFlags: .command)
+            app.typeText(name)
+            app.typeKey(.return, modifierFlags: [])
+            let native = base.appending(path: name + ".petaminda")
+            let deadline = Date().addingTimeInterval(5)
+            while Date() < deadline {
+                if let file = try? NativePackage.open(native) { return file }
+                RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+            }
+            capture(app, "Failed " + title + " Save")
+            let detail = app.windows.firstMatch.staticTexts.allElementsBoundByIndex.compactMap {
+                $0.value as? String
+            }
+            Issue.record("No output for \(title). \(detail)")
+            throw MapError.invalidFile
+        }
+        app.typeKey("s", modifierFlags: .command)
+        #expect(try saveAs("Parent").map.ideas.count == 3)
+        app.typeKey("k", modifierFlags: [.command, .control])
+        let child = try saveAs("Child")
+        #expect(child.map.ideas.count == 2 && child.map.title == "Route")
+        #expect(child.map.ideas[0].content.links.last?.kind == .child)
+        app.typeKey("k", modifierFlags: [.command, .shift])
+        let indicator = app.staticTexts["Linked map on this Mac"].firstMatch
+        try #require(indicator.waitForExistence(timeout: 5))
+        capture(app, "Child Link")
+        app.buttons["content-done"].firstMatch.click()
+        try #require(indicator.waitForNonExistence(timeout: 3))
+        app.typeKey("z", modifierFlags: .command)
+        app.typeKey(.rightArrow, modifierFlags: [])
+        #expect(canvas(app).value as? String == "Trip")
+    }
+
     @Test func independentWindows() throws {
         let app = launched()
         defer { app.terminate() }

@@ -84,7 +84,7 @@ extension MapCanvas {
         let rect = editor.camera.view(area)
         let left =
             idea.parent.flatMap { scene.layout.index.positions[$0] }.map {
-                editor.displayFile.map.ideas[$0].position.x > idea.position.x
+                scene.map.ideas[$0].position.x > idea.position.x
             } ?? false
         let x = (left ? rect.minX - 16 : rect.maxX + 16)
         return CGRect(center: CGPoint(x: x, y: rect.midY), size: CGSize(width: 18, height: 18))
@@ -94,7 +94,7 @@ extension MapCanvas {
         guard editor.showFolds, let scene = editor.scene else { return nil }
         for id in scene.layout.index.visible.reversed() {
             guard let i = scene.layout.index.positions[id] else { continue }
-            let node = editor.displayFile.map.ideas[i]
+            let node = scene.map.ideas[i]
             if foldButton(node, scene: scene)?.contains(location) == true { return id }
         }
         return nil
@@ -102,7 +102,7 @@ extension MapCanvas {
 
     func drawIndicators(in cg: CGContext, scene: MapScene, dirty: CGRect, options: MapIndicators) {
         guard options.collapse || options.order || options.pins else { return }
-        let map = editor.displayFile.map
+        let map = scene.map
         let tree = scene.layout.index
         var ranks = [IdeaID: Int]()
         if options.order {

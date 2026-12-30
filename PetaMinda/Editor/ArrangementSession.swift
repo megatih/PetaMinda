@@ -131,7 +131,7 @@ extension EditorSession {
         var best: (CGFloat, IdeaID)?
         for id in graph.siblings(of: node.id) where id != node.id && scene?.regions[id] != nil {
             guard let i = graph.positions[id] else { continue }
-            let other = displayFile.map.ideas[i]
+            let other = presentedMap.ideas[i]
             guard !other.pinned else { continue }
             let dx = other.position.x - p.x, dy = other.position.y - p.y
             let score: CGFloat? =

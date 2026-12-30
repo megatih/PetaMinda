@@ -134,7 +134,7 @@ struct AnnotationInspector: View {
 
     private var visibleIdeas: [Idea] {
         guard let index = editor.scene?.layout.index else { return [] }
-        let map = editor.displayFile.map
+        let map = editor.presentedMap
         return index.visible.compactMap { index.positions[$0].map { map.ideas[$0] } }
     }
 

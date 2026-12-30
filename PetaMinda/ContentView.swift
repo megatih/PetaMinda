@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 
 struct ContentView: View {
     @State private var editor: EditorSession
+    @Environment(\.documentConfiguration) private var documentConfiguration
     @Environment(\.undoManager) private var undo
     @Environment(\.openDocument) private var openDocument
 
@@ -19,63 +20,82 @@ struct ContentView: View {
             MapOutline(editor: editor)
                 .navigationSplitViewColumnWidth(min: 175, ideal: 245, max: 410)
         } detail: {
-            CanvasBridge(editor: editor)
-                .onGeometryChange(for: CGSize.self, of: \.size) { size in editor.resize(size) }
-                .frame(minWidth: 360, maxWidth: .infinity, minHeight: 260, maxHeight: .infinity)
-                .overlay(alignment: .bottom) { CanvasAccessories(editor: editor) }
-                .overlay(alignment: .bottomTrailing) {
-                    if !editor.overviewFrame.isNull {
-                        MapOverview(editor: editor).padding(.trailing, 16).padding(.bottom, 60)
-                    }
-                }
-                .overlay(alignment: .topLeading) {
-                    if editor.focusID != nil {
-                        Button("Show Entire Map", systemImage: "arrow.up.left.and.arrow.down.right") {
-                            editor.showMap()
+            VStack(spacing: 0) {
+                if editor.find.visible { FindBar(editor: editor, state: editor.find) }
+                CanvasBridge(editor: editor)
+                    .onGeometryChange(for: CGSize.self, of: \.size) { size in editor.resize(size) }
+                    .frame(minWidth: 360, maxWidth: .infinity, minHeight: 260, maxHeight: .infinity)
+                    .overlay(alignment: .bottom) { CanvasAccessories(editor: editor) }
+                    .overlay(alignment: .bottomTrailing) {
+                        if !editor.overviewFrame.isNull {
+                            MapOverview(editor: editor).padding(.trailing, 16).padding(.bottom, 60)
                         }
-                        .accessibilityIdentifier("leave-focus")
-                        .buttonStyle(.borderless)
-                        .foregroundStyle(.primary)
-                        .padding(.horizontal, 13)
-                        .frame(height: 32)
-                        .background(.regularMaterial, in: Capsule())
-                        .overlay(Capsule().strokeBorder(.quaternary))
-                        .padding(14)
-                        .disabled(editor.draft != nil)
                     }
-                }
-                .overlay {
-                    if editor.dropTarget {
-                        RoundedRectangle(cornerRadius: 16).strokeBorder(.tint, lineWidth: 3).padding(6)
+                    .overlay(alignment: .topLeading) {
+                        if editor.focusID != nil {
+                            Button("Show Entire Map", systemImage: "arrow.up.left.and.arrow.down.right") {
+                                editor.showMap()
+                            }
+                            .accessibilityIdentifier("leave-focus")
+                            .buttonStyle(.borderless)
+                            .foregroundStyle(.primary)
+                            .padding(.horizontal, 13)
+                            .frame(height: 32)
+                            .background(.regularMaterial, in: Capsule())
+                            .overlay(Capsule().strokeBorder(.quaternary))
+                            .padding(14)
+                            .disabled(editor.draft != nil)
+                        }
                     }
-                }
-                .dropDestination(for: URL.self) { items, _ in
-                    guard let url = items.first, url.isFileURL else { return false }
-                    Task { await open(url) }
-                    return true
-                } isTargeted: {
-                    editor.dropTarget = $0
-                }
-                .inspector(isPresented: $editor.inspector) {
-                    Group {
-                        if let object = editor.annotation {
-                            AnnotationInspector(editor: editor).id(object)
+                    .overlay {
+                        if editor.dropTarget {
+                            RoundedRectangle(cornerRadius: 16).strokeBorder(.tint, lineWidth: 3).padding(6)
+                        }
+                    }
+                    .dropDestination(for: URL.self) { items, location in
+                        guard let url = items.first, url.isFileURL else { return false }
+                        if UTType(filenameExtension: url.pathExtension)?.conforms(to: .image) == true {
+                            let point = editor.camera.world(location)
+                            let target = editor.scene?.hit(point)
+                            Task {
+                                await editor.addImage(
+                                    url, as: target.map(PicturePlacement.attached) ?? .floating(point))
+                            }
                         } else {
-                            IdeaInspector(editor: editor)
+                            Task { await open(url) }
                         }
+                        return true
+                    } isTargeted: {
+                        editor.dropTarget = $0
                     }
-                    .inspectorColumnWidth(min: 240, ideal: 275, max: 420)
+            }
+            .inspector(isPresented: $editor.inspector) {
+                Group {
+                    if let picture = editor.selectedPicture {
+                        PictureInspector(editor: editor, picture: picture).id(picture.id)
+                    } else if let object = editor.annotation {
+                        AnnotationInspector(editor: editor).id(object)
+                    } else {
+                        IdeaInspector(editor: editor)
+                    }
                 }
-                .toolbar(id: "map-editor") { EditorTools(editor: editor) }
+                .inspectorColumnWidth(min: 240, ideal: 275, max: 420)
+            }
+            .toolbar(id: "map-editor") { EditorTools(editor: editor) }
         }
         .frame(minWidth: 650, minHeight: 425)
         .focusedSceneValue(editor)
+        .sheet(item: $editor.spelling) { review in SpellingSheet(review: review) }
+        .sheet(item: $editor.table) { grid in TableSheet(editor: editor, grid: grid) }
+        .sheet(item: $editor.sketch) { pad in SketchSheet(editor: editor, pad: pad) }
+        .sheet(item: $editor.contentTool) { tool in IdeaContentView(editor: editor, tool: tool) }
+        .onChange(of: documentConfiguration?.fileURL, initial: true) { _, url in editor.sourceURL = url }
         .onChange(of: undo, initial: true) { _, manager in editor.undo = manager }
         .onChange(of: editor.document.revision, initial: true) { _, _ in editor.synchronize() }
         .alert(
             "Couldn’t complete the change",
             isPresented: Binding(
-                get: { editor.issue != nil }, set: { if !$0 { editor.issue = nil } }
+                get: { editor.contentTool == nil && editor.issue != nil }, set: { if !$0 { editor.issue = nil } }
             )
         ) {
             Button("OK", role: .cancel) { editor.issue = nil }
@@ -119,6 +139,12 @@ private struct EditorTools: CustomizableToolbarContent {
             .help("Choose a drawing tool or edit an annotation")
             .disabled(editor.draft != nil)
         }
+        ToolbarItem(id: "content", placement: .primaryAction) {
+            Menu("Content", systemImage: "paperclip") { ContentMenu(editor: editor) }
+                .accessibilityIdentifier("content-tools")
+                .help("Notes, links, media and tags")
+                .disabled(editor.draft != nil)
+        }
         ToolbarItem(id: "edit", placement: .primaryAction) {
             Button("Edit Idea", systemImage: "pencil") { editor.rename() }
                 .help("Edit the selected idea (Space)")
@@ -133,6 +159,10 @@ private struct EditorTools: CustomizableToolbarContent {
                 editor.fold()
             }
             .disabled(!editor.canFold)
+        }.defaultCustomization(.hidden)
+        ToolbarItem(id: "find", placement: .primaryAction) {
+            Button("Find", systemImage: "magnifyingglass") { editor.openFind() }.help("Find in Map (Command-F)")
+                .disabled(editor.draft != nil)
         }.defaultCustomization(.hidden)
         ToolbarItem(id: "fit", placement: .primaryAction) {
             Button("Zoom to Fit", systemImage: "arrow.up.left.and.down.right.magnifyingglass") { editor.fit() }

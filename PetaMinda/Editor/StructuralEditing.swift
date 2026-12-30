@@ -5,7 +5,7 @@ import MindaRender
 import SwiftUI
 
 extension EditorSession {
-    var ready: Bool { hasSelection && draft == nil && annotation == nil }
+    var ready: Bool { hasSelection && draft == nil && annotation == nil && pictureID == nil }
     var canStructure: Bool { ready && current?.kind != .flow }
     var canSplice: Bool {
         guard ready, let roots = scene?.layout.index.roots else { return false }

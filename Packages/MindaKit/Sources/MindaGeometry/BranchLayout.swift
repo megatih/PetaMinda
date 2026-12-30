@@ -107,6 +107,7 @@ public struct BranchLayout: Sendable {
         var paths: [IdeaID: Branch] = [:]
         var fans = [IdeaID: [(id: IdeaID, left: Bool, angle: CGFloat, font: CGFloat)]]()
         var guidedForks = Set<IdeaID>()
+        var adjustable = Set<IdeaID>()
         let widths = map.theme.widths
         let middle = widths[min(1, widths.count - 1)]
         let last = widths[widths.count - 1]
@@ -166,8 +167,16 @@ public struct BranchLayout: Sendable {
                     if abs(point.x - last.x) > 24 { horizontalStart = point }
                 }
             }
-            if !legacy, !tip.guides.isEmpty, tip.kind == .branch, tip.labelOffset == nil {
+            // A stored control polygon can describe the same shoulder as
+            // an automatic branch. Keep its writing space when reopening a
+            // fixed stroke. Only freely drawn curves use the collision search.
+            let shoulder =
+                nativeCurve
+                || (legacy && !inherit && (1...3).contains(profile)
+                    && Self.followsFan(anchors, primary: primary, size: parent.size, profile: profile))
+            if !inherit, !shoulder, !tip.guides.isEmpty, tip.kind == .branch, tip.labelOffset == nil {
                 guidedForks.insert(parentID)
+                adjustable.insert(id)
             }
             if profile == 6, tip.guides.isEmpty,
                 (!legacy || map.theme.rules?.graphics != nil || tip.attributes["manualStroke"] == "true")
@@ -180,7 +189,7 @@ public struct BranchLayout: Sendable {
                 end: inherit ? tipWidth : (tip.style.endWidth ?? tipWidth), visibleStart: fraction,
                 obstruction: primary ? CGRect(center: parent.position, size: parent.size) : nil,
                 horizontalStart: horizontalStart)
-            if nativeCurve && !primary {
+            if shoulder && !primary {
                 let width = abs(to.x - from.x)
                 let inset = Self.bendInset(height: abs(to.y - from.y))
                 let leave = max(width * 0.52, width - inset)
@@ -207,7 +216,7 @@ public struct BranchLayout: Sendable {
             for (prior, next) in zip(ordered, ordered.dropFirst()) where prior.left == next.left {
                 guard let above = paths[prior.id], let i = index.positions[next.id] else { continue }
                 let tip = map.ideas[i]
-                guard tip.kind == .branch, tip.labelOffset == nil, !tip.guides.isEmpty else { continue }
+                guard adjustable.contains(next.id) else { continue }
                 let height = max(tip.style.fontSize, tip.styledTitle?.map(\.size).max() ?? 0)
                 paths[next.id]?.reserveGuidedRoom(above: above, font: height)
             }
@@ -241,10 +250,19 @@ public struct BranchLayout: Sendable {
         min(104, 32 + height * 0.54)
     }
 
+    private static func followsFan(_ anchors: [CGPoint], primary: Bool, size: CGSize, profile: Int) -> Bool {
+        guard let a = anchors.first, let b = anchors.last else { return false }
+        let expected = fan(from: a, to: b, center: primary ? size : nil, profile: profile)
+        if expected.count == 2, anchors.count == 3 {
+            return anchors[1].distance(to: a.interpolate(to: b, fraction: 0.5)) < 0.001
+        }
+        return anchors.count == expected.count && zip(anchors, expected).allSatisfy { $0.distance(to: $1) < 0.001 }
+    }
+
     /// Native automatic controls give parallel labels a shared shoulder,
     /// independent of the length of the text at the tip. A central idea has
     /// room for a picture on top before the first turn away from the box.
-    static func fan(from p: CGPoint, to q: CGPoint, center: CGSize?, profile: Int) -> [CGPoint] {
+    package static func fan(from p: CGPoint, to q: CGPoint, center: CGSize?, profile: Int) -> [CGPoint] {
         let width = abs(q.x - p.x), dy = q.y - p.y, height = abs(dy)
         guard width > 48, height > 0.1 else { return [p, q] }
         let side: CGFloat = q.x > p.x ? 1 : -1

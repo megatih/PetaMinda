@@ -184,6 +184,9 @@ public enum IMXReader {
                 if kind == .box {
                     result.attributes["boxBorder"] = result.style.ink
                     result.attributes["branchArt"] = branch["branchArt"]
+                    for key in ["manualStroke", "organic"] {
+                        if let value = branch[key] { result.attributes[key] = value }
+                    }
                     result.style.ink = IMXStyle.color(branch["strokeColor"], or: result.style.ink)
                     result.style.startWidth = branch.number("startWidth")
                     result.style.endWidth = branch.number("endWidth")

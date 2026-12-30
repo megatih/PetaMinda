@@ -38,6 +38,8 @@ public struct MapScene {
         let geometry: Graphic
         let bounds: CGRect
         let shadow: Bool
+        let owners: [IdeaID]
+        let title: Bool
     }
 
     public init(_ file: MapFile) throws {
@@ -102,7 +104,10 @@ public struct MapScene {
         return nil
     }
 
-    public func draw(in context: CGContext, camera: Camera = Camera()) {
+    public func draw(
+        in context: CGContext, camera: Camera = Camera(), including selection: Set<IdeaID>? = nil,
+        showBackdrop: Bool = true, omittingLabels: Set<IdeaID> = []
+    ) {
         context.saveGState()
         context.translateBy(x: camera.offset.x, y: camera.offset.y)
         context.scaleBy(x: camera.scale, y: camera.scale)
@@ -110,8 +115,10 @@ public struct MapScene {
         context.setLineCap(.round)
         context.interpolationQuality = pixelPreview ? .low : .high
         let clip = context.boundingBoxOfClipPath.insetBy(dx: -1, dy: -1)
-        backdrop?.draw(context, area: bounds.insetBy(dx: -32, dy: -32))
+        if showBackdrop { backdrop?.draw(context, area: bounds.insetBy(dx: -32, dy: -32)) }
         for layer in layers where layer.bounds.intersects(clip) {
+            if let selection, layer.owners.isEmpty || !layer.owners.allSatisfy(selection.contains) { continue }
+            if layer.title, let key = layer.owners.first, omittingLabels.contains(key) { continue }
             if layer.shadow {
                 context.saveGState()
                 context.setShadow(
@@ -153,6 +160,7 @@ final class SceneBuilder {
     var details = [ContentIndicator]()
     var badgeBounds: [IdeaID: [CGRect]] = [:]
     var layers: [MapScene.Layer] = []
+    var owners = [IdeaID]()
     var bounds = CGRect.null
     var images: [String: CGImage] = [:]
     var missing = Set<String>()
@@ -169,13 +177,14 @@ final class SceneBuilder {
         self.layout = layout
     }
 
-    func add(_ graphic: Graphic, at order: Int, shadow: Bool = false) {
+    func add(_ graphic: Graphic, at order: Int, shadow: Bool = false, title: Bool = false) {
         let shade = shadow && file.map.theme.shadows
         var range = graphic.bounds
         guard !range.isNull else { return }
         if shade { range = range.union(range.offsetBy(dx: 4, dy: 5)) }
         bounds = bounds.union(range)
-        layers.append(.init(order: order, geometry: graphic, bounds: range, shadow: shade))
+        layers.append(
+            .init(order: order, geometry: graphic, bounds: range, shadow: shade, owners: owners, title: title))
     }
 
     func image(_ key: String) -> CGImage? {
@@ -202,6 +211,7 @@ final class SceneBuilder {
             try Task.checkCancellation()
             guard let slot = layout.index.positions[id] else { continue }
             let idea = map.ideas[slot]
+            owners = [id]
             var style = idea.style
             if let resolution, file.map.metadata["model"] != nil {
                 style.fontSize = max(1, floor(style.fontSize * resolution)) / resolution
@@ -325,7 +335,7 @@ final class SceneBuilder {
                     for key in colored.keys.sorted() {
                         guard let run = colored[key] else { continue }
                         footprint.addPath(run)
-                        add(.shape(run, .mapColor(key)), at: z + 1)
+                        add(.shape(run, .mapColor(key)), at: z + 1, title: true)
                     }
                     label = footprint
                 } else {
@@ -336,7 +346,7 @@ final class SceneBuilder {
             if !label.isEmpty {
                 labelBounds[id] = label.boundingBoxOfPath
                 frame = frame.union(label.boundingBoxOfPath)
-                if colored.isEmpty { add(.shape(label, .mapColor(style.text)), at: z + 1) }
+                if colored.isEmpty { add(.shape(label, .mapColor(style.text)), at: z + 1, title: true) }
             }
             regions[id] = frame
             showContent(for: idea, in: frame, at: z + 5)
@@ -347,6 +357,7 @@ final class SceneBuilder {
         }
 
         for picture in map.pictures {
+            owners = [picture.owner].compactMap { $0 }
             if let owner = picture.owner, regions[owner] == nil { continue }
             guard let asset = image(picture.key) else { continue }
             let rect = layout.frame(for: picture, in: map)

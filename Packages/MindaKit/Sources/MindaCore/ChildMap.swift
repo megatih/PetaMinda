@@ -43,6 +43,8 @@ public struct ChildMap: Sendable {
         next.map.theme = file.map.theme
         next.map.scheduleOptions = file.map.scheduleOptions
         next.map.arrangement = file.map.arrangement
+        next.map.space = file.map.space
+        next.map.space.saved = nil
         next.map.hiddenDetails = file.map.hiddenDetails
         try next.map.modify(branch) { idea in
             idea.kind = .central

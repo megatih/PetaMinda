@@ -11,3 +11,7 @@ Built-in image generation, 30 December 2026. Saved as `PetaMinda/PetaMinda.icon/
 ## Marker illustrations
 
 93 original vector drawings made in Swift and Core Graphics on 30 December 2026. The artwork is drawn directly by the application. The catalog also resolves earlier spellings on import. See [the substitution table](MarkerTable.md) and the public source in `Packages/MindaKit/Sources/MindaRender/Marker*.swift`. Verify at display sizes with the two marker sheets produced by `minda-check`.
+
+## Objects and skies
+
+On 30 December 2026 the 3D library was drawn from new procedural forms and color palettes. See the Swift drawings in `NatureAndStudy.swift`, `ToolsAndOffice.swift` and `TravelAndDiscovery.swift` under `Sources/MindaRender`. Each of the six categories has eight illustrations. Ten skies use original palette, light and gradient settings in `SpaceRenderer.swift` and `Shaders/Space.metal`. The visual designs, rendered artwork and derived mesh artwork are available under CC BY-SA 4.0. The implementation is GPL-3.0-only. No original application texture, model or geometry is required. Run `swift run minda-check --objects /tmp/petaminda-objects.png` in the package directory for a proof sheet.

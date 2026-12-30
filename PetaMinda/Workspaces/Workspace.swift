@@ -5,7 +5,7 @@ import MindaRender
 import SwiftUI
 
 enum Workspace: String, CaseIterable, Identifiable {
-    case map, brainstorm, web, groups, organization, radial, time, project
+    case map, brainstorm, web, groups, organization, radial, time, project, presentation, spatial
     var id: Self { self }
     var diagram: DiagramKind? { DiagramKind(rawValue: rawValue) }
     var name: String {
@@ -18,6 +18,8 @@ enum Workspace: String, CaseIterable, Identifiable {
         case .radial: "Radial Map"
         case .time: "Time Map"
         case .project: "Project Management"
+        case .presentation: "Presentation"
+        case .spatial: "3D Map"
         }
     }
     var symbol: String {
@@ -30,6 +32,8 @@ enum Workspace: String, CaseIterable, Identifiable {
         case .radial: "chart.pie"
         case .time: "calendar.day.timeline.left"
         case .project: "chart.bar.xaxis"
+        case .presentation: "rectangle.on.rectangle"
+        case .spatial: "cube"
         }
     }
 }
@@ -128,7 +132,12 @@ enum SplitDirection { case beside, below }
 
 extension EditorSession {
     var activeDiagram: DiagramPane? { spaces.pane(spaces.active) }
-    var activeScale: CGFloat { activeSchedule?.scale ?? activeDiagram?.camera.scale ?? camera.scale }
+    var activeScale: CGFloat {
+        spaceActive
+            ? space.scale
+            : slidesActive
+                ? presentation.scale : activeSchedule?.scale ?? activeDiagram?.camera.scale ?? camera.scale
+    }
 
     func changeWorkspace(_ value: Workspace, replacing old: Workspace? = nil) {
         guard draft == nil else { return }
@@ -173,6 +182,8 @@ extension EditorSession {
         if value != .map && tool != .select { tool = .select }
     }
     func focusActive() {
+        if spaceActive { space.takeFocus(); return }
+        if slidesActive { presentation.takeFocus(); return }
         if let activeSchedule {
             activeSchedule.surface?.takeFocus()
         } else if let activeDiagram {
@@ -200,14 +211,26 @@ extension EditorSession {
         focusActive()
     }
     func refreshDiagrams() {
+        if spaces.displayed.contains(.presentation) {
+            presentation.load(document.file, revision: document.revision)
+        } else if presentation.deck != nil {
+            presentation.discard()
+        }
         for pane in spaces.planning { pane.update(presentedMap) }
-        guard !spaces.visible.isEmpty || !spaces.planning.isEmpty else { return }
+        let spatial = spaces.displayed.contains(.spatial)
+        if !spatial, space.scene != nil { space.discard() }
+        guard !spaces.visible.isEmpty || !spaces.planning.isEmpty || spatial || presentation.deck != nil else {
+            return
+        }
         let view = MapFile(map: presentedMap, resources: displayFile.resources)
+        if spatial { space.update(view) }
         for pane in spaces.visible { pane.update(view) }
         synchronizePanes()
     }
     func synchronizePanes() {
         guard let primary else { return }
+        if !spaceActive { space.reveal(primary) }
+        if !slidesActive, spaces.displayed.contains(.presentation) { presentation.reveal(primary) }
         for pane in spaces.planning where pane !== activeSchedule { pane.reveal(primary) }
         for pane in spaces.visible {
             if pane.focus != nil, pane.scene?.layout.nodes[primary] == nil, scene?.regions[primary] != nil {
@@ -220,6 +243,8 @@ extension EditorSession {
     }
 
     func zoomActive(_ factor: CGFloat) {
+        if spaceActive { space.zoom(factor); return }
+        if slidesActive { presentation.zoom(factor); return }
         if let pane = activeSchedule {
             pane.zoom(factor)
         } else if let pane = activeDiagram {
@@ -229,6 +254,8 @@ extension EditorSession {
         }
     }
     func fitActive() {
+        if spaceActive { space.fit(); return }
+        if slidesActive { presentation.fit(); return }
         if let pane = activeSchedule { pane.fit() } else if let pane = activeDiagram { pane.fit() } else { fit() }
     }
     func focusDiagram(on id: IdeaID?, in pane: DiagramPane) {

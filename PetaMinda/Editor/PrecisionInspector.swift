@@ -9,31 +9,30 @@ struct MeasureEntry: View {
     let value: CGFloat
     var range: ClosedRange<CGFloat> = -100_000_000...100_000_000
     let update: (CGFloat) -> Void
-    @State private var text = ""
+    @State private var input: String?
     @FocusState private var editing: Bool
 
     private var formatted: String {
         Double(value).formatted(.number.grouping(.never).precision(.fractionLength(0...4)))
     }
     var body: some View {
-        TextField(name, text: $text)
+        TextField(name, text: Binding(get: { input ?? formatted }, set: { input = $0 }))
             .multilineTextAlignment(.trailing)
             .monospacedDigit()
             .focused($editing)
-            .onChange(of: formatted, initial: true) { _, _ in if !editing { text = formatted } }
             .onSubmit(commit)
             .onChange(of: editing) { _, focus in if !focus { commit() } }
             .onExitCommand {
-                text = formatted; editing = false
+                input = nil; editing = false
             }
     }
     private func commit() {
-        guard text != formatted else { return }
+        defer { input = nil }
+        guard let text = input, text != formatted else { return }
         guard let number = try? FloatingPointFormatStyle<Double>.number.parseStrategy.parse(text), number.isFinite
-        else { text = formatted; return }
+        else { return }
         let bounded = min(range.upperBound, max(range.lowerBound, CGFloat(number)))
         if bounded != value { update(bounded) }
-        text = Double(bounded).formatted(.number.grouping(.never).precision(.fractionLength(0...4)))
     }
 }
 

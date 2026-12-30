@@ -18,9 +18,13 @@ struct EditorCommands: Commands {
         }
         CommandGroup(after: .pasteboard) {
             Group {
-                Button("Duplicate Ideas") { editor?.duplicate() }
-                    .keyboardShortcut("d", modifiers: .command)
-                    .disabled(editor?.ready != true)
+                Button(editor?.slidesActive == true ? "Duplicate Slides" : "Duplicate Ideas") {
+                    if editor?.slidesActive == true { editor?.duplicateSlides() } else { editor?.duplicate() }
+                }
+                .keyboardShortcut("d", modifiers: .command)
+                .disabled(
+                    editor?.slidesActive == true
+                        ? editor?.presentation.selected.isEmpty != false : editor?.ready != true)
                 Button("Copy Without Descendants") { editor?.copy(subtrees: false) }
                     .disabled(editor?.ready != true)
                 Menu("Paste Special") {

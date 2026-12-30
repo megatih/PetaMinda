@@ -21,6 +21,8 @@ final class EditorSession {
 
     let document: MapDocument
     let spaces = WorkspaceSession()
+    let presentation = SlideSession()
+    let space = SpatialPane()
     private(set) var selection: [IdeaID] = [] { didSet { if selection != oldValue { synchronizePanes() } } }
     private(set) var draft: Draft?
     private(set) var scene: MapScene?
@@ -345,6 +347,7 @@ final class EditorSession {
     }
 
     func revealSelection() {
+        if let primary { space.reveal(primary) }
         if let primary { for pane in spaces.planning { pane.reveal(primary) } }
         if let primary { for pane in spaces.visible { pane.reveal(primary) } }
         guard let primary, let rect = scene?.regions[primary], viewport != .zero else { return }

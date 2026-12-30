@@ -42,6 +42,7 @@ extension SceneBuilder {
         let center =
             layout.index.roots.first.flatMap { layout.index.positions[$0] }.map { map.ideas[$0].position } ?? .zero
         for link in map.connections {
+            owners = [link.from, link.to]
             try Task.checkCancellation()
             guard regions[link.from] != nil, regions[link.to] != nil,
                 let source = layout.index.positions[link.from], let target = layout.index.positions[link.to]
@@ -113,6 +114,7 @@ extension SceneBuilder {
         }
         var remaining = 2_000_000
         for group in map.boundaries {
+            owners = group.members
             try Task.checkCancellation()
             let members = Set(group.members)
             let included = group.includesDescendants ? layout.index.descendants(of: members) : members

@@ -36,7 +36,19 @@ public enum IMXReader {
             throw MapError.invalidFile
         }
         let contents = try Assembly(cells, keys: Set(entries.keys))
-        let map = try contents.makeMap(metadata: meta)
+        var map = try contents.makeMap(metadata: meta)
+        if let raw = entries["mapappmeta.xml"], let app = try? XMLTree.read(raw),
+            app.name == "MapApplicationMeta", let state = app.child("presentation_state")
+        {
+            var preferences = DeckSettings()
+            let speed = state.child("speed")?.text.lowercased() ?? ""
+            preferences.speed = SlideSpeed(rawValue: speed) ?? .medium
+            if state.child("animation_type")?.text == "BY_BRANCH" { preferences.order = .branches }
+            if state.child("view_mode")?.text == "THREE_D" { preferences.mode = .spatial }
+            // An imported preference may surface a link cue, never launch it.
+            preferences.showLinks = state.child("auto_links")?.text == "true"
+            map.presentationDefaults = preferences
+        }
         let file = MapFile(map: map, resources: entries)
         try file.validate()
         return file

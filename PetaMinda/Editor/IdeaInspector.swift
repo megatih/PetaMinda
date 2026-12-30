@@ -45,6 +45,7 @@ struct IdeaInspector: View {
                         }
                     }
                 }
+                if editor.spaceActive { SpatialInspector(editor: editor, idea: idea).id(idea.id) }
                 if let pane = editor.activeDiagram {
                     DiagramInspector(editor: editor, idea: idea, pane: pane).id(idea.id)
                 }

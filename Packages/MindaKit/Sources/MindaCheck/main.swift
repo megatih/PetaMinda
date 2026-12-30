@@ -115,6 +115,18 @@ func verify(_ original: Data, path: String, output: URL?, serial: Int) throws ->
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try drawing.png().write(to: folder.appending(path: name), options: .atomic)
         }
+        let presentation = output.appending(path: "slides")
+        try FileManager.default.createDirectory(at: presentation, withIntermediateDirectories: true)
+        let proposal = try stripped.map.suggestedDeck()
+        let scene = try SlideScene(stripped, deck: proposal)
+        guard proposal.slides.count == index.visible.count + 1, scene.content(at: 0) == Set(index.visible) else {
+            throw CheckFailure("Incomplete generated presentation")
+        }
+        try scene.png(index: 0, size: CGSize(width: 960, height: 540)).write(
+            to: presentation.appending(path: name), options: .atomic)
+        try scene.png(index: proposal.slides.count - 1, size: CGSize(width: 960, height: 540)).write(
+            to: presentation.appending(path: "detail-" + name), options: .atomic)
+        try verifySpatial(stripped, proposal: proposal, visible: index.visible, output: output, name: name)
         let planning = output.appending(path: "planning")
         for gantt in [false, true] {
             let folder = planning.appending(path: gantt ? "gantt" : "time")
@@ -163,6 +175,14 @@ func verify(_ original: Data, path: String, output: URL?, serial: Int) throws ->
 func check(_ args: [String]) throws {
     guard let directory = args.first else {
         throw CheckFailure("Usage: minda-check <directory-with-imtx-or-imx> [output]")
+    }
+    if directory == "--spatial-bench", args.count == 1 {
+        try spatialBench()
+        return
+    }
+    if directory == "--objects", args.count == 2 {
+        try MapImage.encode(objectSheet()).write(to: URL(filePath: args[1]), options: .atomic)
+        return
     }
     let base = URL(filePath: directory, directoryHint: .isDirectory)
     let output = args.count > 1 ? URL(filePath: args[1], directoryHint: .isDirectory) : nil

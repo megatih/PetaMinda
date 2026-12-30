@@ -16,9 +16,12 @@ let package = Package(
         .target(name: "MindaGeometry", dependencies: ["MindaCore"]),
         .testTarget(name: "MindaGeometryTests", dependencies: ["MindaCore", "MindaGeometry"]),
         .target(name: "MindaFiles", dependencies: ["MindaCore", "ZIPFoundation"]),
-        .target(name: "MindaRender", dependencies: ["MindaCore", "MindaGeometry"]),
+        .target(
+            name: "MindaRender", dependencies: ["MindaCore", "MindaGeometry"],
+            resources: [.embedInCode("Shaders/Space.metal")]),
         .testTarget(name: "MindaRenderTests", dependencies: ["MindaCore", "MindaGeometry", "MindaRender"]),
-        .executableTarget(name: "MindaCheck", dependencies: ["MindaCore", "MindaFiles", "MindaRender"]),
+        .executableTarget(
+            name: "MindaCheck", dependencies: ["MindaCore", "MindaFiles", "MindaGeometry", "MindaRender"]),
         .testTarget(name: "MindaCoreTests", dependencies: ["MindaCore"]),
         .testTarget(name: "MindaFilesTests", dependencies: ["MindaFiles"]),
     ],

@@ -35,11 +35,13 @@ public struct GraphIndex: Sendable {
     public let roots: [IdeaID]
     public let depth: [IdeaID: Int]
     public let visible: [IdeaID]
+    let hidden: Set<IdeaID>
     public let traversal: [IdeaID]
     public let parents: [IdeaID: IdeaID]
 
     fileprivate init(_ map: MindMap) throws {
-        guard map.diagrams.valid, map.filtersValid, map.backdrop?.isValid != false, map.arrangement.isValid,
+        guard map.space.valid, map.diagrams.valid, map.filtersValid, map.backdrop?.isValid != false,
+            map.arrangement.isValid,
             !map.ideas.isEmpty,
             !map.theme.palette.isEmpty, !map.theme.widths.isEmpty,
             map.theme.widths.allSatisfy({ (0...1000).contains($0) })
@@ -63,7 +65,8 @@ public struct GraphIndex: Sendable {
         var origin = [IdeaID: IdeaID]()
         for (offset, idea) in map.ideas.enumerated() {
             try reserve(idea.id)
-            guard idea.diagram.valid, idea.supplements?.isValid(tagIDs) != false, idea.icons.count <= 128,
+            guard idea.spatial.valid, idea.diagram.valid, idea.supplements?.isValid(tagIDs) != false,
+                idea.icons.count <= 128,
                 idea.icons.allSatisfy(Idea.validIcon),
                 (6...192).contains(idea.iconSize ?? 24), idea.position.isMapPoint, idea.size.isMapSize,
                 idea.labelOffset?.isMapPoint != false,
@@ -98,12 +101,14 @@ public struct GraphIndex: Sendable {
         var levels: [IdeaID: Int] = [:]
         first.sort { map.ideas[slots[$0]!].order < map.ideas[slots[$1]!].order }
         var shown: [IdeaID] = []
+        var excluded = Set<IdeaID>()
         var all: [IdeaID] = []
         var pending = first.reversed().map { ($0, 0, true) }
         while let (id, level, showing) = pending.popLast() {
             levels[id] = level
             all.append(id)
             let node = map.ideas[slots[id]!]
+            if node.isHidden || node.parent.map(excluded.contains) == true { excluded.insert(id) }
             let visible = showing && !node.isHidden
             if visible { shown.append(id) }
             let expose = visible && !node.collapsed
@@ -139,6 +144,8 @@ public struct GraphIndex: Sendable {
         }
         guard map.scheduleOptions.valid else { throw ScheduleError.invalidTime }
         if map.ideas.contains(where: { $0.task != nil }) { _ = try ScheduleNetwork(map) }
+        try map.validateDecks(slots)
+        hidden = excluded
         positions = slots
         children = descendants
         roots = first

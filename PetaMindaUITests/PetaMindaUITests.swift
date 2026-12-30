@@ -472,6 +472,166 @@ struct PetaMindaUITests {
         capture(app, "Project Management")
     }
 
+    @Test func presentationEditing() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        let map = canvas(app)
+        try #require(map.waitForExistence(timeout: 4))
+        app.typeKey(.tab, modifierFlags: [])
+        try edit(app, title: "Sail")
+        app.typeKey(.return, modifierFlags: [])
+        try edit(app, title: "Anchor")
+        app.typeKey("9", modifierFlags: [.command, .control])
+        let page = app.windows.firstMatch.descendants(matching: .any)["slide-preview"].firstMatch
+        try #require(page.waitForExistence(timeout: 4))
+        #expect(page.value as? String == "1 of 4, Overview")
+        page.click()
+        app.typeKey(.rightArrow, modifierFlags: [])
+        app.typeKey(.rightArrow, modifierFlags: [])
+        #expect(page.value as? String == "3 of 4, Sail")
+        capture(app, "Presentation")
+        app.typeKey("d", modifierFlags: .command)
+        #expect(page.value as? String == "4 of 5, Sail")
+        app.typeKey("z", modifierFlags: .command)
+        #expect((page.value as? String)?.contains("of 4,") == true)
+        page.click()
+        app.typeKey(.end, modifierFlags: [])
+        #expect(page.value as? String == "4 of 4, Anchor")
+        app.buttons["show-inspector"].firstMatch.click()
+        let notes = app.buttons["edit-slide-notes"].firstMatch
+        try #require(notes.waitForExistence(timeout: 3))
+        notes.click()
+        let done = app.buttons["save-slide-details"].firstMatch
+        try #require(done.waitForExistence(timeout: 3))
+        app.typeText("Hand over to Jo")
+        done.click()
+        try #require(done.waitForNonExistence(timeout: 4))
+        capture(app, "Slide Inspector")
+        app.typeKey("1", modifierFlags: [.control, .command])
+        try #require(map.waitForExistence(timeout: 4))
+        #expect(map.value as? String == "Anchor")
+    }
+
+    @Test func presentationPlayback() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey(.tab, modifierFlags: [])
+        try edit(app, title: "A rehearsal")
+        app.typeKey("9", modifierFlags: [.command, .control])
+        let launch = app.buttons["play-show"].firstMatch
+        try #require(launch.waitForExistence(timeout: 4))
+        launch.click()
+        let slide = app.descendants(matching: .any)["audience-slide"]
+        try #require(slide.waitForExistence(timeout: 4))
+        #expect(slide.label == "Slide 1 of 3, Overview")
+        app.typeKey(.rightArrow, modifierFlags: [])
+        app.typeKey(.rightArrow, modifierFlags: [])
+        #expect(slide.label == "Slide 3 of 3, A rehearsal")
+        app.typeKey("p", modifierFlags: [])
+        let stop = app.buttons["exit-presentation"]
+        try #require(stop.waitForExistence(timeout: 4))
+        let speaker = app.descendants(matching: .any)["presenter-controls"]
+        try #require(speaker.waitForExistence(timeout: 4))
+        Attachment.record(speaker.screenshot().pngRepresentation, named: "Presenter Display.png")
+        app.typeKey(.escape, modifierFlags: [])
+        try #require(stop.waitForNonExistence(timeout: 4))
+        #expect(slide.waitForNonExistence(timeout: 4))
+        try #require(launch.waitForExistence(timeout: 4))
+        app.typeKey("p", modifierFlags: [.command, .shift, .option])
+        try #require(slide.waitForExistence(timeout: 4))
+        app.typeKey(.escape, modifierFlags: [])
+        #expect(slide.waitForNonExistence(timeout: 4))
+    }
+
+    @Test func exportMovie() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let base = URL(
+            filePath: try #require(ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"]),
+            directoryHint: .isDirectory)
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        try #require(canvas(app).waitForExistence(timeout: 4))
+        app.typeKey("9", modifierFlags: [.control, .command])
+        try #require(app.buttons["play-show"].firstMatch.waitForExistence(timeout: 4))
+        app.menuBars.menuBarItems["Workspace"].click()
+        let command = app.menuItems["Export Presentation…"].firstMatch
+        try #require(command.waitForExistence(timeout: 3))
+        command.click()
+        let export = app.buttons["save-slides"].firstMatch
+        try #require(export.waitForExistence(timeout: 3))
+        capture(app, "Export Movie")
+        export.click()
+        let ok = app.buttons["OKButton"].firstMatch
+        try #require(ok.waitForExistence(timeout: 4))
+        choosePath(base, app: app)
+        let name = "Movie-\(UUID().uuidString.prefix(6))"
+        app.typeKey("a", modifierFlags: .command)
+        app.typeText(name)
+        app.typeKey(.return, modifierFlags: [])
+        try #require(export.waitForNonExistence(timeout: 30))
+        let data = try Data(contentsOf: base.appending(path: name + ".mp4"))
+        #expect(data.count > 4000 && data[4..<8] == Data("ftyp".utf8))
+    }
+
+    @Test func spatialMap() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        let map = canvas(app)
+        try #require(map.waitForExistence(timeout: 4))
+        app.typeKey("0", modifierFlags: [.command, .control])
+        let space = app.windows.firstMatch.descendants(matching: .any)["space-canvas"].firstMatch
+        try #require(space.waitForExistence(timeout: 4))
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Orchard")
+        let library = app.buttons["space-library"].firstMatch
+        try #require(library.waitForExistence(timeout: 4))
+        library.click()
+        let tree = app.buttons["object-tree"].firstMatch
+        try #require(tree.waitForExistence(timeout: 4))
+        capture(app, "Object Library")
+        tree.click()
+        try #require(tree.waitForNonExistence(timeout: 4))
+        app.typeKey(.tab, modifierFlags: [])
+        try edit(app, title: "Harvest")
+        #expect(space.value as? String == "Harvest")
+        app.typeKey(.return, modifierFlags: [])
+        try edit(app, title: "Compost")
+        let projectedYaw = -12 - 0.13 * space.frame.width * 0.36
+        let anchor = space.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.15))
+        anchor.click(
+            forDuration: 0.25, thenDragTo: space.coordinate(withNormalizedOffset: CGVector(dx: 0.28, dy: 0.23)))
+        capture(app, "3D Map")
+        app.buttons["show-inspector"].firstMatch.click()
+        let fit = app.buttons["fit-space"].firstMatch
+        try #require(fit.waitForExistence(timeout: 4))
+        let angle = app.textFields["space-orbit"].firstMatch
+        try #require(angle.waitForExistence(timeout: 3))
+        let orbit = try #require(angle.value as? String)
+        let degrees = try #require(try? FloatingPointFormatStyle<Double>.number.parseStrategy.parse(orbit))
+        #expect(abs(degrees - projectedYaw) < 2)
+        fit.click()
+        capture(app, "3D Inspector")
+        app.typeKey("\\", modifierFlags: [.control, .command])
+        try #require(map.waitForExistence(timeout: 4))
+        #expect(map.value as? String == "Compost")
+        app.typeKey(.space, modifierFlags: [])
+        try edit(app, title: "Growth")
+        #expect(map.value as? String == "Growth")
+        capture(app, "3D Companion")
+    }
+
     @Test func independentWindows() throws {
         let app = launched()
         defer { app.terminate() }

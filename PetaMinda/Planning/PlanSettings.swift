@@ -91,8 +91,8 @@ struct PlanDialogs: ViewModifier {
             .sheet(isPresented: $editor.planSettings) { PlanSettings(editor: editor) }
             .sheet(
                 item: Binding(
-                    get: { editor.activeSchedule == nil ? nil : editor.draft },
-                    set: { if $0 == nil, editor.activeSchedule != nil { editor.cancel() } })
+                    get: { editor.activeSchedule == nil && !editor.slidesActive ? nil : editor.draft },
+                    set: { if $0 == nil, editor.activeSchedule != nil || editor.slidesActive { editor.cancel() } })
             ) { draft in
                 ScheduledTitleSheet(editor: editor, draft: draft)
             }

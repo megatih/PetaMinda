@@ -26,7 +26,9 @@ struct ContentView: View {
             }
             .inspector(isPresented: $editor.inspector) {
                 Group {
-                    if let picture = editor.selectedPicture {
+                    if editor.slidesActive {
+                        PresentationInspector(editor: editor, show: editor.presentation)
+                    } else if let picture = editor.selectedPicture {
                         PictureInspector(editor: editor, picture: picture).id(picture.id)
                     } else if let object = editor.annotation {
                         AnnotationInspector(editor: editor).id(object)
@@ -125,7 +127,10 @@ private struct EditorTools: CustomizableToolbarContent {
             WorkspacePicker(editor: editor, mode: editor.spaces.active)
         }
         ToolbarItem(id: "branch", placement: .primaryAction) {
-            if editor.activeSchedule != nil {
+            if editor.slidesActive {
+                Menu("Add Slides", systemImage: "plus") { AddSlidesMenu(editor: editor) }.disabled(
+                    editor.draft != nil)
+            } else if editor.activeSchedule != nil {
                 Button("Add Task…", systemImage: "plus") { editor.newPlan(.task) }
                     .help("Add a scheduled idea").accessibilityIdentifier("add-task")
                     .disabled(editor.draft != nil)
@@ -137,7 +142,16 @@ private struct EditorTools: CustomizableToolbarContent {
             }
         }
         ToolbarItem(id: "box", placement: .primaryAction) {
-            if editor.activeSchedule != nil {
+            if editor.spaceActive {
+                Button("Choose 3D Object…", systemImage: "cube") {
+                    editor.space.library = true
+                }.accessibilityIdentifier("space-library").disabled(!editor.ready).help("Choose a 3D object")
+            } else if editor.slidesActive {
+                Button("Play Presentation", systemImage: "play.fill") { editor.play() }
+                    .disabled(editor.presentation.scene == nil || editor.draft != nil)
+                    .accessibilityIdentifier("play-show")
+                    .help("Play from the current slide. Press Escape to exit.")
+            } else if editor.activeSchedule != nil {
                 Button("Add Milestone…", systemImage: "diamond") { editor.newPlan(.milestone) }
                     .help("Add a milestone").accessibilityIdentifier("add-milestone").disabled(editor.draft != nil)
             } else {
@@ -147,7 +161,14 @@ private struct EditorTools: CustomizableToolbarContent {
             }
         }
         ToolbarItem(id: "drawing", placement: .primaryAction) {
-            if let pane = editor.activeSchedule {
+            if editor.spaceActive {
+                Menu("3D Options", systemImage: "slider.horizontal.3") { SpatialOptions(editor: editor) }
+                    .disabled(editor.draft != nil).help("Camera, sky and display settings")
+            } else if editor.slidesActive {
+                Menu("Presentation Options", systemImage: "slider.horizontal.3") {
+                    PresentationMenu(editor: editor)
+                }
+            } else if let pane = editor.activeSchedule {
                 Menu("Planning", systemImage: "slider.horizontal.3") { PlanningMenu(editor: editor, pane: pane) }
                     .help("Timeline settings, columns and task actions")
             } else if let pane = editor.activeDiagram {

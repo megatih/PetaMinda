@@ -92,6 +92,7 @@ extension MindMap {
     mutating func discard(_ deleted: Set<IdeaID>) {
         ideas.removeAll { deleted.contains($0.id) }
         dropPredecessors(deleted)
+        removeSlideTargets(deleted)
         pictures.removeAll { $0.owner.map(deleted.contains) == true }
         connections.removeAll { deleted.contains($0.from) || deleted.contains($0.to) }
         boundaries = boundaries.compactMap { group in

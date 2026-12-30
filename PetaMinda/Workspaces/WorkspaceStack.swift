@@ -64,7 +64,11 @@ struct WorkspaceStack<MapSurface: View>: View {
 
     @ViewBuilder private func surface(_ mode: Workspace) -> some View {
         Group {
-            if let pane = editor.spaces.schedule(mode) {
+            if mode == .spatial {
+                SpatialSurface(editor: editor, pane: editor.space)
+            } else if mode == .presentation {
+                PresentationSurface(editor: editor, show: editor.presentation)
+            } else if let pane = editor.spaces.schedule(mode) {
                 PlanningSurface(editor: editor, pane: pane)
             } else if let pane = editor.spaces.pane(mode) {
                 DiagramSurface(editor: editor, pane: pane)

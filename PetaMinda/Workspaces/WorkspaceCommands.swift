@@ -15,6 +15,8 @@ struct WorkspaceCommands: Commands {
                 choice(.radial).keyboardShortcut("6", modifiers: [.command, .control])
                 choice(.time).keyboardShortcut("7", modifiers: [.command, .control])
                 choice(.project).keyboardShortcut("8", modifiers: [.command, .control])
+                choice(.presentation).keyboardShortcut("9", modifiers: [.command, .control])
+                choice(.spatial).keyboardShortcut("0", modifiers: [.command, .control])
                 Divider()
                 Button("Next Workspace") { editor?.nextWorkspace() }
                 Button("Previous Workspace") { editor?.nextWorkspace(reverse: true) }
@@ -35,6 +37,19 @@ struct WorkspaceCommands: Commands {
                     editor.focusActive()
                 }.disabled(editor?.spaces.second == nil)
                 Button("Keep Active Pane") { editor?.endSplit() }.disabled(editor?.spaces.second == nil)
+                if let editor, editor.spaceActive {
+                    Divider()
+                    Menu("3D Options") { SpatialOptions(editor: editor) }
+                }
+                if let editor, editor.slidesActive {
+                    Button("Export Presentation…") { editor.presentation.exporting = true }
+                        .disabled(editor.presentation.scene == nil)
+                    Button("Play Presentation") { editor.play() }.keyboardShortcut(
+                        "p", modifiers: [.command, .option])
+                    Button("Play in Kiosk Mode") { editor.play(.kiosk, fromStart: true) }.keyboardShortcut(
+                        "p", modifiers: [.command, .option, .shift])
+                    Divider(); Menu("Presentation Options") { PresentationMenu(editor: editor) }
+                }
                 if let editor, let pane = editor.activeSchedule {
                     Divider()
                     Menu("Planning") { PlanningMenu(editor: editor, pane: pane) }

@@ -60,6 +60,11 @@ public struct Idea: Codable, Equatable, Identifiable, Sendable {
     public var icons: [String] = []
     public var iconSize: CGFloat?
     public var task: PlanItem?
+    private var spatialHint: SpatialIdea?
+    public var spatial: SpatialIdea {
+        get { spatialHint ?? SpatialIdea() }
+        set { spatialHint = newValue == SpatialIdea() ? nil : newValue }
+    }
     private var diagramHints: IdeaDiagram?
     public var diagram: IdeaDiagram {
         get { diagramHints ?? IdeaDiagram() }
@@ -164,6 +169,11 @@ public struct MindMap: Codable, Equatable, Sendable {
     }
     public var pictures: [Picture] = []
     public var backdrop: MapBackdrop?
+    private var stageSpace: SpatialSettings?
+    public var space: SpatialSettings {
+        get { stageSpace ?? SpatialSettings() }
+        set { stageSpace = newValue == SpatialSettings() ? nil : newValue }
+    }
     private var diagramOptions: DiagramOptions?
     public var diagrams: DiagramOptions {
         get { diagramOptions ?? DiagramOptions() }
@@ -174,6 +184,12 @@ public struct MindMap: Codable, Equatable, Sendable {
         get { arrangementSettings ?? MapArrangement() }
         set { arrangementSettings = newValue == MapArrangement() ? nil : newValue }
     }
+    private var shows: PresentationLibrary?
+    public var presentations: PresentationLibrary {
+        get { shows ?? PresentationLibrary() }
+        set { shows = newValue == PresentationLibrary() ? nil : newValue }
+    }
+    public var presentationDefaults: DeckSettings?
     private var project: ScheduleOptions?
     public var scheduleOptions: ScheduleOptions {
         get { project ?? ScheduleOptions() }
@@ -220,6 +236,7 @@ public struct MapFile: Equatable, Sendable {
     public var referencedKeys: Set<String> {
         var keys = Set(
             map.pictures.map(\.key) + map.ideas.compactMap(\.imageKey) + map.pictures.compactMap(\.workbook))
+        keys.formUnion(map.presentations.resourceKeys)
         if let key = map.backdrop?.key { keys.insert(key) }
         if let key = map.diagrams.boardBackground?.key { keys.insert(key) }
         if let key = map.diagrams.webBackground?.key { keys.insert(key) }

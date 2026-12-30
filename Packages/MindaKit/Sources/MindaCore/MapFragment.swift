@@ -20,7 +20,8 @@ public struct MapFragment: Equatable, Sendable {
             resources.values.reduce(0, { $0 + $1.count }) <= Self.byteLimit
         else { throw MapError.limitExceeded }
         try file.validate()
-        guard map.metadata.isEmpty, map.containerIDs.isEmpty,
+        guard map.metadata.isEmpty, map.containerIDs.isEmpty, map.presentations.decks.isEmpty,
+            map.presentationDefaults == nil,
             Set(resources.keys) == file.referencedKeys,
             resources.keys.allSatisfy({ ResourceName.valid($0) })
         else { throw MapError.invalidFile }

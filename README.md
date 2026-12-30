@@ -4,11 +4,11 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, eight workspaces, task scheduling, split editing, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export, presentation, 3D and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
+This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout, ten workspaces, illustrated 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
 
 ## Build and run
 
-Use a Mac with macOS 27.3 or later and Xcode 27.3 with its command-line tools. Open `PetaMinda.xcodeproj`, choose the PetaMinda scheme and My Mac, then run. You can also use Terminal from the project root.
+Use a Mac with macOS 27.3 or later and Xcode 27.3 with its command-line tools and the Metal Toolchain component. Open `PetaMinda.xcodeproj`, choose the PetaMinda scheme and My Mac, then run. You can also use Terminal from the project root.
 
 ```sh
 ./script/build_and_run.sh
@@ -69,6 +69,18 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 * Use **Project Management** with Control-Command-8. Scroll the table horizontally or drag the divider. Double-click an editable cell to change its value. Dates use `YYYY-MM-DD HH:MM:SS`. Enter durations like `2d 3h 15m`. Press Space for full task details. Delete removes the schedule from a selected task and retains its idea.
 * Open **Workspace → Planning** for chart visibility, columns, timeline settings and automatic scheduling. Dependencies are independent of parentage. Automatic scheduling shifts successors forward to meet constraints. Times follow the local project clock with 24-hour days, independent of time-zone changes.
 * **Export** saves a PDF report, a chart or table image, or a CSV. The report and table show visible managed rows. Time Map shows visible scheduled work, including tasks omitted from Project Management. CSV includes all ideas and preserves full text. For a subset, use **Selection Only**. Cost entries remain in their original units and currencies.
+
+### Presenting your work
+
+* Choose **Presentation** with Control-Command-9. Review the suggested slides, select **Keep Slides** to save them or use **Presentation Options → Presentations** to start another show. Add a group of ideas, a subtree or an overview. Drag in the navigator to reorder.
+* Drag a preview to adjust its framing. Use the inspector for timing, camera, notes and sound. Choose Mind Map or 3D Map for the deck, then override the view for individual slides. Add audio notes for narration or set a local soundtrack.
+* Press Option-Command-P to present. The **Play** menu offers timing, rehearsal, presenter and audience displays and a continuous kiosk loop. Escape ends the show. Choose **Workspace → Export Presentation…** for a PNG, set of images, PDF or H.264 movie.
+
+### Exploring in 3D
+
+* Open **3D Map** with Control-Command-0. Drag the background to orbit, Option-drag to pan or pinch to zoom. Use Option-Arrows to turn, Home to reset the camera and Command-0 to fit. The zoom lock applies to zoom gestures and incremental zoom commands.
+* Select an idea and choose the cube in the toolbar. Search 48 objects in six categories. Use **3D Options** for labels, pictures, relationships and ten skies. When graphics resources are limited, a simpler projection keeps navigation and editing available.
+* Drag an idea to move it across the scene. Shift-drag to raise or lower it. These changes leave the flat map intact. Use the inspector for precise values. To reopen at a particular viewpoint, choose **3D Options → Opening View → Save Current Viewpoint**.
 
 ### Working with content
 

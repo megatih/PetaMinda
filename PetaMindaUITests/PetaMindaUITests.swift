@@ -72,6 +72,126 @@ struct PetaMindaUITests {
         #expect(canvas(app).value as? String == "People")
     }
 
+    @Test func structureCommands() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 5))
+        app.typeKey(.tab, modifierFlags: [])
+        try edit(app, title: "Field study")
+        app.typeKey(.return, modifierFlags: [.command, .option])
+        try edit(app, title: "Method")
+        #expect(view.value as? String == "Method")
+        app.menuBars.menuBarItems["Map"].click()
+        let focus = app.menuItems["Focus on Branch"].firstMatch
+        try #require(focus.waitForExistence(timeout: 3))
+        focus.click()
+        let exit = app.buttons["leave-focus"].firstMatch
+        try #require(exit.waitForExistence(timeout: 3))
+        capture(app, "Focus")
+        exit.click()
+        #expect(exit.waitForNonExistence(timeout: 3))
+        app.typeKey("d", modifierFlags: .command)
+        #expect(view.value as? String == "Method")
+        app.typeKey("z", modifierFlags: .command)
+        app.typeKey("o", modifierFlags: [.command, .option])
+        #expect(app.staticTexts["Method"].firstMatch.waitForExistence(timeout: 3))
+        #expect(app.staticTexts["Field study"].firstMatch.exists)
+        capture(app, "Hierarchy")
+    }
+
+    @Test func drawingTools() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 5))
+        let center = view.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        let tip = view.coordinate(withNormalizedOffset: CGVector(dx: 0.80, dy: 0.28))
+        app.typeKey("b", modifierFlags: [.control, .shift])
+        center.click(forDuration: 0.3, thenDragTo: tip)
+        try edit(app, title: "Literature")
+        #expect(view.value as? String == "Literature")
+        app.typeKey(.escape, modifierFlags: [])
+        app.typeKey("u", modifierFlags: [.command, .shift])
+        let caption = app.descendants(matching: .any)["annotation-title"].firstMatch
+        try #require(caption.waitForExistence(timeout: 3))
+        caption.click()
+        caption.typeText("Evidence")
+        caption.typeKey(.return, modifierFlags: [])
+        capture(app, "Boundary")
+        app.buttons["remove-annotation"].firstMatch.click()
+        #expect(caption.waitForNonExistence(timeout: 3))
+        app.typeKey("z", modifierFlags: .command)
+        capture(app, "Restored Boundary")
+    }
+
+    @Test func arrangeAndDiagram() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let sample = app.buttons["welcome-sample"].firstMatch
+        try #require(sample.waitForExistence(timeout: 5))
+        sample.click()
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 5))
+        app.menuBars.menuBarItems["Arrange"].click()
+        app.menuItems["Arrange Map"].firstMatch.click()
+        app.typeKey("g", modifierFlags: [.option, .command])
+        app.typeKey("m", modifierFlags: [.option, .shift, .command])
+        try #require(app.descendants(matching: .any)["map-overview"].firstMatch.waitForExistence(timeout: 3))
+        capture(app, "Grid and overview")
+        app.menuBars.menuBarItems["Draw"].click()
+        app.menuItems["Flowchart"].firstMatch.click()
+        app.menuItems["Decision"].firstMatch.click()
+        #expect(view.value as? String == "Decision")
+        app.buttons["show-inspector"].firstMatch.click()
+        try #require(app.descendants(matching: .any)["inspector-title"].firstMatch.waitForExistence(timeout: 3))
+        capture(app, "Decision")
+        app.typeKey("z", modifierFlags: .command)
+        #expect(view.value as? String != "Decision")
+    }
+
+    @Test func branchTransfer() throws {
+        let app = launched()
+        defer { app.terminate() }
+        let create = app.buttons["welcome-new"].firstMatch
+        try #require(create.waitForExistence(timeout: 5))
+        create.click()
+        let view = canvas(app)
+        try #require(view.waitForExistence(timeout: 5))
+        app.typeKey(.tab, modifierFlags: [])
+        try edit(app, title: "Input")
+        app.typeKey(.return, modifierFlags: [])
+        try edit(app, title: "Archive")
+        app.typeKey("o", modifierFlags: [.command, .option])
+        let input = app.staticTexts["Input"].firstMatch
+        let archive = app.staticTexts["Archive"].firstMatch
+        try #require(input.waitForExistence(timeout: 3))
+        try #require(archive.waitForExistence(timeout: 3))
+        let target = archive.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5))
+        let source = input.coordinate(withNormalizedOffset: CGVector(dx: 0.4, dy: 0.5))
+        source.click(forDuration: 0.6, thenDragTo: target, withVelocity: .slow, thenHoldForDuration: 0.45)
+        capture(app, "Drop")
+        #expect(input.frame.minX > archive.frame.minX + 5)
+        app.typeKey("z", modifierFlags: .command)
+        #expect(archive.waitForExistence(timeout: 3))
+        #expect(abs(input.frame.minX - archive.frame.minX) < 3)
+        capture(app, "Undo Drop")
+        app.typeKey("z", modifierFlags: [.command, .shift])
+        try #require(input.waitForExistence(timeout: 3))
+        archive.click()
+        app.typeKey(.leftArrow, modifierFlags: [])
+        try #require(input.waitForNonExistence(timeout: 3))
+        app.typeKey(.rightArrow, modifierFlags: [])
+        try #require(input.waitForExistence(timeout: 3))
+        capture(app, "Expanded")
+    }
+
     @Test func starterMap() throws {
         let app = launched()
         defer { app.terminate() }

@@ -15,6 +15,7 @@ final class EditorSession {
         let file: MapFile
         let initialText: String
         let replacesText: Bool
+        var automatic = true
     }
     enum Direction { case left, right, up, down }
 
@@ -29,6 +30,15 @@ final class EditorSession {
     var columns = NavigationSplitViewVisibility.detailOnly
     var inspector = false
     var search = ""
+    var focusID: IdeaID?
+    var tool = CanvasTool.select
+    var annotation: MapAnnotation?
+    var gridVisible = false
+    var overview = false { didSet { if fitting { fit() } } }
+    var showPins = true
+    var showOrder = false
+    var showFolds = false
+    let dragSessionID = UUID()
     var issue: String?
     var dropTarget = false
     @ObservationIgnored weak var undo: UndoManager?
@@ -44,6 +54,7 @@ final class EditorSession {
     var current: Idea? { primary.flatMap { displayFile.map.idea($0) } }
     var hasSelection: Bool { !selection.isEmpty }
     var canDelete: Bool {
+        if annotation != nil { return draft == nil }
         guard let index = scene?.layout.index, hasSelection, draft == nil else { return false }
         return !index.roots.allSatisfy(selection.contains)
     }
@@ -60,6 +71,7 @@ final class EditorSession {
         let oldIndex = scene?.layout.index
         redraw()
         drawnRevision = document.revision
+        if let annotation, scene?.frame(for: annotation).isNull != false { self.annotation = nil }
         guard let index = scene?.layout.index else { selection = []; return }
         let visible = Set(index.visible)
         selection = fallback.filter(visible.contains)
@@ -70,18 +82,32 @@ final class EditorSession {
                 selection =
                     previous.visible[..<offset].reversed().first(where: visible.contains).map { [$0] } ?? []
             }
-            if selection.isEmpty { selection = Array(index.roots.prefix(1)) }
+            if selection.isEmpty { selection = Array(index.visible.prefix(1)) }
         }
     }
 
-    private func redraw() {
-        do { scene = try MapScene(displayFile) } catch { scene = nil; issue = error.localizedDescription }
+    func redraw() {
+        do {
+            let source = displayFile
+            if let focusID, try !source.map.index().visible.contains(focusID) { self.focusID = nil }
+            scene = try MapScene(source.focused(on: focusID))
+        } catch { scene = nil; issue = error.localizedDescription }
         if fitting { fit() }
+    }
+
+    func setSelection(_ ids: [IdeaID], reveal: Bool = false) {
+        guard draft == nil, let visible = scene?.layout.index.visible else { return }
+        annotation = nil
+        let allowed = Set(visible)
+        var present = Set<IdeaID>()
+        selection = ids.filter { allowed.contains($0) && present.insert($0).inserted }
+        if reveal { revealSelection() }
     }
 
     func select(_ id: IdeaID?, extending: Bool = false, reveal: Bool = false) {
         guard draft == nil else { return }
-        guard let id, scene?.layout.index.positions[id] != nil else { selection = []; return }
+        annotation = nil
+        guard let id, scene?.regions[id] != nil else { selection = []; return }
         if extending {
             if selection.contains(id) { selection.removeAll { $0 == id } } else { selection.append(id) }
         } else {
@@ -90,7 +116,7 @@ final class EditorSession {
         if reveal { revealSelection() }
     }
 
-    func navigate(_ direction: Direction) {
+    func navigate(_ direction: Direction, extending: Bool = false) {
         guard let scene, let current else {
             select(scene?.layout.index.roots.first, reveal: true)
             return
@@ -114,15 +140,23 @@ final class EditorSession {
             let cost = hypot(along, across) + across * 1.7
             if cost < best?.distance ?? .infinity { best = (cost, id) }
         }
-        if let id = best?.id { select(id, reveal: true) }
+        if let id = best?.id { select(id, extending: extending, reveal: true) }
     }
 
-    func edit(_ name: String, _ mutation: (inout MapFile) throws -> Void) {
-        guard draft == nil else { return }
+    @discardableResult
+    func edit(_ name: String, reflow: Bool = false, _ mutation: (inout MapFile) throws -> Void) -> Bool {
+        guard draft == nil else { return false }
         do {
-            try document.edit(name, undo: undo, mutation)
+            try document.edit(name, undo: undo) { file in
+                try mutation(&file)
+                if reflow { try Self.placeIfEnabled(&file) }
+            }
             synchronize()
-        } catch { issue = error.localizedDescription }
+            return true
+        } catch {
+            issue = error.localizedDescription
+            return false
+        }
     }
 
     func editSelection(_ name: String, change: (inout Idea) -> Void) {
@@ -134,20 +168,48 @@ final class EditorSession {
         }
     }
 
-    func insert(peer: Bool = false, kind: IdeaKind = .branch, at point: CGPoint? = nil) {
-        guard draft == nil, let current else { return }
-        let target = peer ? current.parent ?? current.id : current.id
+    func insert(
+        _ placement: Insertion = .child, peer: Bool = false, kind: IdeaKind = .branch, at point: CGPoint? = nil
+    ) {
+        guard draft == nil, let current, current.kind != .flow else { return }
+        let operation: Insertion = peer ? .following : placement
         var pending = document.file
         do {
-            let id = try pending.map.add(to: target, kind: kind, at: point)
-            draft = Draft(
-                id: id, name: kind == .box ? "Add Box" : "Add Branch",
-                revision: document.revision, before: selection,
-                file: pending, initialText: "", replacesText: true)
-            selection = [id]
-            redraw()
-            revealSelection()
+            let id = try pending.map.insert(operation, at: current.id, kind: kind, point: point)
+            let action =
+                switch operation {
+                case .above: "Insert Parent"
+                case .below: "Insert Intermediate Idea"
+                default: kind == .box ? "Add Box" : "Add Branch"
+                }
+            beginCreation(id, in: pending, name: action, automatic: point == nil)
         } catch { issue = error.localizedDescription }
+    }
+
+    func createRoot(_ kind: IdeaKind, at point: CGPoint? = nil) {
+        guard draft == nil else { return }
+        var pending = document.file
+        let origin = point ?? CGPoint(x: scene?.bounds.midX ?? 0, y: (scene?.bounds.maxY ?? 0) + 145)
+        do {
+            let id = try pending.map.addRoot(kind: kind, at: origin)
+            beginCreation(id, in: pending, name: kind == .central ? "Add Central Idea" : "Add Floating Text")
+        } catch { issue = error.localizedDescription }
+    }
+
+    func beginCreation(_ id: IdeaID, in pending: MapFile, name: String, automatic: Bool = false) {
+        guard draft == nil else { return }
+        annotation = nil
+        if let focusID, let focused = try? pending.focused(on: focusID),
+            (try? focused.map.index().visible.contains(id)) != true
+        {
+            showMap()
+        }
+        draft = Draft(
+            id: id, name: name, revision: document.revision, before: selection,
+            file: pending, initialText: "", replacesText: true, automatic: automatic)
+        selection = [id]
+        redraw()
+        revealSelection()
     }
 
     func rename(startingWith replacement: String? = nil) {
@@ -172,6 +234,7 @@ final class EditorSession {
                     idea.richTitle = nil
                 }
             }
+            if active.automatic && value != document.file { try Self.placeIfEnabled(&value) }
             draft = nil
             try document.edit(active.name, undo: undo) { $0 = value }
             synchronize()
@@ -193,9 +256,10 @@ final class EditorSession {
 
     func delete() {
         guard canDelete else { return }
+        if annotation != nil { deleteAnnotation(); return }
         let ids = Set(selection)
         let parent = current?.parent
-        edit("Delete Ideas") { try $0.map.remove(ids) }
+        edit("Delete Ideas", reflow: true) { try $0.map.remove(ids) }
         if let parent, document.file.map.idea(parent) != nil { select(parent) }
     }
 
@@ -207,7 +271,7 @@ final class EditorSession {
 
     func fold() {
         guard canFold, let current else { return }
-        edit(current.collapsed ? "Expand Branch" : "Collapse Branch") { file in
+        edit(current.collapsed ? "Expand Branch" : "Collapse Branch", reflow: true) { file in
             try file.map.modify(current.id) { $0.collapsed.toggle() }
         }
     }
@@ -224,10 +288,24 @@ final class EditorSession {
         }
     }
 
+    var overviewFrame: CGRect {
+        guard overview, viewport.width >= 340, viewport.height >= 260 else { return .null }
+        return CGRect(x: viewport.width - 212, y: viewport.height - 194, width: 196, height: 134)
+    }
+
     func fit() {
         fitting = true
         guard let scene, viewport != .zero else { return }
-        camera = .fitted(to: scene.bounds, size: viewport, padding: 62, maximumScale: 1.25)
+        let regular = Camera.fitted(to: scene.bounds, size: viewport, padding: 62, maximumScale: 1.25)
+        guard regular.view(scene.bounds).intersects(overviewFrame) else { camera = regular; return }
+        // Choose the larger of the two unobstructed canvas areas.
+        let left = Camera.fitted(
+            to: scene.bounds, size: CGSize(width: overviewFrame.minX, height: viewport.height), padding: 42,
+            maximumScale: 1.25)
+        let above = Camera.fitted(
+            to: scene.bounds, size: CGSize(width: viewport.width, height: max(1, overviewFrame.minY)), padding: 30,
+            maximumScale: 1.25)
+        camera = left.scale >= above.scale ? left : above
     }
 
     func pan(_ delta: CGSize) {
@@ -246,7 +324,7 @@ final class EditorSession {
         guard let primary, let rect = scene?.regions[primary], viewport != .zero else { return }
         let visible = CGRect(origin: .zero, size: viewport).insetBy(dx: 38, dy: 52)
         let bounds = camera.view(rect)
-        guard !visible.contains(bounds) else { return }
+        guard !visible.contains(bounds) || bounds.intersects(overviewFrame) else { return }
         pan(CGSize(width: visible.midX - bounds.midX, height: visible.midY - bounds.midY))
     }
 

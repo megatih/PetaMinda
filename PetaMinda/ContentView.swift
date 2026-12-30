@@ -23,6 +23,27 @@ struct ContentView: View {
                 .onGeometryChange(for: CGSize.self, of: \.size) { size in editor.resize(size) }
                 .frame(minWidth: 360, maxWidth: .infinity, minHeight: 260, maxHeight: .infinity)
                 .overlay(alignment: .bottom) { CanvasAccessories(editor: editor) }
+                .overlay(alignment: .bottomTrailing) {
+                    if !editor.overviewFrame.isNull {
+                        MapOverview(editor: editor).padding(.trailing, 16).padding(.bottom, 60)
+                    }
+                }
+                .overlay(alignment: .topLeading) {
+                    if editor.focusID != nil {
+                        Button("Show Entire Map", systemImage: "arrow.up.left.and.arrow.down.right") {
+                            editor.showMap()
+                        }
+                        .accessibilityIdentifier("leave-focus")
+                        .buttonStyle(.borderless)
+                        .foregroundStyle(.primary)
+                        .padding(.horizontal, 13)
+                        .frame(height: 32)
+                        .background(.regularMaterial, in: Capsule())
+                        .overlay(Capsule().strokeBorder(.quaternary))
+                        .padding(14)
+                        .disabled(editor.draft != nil)
+                    }
+                }
                 .overlay {
                     if editor.dropTarget {
                         RoundedRectangle(cornerRadius: 16).strokeBorder(.tint, lineWidth: 3).padding(6)
@@ -36,8 +57,14 @@ struct ContentView: View {
                     editor.dropTarget = $0
                 }
                 .inspector(isPresented: $editor.inspector) {
-                    IdeaInspector(editor: editor)
-                        .inspectorColumnWidth(min: 230, ideal: 265, max: 400)
+                    Group {
+                        if let object = editor.annotation {
+                            AnnotationInspector(editor: editor).id(object)
+                        } else {
+                            IdeaInspector(editor: editor)
+                        }
+                    }
+                    .inspectorColumnWidth(min: 240, ideal: 275, max: 420)
                 }
                 .toolbar(id: "map-editor") { EditorTools(editor: editor) }
         }
@@ -73,12 +100,24 @@ private struct EditorTools: CustomizableToolbarContent {
             Button("Add Branch", systemImage: "plus") { editor.insert() }
                 .help("Add a child branch (Tab)")
                 .accessibilityIdentifier("add-branch")
-                .disabled(!editor.hasSelection || editor.draft != nil)
+                .disabled(!editor.canStructure)
         }
         ToolbarItem(id: "box", placement: .primaryAction) {
             Button("Add Box", systemImage: "plus.rectangle") { editor.insert(kind: .box) }
                 .help("Add a box (Option-Tab)")
-                .disabled(!editor.hasSelection || editor.draft != nil)
+                .disabled(!editor.canStructure)
+        }
+        ToolbarItem(id: "drawing", placement: .primaryAction) {
+            Menu {
+                DrawingMenu(editor: editor)
+            } label: {
+                Label(
+                    "Drawing Tools", systemImage: editor.tool == .select ? "scribble.variable" : editor.tool.symbol
+                )
+            }
+            .accessibilityIdentifier("drawing-tools")
+            .help("Choose a drawing tool or edit an annotation")
+            .disabled(editor.draft != nil)
         }
         ToolbarItem(id: "edit", placement: .primaryAction) {
             Button("Edit Idea", systemImage: "pencil") { editor.rename() }
@@ -112,7 +151,14 @@ private struct CanvasAccessories: View {
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack {
-                if editor.displayFile.map.ideas.count == 1 {
+                if editor.tool != .select {
+                    HStack(spacing: 8) {
+                        Label(editor.tool.hint, systemImage: editor.tool.symbol)
+                        Button("Done") { editor.useTool(.select) }
+                            .buttonStyle(.borderless).fontWeight(.medium)
+                    }.font(.callout).padding(.horizontal, 14).frame(height: 32)
+                        .background(.regularMaterial, in: Capsule()).fixedSize()
+                } else if editor.displayFile.map.ideas.count == 1 {
                     HStack(spacing: 7) {
                         Image(systemName: "keyboard")
                         Text("Space to edit · Tab to add a branch")

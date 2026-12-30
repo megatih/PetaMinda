@@ -48,18 +48,36 @@ extension MindMap {
     }
 
     public mutating func translate(_ selection: Set<IdeaID>, by delta: CGSize) throws {
-        let moved = try index().descendants(of: selection)
-        guard selection.isSubset(of: moved), !moved.isEmpty else { throw MapError.missingIdea }
-        for i in ideas.indices {
-            let target = moved.contains(ideas[i].id)
-            let source = ideas[i].parent.map(moved.contains) == true
-            if target {
-                ideas[i].position = ideas[i].position.offset(by: delta)
-                ideas[i].targetPoint = ideas[i].targetPoint?.offset(by: delta)
+        try translateSubtrees(Dictionary(uniqueKeysWithValues: selection.map { ($0, delta) }))
+    }
+
+    /// Apply each subtree displacement in one traversal. An explicit child delta
+    /// overrides inheritance without moving its descendants a second time.
+    public mutating func translateSubtrees(_ offsets: [IdeaID: CGSize]) throws {
+        let graph = try index()
+        guard !offsets.isEmpty, offsets.keys.allSatisfy({ graph.positions[$0] != nil }) else {
+            throw MapError.missingIdea
+        }
+        var shift = offsets
+        for id in graph.traversal {
+            let source = graph.parents[id].flatMap { shift[$0] }
+            let target = shift[id] ?? source
+            guard let slot = graph.positions[id] else { continue }
+            if let delta = target {
+                shift[id] = delta
+                ideas[slot].position = ideas[slot].position.offset(by: delta)
+                ideas[slot].targetPoint = ideas[slot].targetPoint?.offset(by: delta)
             }
-            if source { ideas[i].sourcePoint = ideas[i].sourcePoint?.offset(by: delta) }
-            if source && target && ideas[i].attributes["relativeControls"] != "true" {
-                ideas[i].guides = ideas[i].guides.map { $0.offset(by: delta) }
+            if let delta = source {
+                ideas[slot].sourcePoint = ideas[slot].sourcePoint?.offset(by: delta)
+                if target == delta && ideas[slot].attributes["relativeControls"] != "true" {
+                    ideas[slot].guides = ideas[slot].guides.map { $0.offset(by: delta) }
+                }
+            }
+        }
+        for slot in connections.indices where !connections[slot].relative {
+            if let delta = shift[connections[slot].from], shift[connections[slot].to] == delta {
+                connections[slot].points = connections[slot].points.map { $0.offset(by: delta) }
             }
         }
     }
@@ -68,8 +86,17 @@ extension MindMap {
         let deleted = try index().descendants(of: selection)
         guard selection.isSubset(of: deleted), !deleted.isEmpty else { throw MapError.missingIdea }
         guard deleted.count < ideas.count else { throw MapError.lastRoot }
+        discard(deleted)
+    }
+
+    mutating func discard(_ deleted: Set<IdeaID>) {
         ideas.removeAll { deleted.contains($0.id) }
         pictures.removeAll { $0.owner.map(deleted.contains) == true }
         connections.removeAll { deleted.contains($0.from) || deleted.contains($0.to) }
+        boundaries = boundaries.compactMap { group in
+            var kept = group
+            kept.members.removeAll(where: deleted.contains)
+            return kept.members.isEmpty ? nil : kept
+        }
     }
 }

@@ -6,6 +6,7 @@ import MindaGeometry
 enum BoxDrawing {
     static func path(for idea: Idea, box: BoxGeometry) -> CGPath {
         let inside = box.content
+        if let symbol = idea.flowSymbol { return FlowDrawing(symbol, in: inside).border }
         let frame = box.envelope
         let path = CGMutablePath()
         switch idea.style.shape {

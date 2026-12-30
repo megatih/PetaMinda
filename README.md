@@ -4,7 +4,7 @@ A native, offline mind mapping app for macOS. Start a map, press Tab to add idea
 
 **Source preview · 0.1.0**
 
-This preview includes a native document editor, an IMX and IMTX browser, an original rail-trip example and a renderer checked against 60 English and Japanese maps. IMX export, additional workspaces and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
+This preview includes a native document editor, an IMX and IMTX browser, branch drawing, flowcharts, automatic layout and an original rail-trip example. The renderer has been checked against 60 English and Japanese maps. IMX export, additional workspaces and the full example library remain in development. This preview has no Windows runtime validation. Keep the originals of important files.
 
 ## Build and run
 
@@ -26,7 +26,13 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 | On the canvas | Action |
 | --- | --- |
 | Tab, Option-Tab, Return | Add a child, a box, or a sibling |
-| Arrow keys | Select a nearby idea |
+| Shift-Return, Option-Command-Return | Insert a previous sibling or a new parent |
+| Arrow keys, Shift-Arrows | Select a nearby idea or extend the selection |
+| Option-Arrows, Shift-Option-Arrows | Nudge by one or ten points |
+| Control-Shift-B, Escape | Start drawing branches or return to selection |
+| Shift-Command-U, Shift-Command-R | Enclose a selection or connect two ideas |
+| Command-D | Duplicate the selection with its descendants |
+| Shift-Command-L | Arrange the map |
 | Shift-click or Command-click | Extend or reduce a selection |
 | Drag an idea | Move it with its descendants |
 | Drag the background, two-finger scroll | Pan |
@@ -34,6 +40,13 @@ The first build resolves the pinned ZIPFoundation package from GitHub. The app i
 | Command-0, Command-1 | Fit the map or use actual size |
 | Option-Command-O, Option-Command-I | Toggle the outline or inspector |
 | Command-Z, Shift-Command-Z | Undo or redo |
+
+### Working with a larger map
+
+* Open **Map** for selection, visibility and structure commands. Drag an outline row onto another to move the branch underneath it. Use **Focus on Branch** to temporarily hide unrelated work.
+* Choose **Draw → Trace Branch** and drag from an idea. Type the new title, then press Return. Choose **Edit Points** to move the tip, caption or bends. Click a relationship or the edge of a boundary for its inspector.
+* To build a flowchart, choose a symbol from **Draw → Flowchart**. Drag it into position. Choose **Draw Relationship** and drag between two symbols.
+* Pin ideas through **Map → Pins**. Use **Arrange** for spacing, automatic layout, alignment, grid and overview controls. Pin ideas before running layout to keep their positions. Layout is manual by default. The document remembers snap settings. The window owns focus, grid visibility and the overview.
 
 The English interface supports Unicode map text. See the [font substitutions](specs/VisualFidelity.md) and [original icon equivalents](specs/MarkerTable.md). The editor supports a subset of legacy styling. Unsupported data can be retained for future work without becoming editable. Protected files are unsupported.
 

@@ -35,12 +35,16 @@ public struct GraphIndex: Sendable {
     public let roots: [IdeaID]
     public let depth: [IdeaID: Int]
     public let visible: [IdeaID]
+    public let traversal: [IdeaID]
+    public let parents: [IdeaID: IdeaID]
 
     fileprivate init(_ map: MindMap) throws {
-        guard !map.ideas.isEmpty, !map.theme.palette.isEmpty, !map.theme.widths.isEmpty,
+        guard map.arrangement.isValid, !map.ideas.isEmpty, !map.theme.palette.isEmpty, !map.theme.widths.isEmpty,
             map.theme.widths.allSatisfy({ (0...1000).contains($0) })
         else { throw MapError.invalidGraph }
-        guard map.ideas.count <= 200_000, map.pictures.count + map.connections.count <= 200_000 else {
+        guard map.ideas.count <= 200_000,
+            map.pictures.count + map.connections.count + map.boundaries.count <= 200_000
+        else {
             throw MapError.limitExceeded
         }
         var used = Set<String>()
@@ -53,9 +57,10 @@ public struct GraphIndex: Sendable {
         var slots: [IdeaID: Int] = [:]
         var descendants: [IdeaID: [IdeaID]] = [:]
         var first: [IdeaID] = []
+        var origin = [IdeaID: IdeaID]()
         for (offset, idea) in map.ideas.enumerated() {
             try reserve(idea.id)
-            guard idea.position.isMapPoint, idea.size.isMapSize,
+            guard idea.position.isMapPoint, idea.size.isMapSize, idea.labelOffset?.isMapPoint != false,
                 (1...4096).contains(idea.style.fontSize), (0...1000).contains(idea.style.strokeWidth),
                 [idea.style.startWidth, idea.style.endWidth].compactMap({ $0 }).allSatisfy({
                     (0...1000).contains($0)
@@ -71,6 +76,7 @@ public struct GraphIndex: Sendable {
                 guard let edge = idea.incomingID else { throw MapError.invalidGraph }
                 try reserve(edge)
                 descendants[parent, default: []].append(idea.id)
+                origin[idea.id] = parent
             } else {
                 guard idea.incomingID == nil else { throw MapError.invalidGraph }
                 first.append(idea.id)
@@ -84,10 +90,13 @@ public struct GraphIndex: Sendable {
 
         // Since every child has at most one parent, unreachable vertices are cycles or orphans.
         var levels: [IdeaID: Int] = [:]
+        first.sort { map.ideas[slots[$0]!].order < map.ideas[slots[$1]!].order }
         var shown: [IdeaID] = []
+        var all: [IdeaID] = []
         var pending = first.reversed().map { ($0, 0, true) }
         while let (id, level, showing) = pending.popLast() {
             levels[id] = level
+            all.append(id)
             let node = map.ideas[slots[id]!]
             let visible = showing && !node.isHidden
             if visible { shown.append(id) }
@@ -100,8 +109,18 @@ public struct GraphIndex: Sendable {
         for link in map.connections {
             try reserve(link.id)
             guard link.from != link.to, slots[link.from] != nil, slots[link.to] != nil,
-                (0...1000).contains(link.width), link.points.allSatisfy(\.isMapPoint)
+                (0...1000).contains(link.width), link.points.count <= 4096, link.points.allSatisfy(\.isMapPoint),
+                link.appearance?.isValid != false
             else {
+                throw MapError.invalidGraph
+            }
+        }
+        var membership = 0
+        for group in map.boundaries {
+            try reserve(group.id)
+            membership += group.members.count
+            guard membership <= 500_000 else { throw MapError.limitExceeded }
+            guard group.isValid, group.members.allSatisfy({ slots[$0] != nil }) else {
                 throw MapError.invalidGraph
             }
         }
@@ -117,6 +136,8 @@ public struct GraphIndex: Sendable {
         roots = first
         depth = levels
         visible = shown
+        traversal = all
+        parents = origin
     }
 
     public func descendants(of selection: Set<IdeaID>) -> Set<IdeaID> {

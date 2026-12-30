@@ -12,6 +12,20 @@ public struct BoxGeometry: Sendable {
     public let corner: CGFloat
 
     public func labelArea(for idea: Idea, legacy: Bool) -> CGRect {
+        if let flow = idea.flowSymbol {
+            let w = textArea.width, h = textArea.height
+            switch flow {
+            case .terminal, .data, .predefined: return textArea.insetBy(dx: 0.16 * w, dy: 0.1 * h)
+            case .decision: return textArea.insetBy(dx: 0.225 * w, dy: 0.28 * h)
+            case .merge: return textArea.insetBy(dx: 0.24 * w, dy: 0.33 * h).offsetBy(dx: 0, dy: -0.22 * h)
+            case .database: return textArea.insetBy(dx: 0.06 * w, dy: 0.2 * h).offsetBy(dx: 0, dy: 0.09 * h)
+            case .disk: return textArea.insetBy(dx: 0.17 * w, dy: 0.15 * h).offsetBy(dx: w * 0.055, dy: 0)
+            case .junction: return textArea.insetBy(dx: 0.19 * w, dy: 0.29 * h)
+            case .connector: return textArea.insetBy(dx: 0.14 * w, dy: 0.16 * h)
+            case .document: return textArea.insetBy(dx: 0.04 * w, dy: 0.16 * h).offsetBy(dx: 0, dy: -h * 0.09)
+            case .process: return textArea
+            }
+        }
         if legacy, idea.kind == .central, idea.imageKey != nil, idea.richTitle == nil,
             idea.style.spacing == 0
         {

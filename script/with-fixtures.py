@@ -48,9 +48,14 @@ def all_tests():
     cases = [case["identifier"] for item in plan["values"] for case in item["enabledTests"]]
     if not cases:
         raise SystemExit("No UI scenarios discovered")
-    for identifier in cases:
+    results = Path("build/Logs/Test")
+    results.mkdir(parents=True, exist_ok=True)
+    result_dir = Path(tempfile.mkdtemp(prefix="Suite-", dir=results))
+    for number, identifier in enumerate(cases, start=1):
         print(f"Running {identifier}", flush=True)
-        status = run(base + ["-collect-test-diagnostics", "never", "-parallel-testing-enabled", "NO",
+        bundle = result_dir / f"Case-{number:03}.xcresult"
+        status = run(base + ["-resultBundlePath", str(bundle), "-collect-test-diagnostics", "never",
+                             "-parallel-testing-enabled", "NO",
                              "-only-testing:" + identifier])
         if status != 0:
             return status

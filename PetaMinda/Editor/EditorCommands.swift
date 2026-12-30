@@ -16,6 +16,20 @@ struct EditorCommands: Commands {
             }
             .keyboardShortcut("i", modifiers: [.command, .shift])
         }
+        CommandGroup(after: .pasteboard) {
+            Group {
+                Button("Duplicate Ideas") { editor?.duplicate() }
+                    .keyboardShortcut("d", modifiers: .command)
+                    .disabled(editor?.ready != true)
+                Button("Copy Without Descendants") { editor?.copy(subtrees: false) }
+                    .disabled(editor?.ready != true)
+                Menu("Paste Special") {
+                    Button("Paste as Outline") { editor?.paste(mode: .text) }
+                    Button("Paste as Separate Map") { editor?.paste(mode: .separate) }
+                    Button("Paste Style") { editor?.paste(mode: .style) }.disabled(editor?.ready != true)
+                }
+            }.disabled(editor == nil || editor?.draft != nil)
+        }
         CommandMenu("Map") {
             Group {
                 Button("Add Branch", systemImage: "plus") { editor?.insert() }
@@ -34,6 +48,20 @@ struct EditorCommands: Commands {
                     .disabled(editor?.canDelete != true)
             }
             .disabled(editor?.hasSelection != true || editor?.draft != nil)
+            Divider()
+            Group {
+                InsertMenu(editor: editor)
+                StructureMenu(editor: editor)
+                SelectionMenu(editor: editor)
+                Divider()
+                TreeOptionsMenu(editor: editor)
+            }.disabled(editor == nil || editor?.draft != nil)
+        }
+        CommandMenu("Draw") {
+            DrawingMenu(editor: editor).disabled(editor == nil || editor?.draft != nil)
+        }
+        CommandMenu("Arrange") {
+            ArrangementMenus(editor: editor).disabled(editor == nil || editor?.draft != nil)
         }
         CommandGroup(after: .sidebar) {
             Group {

@@ -62,6 +62,7 @@ public struct Idea: Codable, Equatable, Identifiable, Sendable {
     public var pinned = false
     public var richTitle: String?
     public var labelRuns: [LabelRun]?
+    public var labelOffset: CGPoint?
     public var styledTitle: [LabelRun]? {
         guard let runs = labelRuns, !runs.isEmpty, runs.map(\.text).joined() == title else { return nil }
         return runs
@@ -104,6 +105,7 @@ public struct Connection: Codable, Equatable, Identifiable, Sendable {
     public var width: CGFloat = 2
     public var dashed = true
     public var arrowhead = "classic"
+    public var appearance: LinkAppearance?
     public var points: [CGPoint] = []
     public var relative = false
     public var layer = 0
@@ -141,7 +143,17 @@ public struct MindMap: Codable, Equatable, Sendable {
     public var id = UUID()
     public var ideas: [Idea]
     public var connections: [Connection] = []
+    private var groups: [Boundary]?
+    public var boundaries: [Boundary] {
+        get { groups ?? [] }
+        set { groups = newValue.isEmpty ? nil : newValue }
+    }
     public var pictures: [Picture] = []
+    private var arrangementSettings: MapArrangement?
+    public var arrangement: MapArrangement {
+        get { arrangementSettings ?? MapArrangement() }
+        set { arrangementSettings = newValue == MapArrangement() ? nil : newValue }
+    }
     public var theme = MapTheme()
     public var metadata: [String: String] = [:]
     public var containerIDs: [String] = []
@@ -165,10 +177,13 @@ public struct MapFile: Equatable, Sendable {
         self.resources = resources
     }
 
+    public var referencedKeys: Set<String> {
+        Set(map.pictures.map(\.key) + map.ideas.compactMap(\.imageKey) + map.pictures.compactMap(\.workbook))
+    }
+
     public func validate() throws {
         _ = try map.index()
-        for key in map.pictures.map(\.key) + map.ideas.compactMap(\.imageKey) + map.pictures.compactMap(\.workbook)
-        {
+        for key in referencedKeys {
             guard resources[key] != nil else { throw MapError.missingResource }
         }
     }
@@ -178,5 +193,15 @@ public struct MapFile: Equatable, Sendable {
         try change(&candidate)
         try candidate.validate()
         return candidate
+    }
+}
+
+package enum ResourceName {
+    package static func valid(_ key: String) -> Bool {
+        guard key.utf8.count <= 1024, !key.contains("\\"), !key.contains(":"), !key.contains("\0") else {
+            return false
+        }
+        let parts = key.split(separator: "/", omittingEmptySubsequences: false)
+        return !parts.isEmpty && parts.allSatisfy { !$0.isEmpty && $0 != ".." && $0 != "." }
     }
 }

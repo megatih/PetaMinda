@@ -104,12 +104,4 @@ public enum NativePackage {
     }
 }
 
-enum ArchivePath {
-    static func valid(_ key: String) -> Bool {
-        guard key.utf8.count <= 1024, !key.contains("\\"), !key.contains(":"), !key.contains("\0") else {
-            return false
-        }
-        let parts = key.split(separator: "/", omittingEmptySubsequences: false)
-        return !parts.isEmpty && parts.allSatisfy { !$0.isEmpty && $0 != ".." && $0 != "." }
-    }
-}
+typealias ArchivePath = ResourceName

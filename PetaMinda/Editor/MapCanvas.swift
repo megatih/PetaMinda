@@ -9,17 +9,41 @@ struct CanvasBridge: NSViewRepresentable {
 
     func makeNSView(context: Context) -> MapCanvas { MapCanvas(editor: editor) }
     func updateNSView(_ view: MapCanvas, context: Context) {
+        view.updateTools(editor.tool, annotation: editor.annotation)
+        view.indicators = MapIndicators(
+            grid: editor.gridVisible, order: editor.showOrder, pins: editor.showPins, collapse: editor.showFolds)
         view.refresh(scene: editor.scene, camera: editor.camera, selection: editor.selection, draft: editor.draft)
     }
 }
 
 /// AppKit owns the responder chain and live tracking. Document mutations stay in EditorSession.
 final class MapCanvas: NSView, NSTextFieldDelegate {
-    private let editor: EditorSession
+    let editor: EditorSession
     private var field: NSTextField?
     private var editingID: IdeaID?
     private var drag: Tracking?
     private var preview: MapScene?
+    private var action: DirectGesture?
+    var indicators = MapIndicators(grid: false, order: false, pins: true, collapse: false)
+    private var activeTool = CanvasTool.select
+    private var activeAnnotation: MapAnnotation?
+
+    func updateTools(_ tool: CanvasTool, annotation: MapAnnotation?) {
+        if activeTool != tool {
+            activeTool = tool
+            window?.invalidateCursorRects(for: self)
+        }
+        activeAnnotation = annotation
+        needsDisplay = true
+    }
+
+    override func resetCursorRects() {
+        super.resetCursorRects()
+        if activeTool != .select {
+            addCursorRect(visibleRect, cursor: .crosshair)
+        }
+    }
+    func cancelTracking() { clearTracking() }
     private var delta = CGSize.zero
     private var keyboardFocus = false
     private var highlight = NSColor.controlAccentColor
@@ -93,8 +117,12 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
         cg.setFillColor(editor.scene?.paper ?? NSColor.white.cgColor)
         cg.fill(dirtyRect)
         guard let scene = preview ?? editor.scene else { return }
+        if indicators.grid { drawGrid(in: cg, rect: dirtyRect) }
         scene.draw(in: cg, camera: editor.camera)
+        drawIndicators(in: cg, scene: scene, dirty: dirtyRect, options: indicators)
         guard editingID == nil else { return }
+        drawToolOverlay(in: cg, scene: scene, gesture: action)
+        if editor.annotation != nil || editor.tool == .reshape || action?.editing == true { return }
         for id in editor.selection {
             guard let bounds = scene.regions[id] else { continue }
             let frame = editor.camera.view(bounds).insetBy(dx: -6, dy: -6)
@@ -124,9 +152,22 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
     override func mouseDown(with event: NSEvent) {
         focus()
         let location = local(event)
+        if let target = hitFold(at: location) { editor.select(target); editor.fold(); return }
         let position = editor.camera.world(location)
         let id = editor.scene?.hit(position, tolerance: 7 / editor.camera.scale)
         let extend = !event.modifierFlags.intersection([.shift, .command]).isEmpty
+        if let tracking = directGesture(at: position, hit: id, extend: extend) {
+            action = tracking
+            needsDisplay = true
+            return
+        }
+        if !extend, let picked = editor.scene?.hitAnnotation(at: position, tolerance: 5 / editor.camera.scale),
+            id == nil || editor.scene?.annotationLabels[picked.id]?.contains(position) == true
+        {
+            editor.inspect(picked)
+            needsDisplay = true
+            return
+        }
         if let id {
             if extend || !editor.selection.contains(id) { editor.select(id, extending: extend) }
             if event.clickCount == 2 {
@@ -143,17 +184,30 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
     }
 
     override func mouseDragged(with event: NSEvent) {
+        if var current = action {
+            guard current.revision == editor.document.revision else { clearTracking(); return }
+            do {
+                try current.update(local(event), editor: editor)
+                action = current
+                preview = current.preview
+                needsDisplay = true
+            } catch {
+                clearTracking()
+                editor.issue = error.localizedDescription
+            }
+            return
+        }
         guard var tracking = drag else { return }
         let point = local(event)
         if tracking.moving {
             let dx = point.x - tracking.start.x, dy = point.y - tracking.start.y
             if delta == .zero && hypot(dx, dy) < 3 { return }
             let scale = tracking.camera.scale
-            delta = CGSize(width: dx / scale, height: dy / scale)
+            delta = editor.snapped(CGSize(width: dx / scale, height: dy / scale))
             var moved = editor.document.file
             do {
                 try moved.map.translate(Set(editor.selection), by: delta)
-                preview = try MapScene(moved)
+                preview = try MapScene(moved.focused(on: editor.focusID))
                 needsDisplay = true
             } catch {
                 clearTracking()
@@ -170,12 +224,21 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
 
     override func mouseUp(with event: NSEvent) {
         defer { clearTracking() }
+        if var action {
+            guard action.revision == editor.document.revision else { return }
+            do {
+                try action.update(local(event), editor: editor)
+                action.finish(editor)
+            } catch { editor.issue = error.localizedDescription }
+            return
+        }
         guard let drag, drag.revision == editor.document.revision, drag.moving, delta != .zero else { return }
         editor.move(by: delta)
     }
 
     private func clearTracking() {
         drag = nil
+        action = nil
         preview = nil
         delta = .zero
         needsDisplay = true
@@ -199,22 +262,45 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
         if editor.fitting { editor.zoom(2, around: local(event)) } else { editor.fit() }
     }
 
+    override func selectAll(_ sender: Any?) { editor.select(.all) }
+
     override func keyDown(with event: NSEvent) {
         if event.modifierFlags.contains(.command) || event.modifierFlags.contains(.control) {
             super.keyDown(with: event)
             return
         }
+        if event.modifierFlags.contains(.option), [123, 124, 125, 126].contains(event.keyCode) {
+            let direction: EditorSession.Direction =
+                switch event.keyCode {
+                case 123: .left
+                case 124: .right
+                case 125: .down
+                default: .up
+                }
+            editor.nudge(direction, by: event.modifierFlags.contains(.shift) ? 10 : 1)
+            return
+        }
         switch event.keyCode {
-        case 123: editor.navigate(.left)
-        case 124: editor.navigate(.right)
-        case 125: editor.navigate(.down)
-        case 126: editor.navigate(.up)
+        case 123: editor.navigate(.left, extending: event.modifierFlags.contains(.shift))
+        case 124: editor.navigate(.right, extending: event.modifierFlags.contains(.shift))
+        case 125: editor.navigate(.down, extending: event.modifierFlags.contains(.shift))
+        case 126: editor.navigate(.up, extending: event.modifierFlags.contains(.shift))
         case 48: editor.insert(kind: event.modifierFlags.contains(.option) ? .box : .branch)
-        case 36, 76: editor.insert(peer: true)
+        case 36, 76: editor.insert(event.modifierFlags.contains(.shift) ? .preceding : .following)
         case 49: editor.rename()
         case 51, 117: editor.delete()
         case 53:
-            if drag != nil { clearTracking() } else { editor.select(nil) }
+            if drag != nil || action != nil {
+                clearTracking()
+            } else if editor.tool != .select {
+                editor.useTool(.select)
+            } else if editor.annotation != nil {
+                editor.annotation = nil
+            } else if editor.focusID != nil {
+                editor.showMap()
+            } else {
+                editor.select(nil)
+            }
         default:
             if let characters = event.characters, !characters.isEmpty,
                 characters.rangeOfCharacter(from: .controlCharacters) == nil,
@@ -305,37 +391,4 @@ final class MapCanvas: NSView, NSTextFieldDelegate {
         }
         return true
     }
-
-    override func menu(for event: NSEvent) -> NSMenu? {
-        guard let id = editor.scene?.hit(editor.camera.world(local(event)), tolerance: 7 / editor.camera.scale)
-        else {
-            return nil
-        }
-        focus()
-        if !editor.selection.contains(id) { editor.select(id) }
-        let menu = NSMenu()
-        menu.autoenablesItems = false
-        func item(_ name: String, _ selector: Selector, _ enabled: Bool = true) {
-            let option = menu.addItem(withTitle: name, action: selector, keyEquivalent: "")
-            option.target = self
-            option.isEnabled = enabled
-        }
-        item("Edit Idea", #selector(editText))
-        item("Add Branch", #selector(addChild))
-        item("Add Box", #selector(addBox))
-        if editor.canFold {
-            item(editor.current?.collapsed == true ? "Expand" : "Collapse", #selector(toggleFold))
-        }
-        menu.addItem(.separator())
-        item("Show Inspector", #selector(showInspector))
-        item("Delete", #selector(removeIdea), editor.canDelete)
-        return menu
-    }
-
-    @objc private func editText() { editor.rename() }
-    @objc private func addChild() { editor.insert() }
-    @objc private func addBox() { editor.insert(kind: .box) }
-    @objc private func toggleFold() { editor.fold() }
-    @objc private func removeIdea() { editor.delete() }
-    @objc private func showInspector() { editor.inspector = true }
 }

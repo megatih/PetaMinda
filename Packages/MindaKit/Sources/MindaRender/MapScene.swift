@@ -13,15 +13,21 @@ public struct MapScene {
     package let upperItem: String?
     package let lowerItem: String?
     public let regions: [IdeaID: CGRect]
+    public let boundaryPaths: [String: CGPath]
+    public let relationships: [String: RelationshipPath]
+    public let annotationLabels: [String: CGRect]
+    let annotationOrder: [MapAnnotation]
+    let annotationStrokes: [String: CGFloat]
     public let labelBounds: [IdeaID: CGRect]
     public let pictureBounds: [String: CGRect]
     public let badgeBounds: [IdeaID: [CGRect]]
     public let unresolvedMarkers: Set<String>
     public let unresolvedImages: Set<String>
     private let layers: [Layer]
+    private let hitOrder: [IdeaID]
     private let pixelPreview: Bool
 
-    fileprivate struct Layer {
+    struct Layer {
         let order: Int
         let geometry: Graphic
         let bounds: CGRect
@@ -39,7 +45,15 @@ public struct MapScene {
         let drawing = SceneBuilder(file: file, layout: layout, resolution: resolution)
         try drawing.build()
         regions = drawing.regions
+        hitOrder = layout.index.visible.reversed().sorted {
+            (drawing.ideaLayers[$0] ?? 0) > (drawing.ideaLayers[$1] ?? 0)
+        }
         labelBounds = drawing.labelBounds
+        boundaryPaths = drawing.boundaryPaths
+        relationships = drawing.relationships
+        annotationLabels = drawing.annotationLabels
+        annotationOrder = drawing.annotationOrder.sorted { $0.1 > $1.1 }.map(\.0)
+        annotationStrokes = drawing.annotationStrokes
         pictureBounds = drawing.pictureBounds
         badgeBounds = drawing.badgeBounds
         layers = drawing.layers.sorted { $0.order < $1.order }
@@ -51,11 +65,22 @@ public struct MapScene {
         unresolvedImages = drawing.missing
     }
 
+    public static func measuredLabels(_ map: MindMap) throws -> [IdeaID: CGSize] {
+        let text = TypeLayout()
+        var result = [IdeaID: CGSize]()
+        for idea in map.ideas where idea.kind == .branch {
+            try Task.checkCancellation()
+            let title = idea.style.variant == "upper_case" ? idea.title.uppercased() : idea.title
+            result[idea.id] = text.measured(title, style: idea.style)
+        }
+        return result
+    }
+
     public func hit(_ point: CGPoint, tolerance: CGFloat = 7) -> IdeaID? {
-        for id in layout.index.visible.reversed() {
+        for id in hitOrder {
             if regions[id]?.insetBy(dx: -tolerance, dy: -tolerance).contains(point) == true { return id }
         }
-        for id in layout.index.visible.reversed() {
+        for id in hitOrder {
             guard let branch = layout.branches[id] else { continue }
             if branch.curve.distance(to: point) <= tolerance + branch.start * 0.4 { return id }
         }
@@ -94,10 +119,16 @@ public struct MapScene {
     }
 }
 
-private final class SceneBuilder {
+final class SceneBuilder {
+    var boundaryPaths = [String: CGPath]()
+    var relationships = [String: RelationshipPath]()
+    var annotationLabels = [String: CGRect]()
+    var annotationOrder = [(MapAnnotation, Int)]()
+    var annotationStrokes = [String: CGFloat]()
     let file: MapFile
     let layout: BranchLayout
     let text = TypeLayout()
+    var ideaLayers = [IdeaID: Int]()
     var regions: [IdeaID: CGRect] = [:]
     var labelBounds: [IdeaID: CGRect] = [:]
     var pictureBounds: [String: CGRect] = [:]
@@ -187,7 +218,8 @@ private final class SceneBuilder {
                 }
             }
             let root = idea.parent == nil
-            let z = imported ? layer(style.layer) + 3 : (root ? 25 : 10)
+            let z = imported ? layer(style.layer) + 3 : layer(style.layer) * 2 + (root ? 25 : 10)
+            ideaLayers[id] = z
             let label: CGPath
             var colored = [String: CGPath]()
             let icons = map.theme.showIcons ? idea.icons : []
@@ -201,7 +233,13 @@ private final class SceneBuilder {
                 let run = text.branch(
                     title + suffix, style: style, path: branch, iconSpace: gap, resolution: resolution,
                     margin: margin)
-                label = run.path
+                if let delta = idea.labelOffset {
+                    var transform = CGAffineTransform(translationX: delta.x, y: delta.y)
+                    label = run.path.copy(using: &transform) ?? run.path
+                    if !label.isEmpty { measure.include(label.boundingBoxOfPath, id: id) }
+                } else {
+                    label = run.path
+                }
                 measure.edge(branch, id: idea.incomingID ?? id, label: run, markers: !icons.isEmpty)
                 frame = CGRect(center: idea.position, size: CGSize(width: 10, height: 10))
                 for (i, key) in icons.enumerated() {
@@ -230,7 +268,15 @@ private final class SceneBuilder {
                     add(.picture(asset, sample(fit), 0), at: z)
                 } else if idea.kind != .floating {
                     let shape = BoxDrawing.path(for: idea, box: box)
-                    if style.shape == "boxBracket" || style.shape == "boxCurlyBracket" {
+                    if let symbol = idea.flowSymbol {
+                        let artwork = FlowDrawing(symbol, in: box.content)
+                        add(
+                            .shape(artwork.border, .mapColor(style.fill), .mapColor(border), style.strokeWidth),
+                            at: z, shadow: true)
+                        if !artwork.detail.isEmpty {
+                            add(.line(artwork.detail, .mapColor(border), style.strokeWidth, false), at: z)
+                        }
+                    } else if style.shape == "boxBracket" || style.shape == "boxCurlyBracket" {
                         add(.shape(CGPath(rect: frame, transform: nil), .mapColor(style.fill)), at: z)
                         add(.line(shape, .mapColor(border), style.strokeWidth, false), at: z)
                     } else {
@@ -286,27 +332,7 @@ private final class SceneBuilder {
             measure.picture(picture, in: rect)
             pictureBounds[picture.id] = graphic.bounds
         }
-        for link in map.connections {
-            guard regions[link.from] != nil, regions[link.to] != nil,
-                let source = layout.index.positions[link.from],
-                let target = layout.index.positions[link.to]
-            else { continue }
-            let a = map.ideas[source].position
-            let b = map.ideas[target].position
-            let center =
-                layout.index.roots.first.flatMap { layout.index.positions[$0] }.map { map.ideas[$0].position }
-                ?? .zero
-            let route = RelationshipPath(link, from: a, to: b, center: center)
-            let line = route.curve
-            let ink = CGColor.mapColor(link.ink)
-            measure.connection(line, guides: route.anchors, width: link.width, arrow: link.arrowhead != "none")
-            add(.line(.path(line.points), ink, link.width, link.dashed), at: -1)
-            if link.arrowhead != "none" {
-                let size = max(9, link.width * 5)
-                let end = line.at(1 - size / max(1, line.length))
-                add(.shape(.path([b, end.offset(size / 2), end.offset(-size / 2)], close: true), ink), at: 1)
-            }
-        }
+        try drawAnnotations()
     }
 
     func icon(_ key: String, in rect: CGRect, at z: Int) {

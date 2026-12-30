@@ -61,6 +61,7 @@ struct IdeaInspector: View {
                     .toggleStyle(.button)
                     .labelStyle(.iconOnly)
                 }
+                PrecisionInspector(editor: editor, idea: idea).id(idea.id)
                 if editor.canFold {
                     Button(idea.collapsed ? "Expand Branch" : "Collapse Branch") { editor.fold() }
                 }

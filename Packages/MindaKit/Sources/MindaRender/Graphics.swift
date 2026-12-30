@@ -27,13 +27,14 @@ extension CGPath {
 enum Graphic {
     case shape(CGPath, CGColor, CGColor? = nil, CGFloat = 0)
     case line(CGPath, CGColor, CGFloat, Bool)
+    case patterned(CGPath, CGColor, CGFloat, LinePattern)
     case picture(CGImage, CGRect, CGFloat)
     case marker(MarkerDrawing, CGRect)
 
     var bounds: CGRect {
         switch self {
         case .marker(_, let rect): return rect
-        case let .shape(path, _, _, width), let .line(path, _, width, _):
+        case let .shape(path, _, _, width), let .line(path, _, width, _), let .patterned(path, _, width, _):
             return path.boundingBoxOfPath.insetBy(dx: -width / 2, dy: -width / 2)
         case let .picture(_, rect, angle):
             let affine = CGAffineTransform(translationX: rect.midX, y: rect.midY)
@@ -55,6 +56,21 @@ enum Graphic {
             } else {
                 context.fillPath()
             }
+        case let .patterned(path, ink, width, pattern):
+            let unit = max(0.1, width)
+            let lengths: [CGFloat] =
+                switch pattern {
+                case .solid: []
+                case .dashed: [5 * unit, 3 * unit]
+                case .dots: [unit * 0.05, unit * 2.4]
+                case .dashDot: [6 * unit, unit * 2, unit * 0.1, unit * 2]
+                }
+            context.setLineWidth(unit)
+            context.setStrokeColor(ink)
+            context.setLineDash(phase: 0, lengths: lengths)
+            context.addPath(path)
+            context.strokePath()
+            context.setLineDash(phase: 0, lengths: [])
         case let .line(path, ink, width, dashed):
             context.addPath(path)
             context.setStrokeColor(ink)

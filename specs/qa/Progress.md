@@ -70,3 +70,31 @@ All 60 passed both thresholds without realignment. Intrinsic previews generated 
 These are close matches. System fonts differ in stroke, spacing and line breaks. The 95 catalog keys resolve to 93 original symbols. Several Japanese files enable additional symbols that their stored previews omit. The app honors the files. An overflowing Japanese center label fits within its artwork. The [profile and substitution rules](../VisualFidelity.md) and [marker table](../MarkerTable.md) apply to any document with those attributes.
 
 `script/verify.sh --ui` passed 62 package tests, eight application tests, four isolated UI scenarios, Debug and Release builds, signature and entitlements. Executable lines covered were 360/363 core (99.17%), 483/489 geometry (98.77%), 666/693 files (96.10%) and 1,509/1,545 aggregate (97.67%). Render coverage was 1,882/1,945 (96.76%). An outdated cloud-bounds test was corrected to check the taller lobes against the path and the hit region. The 108 source files and 12 Release bundle files passed a scan against 12,977 private resource digests. No Windows runtime was used. The results concern these collections and this Mac.
+
+## M05a · Hierarchy and clipboard checkpoint
+
+A second independent rebuild of the published M04 tree passed the same 62 package, eight application and four UI tests. Public main matched the local source commit after the history and bundle audit.
+
+On 30 December 2026 the first M05 checkpoint passed `script/verify.sh --ui` on the same Mac. Counts were 74 package tests, 13 app tests and five UI scenarios. Both configurations built and the signature and entitlements checks passed. Coverage was 944/966 core (97.72%), 483/489 geometry (98.77%), 655/682 files (96.04%), 2,082/2,137 aggregate (97.43%) and 1,882/1,945 rendering (96.76%).
+
+Tests exercised parent and sibling insertion and cancellation, adopting descendants, moving, converting, swapping, focus, hidden state, selection scopes, pin propagation, private clipboard content and collisions, stale transfers, rejection of cycles and cross-window drags, multiple selections, save and reopen, undo and redo. The new UI scenario used a real menu and keyboard to insert a parent, focus, return, duplicate, undo and check both titles in the outline. A screen review led to higher-contrast focus controls and inherited color for inserted parents. The clipboard test uses an isolated pasteboard. Physical drag feedback, drawing and layout remain under review for M05.
+
+### M05b · Drawing checkpoint
+
+On the same Mac the package check passed 86 tests, with core at 1,127/1,149 (98.09%), geometry at 596/607 (98.19%), files at 655/682 (96.04%) and aggregate at 2,378/2,438 (97.54%). Rendering covered 2,082/2,162 (96.30%). All 60 reconstructed drawings were byte-identical to the M04 accepted comparison surfaces. The stripped, structural and numerical checks passed again. 16 app tests passed, including preview cancellation, handle adjustment, stale input, history and annotation persistence. A focused window test drew and labeled a branch, enclosed and labeled the group, deleted the boundary and undid deletion. Review found that the selection stroke passed through the boundary caption. The overlay now clips around the caption. Recheck it in the cumulative run.
+
+## M05 · Passed in the development checkout
+
+On 30 December 2026 the complete run of `script/verify.sh --ui` passed 96 package tests (26 core, 21 geometry, 15 files, 34 rendering), 23 app tests and eight isolated macOS window scenarios. This includes one parameterized app test with 42 independent edit, encode, decode, single undo and redo cases. Debug and Release built, local code signatures verified, and App Sandbox and user-selected read/write checks passed. The locally ad hoc signed development configuration allows debugging. There is no distribution binary.
+
+| Executable lines | Count | Percentage |
+| --- | ---: | ---: |
+| Core | 1,211/1,233 | 98.22% |
+| Geometry | 782/802 | 97.51% |
+| Files | 655/682 | 96.04% |
+| Aggregate | 2,648/2,717 | 97.46% |
+| Rendering | 2,174/2,254 | 96.45% |
+
+The layout pass included a 10,000-level graph, automatic placement under undo, visibility, pins, sizing, precision, alignment and grid behavior. Shape tests and a visual sheet covered eleven flow symbols, their labels and connectors. The initial overview obscured two end labels. Camera tests now keep the fitted map clear at three aspect ratios. The first real outline drop failed even though the model tests passed. A native outline subsequently passed drag, changed indentation, undo, redo, collapse and expansion. A placement correction made the new child legible after moving it under a sibling. A system automation prompt was visible above the test app during some captures. The tests still completed. Project code does not accept permission prompts.
+
+The Release drawing executable rechecked both collections. All 60 passed structural, stripped-input, intrinsic gallery and comparison checks. All 60 full reference-size output files matched M04 byte for byte. The candidate sources and local bundle were checked against the private inventory. Test result storage now assigns each isolated UI run its own result path to avoid Xcode evicting earlier screenshots. The clean checkout checks this change before publication.

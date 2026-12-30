@@ -179,6 +179,11 @@ final class TypeLayout {
 
     /// Break text at Core Text's language-aware boundaries. An overlong Latin
     /// word stays together and scales with the block. Explicit blank lines count.
+    func measured(_ title: String, style: IdeaStyle) -> CGSize {
+        let shaped = shape(title, style: style)
+        return CGSize(width: shaped.width, height: shaped.ascent + shaped.descent)
+    }
+
     private func wrapped(_ text: String, style: IdeaStyle, width: CGFloat) -> [Line] {
         let fontKey = NSAttributedString.Key(kCTFontAttributeName as String)
         let face = font(style)

@@ -197,7 +197,7 @@ nonisolated extension HelpBook {
                 ),
                 .init(
                     "Keep the source",
-                    "These tables support basic arithmetic, references and selected functions. Imported workbook cells may show stored results only. Keep the original spreadsheet for advanced formulas and formatting."
+                    "Use =ROUNDUP(B2/B3,0) for a whole number of sales. Try MEDIAN, PRODUCT, INT, SQRT or ROUNDDOWN. References like $A$1 follow the cell when you insert rows or columns. Imported workbook cells may show stored results only. Keep the original spreadsheet for advanced formulas and formatting."
                 ),
             ], keys: [.init("⌥⌘7", "New sketch"), .init("⌥⌘8", "New table")],
             related: ["pictures", "notes", "office"], tags: "draw grid formula cell"),

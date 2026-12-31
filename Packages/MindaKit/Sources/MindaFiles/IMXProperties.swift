@@ -84,6 +84,9 @@ extension IMXBuilder {
     }
 
     private func write(_ item: PlanItem, to task: XMLTree) throws {
+        task.attributes["pmKind"] = item.kind.rawValue
+        task.attributes["pmStatus"] = item.status.rawValue
+        task.attributes["pmTimeMap"] = String(item.inTimeMap)
         task.add("StartDate", text: item.start.stamp)
         task.add("DueDate", text: item.finish.stamp)
         task.add("Priority", text: String(item.priority))
@@ -100,7 +103,7 @@ extension IMXBuilder {
             task.add(
                 "Predecessor",
                 [
-                    "PredecessorType": dependency.kind.rawValue,
+                    "PredecessorType": dependency.kind.rawValue, "pmLag": String(dependency.lag),
                     "PredecessorStructureId": try propertyOwner(dependency.source),
                 ])
             if dependency.lag != 0 { notices.insert(.task) }
@@ -154,18 +157,18 @@ extension IMXBuilder {
                     "hyperlink",
                     [
                         "preview": String(link.preview == true), "fullscreen": String(link.fullScreen == true),
-                        "autoplay": "false",
+                        "autoplay": "false", "pmName": link.name,
                     ])
                 node?.add("linkType", text: link.kind == .web ? "WEB" : "EMAIL")
                 node?.add("link", text: link.kind == .web ? link.address : "mailto:" + link.address)
                 if link.name != link.address || link.autoplay == true { notices.insert(.content) }
             case .file, .child, .unresolved: notices.insert(.localLinks)
-            case .attachment: notices.insert(.attachments)
+            case .attachment: notices.insert(.embeddedMedia)
             case .audio:
                 guard let resource = link.resourceKey, let clip = file.resources[resource],
                     clip.starts(with: "RIFF".utf8), clip.dropFirst(8).starts(with: "WAVE".utf8)
                 else {
-                    notices.insert(.attachments); continue
+                    notices.insert(.embeddedMedia); continue
                 }
                 if sound == nil { sound = properties.add("propertylist", ["key": key + "audionotes2"]) }
                 let node = sound?.add("property", ["type": entities + "AudioNote"]).add("AudioNotes")

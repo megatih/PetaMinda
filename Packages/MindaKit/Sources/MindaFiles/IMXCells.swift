@@ -109,6 +109,7 @@ extension IMXBuilder {
         fields[ordinary ? "branchLabelAlign" : "align"] =
             ordinary ? branchAlignment(style.alignment) : style.alignment
         if ordinary {
+            fields["spacing"] = scalar(style.spacing)
             fields["edgeStyle"] = "branchEdgeStyle"
             if !idea.guides.isEmpty { fields["noEdgeStyle"] = "0" }
             if idea.branchFinish != .plain { fields["branchArt"] = idea.branchFinish.rawValue }

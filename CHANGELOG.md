@@ -1,5 +1,13 @@
 # PetaMinda changes
 
+## 0.3.0 · Build 3 · Source preview
+
+* Retain editable sketches, tables, embedded files, decks, spatial and diagram settings and other editing information in PetaMinda IMX and IMTX copies. Show sharing and fallback notices. Independently edited conventional data invalidates stale supplementary information.
+* Read typed legacy task dependencies and offsets expressed in seconds. Expand worksheet functions and anchored references.
+* Give the replacement canteen example and artwork their own identity. Fix the tournament weekend, rental break-even exercise and whole-unit sales calculation. Find 3D objects and sectors in both galleries.
+* Improve contrast and presentation labels. Exercise all ten workspaces at compact and larger sizes and check credits in a continuous gallery session.
+* Continue to read native versions 1 and 2 and write version 2. Windows, hardware and live accessibility checks have separate status in the [qualification checklist](specs/qa/Qualification.md).
+
 ## 0.2.0 · Build 2
 
 The English interface and 60 illustrated examples target macOS 27.3 or later. This is a source preview for local builds. The full window and accessibility checks are still pending. See [building PetaMinda](README.md#build-and-run) and [what the checks cover](specs/qa/Progress.md).

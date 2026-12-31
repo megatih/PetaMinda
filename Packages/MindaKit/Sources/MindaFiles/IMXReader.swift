@@ -80,7 +80,8 @@ public enum IMXReader {
             preferences.showLinks = state.child("auto_links")?.text == "true"
             map.presentationDefaults = preferences
         }
-        let file = MapFile(map: map, resources: entries)
+        var file = MapFile(map: map, resources: entries)
+        try IMXEdits.restore(in: &file)
         try file.validate()
         return file
     }

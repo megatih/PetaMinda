@@ -176,18 +176,18 @@ private struct DiagramSurface: View {
                             .lineLimit(1).truncationMode(.tail)
                         if idea.parent != nil {
                             Divider().frame(height: 16)
+                            let weight = Double(idea.diagram.importance).formatted(
+                                .number.precision(.fractionLength(0...2)))
+                            Text(weight).monospacedDigit().fontWeight(.medium)
+                                .foregroundStyle(Color(nsColor: .labelColor))
+                                .accessibilityHidden(true)
                             Stepper(
-                                value: Binding(
+                                "Importance", value: Binding(
                                     get: { idea.diagram.importance },
                                     set: { value in
                                         editor.activate(pane.workspace); editor.setImportance(value)
                                     }), in: 0.1...10, step: 0.25
-                            ) {
-                                Text(
-                                    Double(idea.diagram.importance).formatted(
-                                        .number.precision(.fractionLength(0...2)))
-                                ).monospacedDigit()
-                            }.fixedSize().accessibilityLabel("Importance")
+                            ).labelsHidden().fixedSize().accessibilityValue(weight)
                         }
                     }.font(.body).foregroundStyle(.primary).padding(.horizontal, 13).frame(height: 32)
                         .canvasControl().fixedSize()

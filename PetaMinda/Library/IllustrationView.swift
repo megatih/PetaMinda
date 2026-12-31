@@ -187,6 +187,22 @@ private struct IllustrationImage: View {
 }
 
 struct MapCredits: View {
+    private static var pasteboard: NSPasteboard {
+        #if DEBUG
+            if let raw = UserDefaults.standard.string(forKey: "PetaMindaTemporaryLibrary"),
+                UUID(uuidString: raw) != nil
+            {
+                return NSPasteboard(name: .init("PetaMinda.Credits." + raw))
+            }
+        #endif
+        return .general
+    }
+
+    static func copy(_ value: String, to board: NSPasteboard) -> Bool {
+        board.clearContents()
+        return board.setString(value, forType: .string)
+    }
+
     let text: String
     @Environment(\.dismiss) private var dismiss
     @State private var copied = false
@@ -202,9 +218,7 @@ struct MapCredits: View {
             }.background(.background, in: .rect(cornerRadius: 10))
             HStack {
                 Button("Copy Credits", systemImage: "doc.on.doc") {
-                    let board = NSPasteboard.general
-                    board.clearContents()
-                    copied = board.setString(text, forType: .string)
+                    copied = Self.copy(text, to: Self.pasteboard)
                 }
                 if copied { Text("Copied").foregroundStyle(.secondary) }
                 Spacer()

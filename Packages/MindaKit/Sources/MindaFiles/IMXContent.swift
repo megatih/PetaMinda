@@ -100,7 +100,7 @@ struct IMXContent {
         let kind: MapLink.Kind = type == "WEB" ? .web : type == "EMAIL" ? .email : .unresolved
         if kind == .email, raw.lowercased().hasPrefix("mailto:") { raw.removeFirst(7) }
         guard !raw.isEmpty else { return nil }
-        var link = MapLink(name: raw, kind: kind, address: raw)
+        var link = MapLink(name: node["pmName"] ?? raw, kind: kind, address: raw)
         if link.externalURL == nil { link.kind = .unresolved }
         link.fullScreen = node["fullscreen"].flatMap(Bool.init)
         link.preview = node["preview"].flatMap(Bool.init)

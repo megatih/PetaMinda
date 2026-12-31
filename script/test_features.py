@@ -50,6 +50,10 @@ class InventoryTests(unittest.TestCase):
                     GOOD.replace("Test separate() passed", "Test separate() skipped"),
                     GOOD.replace("with 2 tests", "with 1 test"),
                     GOOD.replace("with 2 test cases", "with 0 test cases"),
+                    GOOD + "Test failed after 1 second",
+                    "Test window() recorded an issue" + GOOD,
+                    "Restarting after unexpected exit" + GOOD,
+                    GOOD + "1 test skipped",
                     GOOD + GOOD]:
             with self.subTest(log=bad), self.assertRaises(ValueError):
                 check_run([suite], bad)

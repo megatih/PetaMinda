@@ -1,6 +1,6 @@
 # M12R · Student collection
 
-The [library specification](Examples.md) applies with the following updates for the student collection. The offline review and personal Release build were completed on 31 December 2026. See the [build and test record](qa/Progress.md).
+The [library specification](Examples.md) applies with the following updates for the student collection. The original offline review and personal build were for 0.2.0. See the [updated activities](qa/Activities.md) and [current qualification status](qa/Qualification.md) for 0.3.0. See the [build and test record](qa/Progress.md).
 
 ## Acceptance criteria
 
@@ -11,3 +11,7 @@ The [library specification](Examples.md) applies with the following updates for 
 5. Verify copies in the editor and native packages, check glyphs, contrast, boundaries and pictures, and reread local IMX exports. A boundary’s translucent background encloses content by design. Measure its outline against the glyphs. Pressure-test calculations, invalid endpoints and corrupt resources. Exercise all recommended workspaces with the native renderer. Keep Windows interoperability marked unverified.
 6. Record evidence in the [review ledger](qa/Examples.md). Supply a local review gallery with full-size images, branch notes, connections, workspace previews, PDFs and independent native copies. Keep the proof output, private comparison material and original Windows assets outside the app and public source.
 7. After review and authorization, stage a locally signed Release app for manual installation. Verify the packaged content against the reviewed maps and launch a disposable copy. Leave the installed app untouched. Publish only source and independent artwork.
+
+## Correction pass
+
+Reserve the old canteen key permanently. Use lunchAccess for the student recipe and its drawing. Opening an earlier native map must preserve its own title, media and attribution. Hold the four-hour charity tournament on Saturday 6 February 2027. Keep its preparation milestones before play. Extend the group rounds by 20 minutes and identify the resulting overrun before reducing any slack. Show whole paid loans to recover the fixed purchase price separately from profit. A change to volume alone must leave break-even unchanged. Test nonintegral and zero fees. Index 3D objects by actual object assignments and Sectors by the Radial Map activity in both browsers. Preserve approved titles, order, connections and artwork.

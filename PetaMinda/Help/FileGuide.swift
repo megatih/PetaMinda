@@ -14,7 +14,7 @@ nonisolated extension HelpBook {
                 ),
                 .init(
                     "Export an editable copy",
-                    "Use Export a Copy and choose IMX for a map or IMTX for a collection. Check the listed limitations before choosing a new location. Some native features have no equivalent. Windows compatibility is unverified. Password-protected files from other apps are unsupported."
+                    "Use Export a Copy and choose IMX for a map or IMTX for a collection. Check the listed limitations before choosing a new location. The copy can include embedded attachments, editable drawing sources, slide media, project details and private notes. Other readers may ignore the PetaMinda data. Local file permissions stay on this Mac. Keep the native map and an unchanged export. Windows compatibility is unverified. Password-protected files from other apps are unsupported."
                 ),
                 .init(
                     "Take files with you",

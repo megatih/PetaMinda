@@ -25,6 +25,27 @@ struct LegacyMapTests {
         return try OutlineReader.read(MapArchive.pack(members), pathExtension: "imm")
     }
 
+    @Test func typedPredecessors() throws {
+        func edge(_ options: String) -> String {
+            "<predecessor parent_id=\"b\" predecessor_id=\"a\" \(options)/>"
+        }
+        for kind in DependencyKind.allCases {
+            let typed = edge("predecessor_type=\"\(kind.rawValue)\" lag_seconds=\"-120\"")
+            let copy = try decode(base + typed)
+            let expected = TaskDependency(source: copy.file.map.ideas[1].id, kind: kind, lag: -120)
+            #expect(copy.file.map.ideas[2].task?.predecessors == [expected])
+            let conflict = try decode(base + typed + edge(""))
+            #expect(conflict.notices.contains(.incomplete))
+            let retained = TaskDependency(source: conflict.file.map.ideas[1].id, kind: kind, lag: -120)
+            #expect(conflict.file.map.ideas[2].task?.predecessors == [retained])
+        }
+        for field in ["lag='1'", "lag_seconds='600d'", "lag_seconds='31557600001'", "predecessor_type='new'"] {
+            let copy = try decode(base + edge(field))
+            #expect(copy.notices.contains(.incomplete))
+            #expect(copy.file.map.ideas[2].task?.predecessors.isEmpty == true)
+        }
+    }
+
     @Test func branchGeometryAndSchedule() throws {
         let result = try decode(
             base + """

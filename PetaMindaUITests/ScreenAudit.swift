@@ -12,7 +12,28 @@ import XCUIAutomation
     init(_ app: XCUIApplication) { self.app = app }
 
     func check(_ name: String) throws {
-        let frame = app.windows.firstMatch.frame
+        let window = app.windows.firstMatch
+        // Leave the pointer over clear title-bar space. Otherwise the last
+        // exercised toolbar button can float a transient system AXHelpTag
+        // over the next screen while its accessibility tree is sampled.
+        window.coordinate(withNormalizedOffset: CGVector(dx: 0.36, dy: 0.02)).hover()
+        // A surface enters the AX tree before the previous workspace has
+        // finished dissolving. Contrast must use pixels from the audited UI.
+        // Require two consecutive stable comparisons, including slide images.
+        if name.hasSuffix("-canvas") || name == "slide-preview" {
+            let clock = ContinuousClock()
+            let limit = clock.now + .seconds(6)
+            var previous = window.screenshot().pngRepresentation
+            var stable = 0
+            repeat {
+                RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.16))
+                let current = window.screenshot().pngRepresentation
+                stable = current == previous ? stable + 1 : 0
+                previous = current
+            } while stable < 2 && clock.now < limit
+            try #require(stable == 2)
+        }
+        let frame = window.frame
         var reviewed = 0
         var systemGroups = 0
         var systemTitles = 0
@@ -124,10 +145,21 @@ import XCUIAutomation
             try #require(element.exists && element.isHittable)
             if disclosure {
                 let before = try #require(element.value as? NSNumber)
-                element.click()
-                #expect((element.value as? NSNumber)?.boolValue == !before.boolValue)
-                element.click()
-                #expect((element.value as? NSNumber)?.boolValue == before.boolValue)
+                // SwiftUI gives a disclosure triangle the combined frame of
+                // its chevron and title. Hit the actual disclosure affordance.
+                let triangle = app.disclosureTriangles[element.label].firstMatch
+                for expected in [!before.boolValue, before.boolValue] {
+                    try #require(triangle.isHittable)
+                    Attachment.record(app.windows.firstMatch.screenshot().pngRepresentation, named: "Inspector before.png")
+                    triangle.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
+                        .withOffset(CGVector(dx: 26, dy: 0)).click()
+                    let limit = ContinuousClock.now + .seconds(3)
+                    while (triangle.value as? NSNumber)?.boolValue != expected, ContinuousClock.now < limit {
+                        RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
+                    }
+                    Attachment.record(app.windows.firstMatch.screenshot().pngRepresentation, named: "Inspector after.png")
+                    try #require((triangle.value as? NSNumber)?.boolValue == expected)
+                }
             } else {
                 let before = try menuNames(app)
                 element.click()
@@ -137,15 +169,22 @@ import XCUIAutomation
                     "Revealed \(added.count) menu items, previously \(before.count) including \(added.sorted().prefix(3))"
                 )
                 let title = try #require(added.sorted().first)
-                let item = app.menuItems[title].firstMatch
-                try #require(item.exists)
+                try #require(app.menuItems[title].firstMatch.exists)
                 app.typeKey(.downArrow, modifierFlags: [])
                 app.typeKey(.escape, modifierFlags: [])
                 // The menu bar remains in the accessibility hierarchy.
                 // Wait for the pop-up's items to finish disappearing.
-                try #require(item.waitForNonExistence(timeout: 4))
-                let confirmed = try menuNames(app)
+                // A global title lookup can resolve to a permanent View menu
+                // command (for example 100%). Require every revealed item
+                // to leave the on-screen menu, not just its first namesake.
+                let deadline = ContinuousClock.now + .seconds(4)
+                var confirmed = try menuNames(app)
+                while !confirmed.isDisjoint(with: added), ContinuousClock.now < deadline {
+                    RunLoop.current.run(until: Date(timeIntervalSinceNow: 0.05))
+                    confirmed = try menuNames(app)
+                }
                 try #require(confirmed.isDisjoint(with: added))
+                try #require(element.isHittable)
             }
         }
     }

@@ -183,16 +183,19 @@ struct SlideNavigator: View {
                             .overlay(Rectangle().strokeBorder(.quaternary))
                             .accessibilityHidden(true)
                         HStack(spacing: 4) {
-                            Text("\(index+1)").monospacedDigit()
-                            Text(scene.title(at: index)).lineLimit(1)
+                            Text("\(index + 1)  \(scene.title(at: index))").monospacedDigit().lineLimit(1)
+                                .accessibilityLabel("Slide \(index + 1), " + scene.title(at: index))
+                                .accessibilityIdentifier("slide-caption-\(index + 1)")
                             Spacer(minLength: 0)
-                            if slide.targets.count > 1 { Image(systemName: "rectangle.3.group") }
-                            if !slide.style.notes.isEmpty { Image(systemName: "note.text") }
+                            if slide.targets.count > 1 { Image(systemName: "rectangle.3.group").accessibilityLabel("Grouped ideas") }
+                            if !slide.style.notes.isEmpty { Image(systemName: "note.text").accessibilityLabel("Speaker notes") }
                         }
-                        .font(.callout).foregroundStyle(.primary)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("Slide \(index+1), " + scene.title(at: index))
-                        .accessibilityIdentifier("slide-caption-\(index+1)")
+                        // Thumbnails can be pure white in a dark sidebar.
+                        // Keep the caption on a stable system surface even
+                        // when selection or window vibrancy changes.
+                        .font(.callout).foregroundStyle(Color(nsColor: .labelColor))
+                        .padding(.horizontal, 6).padding(.vertical, 4)
+                        .background(Color(nsColor: .controlBackgroundColor), in: .rect(cornerRadius: 5))
                     }
                     .padding(.vertical, 5).tag(slide.id).id(slide.id)
                 }.onMove { picked, target in

@@ -22,12 +22,17 @@ extension LegacyMap {
                 file.map.ideas[slot].task != nil, file.map.ideas[earlier].task != nil
             else { builder.warnings.insert(.incomplete); continue }
             let id = file.map.ideas[earlier].id
-            if paired[slot, default: []].insert(id).inserted {
-                guard (file.map.ideas[slot].task?.predecessors.count ?? 0) < 4096 else {
-                    throw MapError.limitExceeded
-                }
-                file.map.ideas[slot].task?.predecessors.append(TaskDependency(source: id))
+            let type = node.field("predecessor_type") ?? DependencyKind.finishStart.rawValue
+            guard let kind = DependencyKind(rawValue: type.uppercased()),
+                node.field("lag") == nil, node.field("predecessor_lag") == nil,
+                let lag = Int(node.field("lag_seconds") ?? "0"), (-31_557_600_000...31_557_600_000).contains(lag),
+                paired[slot, default: []].insert(id).inserted
+            else { builder.warnings.insert(.incomplete); continue }
+            guard (file.map.ideas[slot].task?.predecessors.count ?? 0) < 4096 else {
+                throw MapError.limitExceeded
             }
+            let edge = TaskDependency(source: id, kind: kind, lag: lag)
+            file.map.ideas[slot].task?.predecessors.append(edge)
         }
         var groups = [String: [IdeaID]]()
         var seen = [String: Set<IdeaID>]()

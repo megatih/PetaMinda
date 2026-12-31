@@ -26,3 +26,15 @@ Start with the original Xcode application and test targets. Use one Swift packag
 ## Release signing from M07
 
 Keep debugging available for Debug builds. Even local ad hoc Release builds must omit the debugger entitlement, use the hardened runtime and preserve the sandbox, audio input, scoped bookmarks and user-selected files. Fail the release check if these settings drift. Check the actual signed bundle. See [Apple’s signing settings](https://developer.apple.com/documentation/xcode/build-settings-reference) and [debugger entitlement guidance](https://developer.apple.com/documentation/security/resolving-common-notarization-issues). Source distribution remains independent of a paid membership.
+
+## Offline audit regression gates
+
+Use the [qualification matrix](qa/Qualification.md) to track the two source trees. Preserve the 48 original window scenarios, the continuous two-gallery regression and the paired gallery run with the hosted tests. Match every test name and suite count to the source declarations. A restart, skip, unresolved accessibility finding, missing declaration or omitted profile makes that run incomplete.
+
+For each workspace exercise a live resize on a hosted window with a selected surface, larger text, a reduced-motion preview and the system appearance variants. Check the responder, visible bounds, focus indicator, selection and document revision before and after resize. The reduced-motion preview must never override a system request for less motion. Record the host checks separately from system preference changes, live speech, Full Keyboard Access, composition with a Japanese input method and hardware checks.
+
+In the shared title field use the AppKit field editor to mark kana, replace it with a kanji candidate, confirm the conversion and then either cancel or commit the rename. While marked, the document and selection must remain intact. Check the committed title after native and IMX readback. Exercise the same sequence with a Japanese input source during live qualification. In Settings, explicitly navigate to General, verify launch behavior and restore the previously selected pane.
+
+At the default 1,160-point document width the project table must show the entire Start and Finish fields, leaving at least 460 points for the Gantt chart. A user-adjusted divider takes precedence. At compact widths retain horizontal scrolling and a working chart.
+
+Repeat the [student exercises](qa/Activities.md) and compare the approved inputs with the signed resources. Report changed values and downstream effects. Keep generated documents and measurements in local evidence folders. Test earlier writers, app replacement and recovery with isolated data only.

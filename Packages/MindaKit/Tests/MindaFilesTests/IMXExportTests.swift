@@ -32,6 +32,105 @@ struct IMXExportTests {
         return MapFile(map: map)
     }
 
+    @Test func editingFieldsInCollections() throws {
+        var file = try example()
+        file.map.ideas[1].pinned = true
+        file.map.ideas[1].style.spacing = 2.5
+        file.map.ideas[1].diagram.importance = 3
+        file.map.ideas[1].spatial.object = .planet
+        file.map.ideas[1].icons = ["emoji:🌏"]
+        file.map.space.sky = .dawn
+        file.map.diagrams.compact = true
+        file.map.savedFilters = [SavedFilter(name: "Ocean", search: MapSearch("blue"))]
+        file.map.boundaries = [Boundary(members: ["b", "x"], title: "Zones")]
+        file.map.connections[0].paint.route = .horizontalCurve
+        let start = ScheduleTime(seconds: 1_700_000_000)
+        var task = PlanItem(start: start, finish: try start.adding(3600))
+        task.status = .atRisk
+        task.inTimeMap = false
+        file.map.ideas[1].task = task
+        try task.shift(7200)
+        task.predecessors = [TaskDependency(source: "b", lag: 300)]
+        file.map.ideas[2].task = task
+        try file.map.storeDeck(file.map.suggestedDeck())
+        let id = UUID()
+        file.map.ideas[1].content.links = [
+            MapLink(name: "Read more", kind: .web, address: "https://example.org"),
+            MapLink(name: "Private destination", kind: .file, localID: id),
+        ]
+        let bytes = Data("Observation".utf8)
+        let note = try file.attach(bytes, name: "Field.txt", to: "b")
+        file.resources["media/unrelated"] = Data("Unrelated".utf8)
+        let first = try IMXWriter.write(file)
+        #expect(first.notices.contains(.layouts) && first.notices.contains(.localLinks))
+        #expect(first.notices.contains(.deck) && first.notices.contains(.boundary))
+        let archive = try IMXWriter.collection([CatalogCopy(title: "Water", map: first)])
+        let entry = try #require(IMXReader.collection(archive.data).first)
+        var data = entry.data
+        for _ in 0..<2 {
+            let copy = try IMXReader.read(data)
+            let branch = try #require(copy.map.idea("b"))
+            #expect(branch.pinned && branch.style.spacing == 2.5 && branch.diagram.importance == 3)
+            #expect(branch.spatial.object == .planet && branch.icons == ["emoji:🌏"])
+            #expect(copy.map.space == file.map.space && copy.map.diagrams == file.map.diagrams)
+            #expect(copy.map.boundaries == file.map.boundaries && copy.map.savedFilters == file.map.savedFilters)
+            #expect(copy.map.connections[0].appearance == file.map.connections[0].appearance)
+            #expect(copy.map.presentations == file.map.presentations)
+            #expect(copy.map.idea("x")?.task == task && branch.task == file.map.ideas[1].task)
+            #expect(branch.content.links.map(\.name) == ["Read more", "Field.txt"])
+            let key = try #require(note.resourceKey)
+            #expect(copy.resources[key] == bytes)
+            let parts = try MapArchive.unpack(data)
+            for member in parts.values {
+                #expect(member.range(of: Data(id.uuidString.utf8)) == nil)
+                #expect(member.range(of: Data("Unrelated".utf8)) == nil)
+            }
+            data = try IMXWriter.write(copy).data
+        }
+        var altered = try MapArchive.unpack(data)
+        altered["data.xml"]?.append(32)
+        #expect(throws: MapError.invalidFile) { try IMXReader.read(MapArchive.pack(altered)) }
+        altered["petaminda/edits.json"] = nil
+        let standard = try IMXReader.read(MapArchive.pack(altered))
+        #expect(standard.map.idea("x")?.task == task)
+        #expect(standard.map.idea("b")?.style.spacing == 2.5)
+        #expect(standard.map.idea("b")?.content.links.first?.name == "Read more")
+        #expect(standard.map.boundaries.isEmpty)
+    }
+
+    @Test func malformedSupplement() throws {
+        var file = try example()
+        file.map.arrangement.snap = true
+        file.map.space.saved = Orbit()
+        var span = NoteSpan("A field note")
+        span.link = "file:///private/note.txt"
+        file.map.ideas[1].content.note = MapNote([span])
+        let link = try file.attach(Data("reading".utf8), name: "Read.txt", to: "b")
+        let key = try #require(link.resourceKey)
+        let output = try IMXWriter.write(file)
+        #expect(output.notices.contains(.editingData) && output.notices.contains(.embeddedMedia))
+        let clean = try IMXReader.read(output.data)
+        #expect(clean.map.arrangement.snap && clean.map.space.saved == Orbit())
+        #expect(clean.map.idea("b")?.content.note?.spans.first?.link == nil)
+        let path = "petaminda/edits.json"
+        var archive = try MapArchive.unpack(output.data)
+        let bytes = try #require(archive[path])
+        #expect(bytes.range(of: Data("file:///private".utf8)) == nil)
+        for (source, replacement) in [
+            ("\"version\":1", "\"version\":2"),
+            ("\"kind\":\"attachment\"", "\"kind\":\"file\""),
+            ("\"details\":{\"b\"", "\"details\":{\"unknown\""),
+        ] {
+            let changed = String(decoding: bytes, as: UTF8.self).replacingOccurrences(of: source, with: replacement)
+            try #require(Data(changed.utf8) != bytes)
+            archive[path] = Data(changed.utf8)
+            #expect(throws: MapError.invalidFile) { try IMXReader.read(MapArchive.pack(archive)) }
+        }
+        archive[path] = bytes
+        archive[key] = Data("substituted".utf8)
+        #expect(throws: MapError.invalidFile) { try IMXReader.read(MapArchive.pack(archive)) }
+    }
+
     @Test func newMap() throws {
         let file = try example()
         let export = try IMXWriter.write(file)

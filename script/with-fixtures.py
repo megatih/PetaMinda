@@ -61,6 +61,7 @@ def all_tests():
     results = Path("build/Logs/Test")
     results.mkdir(parents=True, exist_ok=True)
     result_dir = Path(tempfile.mkdtemp(prefix="Suite-", dir=results))
+    failures = []
     for number, identifier in enumerate(cases, start=1):
         print(f"Running {identifier}", flush=True)
         bundle = result_dir / f"Case-{number:03}.xcresult"
@@ -68,8 +69,12 @@ def all_tests():
                              "-parallel-testing-enabled", "NO",
                              "-only-testing:" + identifier])
         if status != 0:
-            return status
-    return 0
+            failures.append((identifier, status))
+    # Isolated cases have independent fixture folders. Keep all evidence,
+    # and make every failed invocation fatal to the aggregate result.
+    for identifier, status in failures:
+        print(f"Failed {identifier} with exit status {status}", file=sys.stderr)
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

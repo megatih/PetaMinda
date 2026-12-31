@@ -208,9 +208,12 @@ private final class ProjectCell: NSTableCellView, NSTextFieldDelegate {
                 comment: "Expand or collapse a named task in the project table"))
         warning.isHidden = field != .title || !conflict
         original = field.value(idea, range: row.range)
-        label.stringValue = original
+        // An unscheduled row has no editable date. Expose an actual value
+        // for sighted and spoken review, even on the alternating row tint.
+        let noDate = (field == .start || field == .finish) && original.isEmpty && !field.editable(idea)
+        label.stringValue = noDate ? String(localized: "Not scheduled") : original
         label.placeholderString = field == .title ? "Untitled" : ""
-        label.textColor = field == .title || idea.task != nil ? .labelColor : .secondaryLabelColor
+        label.textColor = .labelColor
         label.font =
             field == .title
             ? .systemFont(ofSize: 13, weight: row.hasChildren ? .semibold : .regular)

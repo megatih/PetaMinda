@@ -73,6 +73,24 @@ func proofExamples(_ topics: [ExampleTopic], output: URL, verifyCopies: Bool) th
                 let titles = file.map.ideas.map(\.title).sorted()
                 guard reading.map.ideas.map(\.title).sorted() == titles,
                     reading.map.pictures.count == file.map.pictures.count,
+                    reading.map.presentations == file.map.presentations,
+                    reading.map.boundaries == file.map.boundaries,
+                    reading.map.metadata["example"] == topic.id,
+                    reading.map.space == file.map.space, reading.map.diagrams == file.map.diagrams,
+                    reading.map.scheduleOptions == file.map.scheduleOptions,
+                    reading.map.tags == file.map.tags,
+                    reading.contentCredits == file.contentCredits,
+                    file.map.ideas.allSatisfy({ idea in
+                        guard let copy = reading.map.idea(idea.id) else { return false }
+                        return copy.content == idea.content && copy.task == idea.task
+                            && copy.diagram == idea.diagram && copy.spatial == idea.spatial && copy.parent == idea.parent
+                    }),
+                    file.map.pictures.allSatisfy({ picture in
+                        guard let copy = reading.map.picture(picture.id) else { return false }
+                        return copy.sourceKey == picture.sourceKey && copy.sourceType == picture.sourceType
+                            && reading.resources[copy.key] == file.resources[picture.key]
+                            && copy.alternateText == picture.alternateText
+                    }),
                     converted.unresolvedImages.isEmpty, converted.unresolvedMarkers.isEmpty,
                     converted.layout.branches.keys == scene.layout.branches.keys,
                     converted.labelBounds.keys == scene.labelBounds.keys,

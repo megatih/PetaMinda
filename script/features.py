@@ -61,6 +61,8 @@ def declarations(source):
 
 
 def check_run(files, log, ui=False):
+    require(not re.search(r"recorded an issue|unexpected exit|\b(?:skipped|failed) after|\btest[s]? skipped", log, re.I),
+            "A failed, interrupted or skipped case cannot qualify a run")
     cases = [case for _, names in files for case in names]
     suites = [s for names, _ in files for s in names]
     passed = re.findall(r'\bTest (\w+)\([^\n)]*\)(?: with [1-9]\d* test cases?)? passed after', log)
@@ -82,7 +84,7 @@ def check_run(files, log, ui=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ("package", "unit", "ui"):
+    for flag in ("package", "unit", "ui", "galleries"):
         parser.add_argument("--" + flag, type=Path, help="Path to the completed Swift Testing log")
     args = parser.parse_args()
     root = Path("Packages/MindaKit/Tests")
@@ -105,6 +107,7 @@ def main():
                 refs.add(ref)
     check_report(Path("specs/Features.md").read_text(), refs)
     print(f"Workflow report checked against {len(refs)} test files and scenarios")
+    grouped["galleries"] = grouped["unit"] + [(["PetaMindaUITests"], ["exampleBrowser", "illustrations"])]
     for mode, files in grouped.items():
         path = getattr(args, mode)
         if path:

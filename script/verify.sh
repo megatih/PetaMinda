@@ -51,6 +51,11 @@ python3 script/localization.py
 run_check unit script/xcode.sh Debug test-without-building -only-testing:PetaMindaTests
 python3 script/features.py --unit build/logs/unit.log
 if [[ "${1:-}" == "--ui" ]]; then
+  run_check galleries python3 script/with-fixtures.py script/xcode.sh Debug test-without-building \
+    -collect-test-diagnostics never -parallel-testing-enabled NO -only-testing:PetaMindaTests \
+    '-only-testing:PetaMindaUITests/PetaMindaUITests/exampleBrowser()' \
+    '-only-testing:PetaMindaUITests/PetaMindaUITests/illustrations()'
+  python3 script/features.py --galleries build/logs/galleries.log
   run_check interface python3 script/with-fixtures.py --all
   python3 script/features.py --ui build/logs/interface.log
   expected=$(grep -c '^Running PetaMindaUITests/' build/logs/interface.log)

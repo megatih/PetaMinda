@@ -250,9 +250,9 @@
           ],
           [
             "Sales",
-            "=1200/B4",
-            "=1200/C4",
-            "=1200/D4"
+            "=ROUNDUP(1200/B4,0)",
+            "=ROUNDUP(1200/C4,0)",
+            "=ROUNDUP(1200/D4,0)"
           ],
           [
             "Batch",
@@ -1112,7 +1112,7 @@
     "insight": "Build the pitch around the panel’s likely objections. Separate the one-off cost of buying calculators from the amount needed to keep lending them.",
     "use": "Writing & content outlines",
     "reuse": "Replace the demand survey, calculator price and trial length. Keep an option for classmates who cannot pay.",
-    "activity": "Change the number of paid loans. Rehearse the pitch using the revised break-even point.",
+    "activity": "Change paid loans to 40 and check profit. Then raise the cost to RM61 or change the fee. Explain the new break-even loan count in your pitch.",
     "views": [
       "Radial Map",
       "Presentation"
@@ -1213,7 +1213,7 @@
       },
       {
         "label": "Money • 75 seconds",
-        "note": "One device costs RM60. At RM2 per paid loan, 30 loans recover that price before other costs.",
+        "note": "One device costs RM60. At RM2 per paid loan, 30 loans recover that price before other costs. Volume changes profit. Divide fixed cost by a positive fee and round up to find the first whole loan that covers the cost.",
         "items": [
           {
             "label": "Initial request",
@@ -1267,8 +1267,12 @@
             "30"
           ],
           [
-            "Net RM",
+            "Profit RM",
             "=B4*B3-B2"
+          ],
+          [
+            "Break-even loans",
+            "=ROUNDUP(B2/B3,0)"
           ]
         ]
       },
@@ -1342,6 +1346,6 @@
         ]
       }
     ],
-    "presentation": "Change the number of paid loans. Rehearse the pitch using the revised break-even point."
+    "presentation": "Change paid loans to 40 and check profit. Then raise the cost to RM61 or change the fee. Explain the new break-even loan count in your pitch."
   }
 ]

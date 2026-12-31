@@ -5,6 +5,19 @@ import MindaFiles
 import Testing
 import XCUIAutomation
 
+// XCTest's existence predicates defer even their first observation by a
+// second. Read the live element first. Preserve the entire timeout when
+// an asynchronous sheet or search is still changing.
+@MainActor private extension XCUIElement {
+    func present(_ timeout: TimeInterval) -> Bool {
+        exists || waitForExistence(timeout: timeout)
+    }
+
+    func absent(_ timeout: TimeInterval) -> Bool {
+        !exists || waitForNonExistence(timeout: timeout)
+    }
+}
+
 @MainActor
 @Suite(.serialized)
 struct PetaMindaUITests {
@@ -16,8 +29,14 @@ struct PetaMindaUITests {
         if let path = ProcessInfo.processInfo.environment["PETAMINDA_FIXTURES"] {
             app.launchArguments += ["-LastMapFolder", path, "-NSNavLastRootDirectory", path]
         }
-        app.launch()
+        launchInForeground(app)
         return app
+    }
+
+    private func launchInForeground(_ app: XCUIApplication) {
+        app.launch()
+        if app.state != .runningForeground { app.activate() }
+        #expect(app.wait(for: .runningForeground, timeout: 5))
     }
 
     private func capture(_ app: XCUIApplication, _ name: String) {
@@ -866,7 +885,7 @@ struct PetaMindaUITests {
         let data = try Data(contentsOf: url)
         #expect(try TravelPack.read(data).map.ideas.count == 25)
         app.terminate()
-        app.launch()
+        launchInForeground(app)
         let open = app.buttons["welcome-open"].firstMatch
         try #require(open.waitForExistence(timeout: 5))
         open.click()
@@ -995,7 +1014,7 @@ struct PetaMindaUITests {
         app.buttons["unlock-map"].firstMatch.click()
         try #require(surface.waitForExistence(timeout: 6))
         app.terminate()
-        app.launch()
+        launchInForeground(app)
         let open = app.buttons["welcome-open"].firstMatch
         try #require(open.waitForExistence(timeout: 6))
         open.click()
@@ -1054,7 +1073,7 @@ struct PetaMindaUITests {
         app.launchArguments = [
             "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
         ]
-        app.launch()
+        launchInForeground(app)
         defer { app.terminate() }
         let sample = app.buttons["welcome-sample"].firstMatch
         try #require(sample.waitForExistence(timeout: 5))
@@ -1092,7 +1111,7 @@ struct PetaMindaUITests {
         app.launchArguments = [
             "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
         ]
-        app.launch()
+        launchInForeground(app)
         defer { app.terminate() }
         let start = app.buttons["welcome-new"].firstMatch
         try #require(start.waitForExistence(timeout: 5))
@@ -1170,7 +1189,7 @@ struct PetaMindaUITests {
         app.launchArguments = [
             "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
         ]
-        app.launch()
+        launchInForeground(app)
         defer { app.terminate() }
         let sample = app.buttons["welcome-sample"].firstMatch
         try #require(sample.waitForExistence(timeout: 6))
@@ -1222,23 +1241,40 @@ struct PetaMindaUITests {
         app.launchArguments = [
             "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
         ]
-        app.launch()
+        launchInForeground(app)
         defer { app.terminate() }
         let welcome = app.buttons["welcome-new"].firstMatch
         try #require(welcome.waitForExistence(timeout: 6))
         let launch = app.popUpButtons["startup-choice"].firstMatch
+        // Settings restores its last pane independently of the temporary
+        // library. Navigate through the toolbar and leave that pane selected.
+        let settings = app.windows.containing(.button, identifier: "General").firstMatch
+        var prior = ""
         func show() throws {
             app.typeKey(",", modifierFlags: .command)
+            let general = settings.toolbars.buttons["General"].firstMatch
+            try #require(general.waitForExistence(timeout: 6))
+            prior = settings.title
+            try #require(["General", "Editor", "Proofing"].contains(prior))
+            general.click()
             try #require(launch.waitForExistence(timeout: 6))
+        }
+        func close() throws {
+            if prior != "General" {
+                settings.toolbars.buttons[prior].firstMatch.click()
+                try #require(settings.wait(for: \.title, toEqual: prior, timeout: 5))
+            }
+            app.typeKey("w", modifierFlags: .command)
+            try #require(settings.waitForNonExistence(timeout: 5))
         }
         try show()
         capture(app, "General Settings")
         launch.click()
         app.menuItems["New Mind Map"].firstMatch.click()
-        app.typeKey("w", modifierFlags: .command)
+        try close()
         try #require(launch.waitForNonExistence(timeout: 4))
         app.terminate()
-        app.launch()
+        launchInForeground(app)
         try #require(canvas(app).waitForExistence(timeout: 6))
         #expect(!welcome.exists)
         try show()
@@ -1248,10 +1284,10 @@ struct PetaMindaUITests {
         try #require(apply.waitForExistence(timeout: 5))
         apply.click()
         try #require(apply.waitForNonExistence(timeout: 5))
-        app.typeKey("w", modifierFlags: .command)
+        try close()
         try #require(launch.waitForNonExistence(timeout: 5))
         app.terminate()
-        app.launch()
+        launchInForeground(app)
         try #require(welcome.waitForExistence(timeout: 6))
     }
 
@@ -1320,7 +1356,7 @@ struct PetaMindaUITests {
         app.launchArguments = [
             "-ApplePersistenceIgnoreState", "YES", "-PetaMindaTemporaryLibrary", UUID().uuidString,
         ]
-        app.launch()
+        launchInForeground(app)
         defer { app.terminate() }
         let welcome = app.buttons["welcome-new"].firstMatch
         try #require(welcome.waitForExistence(timeout: 5))
@@ -1357,9 +1393,29 @@ struct PetaMindaUITests {
         try #require(pane.waitForExistence(timeout: 5))
     }
 
-    @Test func exampleBrowser() throws {
+    // XCUI finishes the previous diagnostic recording on the main run
+    // loop. A synchronous launch nested in that waiter can hold completion
+    // until the recording watchdog interrupts the next test. Suspend the
+    // actor at the boundary and between sheets, keeping diagnostics on.
+    @Test func exampleBrowser() async throws {
+        try await Task.sleep(for: .milliseconds(500))
         let app = launched()
         defer { app.terminate() }
+        try browseExamples(in: app)
+    }
+
+    // Keep a continuous, full-length exercise as well as the two isolated
+    // scenarios. There is no runner teardown between the two galleries.
+    @Test func gallerySequence() async throws {
+        let app = launched()
+        defer { app.terminate() }
+        try browseExamples(in: app)
+        try #require(app.state == .runningForeground)
+        app.typeKey("1", modifierFlags: [.shift, .command])
+        try await browseIllustrations(in: app)
+    }
+
+    private func browseExamples(in app: XCUIApplication) throws {
         let browse = app.buttons["welcome-examples"].firstMatch
         try #require(browse.waitForExistence(timeout: 5))
         capture(app, "Explore")
@@ -1374,8 +1430,10 @@ struct PetaMindaUITests {
         let activity = window.buttons["example-activity"].firstMatch
         try #require(activity.waitForExistence(timeout: 4))
         activity.click()
-        try #require(app.staticTexts["Make it yours"].firstMatch.waitForExistence(timeout: 4))
+        let instructions = app.staticTexts["Make it yours"].firstMatch
+        try #require(instructions.waitForExistence(timeout: 4))
         app.typeKey(.escape, modifierFlags: [])
+        try #require(instructions.waitForNonExistence(timeout: 4))
         let credit = window.links["example-license"].firstMatch
         try #require(credit.waitForExistence(timeout: 4))
         credit.click()
@@ -1809,10 +1867,20 @@ struct PetaMindaUITests {
         func visit(_ control: XCUIElement) throws {
             try #require(control.waitForExistence(timeout: 4))
             control.click()
-            let command = app.menuItems["Illustrations…"].firstMatch
-            try #require(command.waitForExistence(timeout: 4))
-            try #require(command.isEnabled)
-            command.click()
+            // Menu-bar commands stay in the tree even when a different menu
+            // is tracking. Operate the exposed item in the actual pop-up.
+            let matches = app.menuItems.matching(identifier: "Illustrations…")
+            try #require(matches.firstMatch.waitForExistence(timeout: 4))
+            let visible = matches.allElementsBoundByIndex.filter { !$0.frame.isEmpty }
+            try #require(visible.count == 1)
+            let command = try #require(visible.first)
+            try #require(command.isEnabled && command.isHittable)
+            let frame = command.frame
+            let window = app.windows.firstMatch
+            let origin = window.frame.origin
+            window.coordinate(withNormalizedOffset: .zero).withOffset(
+                CGVector(dx: frame.midX - origin.x, dy: frame.midY - origin.y)
+            ).click()
             try #require(search.waitForExistence(timeout: 5))
             let close = app.sheets.buttons["Close"].firstMatch
             try #require(close.waitForExistence(timeout: 4))
@@ -1832,30 +1900,43 @@ struct PetaMindaUITests {
         #expect(!app.textFields["edit-title"].firstMatch.exists)
     }
 
-    @Test func illustrations() throws {
+    @Test func illustrations() async throws {
+        try await Task.sleep(for: .milliseconds(500))
         let app = launched()
         defer { app.terminate() }
+        try await browseIllustrations(in: app)
+    }
+
+    private func checkCopy(in app: XCUIApplication) throws {
+        let button = app.buttons["Copy Credits"].firstMatch
+        try #require(button.isHittable && button.isEnabled)
+        button.click()
+        try #require(app.staticTexts["Copied"].firstMatch.waitForExistence(timeout: 3))
+    }
+
+    private func browseIllustrations(in app: XCUIApplication) async throws {
         let create = app.buttons["welcome-new"].firstMatch
-        try #require(create.waitForExistence(timeout: 5))
+        try #require(create.present(5))
         create.click()
         let map = canvas(app)
-        try #require(map.waitForExistence(timeout: 5))
+        try #require(map.present(5))
+        try #require(map.value as? String == "Central Idea")
         let search = app.textFields["art-search"].firstMatch
         let apply = app.buttons["art-insert"].firstMatch
         func gallery() throws {
             app.typeKey("j", modifierFlags: [.shift, .command])
-            try #require(search.waitForExistence(timeout: 5))
-            try #require(app.buttons["art-spm"].firstMatch.waitForExistence(timeout: 5))
+            try #require(search.present(5))
+            try #require(app.buttons["art-spm"].firstMatch.present(5))
         }
         try gallery()
         search.click()
         search.typeText("zzznothing")
         let clear = app.buttons["art-clear"].firstMatch
-        try #require(clear.waitForExistence(timeout: 3))
+        try #require(clear.present(3))
         #expect(!apply.isEnabled)
         clear.click()
         let first = app.buttons["art-spm"].firstMatch
-        try #require(first.waitForExistence(timeout: 3))
+        try #require(first.present(3))
         first.click()
         app.typeKey(.rightArrow, modifierFlags: [])
         #expect(app.buttons["art-catchup"].firstMatch.isSelected)
@@ -1863,43 +1944,48 @@ struct PetaMindaUITests {
         search.click()
         search.typeText("Finding a planet")
         let cosmos = app.buttons["art-transit"].firstMatch
-        try #require(cosmos.waitForExistence(timeout: 3))
+        try #require(cosmos.present(3))
         cosmos.click()
         let license = app.links["art-license"].firstMatch
-        try #require(license.waitForExistence(timeout: 4))
+        try #require(license.present(4))
         license.click()
         let done = app.buttons["Done"].firstMatch
-        try #require(done.waitForExistence(timeout: 4))
+        try #require(done.present(4))
         done.click()
-        try #require(done.waitForNonExistence(timeout: 4))
+        try #require(done.absent(4))
         capture(app, "Illustration search")
         apply.click()
-        try #require(search.waitForNonExistence(timeout: 5))
+        try #require(search.absent(5))
         #expect((map.value as? String)?.contains("brightness") == true)
         capture(app, "Attached illustration")
+        await Task.yield()
         try gallery()
-        let credits = app.buttons["art-credits"].firstMatch
-        try #require(credits.waitForExistence(timeout: 3))
+        let credits = app.sheets.buttons["art-credits"].firstMatch
+        try #require(credits.present(3))
+        try #require(credits.isHittable || credits.wait(for: \.isHittable, toEqual: true, timeout: 3))
         credits.click()
-        try #require(app.buttons["Copy Credits"].firstMatch.waitForExistence(timeout: 3))
+        try #require(app.buttons["Copy Credits"].firstMatch.present(3))
+        try checkCopy(in: app)
         capture(app, "Illustration credits")
         app.typeKey(.escape, modifierFlags: [])
-        try #require(app.buttons["Copy Credits"].firstMatch.waitForNonExistence(timeout: 3))
+        try #require(app.buttons["Copy Credits"].firstMatch.absent(3))
         app.typeKey(.escape, modifierFlags: [])
-        try #require(search.waitForNonExistence(timeout: 4))
+        try #require(search.absent(4))
+        await Task.yield()
         app.menuBars.menuBarItems["File"].click()
         app.menuItems["Export a Copy…"].firstMatch.click()
         let share = app.buttons["export-credits"].firstMatch
-        try #require(share.waitForExistence(timeout: 4))
+        try #require(share.present(4))
         share.click()
         let copy = app.buttons["Copy Credits"].firstMatch
-        try #require(copy.waitForExistence(timeout: 3))
+        try #require(copy.present(3))
+        try checkCopy(in: app)
         capture(app, "Export credits")
         app.typeKey(.escape, modifierFlags: [])
-        try #require(copy.waitForNonExistence(timeout: 3))
+        try #require(copy.absent(3))
         try #require(share.exists)
         app.typeKey(.escape, modifierFlags: [])
-        try #require(share.waitForNonExistence(timeout: 3))
+        try #require(share.absent(3))
         app.typeKey("z", modifierFlags: .command)
         #expect(map.value as? String == "Central Idea")
     }
@@ -2047,7 +2133,7 @@ struct PetaMindaUITests {
             try #require(surface.waitForExistence(timeout: 6))
             #expect(!surface.label.isEmpty)
             #expect(surface.isEnabled)
-            if name == "radial-canvas" || name == "slide-preview" { capture(app, name) }
+            capture(app, name)
             try audit.check(name)
         }
     }

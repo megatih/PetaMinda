@@ -11,7 +11,7 @@ public enum ExampleIllustration: String, Sendable, Codable, CaseIterable {
     case plates, coaster, transit, ions, lake
     case laptops, campus, browser, offline, livestream
     case beach, corridor, pacific, garden, stargazing
-    case sport, sleep, support, bodyImage, canteen
+    case sport, sleep, support, bodyImage, lunchAccess
     case president, placement, speech, career, scholarship
     case yearbook, fieldTrip, graduation, grant, robotics
     case memories, mystery, cinema, festival, band
@@ -68,7 +68,7 @@ public enum ExampleIllustration: String, Sendable, Codable, CaseIterable {
         case .sleep: studio.sleep()
         case .support: studio.support()
         case .bodyImage: studio.bodyImage()
-        case .canteen: studio.canteen()
+        case .lunchAccess: studio.lunchAccess()
         case .president: studio.president()
         case .placement: studio.placement()
         case .speech: studio.speech()

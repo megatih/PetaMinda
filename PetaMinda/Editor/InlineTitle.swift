@@ -8,6 +8,8 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
     private weak var host: NSView?
     private let editor: EditorSession
     private var field: NSTextField?
+    private weak var fieldEditor: NSTextView?
+    private var originalChecks: NSTextCheckingTypes = 0
     private var editingID: IdeaID?
     private var target = CGRect.null
     private var scale: CGFloat = 1
@@ -82,6 +84,8 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
         input.selectText(nil)
         guard let view = input.currentEditor() as? NSTextView else { return nil }
         let settings = Preferences.shared.value
+        fieldEditor = view
+        originalChecks = view.enabledTextCheckingTypes
         view.isContinuousSpellCheckingEnabled = settings.proofread
         view.isAutomaticSpellingCorrectionEnabled = settings.proofread && settings.correct
         if draft.replacesText {
@@ -104,7 +108,13 @@ final class InlineTitle: NSObject, NSTextFieldDelegate {
     private func removeField() {
         editingID = nil
         field?.delegate = nil
+        // The value has already been collected or canceled. Avoid running
+        // pending data detectors synchronously as the editor resigns, then
+        // restore the shared editor for the next field in this window.
+        fieldEditor?.enabledTextCheckingTypes = 0
         field?.removeFromSuperview()
+        fieldEditor?.enabledTextCheckingTypes = originalChecks
+        fieldEditor = nil
         field = nil
     }
 

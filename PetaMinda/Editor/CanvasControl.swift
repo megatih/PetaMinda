@@ -11,7 +11,14 @@ struct CanvasControlStyle {
     }
 }
 
+extension EnvironmentValues {
+    /// A still presentation or preview can ask the editor for less motion
+    /// without changing macOS preferences or overriding a system request.
+    @Entry var limitCanvasMotion = false
+}
+
 private struct FloatingControl: ViewModifier {
+    @Environment(\.limitCanvasMotion) private var limitMotion
     @Environment(\.accessibilityReduceMotion) private var reducedMotion
     @Environment(\.accessibilityReduceTransparency) private var reducedTransparency
     @Environment(\.colorSchemeContrast) private var contrast
@@ -20,7 +27,7 @@ private struct FloatingControl: ViewModifier {
     func body(content: Content) -> some View {
         let style = CanvasControlStyle(
             contrast: contrast, reducedTransparency: reducedTransparency,
-            reducedMotion: reducedMotion, interactive: interactive)
+            reducedMotion: reducedMotion || limitMotion, interactive: interactive)
         if style.opaque {
             content
                 .foregroundStyle(.primary)

@@ -18,6 +18,10 @@ struct ExampleLayoutTests {
             let file = try topic.makeMap()
             let map = file.map
             let root = try #require(map.ideas.first)
+            let center = try #require(map.pictures.first { $0.owner == root.id })
+            #expect(!center.relative)
+            #expect(CGRect(origin: .zero, size: root.size).contains(center.frame))
+            #expect(abs(center.frame.midX - root.size.width / 2) < 0.1)
             titleShapes.insert(root.style.shape)
             let tree = try map.index()
             let mains = try #require(tree.children[root.id])
@@ -144,6 +148,20 @@ struct ExampleLayoutTests {
     private func checkInk(_ scene: MapScene, key: String) throws {
         let map = scene.map
         let labels = scene.layers.filter(\.title)
+        // A boundary deliberately shades everything inside. Check the
+        // perimeter for collisions separately from its translucent fill.
+        let outlines = map.boundaries.compactMap { group -> (CGPath, CGPath)? in
+            guard let fill = scene.boundaryPaths[group.id] else { return nil }
+            return (
+                fill,
+                fill.copy(
+                    strokingWithWidth: max(group.width, 1), lineCap: .round,
+                    lineJoin: .round, miterLimit: 2)
+            )
+        }
+        func visiblePath(_ shape: CGPath) -> CGPath {
+            outlines.first { $0.0 == shape }?.1 ?? shape
+        }
         let art =
             Array(scene.pictureBounds.values) + scene.badgeBounds.values.flatMap { $0 }
             + scene.details.map(\.frame)
@@ -154,6 +172,32 @@ struct ExampleLayoutTests {
         for (id, rect) in scene.pictureBounds {
             let name = map.picture(id)?.alternateText ?? "unknown"
             let image = CGPath(rect: rect, transform: nil)
+            if let owner = map.picture(id)?.owner, let node = map.idea(owner), node.kind == .central {
+                let box = BoxGeometry(node)
+                #expect(box.content.contains(rect), "\(key) artwork within its center")
+                #expect(!box.textArea.intersects(rect.insetBy(dx: 0.1, dy: 0.1)), "\(key) separate caption")
+                let body = try #require(
+                    scene.layers.first { layer in
+                        guard layer.owners.first == owner, !layer.title,
+                            case .shape(let background, _, _, _) = layer.geometry
+                        else { return false }
+                        return background.value.contains(CGPoint(x: rect.midX, y: rect.midY))
+                    })
+                let art = try #require(
+                    scene.layers.first { layer in
+                        guard layer.owners.first == owner, case .picture = layer.geometry else { return false }
+                        return layer.bounds == rect
+                    })
+                #expect(art.order > body.order, "\(key) visible central illustration")
+                // Like the caption, art within the opaque center covers the incoming ends.
+                #expect(node.effectiveFill == 1)
+                #expect(
+                    !scene.layers.contains { layer in
+                        layer.order > body.order && layer.order < art.order && !layer.title
+                            && layer.bounds.intersects(rect)
+                    })
+                continue
+            }
             for layer in scene.layers where !layer.title && layer.bounds.intersects(rect) {
                 // The opaque backing of an illustrated heading encloses its own cutout.
                 if let owner = map.picture(id)?.owner, layer.owners.first == owner,
@@ -163,7 +207,7 @@ struct ExampleLayoutTests {
                 {
                     continue
                 }
-                if case .shape(let line, _, _, _) = layer.geometry, line.value.intersects(image) {
+                if case .shape(let line, _, _, _) = layer.geometry, visiblePath(line.value).intersects(image) {
                     let otherName = layer.owners.first.flatMap { map.idea($0)?.title } ?? "art"
                     Issue.record("\(key), \(name) over stroke on \(otherName)")
                 }
@@ -186,7 +230,7 @@ struct ExampleLayoutTests {
                 if !other.title && other.owners.first == id && map.idea(id)?.kind != .branch { continue }
                 let path: CGPath
                 switch other.geometry {
-                case .shape(let p, _, _, _): path = p.value
+                case .shape(let p, _, _, _): path = visiblePath(p.value)
                 case .line(let p, _, let width, _):
                     path = p.value.copy(strokingWithWidth: width, lineCap: .round, lineJoin: .round, miterLimit: 2)
                 default: continue

@@ -1,498 +1,1686 @@
 [
   {
-    "id": "rail",
+    "id": "moving",
     "field": "living",
-    "title": "An overnight train",
-    "purpose": "Plan a two-city journey around one sleeper service and a flexible morning.",
-    "alt": "A sleeper train rounds a bend beneath pine trees and a gold crescent moon.",
-    "art": "rail",
-    "intro": "Noor and Jo are taking a fictional sleeper from Port Azure to Pine Junction. The train is the main event and the morning plan can move. All times are invented for a planning exercise. Replace them with confirmed details when building a real trip.",
+    "title": "A family move abroad before my exams",
+    "center": "Moving abroad before my exams?",
+    "purpose": "A comparison I can bring to a family conversation, with a plan for staying connected and returning.",
+    "alt": "A calendar bridges a suitcase and a group of friends in front of a globe.",
+    "art": "moving",
+    "intro": "My parent has been offered a two-year posting overseas. I am halfway through secondary school. Before our family decides, I want to understand what would happen to my subjects, friends and plans after school.",
+    "insight": "Write down what would make a move workable for me. Compare my experience under three arrangements and identify which questions need answers from schools or adults.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Change your school year, length of stay and family arrangements. Mark what is confirmed, what you hope for and what could rule out an option.",
+    "activity": "Compare the three options against exam dates. Mark one question your family must settle before deciding.",
+    "views": [
+      "Radial Map"
+    ],
+    "refs": [],
+    "composition": "cards",
+    "profile": 1,
     "palette": "Night Train",
     "typography": "Folio",
-    "profile": 1,
-    "sections": [
+    "links": [
       {
-        "label": "Two cities",
-        "note": "Port Azure has a riverside market and a station café. Pine Junction has a lake path and a small design museum. Each traveler chooses one thing to protect if the schedule changes.",
-        "object": "globe",
-        "items": [
-          {
-            "label": "Port Azure",
-            "icon": "places.home",
-            "children": [
-              { "label": "River market" },
-              { "label": "Station café" }
-            ]
-          },
-          {
-            "label": "Pine Junction",
-            "children": [
-              { "label": "Lake path" },
-              { "label": "Design museum" }
-            ]
-          },
-          { "label": "Noor’s choice" },
-          { "label": "Jo’s choice" }
-        ]
+        "source": 3,
+        "target": 24,
+        "why": "A similar subject name is only the starting point. Compare what each course has covered."
       },
       {
-        "label": "Sample timetable",
-        "note": "The fictional train leaves at 21:40 and arrives at 07:10 the next day in the same time zone. Count two hours and twenty minutes to midnight, then add the remaining seven hours and ten minutes.",
-        "object": "clock",
+        "source": 40,
+        "target": 60,
+        "why": "Keeping my school routine may require a new routine for family contact."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "What matters to me?",
+        "note": "Place school continuity and family needs alongside each other before considering dates.",
         "items": [
           {
-            "label": "Leave",
-            "icon": "hardware.clock",
+            "label": "Learning",
+            "icon": "symbols.magnify",
             "children": [
-              { "label": "21:40" }
+              {
+                "label": "Subject continuity"
+              },
+              {
+                "label": "Exam dates"
+              },
+              {
+                "label": "Language used in class"
+              }
             ]
           },
           {
-            "label": "Midnight",
+            "label": "Belonging",
             "children": [
-              { "label": "2 h 20 min later" }
+              {
+                "label": "Friends and clubs"
+              },
+              {
+                "label": "Support in the first month"
+              }
             ]
           },
           {
-            "label": "Arrive",
+            "label": "Family",
             "children": [
-              { "label": "07:10" },
-              { "label": "Next day" }
+              {
+                "label": "Time together"
+              },
+              {
+                "label": "Who is there when I need help?"
+              }
             ]
           },
           {
-            "label": "9 h 30 min",
-            "box": true
+            "label": "Returning",
+            "children": [
+              {
+                "label": "Documents for my next school"
+              },
+              {
+                "label": "Keeping future study options open"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "object": "cap",
+        "tag": "Criteria"
+      },
+      {
+        "label": "Three possibilities",
+        "note": "Ask the same questions about learning and support for each possible arrangement.",
+        "items": [
+          {
+            "label": "Move together soon",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "School",
+                "children": [
+                  {
+                    "label": "Find a matching course halfway through"
+                  }
+                ]
+              },
+              {
+                "label": "Friends",
+                "children": [
+                  {
+                    "label": "Leave before the club final"
+                  }
+                ]
+              },
+              {
+                "label": "Family life",
+                "children": [
+                  {
+                    "label": "Everyone lives together"
+                  }
+                ]
+              },
+              {
+                "label": "Biggest unknown",
+                "children": [
+                  {
+                    "label": "Will my current work count?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Move after exams",
+            "box": true,
+            "children": [
+              {
+                "label": "School",
+                "children": [
+                  {
+                    "label": "Finish the exam year here"
+                  }
+                ]
+              },
+              {
+                "label": "Friends",
+                "children": [
+                  {
+                    "label": "Complete the season together"
+                  }
+                ]
+              },
+              {
+                "label": "Family life",
+                "children": [
+                  {
+                    "label": "One parent goes ahead"
+                  }
+                ]
+              },
+              {
+                "label": "Biggest unknown",
+                "children": [
+                  {
+                    "label": "Can I start later at the new school?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Stay here with family",
+            "box": true,
+            "children": [
+              {
+                "label": "School",
+                "children": [
+                  {
+                    "label": "Keep current subjects and teachers"
+                  }
+                ]
+              },
+              {
+                "label": "Friends",
+                "children": [
+                  {
+                    "label": "Keep my support network"
+                  }
+                ]
+              },
+              {
+                "label": "Family life",
+                "children": [
+                  {
+                    "label": "Longer time apart from one parent"
+                  }
+                ]
+              },
+              {
+                "label": "Biggest unknown",
+                "children": [
+                  {
+                    "label": "Which family arrangements are possible?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "object": "plane"
+      },
+      {
+        "label": "Before our family meeting",
+        "note": "Separate confirmed dates from what adults still need to check.",
+        "items": [
+          {
+            "label": "Ask my teachers",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "List course content covered"
+              },
+              {
+                "label": "Get the exam calendar"
+              }
+            ]
+          },
+          {
+            "label": "Ask both schools",
+            "children": [
+              {
+                "label": "Check placement and re-entry in writing"
+              }
+            ]
+          },
+          {
+            "label": "Tell my family",
+            "children": [
+              {
+                "label": "Two things I am excited about"
+              },
+              {
+                "label": "Two concerns I cannot solve alone"
+              }
+            ]
+          },
+          {
+            "label": "Ask adults to check",
+            "children": [
+              {
+                "label": "Cost, travel and living arrangements"
+              }
+            ]
+          }
+        ],
+        "object": "book"
+      },
+      {
+        "label": "Once we decide",
+        "note": "Choose a first step that preserves a friendship whichever option the family takes.",
+        "items": [
+          {
+            "label": "If moving",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Set up a school contact"
+              },
+              {
+                "label": "Agree regular calls with friends"
+              },
+              {
+                "label": "Plan the return early"
+              }
+            ]
+          },
+          {
+            "label": "If staying",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Agree time with the travelling parent"
+              },
+              {
+                "label": "Choose a new goal here"
+              }
+            ]
+          },
+          {
+            "label": "Either way",
+            "children": [
+              {
+                "label": "Review how things feel after one month"
+              }
+            ]
+          }
+        ],
+        "object": "house",
+        "tag": "Check"
+      }
+    ]
+  },
+  {
+    "id": "esports",
+    "field": "living",
+    "title": "Running a charity esports tournament with friends",
+    "center": "A charity esports tournament with friends",
+    "purpose": "A tournament format that fits the venue, a transparent fundraising target and a fallback for equipment failure.",
+    "alt": "Two game controllers frame a bracket leading to a charity box.",
+    "art": "esports",
+    "intro": "Six friends want to run a weekend tournament at an approved youth centre. We have four play stations, four hours and sixteen teams. Can everyone get two games and can we still raise RM500?",
+    "insight": "Design the competition and the fundraising plan separately. Then connect the promised playing time, spare capacity and event costs before inviting anyone.",
+    "use": "Project & event planning",
+    "reuse": "Change the number of teams, stations and minutes per match. Check a complete schedule including changeovers, finals and breaks.",
+    "activity": "Extend the group rounds by 20 minutes. Check the four-hour window and recalculate the donation target.",
+    "views": [
+      "Time Map",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "wings",
+    "profile": 2,
+    "palette": "Orchard",
+    "typography": "Conversation",
+    "links": [
+      {
+        "source": 16,
+        "target": 26,
+        "why": "The team count determines the number of matches. The station count determines how many fit at once."
+      },
+      {
+        "source": 35,
+        "target": 51,
+        "why": "Losing a station can consume every spare minute. Arrange a backup before promising the schedule."
+      }
+    ],
+    "work": [
+      {
+        "node": 2,
+        "owner": "Team lead",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [],
+        "resource": "Four game stations",
+        "notes": "Approve age-suitable game and event rules • Confirm venue and access"
+      },
+      {
+        "node": 5,
+        "owner": "Charity contact",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [],
+        "resource": "Four game stations",
+        "notes": "Agree how donations are handled • Confirm who publishes the total"
+      },
+      {
+        "node": 45,
+        "owner": "Access team",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-18 09:00:00",
+        "after": [
+          2
+        ],
+        "resource": "Four game stations",
+        "notes": "No payment required to play • Offer non-playing roles"
+      },
+      {
+        "node": 52,
+        "owner": "Centre adviser",
+        "starts": "2027-01-29 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          45,
+          5
+        ],
+        "resource": "Four game stations",
+        "notes": "Secure a spare station or longer booking • Protect breaks"
+      },
+      {
+        "node": 23,
+        "owner": "Welcome team",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-01 09:20:00",
+        "after": [
+          52
+        ],
+        "resource": "Four game stations",
+        "notes": "20 minutes"
+      },
+      {
+        "node": 25,
+        "owner": "Station leads",
+        "starts": "2027-02-01 09:20:00",
+        "ends": "2027-02-01 11:20:00",
+        "after": [
+          23
+        ],
+        "resource": "Four game stations",
+        "notes": "Four stations × six slots • 120 minutes"
+      },
+      {
+        "node": 28,
+        "owner": "Referees",
+        "starts": "2027-02-01 11:20:00",
+        "ends": "2027-02-01 11:40:00",
+        "after": [
+          25
+        ],
+        "resource": "Four game stations",
+        "notes": "20 minutes"
+      },
+      {
+        "node": 30,
+        "owner": "Referees",
+        "starts": "2027-02-01 11:40:00",
+        "ends": "2027-02-01 12:00:00",
+        "after": [
+          28
+        ],
+        "resource": "Four game stations",
+        "notes": "20 minutes"
+      },
+      {
+        "node": 32,
+        "owner": "Charity contact",
+        "starts": "2027-02-01 12:00:00",
+        "ends": "2027-02-01 12:20:00",
+        "after": [
+          30
+        ],
+        "resource": "Four game stations",
+        "notes": "20 minutes"
+      },
+      {
+        "node": 34,
+        "owner": "Team lead",
+        "starts": "2027-02-01 12:20:00",
+        "ends": "2027-02-01 13:00:00",
+        "after": [
+          32
+        ],
+        "resource": "Four game stations",
+        "notes": "40 minutes for breaks and delays"
+      },
+      {
+        "node": 55,
+        "owner": "Treasurer",
+        "starts": "2027-02-01 13:00:00",
+        "ends": "2027-02-01 13:00:00",
+        "after": [
+          34
+        ],
+        "resource": "Four game stations",
+        "notes": "Confirm results • Adviser and charity verify money received"
+      }
+    ],
+    "sections": [
+      {
+        "label": "Agree the event • four weeks out",
+        "note": "Confirm the charity and the event rules before collecting promises.",
+        "items": [
+          {
+            "label": "Team lead and centre adviser",
+            "icon": "people.team",
+            "children": [
+              {
+                "label": "Approve age-suitable game and event rules"
+              },
+              {
+                "label": "Confirm venue and access"
+              }
+            ]
+          },
+          {
+            "label": "Charity contact",
+            "children": [
+              {
+                "label": "Agree how donations are handled"
+              },
+              {
+                "label": "Confirm who publishes the total"
+              }
+            ]
+          },
+          {
+            "label": "Friends",
+            "children": [
+              {
+                "label": "Choose roles for fixtures, tech, hosting and scorekeeping"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow"
+      },
+      {
+        "label": "Playing format",
+        "note": "Check how many games can run at once and how many slots each station needs.",
+        "items": [
+          {
+            "label": "First stage",
+            "icon": "calendar.calendar_blank",
+            "children": [
+              {
+                "label": "Four groups of four teams"
+              },
+              {
+                "label": "Each team plays three group matches"
+              }
+            ]
+          },
+          {
+            "label": "Group games",
+            "children": [
+              {
+                "label": "Six matches per group"
+              },
+              {
+                "label": "24 group matches"
+              }
+            ]
+          },
+          {
+            "label": "Knockout",
+            "children": [
+              {
+                "label": "Four group winners"
+              },
+              {
+                "label": "Two semi-finals and one final"
+              }
+            ]
+          },
+          {
+            "label": "Time slot",
+            "children": [
+              {
+                "label": "20 minutes including reset"
+              }
+            ]
           }
         ]
       },
       {
-        "label": "Pick a space",
-        "note": "Compare a shared compartment with a private one. Ask both travelers about steps, berth height and the location of a washroom. Leave the decision open until availability is confirmed.",
-        "object": "moon",
+        "label": "Four-hour schedule",
+        "note": "The four-hour window includes 40 minutes for breaks or delays. Move one round and recheck the finish.",
         "items": [
-          { "label": "Shared cabin", "icon": "people.pair" },
-          { "label": "Private cabin" },
           {
-            "label": "Berths",
+            "label": "Setup and welcome",
+            "icon": "documents.checklist",
             "children": [
-              { "label": "Upper" },
-              { "label": "Lower" }
+              {
+                "label": "20 minutes"
+              }
+            ]
+          },
+          {
+            "label": "Group rounds",
+            "children": [
+              {
+                "label": "Four stations × six slots"
+              },
+              {
+                "label": "120 minutes"
+              }
+            ]
+          },
+          {
+            "label": "Semi-finals together",
+            "children": [
+              {
+                "label": "20 minutes"
+              }
+            ]
+          },
+          {
+            "label": "Final",
+            "children": [
+              {
+                "label": "20 minutes"
+              }
+            ]
+          },
+          {
+            "label": "Results and handover",
+            "children": [
+              {
+                "label": "20 minutes"
+              }
+            ]
+          },
+          {
+            "label": "Flexibility",
+            "children": [
+              {
+                "label": "40 minutes for breaks and delays"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow"
+      },
+      {
+        "label": "Money and participation",
+        "note": "Keep pledged support and voluntary gifts separate from the costs of running the event.",
+        "items": [
+          {
+            "label": "Pledged local match sponsor",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "RM300"
+              }
+            ]
+          },
+          {
+            "label": "Donation target",
+            "children": [
+              {
+                "label": "RM350 voluntary gifts"
+              }
+            ]
+          },
+          {
+            "label": "Expenses",
+            "children": [
+              {
+                "label": "RM150 agreed costs"
+              }
+            ]
+          },
+          {
+            "label": "Net target",
+            "children": [
+              {
+                "label": "RM300 + RM350 − RM150 = RM500"
+              }
             ]
           },
           {
             "label": "Access",
             "children": [
-              { "label": "Platform" },
-              { "label": "Washroom" }
+              {
+                "label": "No payment required to play"
+              },
+              {
+                "label": "Offer non-playing roles"
+              }
             ]
-          },
-          { "label": "Bags nearby" }
+          }
+        ],
+        "sheet": [
+          [
+            "Charity",
+            "RM"
+          ],
+          [
+            "Sponsor",
+            "300"
+          ],
+          [
+            "Gifts",
+            "350"
+          ],
+          [
+            "Expenses",
+            "150"
+          ],
+          [
+            "Net",
+            "=B2+B3-B4"
+          ]
         ]
       },
       {
-        "label": "Before boarding",
-        "note": "Make the station the last stop of the afternoon. Collect the bags, check the platform and keep the reservation details available on paper. Allow extra time for a platform change.",
-        "object": "train",
-        "items": [
-          { "label": "Last market stop" },
-          { "label": "Collect bags", "icon": "industries.briefcase" },
-          { "label": "Paper ticket" },
-          { "label": "Find carriage" },
-          { "label": "Meet point" },
-          { "label": "Platform update" }
-        ]
-      },
-      {
-        "label": "A small night bag",
-        "note": "Leave the larger case packed. Choose what needs to be within reach without turning on the main compartment light. Agree on an alarm that works for both travelers.",
-        "object": "book",
-        "items": [
-          { "label": "Ticket pocket", "icon": "documents.checklist" },
-          { "label": "Reading light" },
-          { "label": "Quiet alarm" },
-          { "label": "Morning layer" },
-          { "label": "Notebook" }
-        ]
-      },
-      {
-        "label": "Morning choices",
-        "note": "Plan the first hour without a timed booking. If the train is late, go straight to breakfast near the station. Decide later whether to walk or visit the museum.",
-        "object": "compass",
+        "label": "What if a station fails?",
+        "note": "Repeat the slot calculation with one fewer station before going ahead.",
         "items": [
           {
-            "label": "On time",
+            "label": "Recheck the group rounds",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "Bag drop" },
-              { "label": "Lake walk" }
+              {
+                "label": "Three stations need at least eight slots"
+              },
+              {
+                "label": "160 minutes before knockouts"
+              }
             ]
           },
           {
-            "label": "Late",
-            "icon": "hardware.stopwatch",
+            "label": "Decision before launch",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "Breakfast" },
-              { "label": "Check opening hours" }
+              {
+                "label": "Secure a spare station or longer booking"
+              },
+              {
+                "label": "Protect breaks"
+              }
             ]
           },
           {
-            "label": "Rain",
+            "label": "End of day",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "Indoor stop" }
+              {
+                "label": "Confirm results"
+              },
+              {
+                "label": "Adviser and charity verify money received"
+              }
             ]
-          },
-          { "label": "Meet again" }
-        ]
-      },
-      {
-        "label": "What to confirm",
-        "note": "Collect the live details separately from this example. Look up the service date, current timetable, boarding arrangements and change terms with the chosen operator.",
-        "object": "calendar",
-        "items": [
-          { "label": "Service date", "icon": "calendar.calendar_blank" },
-          { "label": "Actual stations" },
-          { "label": "Availability" },
-          { "label": "Changes" },
-          {
-            "label": "Confirmed journey",
-            "box": true
           }
         ]
       }
-    ],
-    "composition": "ribbon"
+    ]
   },
   {
-    "id": "supper",
+    "id": "channel",
     "field": "living",
-    "title": "One bag, three dinners",
-    "purpose": "Use overlapping ingredients to plan a household menu with less waste.",
-    "alt": "A leek lies across three dishes of soup, salad and wedges with a dip.",
-    "art": "supper",
-    "intro": "A household has two leeks, three potatoes, one lemon and a small bunch of herbs. The cupboard holds white beans, rice and pasta. Give each fresh ingredient a role in a three-dinner plan before making a shopping list.",
-    "palette": "Orchard",
-    "typography": "Conversation",
-    "profile": 2,
-    "sections": [
+    "title": "Starting a creative channel without giving up my private life",
+    "center": "My creative channel, my boundaries",
+    "purpose": "A six-week creative experiment with a time budget, a privacy check and a decision about whether to continue.",
+    "alt": "A camera and a sketchbook sit next to a locked phone.",
+    "art": "channel",
+    "intro": "I want to share short drawing tutorials. I also have exams, friends who dislike being filmed and a family that worries about privacy. What can I test before making anything public?",
+    "insight": "Decide what I want to learn and what stays private before looking at views. Test the project privately first and set my own conditions for pausing or stopping.",
+    "use": "Personal & career planning",
+    "reuse": "Replace drawing with your own hobby. Keep a way to complete the project without publishing online.",
+    "activity": "Move the editing block and its review together. Check what stays private before sharing.",
+    "views": [
+      "Time Map"
+    ],
+    "refs": [
       {
-        "label": "What is here?",
-        "note": "Count the ingredients and ask who will be home for each dinner. Separate pantry staples from the fresh items that prompted the plan.",
-        "object": "house",
-        "items": [
-          {
-            "label": "Fresh bag",
-            "icon": "documents.checklist",
-            "children": [
-              { "label": "Two leeks" },
-              { "label": "Three potatoes" },
-              { "label": "Lemon" },
-              { "label": "Herbs" }
-            ]
-          },
-          {
-            "label": "Cupboard",
-            "children": [
-              { "label": "Beans" },
-              { "label": "Rice" },
-              { "label": "Pasta" }
-            ]
-          },
-          { "label": "Seats at dinner" }
-        ]
-      },
-      {
-        "label": "First night",
-        "note": "Use one leek and two potatoes in a soup. Put some herbs on the table and ask each person to describe a topping they might add from the cupboard.",
-        "object": "sprout",
-        "items": [
-          { "label": "Leek soup", "icon": "places.food" },
-          { "label": "Two potatoes" },
-          { "label": "Herbs" },
-          { "label": "Topping idea" },
-          { "label": "One leek left" }
-        ]
-      },
-      {
-        "label": "Second night",
-        "note": "Build a rice bowl around beans and half the remaining leek. Add part of the lemon. The herb bunch links the bowl to the first dinner.",
-        "object": "flower",
-        "items": [
-          { "label": "Rice bowl", "icon": "places.food" },
-          { "label": "White beans" },
-          { "label": "Half a leek" },
-          { "label": "Lemon" },
-          { "label": "Shared herbs" }
-        ]
-      },
-      {
-        "label": "Third night",
-        "note": "Combine the final half leek with the last potato in a pasta dish. Finish the menu with the remaining lemon and herbs. Let the household decide which dish earns a repeat.",
-        "object": "star",
-        "items": [
-          { "label": "Pasta", "icon": "places.food" },
-          { "label": "Last potato" },
-          { "label": "Last half leek" },
-          { "label": "Lemon and herbs" },
-          { "label": "Repeat favorite" }
-        ]
-      },
-      {
-        "label": "Review the bag",
-        "note": "Mark each ingredient against the three meals. Check whether any planned quantity was unrealistic for your household. Make one change before the next shop.",
-        "object": "pencil",
-        "items": [
-          { "label": "Used up", "icon": "symbols.tick" },
-          { "label": "Missing item" },
-          { "label": "Too much?" },
-          { "label": "Dinner vote" },
-          {
-            "label": "Next shopping list",
-            "box": true
-          }
-        ]
+        "title": "UNICEF • Staying safe online",
+        "url": "https://www.unicef.org/parenting/child-care/keep-your-child-safe-online"
       }
     ],
-    "composition": "petals"
-  },
-  {
-    "id": "wardrobe",
-    "field": "living",
-    "title": "The clothes exchange",
-    "purpose": "Host a size-inclusive swap and find a home for the items left over.",
-    "alt": "Two jackets of different colors hang together on wooden hangers.",
-    "art": "wardrobe",
-    "intro": "A library is hosting a clothing exchange with no purchase or donation required to attend. One visitor wants a jacket, another has trousers to mend and a third needs somewhere quiet to try things on. Follow each visit from arrival to departure.",
+    "composition": "sequence",
+    "profile": 3,
     "palette": "Pomegranate",
     "typography": "Humanist",
-    "profile": 3,
-    "sections": [
+    "links": [
       {
-        "label": "Invitation",
-        "note": "Explain what people can bring and what they can expect to find. Use neutral language for sizes, describe the room and give the time of the quieter session.",
-        "object": "envelope",
-        "items": [
-          { "label": "No entry fee", "icon": "symbols.tick" },
-          { "label": "Bring or browse" },
-          { "label": "Room description" },
-          { "label": "Quieter hour" },
-          { "label": "Contact" }
-        ]
+        "source": 18,
+        "target": 28,
+        "why": "Even a drawing lesson can reveal a school or street in the background."
       },
       {
-        "label": "Sort by use",
-        "note": "Separate everyday layers, formal clothes and items that need a repair. Display garment measurements where available. Let visitors choose which racks to browse.",
-        "object": "briefcase",
+        "source": 9,
+        "target": 51,
+        "why": "The project should build a skill without becoming another source of deadline pressure."
+      }
+    ],
+    "work": [
+      {
+        "node": 22,
+        "owner": "Creator",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-04 09:30:00",
+        "after": [],
+        "resource": "Private draft folder",
+        "notes": "One skill per video"
+      },
+      {
+        "node": 24,
+        "owner": "Creator",
+        "starts": "2027-01-05 09:00:00",
+        "ends": "2027-01-05 09:45:00",
+        "after": [
+          22
+        ],
+        "resource": "Private draft folder",
+        "notes": "Hands and paper only"
+      },
+      {
+        "node": 26,
+        "owner": "Creator",
+        "starts": "2027-01-06 09:00:00",
+        "ends": "2027-01-06 10:00:00",
+        "after": [
+          24
+        ],
+        "resource": "Private draft folder",
+        "notes": "Add captions • Remove identifying details"
+      },
+      {
+        "node": 29,
+        "owner": "Trusted viewer",
+        "starts": "2027-01-07 09:00:00",
+        "ends": "2027-01-07 09:15:00",
+        "after": [
+          26
+        ],
+        "resource": "Private draft folder",
+        "notes": "Watch once with someone I trust"
+      },
+      {
+        "node": 35,
+        "owner": "Creator",
+        "starts": "2027-01-08 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [
+          29
+        ],
+        "resource": "Private draft folder",
+        "notes": "Make two private drafts"
+      },
+      {
+        "node": 37,
+        "owner": "Friend",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-21 09:00:00",
+        "after": [
+          35
+        ],
+        "resource": "Private draft folder",
+        "notes": "Show a trusted friend"
+      },
+      {
+        "node": 38,
+        "owner": "Creator",
+        "starts": "2027-01-21 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          37
+        ],
+        "resource": "Private draft folder",
+        "notes": "Revise unclear steps"
+      },
+      {
+        "node": 40,
+        "owner": "Family",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-08 09:00:00",
+        "after": [
+          38
+        ],
+        "resource": "Private draft folder",
+        "notes": "Review boundaries with family"
+      },
+      {
+        "node": 41,
+        "owner": "Creator",
+        "starts": "2027-02-12 09:00:00",
+        "ends": "2027-02-12 09:00:00",
+        "after": [
+          40
+        ],
+        "resource": "Private draft folder",
+        "notes": "Choose private portfolio or approved sharing"
+      }
+    ],
+    "sections": [
+      {
+        "label": "What I want from it",
+        "note": "Agree how to measure learning without relying on view counts.",
         "items": [
           {
-            "label": "Everyday",
+            "label": "Skill",
+            "icon": "symbols.magnify",
             "children": [
-              { "label": "Shirts" },
-              { "label": "Jackets" }
+              {
+                "label": "Explain a technique clearly"
+              },
+              {
+                "label": "Learn basic editing"
+              }
             ]
           },
-          { "label": "Occasions" },
           {
-            "label": "Measurements",
+            "label": "Audience",
+            "children": [
+              {
+                "label": "Beginners who want short lessons"
+              }
+            ]
+          },
+          {
+            "label": "Success",
+            "children": [
+              {
+                "label": "A friend can repeat the technique"
+              },
+              {
+                "label": "I still enjoy making it"
+              }
+            ]
+          }
+        ],
+        "finish": "road",
+        "object": "target"
+      },
+      {
+        "label": "What stays private",
+        "note": "Check the background of a clip as carefully as what you chose to show.",
+        "items": [
+          {
+            "label": "People",
             "icon": "documents.checklist",
             "children": [
-              { "label": "Length" },
-              { "label": "Width" }
-            ]
-          },
-          { "label": "Needs mending" }
-        ]
-      },
-      {
-        "label": "Make space",
-        "note": "Walk the route through the room with a visitor who uses a mobility aid. Check how people reach the rails and how much room they have to turn with a bag.",
-        "object": "house",
-        "items": [
-          { "label": "Clear path", "icon": "symbols.right" },
-          { "label": "Low rail" },
-          { "label": "Turn space" },
-          { "label": "Private booth" },
-          { "label": "Seats" },
-          { "label": "Mirrors" }
-        ]
-      },
-      {
-        "label": "Three visitors",
-        "note": "A visitor looking for a jacket can ask about fit without giving a size. Offer the repair table and a quieter booth as choices. Ask what help is welcome.",
-        "object": "speaker",
-        "items": [
-          {
-            "label": "Jacket seeker",
-            "icon": "people.chat",
-            "children": [
-              { "label": "Measurements" },
-              { "label": "Try on" }
+              {
+                "label": "No friends in a clip without agreement"
+              },
+              {
+                "label": "Use my own drawings"
+              }
             ]
           },
           {
-            "label": "Trousers",
+            "label": "Places",
             "children": [
-              { "label": "Repair table" }
+              {
+                "label": "Avoid visible school details"
+              },
+              {
+                "label": "Check backgrounds and reflections"
+              }
             ]
           },
           {
-            "label": "Quiet visit",
+            "label": "Personal details",
             "children": [
-              { "label": "Later arrival" },
-              { "label": "Private booth" }
+              {
+                "label": "Keep routines and locations private"
+              }
+            ]
+          },
+          {
+            "label": "Before sharing",
+            "children": [
+              {
+                "label": "Check age rules, family agreement and privacy settings with a trusted adult"
+              }
             ]
           }
-        ]
+        ],
+        "object": "house"
       },
       {
-        "label": "Before closing",
-        "note": "Announce the finishing time and explain what will happen to unclaimed items. Ask the receiving organization which types it has space for before packing a donation.",
-        "object": "clock",
+        "label": "A realistic week",
+        "note": "Include review and captions when adding up the time a short lesson takes.",
         "items": [
-          { "label": "Last call", "icon": "hardware.alarmclock" },
-          { "label": "Return items" },
           {
-            "label": "Partner list",
+            "label": "Plan • 30 minutes",
+            "icon": "hardware.clock",
             "children": [
-              { "label": "Accepted" },
-              { "label": "No space" }
+              {
+                "label": "One skill per video"
+              }
             ]
           },
-          { "label": "Repair pile" },
-          { "label": "Collection time" }
-        ]
+          {
+            "label": "Film • 45 minutes",
+            "children": [
+              {
+                "label": "Hands and paper only"
+              }
+            ]
+          },
+          {
+            "label": "Edit • 60 minutes",
+            "children": [
+              {
+                "label": "Add captions"
+              },
+              {
+                "label": "Remove identifying details"
+              }
+            ]
+          },
+          {
+            "label": "Review • 15 minutes",
+            "children": [
+              {
+                "label": "Watch once with someone I trust"
+              }
+            ]
+          },
+          {
+            "label": "Exam week",
+            "children": [
+              {
+                "label": "Pause the schedule"
+              }
+            ]
+          }
+        ],
+        "finish": "road",
+        "object": "clock"
       },
       {
-        "label": "What changed?",
-        "note": "Count items exchanged and repaired separately. Ask which sizes or types were hard to find. Leave a suggestion box for people who went home without anything.",
-        "object": "chart",
+        "label": "Six-week experiment",
+        "note": "Test a draft privately before deciding whether to share it more widely.",
         "items": [
-          { "label": "Swaps", "icon": "finance.chart" },
-          { "label": "Repairs" },
-          { "label": "Hard to find" },
-          { "label": "Empty-handed visits" },
           {
-            "label": "Next event",
-            "box": true
+            "label": "Weeks 1–2",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Make two private drafts"
+              }
+            ]
+          },
+          {
+            "label": "Weeks 3–4",
+            "children": [
+              {
+                "label": "Show a trusted friend"
+              },
+              {
+                "label": "Revise unclear steps"
+              }
+            ]
+          },
+          {
+            "label": "Weeks 5–6",
+            "children": [
+              {
+                "label": "Review boundaries with family"
+              },
+              {
+                "label": "Choose private portfolio or approved sharing"
+              }
+            ]
           }
-        ]
+        ],
+        "object": "camera"
+      },
+      {
+        "label": "When to pause",
+        "note": "Name a situation in which leaving a clip unpublished is a good outcome.",
+        "items": [
+          {
+            "label": "Someone objects",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "Do not publish the clip"
+              },
+              {
+                "label": "Remove shared material if needed"
+              }
+            ]
+          },
+          {
+            "label": "Unwanted contact",
+            "children": [
+              {
+                "label": "Stop engaging"
+              },
+              {
+                "label": "Tell a trusted adult"
+              },
+              {
+                "label": "Use reporting tools"
+              }
+            ]
+          },
+          {
+            "label": "Schoolwork slips",
+            "children": [
+              {
+                "label": "Cut the frequency"
+              },
+              {
+                "label": "Keep the hobby offline if I prefer"
+              }
+            ]
+          }
+        ],
+        "object": "flag",
+        "tag": "Review"
       }
-    ],
-    "composition": "cards"
+    ]
   },
   {
-    "id": "watch",
+    "id": "chores",
     "field": "living",
-    "title": "Cup final at home",
-    "purpose": "Invite friends to a football watch party with space for quieter guests.",
-    "alt": "A carton of popcorn and a football sit in front of a televised match.",
-    "art": "watch",
-    "intro": "Four friends want to watch a football final. One likes loud commentary, one needs captions and two want to chat. Arrange two rooms and a shared break so everyone can choose how to enjoy the match.",
+    "title": "A family agreement on chores during exam season",
+    "center": "Who does what during exam season?",
+    "purpose": "A family meeting record with a temporary rota, clear ownership and an agreed end date.",
+    "alt": "A family compares a calendar and a clock.",
+    "art": "chores",
+    "intro": "My brother has training, I have trial exams and our parents work different shifts. Chores are divided, yet one person still remembers every deadline. Can we agree on a fairer fortnight?",
+    "insight": "Separate doing the work from noticing and planning it. Compare actual time and commitments before voting on an arrangement that everyone can revisit.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Add your household’s commitments and choose jobs that everyone has agreed are suitable. Try the arrangement for two weeks and review it together.",
+    "activity": "Change the laundry assignment for one week and use comments to record a fair swap.",
+    "views": [
+      "Time Map",
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "talk",
+    "profile": 2,
     "palette": "Tangerine",
     "typography": "Conversation",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "Invite",
-        "note": "Ask guests which parts they want to watch and whether extra time would change their ride home. Share the confirmed local start time when it is available.",
-        "object": "envelope",
-        "items": [
-          { "label": "Kickoff", "icon": "hardware.clock" },
-          { "label": "Guests" },
-          { "label": "Extra time" },
-          { "label": "Ride home" }
-        ]
+        "source": 5,
+        "target": 40,
+        "why": "A morning task leaves the agreed training block free."
       },
       {
-        "label": "Main room",
-        "note": "Put the chairs where everyone can see the caption area. Test the picture and ask the group to agree on a starting volume.",
-        "object": "monitor",
-        "items": [
-          { "label": "Screen", "icon": "multimedia.tv" },
-          { "label": "Captions" },
-          { "label": "Seating" },
-          { "label": "Volume" }
-        ]
-      },
-      {
-        "label": "Quiet room",
-        "note": "Keep a second space for conversation. Ask before giving score updates to someone taking a break. Leave a clear route between the rooms.",
-        "object": "book",
-        "items": [
-          { "label": "Low sound", "icon": "multimedia.speaker" },
-          { "label": "Chat" },
-          { "label": "Score updates?" },
-          { "label": "Clear path" }
-        ]
-      },
-      {
-        "label": "Half-time",
-        "note": "Bring everyone together for the break if they want to join. Put the snacks in one place and check the departure plan again if the score is tied.",
-        "object": "trophy",
-        "items": [
-          { "label": "Snacks", "icon": "places.food" },
-          { "label": "One highlight" },
-          { "label": "Tied score?" },
-          { "label": "Plan to leave" }
-        ]
+        "source": 9,
+        "target": 56,
+        "why": "A fair-looking rota can leave the same person doing all the remembering."
       }
     ],
-    "composition": "talk"
+    "work": [
+      {
+        "node": 37,
+        "owner": "Me",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-13 09:00:00",
+        "after": [],
+        "resource": "Family calendar",
+        "notes": "Monday and Wednesday dishes"
+      },
+      {
+        "node": 40,
+        "owner": "Brother",
+        "starts": "2027-01-05 09:00:00",
+        "ends": "2027-01-14 09:00:00",
+        "after": [],
+        "resource": "Family calendar",
+        "notes": "Tuesday and Thursday morning laundry"
+      },
+      {
+        "node": 43,
+        "owner": "Adults",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [],
+        "resource": "Family calendar",
+        "notes": "Arrange other days"
+      },
+      {
+        "node": 45,
+        "owner": "Family",
+        "starts": "2027-01-15 09:00:00",
+        "ends": "2027-01-16 09:00:00",
+        "after": [
+          37,
+          40,
+          43
+        ],
+        "resource": "Family calendar",
+        "notes": "I take one of his usual jobs back"
+      },
+      {
+        "node": 50,
+        "owner": "Family",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-18 09:00:00",
+        "after": [
+          45
+        ],
+        "resource": "Family calendar",
+        "notes": "Compare • Ask everyone • Agree next steps"
+      }
+    ],
+    "sections": [
+      {
+        "label": "What each person needs",
+        "note": "Compare exam evenings, training times and the hours a parent needs to sleep.",
+        "items": [
+          {
+            "label": "Me",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Tuesday paper and Thursday paper"
+              }
+            ]
+          },
+          {
+            "label": "Brother",
+            "children": [
+              {
+                "label": "Training on Tuesday and Thursday"
+              }
+            ]
+          },
+          {
+            "label": "Parent on shifts",
+            "children": [
+              {
+                "label": "Sleep after a night shift"
+              }
+            ]
+          },
+          {
+            "label": "Other parent",
+            "children": [
+              {
+                "label": "Shared responsibility for reminders"
+              }
+            ]
+          }
+        ],
+        "finish": "lines"
+      },
+      {
+        "label": "What the chores include",
+        "note": "Include noticing, preparing and putting things away when estimating the work.",
+        "items": [
+          {
+            "label": "Dishes",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Clear table"
+              },
+              {
+                "label": "Wash up"
+              },
+              {
+                "label": "Put things away"
+              }
+            ]
+          },
+          {
+            "label": "Laundry",
+            "children": [
+              {
+                "label": "Notice full basket"
+              },
+              {
+                "label": "Run agreed load"
+              },
+              {
+                "label": "Fold and return"
+              }
+            ]
+          },
+          {
+            "label": "Shared spaces",
+            "children": [
+              {
+                "label": "Spot clutter"
+              },
+              {
+                "label": "Tidy"
+              },
+              {
+                "label": "Check supplies"
+              }
+            ]
+          }
+        ],
+        "comment": "Who will notice a load needs washing and remind the person on duty?"
+      },
+      {
+        "label": "Proposals and family vote",
+        "note": "Ask who carries the reminders under each option.",
+        "items": [
+          {
+            "label": "Same jobs every day",
+            "icon": "people.chat",
+            "box": true,
+            "children": [
+              {
+                "label": "One vote"
+              },
+              {
+                "label": "Easy to remember"
+              }
+            ]
+          },
+          {
+            "label": "Rotate by timetable",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Two votes"
+              },
+              {
+                "label": "Fits training and exams"
+              }
+            ]
+          },
+          {
+            "label": "Trade jobs informally",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "One vote"
+              },
+              {
+                "label": "Needs more reminders"
+              }
+            ]
+          },
+          {
+            "label": "Concern",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Repeated swaps can become unfair"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Two-week trial",
+        "note": "Make a swap explicit on the calendar and agree how to return the favour.",
+        "items": [
+          {
+            "label": "Me",
+            "icon": "emotions.thumbup",
+            "children": [
+              {
+                "label": "Monday and Wednesday dishes"
+              },
+              {
+                "label": "Own the reminders too"
+              }
+            ]
+          },
+          {
+            "label": "Brother",
+            "children": [
+              {
+                "label": "Tuesday and Thursday morning laundry"
+              },
+              {
+                "label": "Cover my exam-eve dishes by agreement"
+              }
+            ]
+          },
+          {
+            "label": "Adults",
+            "children": [
+              {
+                "label": "Arrange other days"
+              },
+              {
+                "label": "Help with unsuitable tasks"
+              }
+            ]
+          },
+          {
+            "label": "Each weekend",
+            "children": [
+              {
+                "label": "I take one of his usual jobs back"
+              }
+            ]
+          },
+          {
+            "label": "If timing changes",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Ask before swapping"
+              },
+              {
+                "label": "Update the calendar together"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Review after exams",
+        "note": "Compare missed study time and reminders as well as the number of jobs.",
+        "items": [
+          {
+            "label": "Compare",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Time used"
+              },
+              {
+                "label": "Last-minute reminders"
+              },
+              {
+                "label": "Missed study or rest"
+              }
+            ]
+          },
+          {
+            "label": "Ask everyone",
+            "children": [
+              {
+                "label": "Who still had to manage the list?"
+              }
+            ]
+          },
+          {
+            "label": "Agree next steps",
+            "children": [
+              {
+                "label": "Return to usual rota or keep useful changes"
+              }
+            ]
+          }
+        ],
+        "tag": "Follow up"
+      }
+    ]
   },
   {
-    "id": "village",
+    "id": "studySpace",
     "field": "living",
-    "title": "A village sketch walk",
-    "purpose": "Spend a slow afternoon drawing a rural place with respect for residents.",
-    "alt": "A pencil rests across a village sketch, with a crooked tree beyond the page.",
-    "art": "village",
-    "intro": "Choose one public path and a view you can sketch without blocking anyone’s way. Turn a quiet afternoon into a three-page sketchbook. The village, the lane and the tree are yours to imagine.",
+    "title": "Finding study space in a crowded home",
+    "center": "Where can we study in a busy home?",
+    "purpose": "Two low-cost arrangements the family can try, with a fallback for overlapping lessons.",
+    "alt": "A reading lamp, a book and a timetable share a desk.",
+    "art": "studySpace",
+    "intro": "My sibling and I share a bedroom. We have online lessons at different times, our grandparent watches television in the living room and a parent works nights. Can we create quiet study time without another room?",
+    "insight": "Start with moments of conflict, then brainstorm ways to change space, time or location. Combine ideas and test them during a week when two people need quiet at once.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Draw your rooms and routines. Replace the sample conflicts with your most difficult day and test each idea against it.",
+    "activity": "Group ideas by space and time. Link two that let family members share the same room.",
+    "views": [
+      "Brainstorm",
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "cards",
+    "profile": 1,
     "palette": "Cliffside",
     "typography": "Field Notes",
-    "profile": 1,
-    "sections": [
+    "links": [
       {
-        "label": "At the turn",
-        "note": "Look down the public lane and choose a corner where two roof lines meet. Decide what belongs outside the frame. Ask permission before including a recognizable person.",
-        "object": "compass",
-        "items": [
-          { "label": "Public lane", "icon": "places.home" },
-          { "label": "Roof lines" },
-          { "label": "Clear passage" },
-          { "label": "Ask first" }
-        ]
+        "source": 10,
+        "target": 38,
+        "why": "A portable study kit gives the table back without leaving schoolwork scattered around it."
       },
       {
-        "label": "Page one",
-        "note": "Fit the whole view inside a matchbox-sized rectangle. Mark the horizon and one large shape before adding the small roof in the distance.",
-        "object": "pencil",
-        "items": [
-          { "label": "Tiny frame", "icon": "documents.picture" },
-          { "label": "Horizon" },
-          { "label": "Roof shape" },
-          { "label": "Distant house" }
-        ]
-      },
-      {
-        "label": "Page two",
-        "note": "Move your attention to a crooked tree. Follow one branch with an unbroken line. Draw the spaces between the leaves as carefully as the leaves themselves.",
-        "object": "tree",
-        "items": [
-          { "label": "Bent trunk", "icon": "places.nature" },
-          { "label": "One branch" },
-          { "label": "Open spaces" }
-        ]
-      },
-      {
-        "label": "Page three",
-        "note": "Choose three colors from the lane. Make a small patch of each beside a sentence about a sound you remember. Leave the path as you found it.",
-        "object": "palette",
-        "items": [
-          { "label": "Three colors", "icon": "art.brush" },
-          { "label": "A remembered sound" },
-          { "label": "Date and place" }
-        ]
+        "source": 12,
+        "target": 40,
+        "why": "A booking calendar can prevent avoidable clashes. A compulsory overlap still needs a second location."
       }
     ],
-    "composition": "wings"
+    "work": [],
+    "sections": [
+      {
+        "label": "Where the day collides",
+        "note": "Start with the hour when everyone needs the same room.",
+        "items": [
+          {
+            "label": "Morning",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Night worker asleep"
+              },
+              {
+                "label": "Sibling has a speaking task"
+              }
+            ]
+          },
+          {
+            "label": "Afternoon",
+            "children": [
+              {
+                "label": "Television in living room"
+              },
+              {
+                "label": "My revision session"
+              }
+            ]
+          },
+          {
+            "label": "Evening",
+            "children": [
+              {
+                "label": "Both students need the desk"
+              },
+              {
+                "label": "Family needs the table for dinner"
+              }
+            ]
+          },
+          {
+            "label": "Exam week",
+            "children": [
+              {
+                "label": "Two timed online lessons overlap"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil",
+        "object": "clock"
+      },
+      {
+        "label": "Space ideas",
+        "note": "Collect ways to borrow a surface or create a small quiet corner.",
+        "items": [
+          {
+            "label": "Portable",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Study basket"
+              },
+              {
+                "label": "Foldable desk"
+              },
+              {
+                "label": "Small lamp"
+              }
+            ]
+          },
+          {
+            "label": "Shared",
+            "children": [
+              {
+                "label": "Table clear for one hour"
+              },
+              {
+                "label": "Curtain for visual privacy"
+              }
+            ]
+          },
+          {
+            "label": "Quiet alternatives",
+            "children": [
+              {
+                "label": "School study area"
+              },
+              {
+                "label": "Library booking"
+              },
+              {
+                "label": "Relative’s spare desk by agreement"
+              }
+            ]
+          }
+        ],
+        "finish": "dots",
+        "object": "house"
+      },
+      {
+        "label": "Time ideas",
+        "note": "Look for short gaps when the same room could serve a different person.",
+        "items": [
+          {
+            "label": "Quiet windows",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Before dinner"
+              },
+              {
+                "label": "After the evening programme"
+              }
+            ]
+          },
+          {
+            "label": "Shared calendar",
+            "children": [
+              {
+                "label": "Mark speaking tasks"
+              },
+              {
+                "label": "Book silent work separately"
+              }
+            ]
+          },
+          {
+            "label": "Swap tasks",
+            "children": [
+              {
+                "label": "Read offline while sibling records"
+              },
+              {
+                "label": "Use shared desk for writing later"
+              }
+            ]
+          }
+        ],
+        "object": "calendar"
+      },
+      {
+        "label": "Pair two ideas",
+        "note": "Match a space change with a time change and keep one backup.",
+        "items": [
+          {
+            "label": "★ Portable study kit + kitchen slot",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "No permanent furniture"
+              },
+              {
+                "label": "Clear everything before dinner"
+              }
+            ]
+          },
+          {
+            "label": "★ School study space + home desk",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Two quiet locations"
+              },
+              {
+                "label": "Check transport and opening hours"
+              }
+            ]
+          },
+          {
+            "label": "Keep in reserve",
+            "children": [
+              {
+                "label": "Borrow a suitable device"
+              },
+              {
+                "label": "Ask teacher about a different session"
+              }
+            ]
+          }
+        ],
+        "object": "bulb",
+        "tag": "Explore together"
+      },
+      {
+        "label": "Test the hardest day",
+        "note": "Try the plan when noise and competing needs are greatest.",
+        "items": [
+          {
+            "label": "Run the timetable",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Two simultaneous classes"
+              },
+              {
+                "label": "One speaking task"
+              },
+              {
+                "label": "Sleeping parent"
+              }
+            ]
+          },
+          {
+            "label": "Family check",
+            "children": [
+              {
+                "label": "Can each person use the space?"
+              },
+              {
+                "label": "Who has to give something up?"
+              }
+            ]
+          },
+          {
+            "label": "After a week",
+            "children": [
+              {
+                "label": "Change the slot or location"
+              },
+              {
+                "label": "Keep what worked without extra purchases"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      }
+    ]
   }
 ]

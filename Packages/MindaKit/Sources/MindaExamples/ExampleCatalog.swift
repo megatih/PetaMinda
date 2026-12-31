@@ -75,9 +75,33 @@ public struct ExampleTopic: Decodable, Sendable, Identifiable {
     public let field: ExampleField
     public let art: ExampleIllustration
     public let title: String
+    public let center: String
+    public let use: String
+    public let activity: String
+    public let reuse: String
+    public let views: [String]
+    let refs: [ExampleSource]
+    let links: [ExampleRelationship]
+    let work: [ExampleWork]
+    public var features: [String] {
+        var labels = [String]()
+        if hasWorksheet { labels.append("Worksheet") }
+        if taskCount > 0 { labels += ["Tasks", "Milestones", "Dependencies"] }
+        if presentation != nil { labels.append("Speaker notes") }
+        if sections.contains(where: { $0.sketch != nil }) { labels.append("Sketch") }
+        if sections.contains(where: { $0.comment != nil }) { labels.append("Comments") }
+        if sections.contains(where: { $0.tag != nil }) { labels.append("Tags") }
+        if sections.contains(where: { $0.items.contains { $0.decision == true } }) {
+            labels.append("Decision shapes")
+        }
+        if views.contains("Brainstorm") { labels += ["Cards", "Boundaries"] }
+        if !refs.isEmpty { labels.append("Sources") }
+        return labels + ["Icons", "Branch artwork", "Relationships", "Notes"]
+    }
     public let purpose: String
     public let alt: String
     public let intro: String
+    public let insight: String
     let composition: ExampleComposition
     let palette: String
     let typography: String
@@ -86,35 +110,48 @@ public struct ExampleTopic: Decodable, Sendable, Identifiable {
     let presentation: String?
     public var featured: Bool { art.featured }
     public var branchCount: Int { sections.reduce(0) { $0 + $1.branchCount } }
-    public var taskCount: Int { sections.filter { $0.work != nil }.count }
+    public var taskCount: Int { work.count }
     public var slideCount: Int { presentation == nil ? 0 : sections.count + 2 }
     public var hasWorksheet: Bool { sections.contains { $0.sheet != nil } }
     public var colorName: String { palette }
     var searchText: String {
-        ([field.title, title, purpose, alt, intro, presentation ?? ""] + sections.map(\.searchText)).joined(
-            separator: " ")
+        let content = [field.title, title, center, purpose, alt, intro, insight, use, activity, reuse]
+        let names = work.map(\.owner) + refs.map(\.title) + links.map(\.why)
+        return (content + features + views + names + sections.map(\.searchText)).joined(separator: " ")
     }
     var valid: Bool {
         guard id == art.rawValue, title.isCopy(maxBytes: 95), purpose.isCopy(), intro.isCopy(), alt.isCopy(),
-            (4...9).contains(sections.count), Set(sections.map(\.label)).count == sections.count,
+            insight.isCopy(), insight != purpose, insight != intro,
+            center.isCopy(), use.isCopy(), reuse.isCopy(), activity.isCopy(), !views.isEmpty,
+            Set(views).count == views.count, views.allSatisfy({ $0.isCopy() }),
+            refs.allSatisfy({ $0.title.isCopy() && $0.link.externalURL != nil }),
+            views.contains("Presentation") == (presentation != nil),
+            views.contains("Time Map") == !work.isEmpty,
+            (3...9).contains(sections.count), Set(sections.map(\.label)).count == sections.count,
             DesignCatalog.colors.contains(where: { $0.name == palette }),
             DesignCatalog.types.contains(where: { $0.name == typography }),
             (1...3).contains(profile), presentation?.isCopy() != false
         else { return false }
-        for (index, section) in sections.enumerated() {
+        guard branchCount > 0 else { return false }
+        let nodes = 1...branchCount
+        guard links.count == 2, Set(links.map { [$0.source, $0.target].sorted() }).count == links.count,
+            links.allSatisfy({
+                nodes.contains($0.source) && nodes.contains($0.target) && $0.source != $0.target && $0.why.isCopy()
+            })
+        else { return false }
+        for section in sections {
             guard section.valid else { return false }
             if section.sheet != nil && (try? section.worksheet()) == nil { return false }
-            if let work = section.work {
-                guard let range = work.interval, work.owner.isCopy(maxBytes: 96),
-                    Set(work.after).count == work.after.count
-                else { return false }
-                for dependency in work.after {
-                    guard dependency > 0, dependency <= index,
-                        let previous = sections[dependency - 1].work?.interval,
-                        previous.upperBound <= range.lowerBound
-                    else { return false }
-                }
-            }
+        }
+        // Recipes list work in dependency order, independently of reading order.
+        var ends = [Int: ScheduleTime]()
+        for task in work {
+            guard nodes.contains(task.node), ends[task.node] == nil, let range = task.interval,
+                task.owner.isCopy(maxBytes: 96), task.resource.isCopy(), task.notes.isCopy(),
+                Set(task.after).count == task.after.count,
+                task.after.allSatisfy({ id in ends[id].map { $0 <= range.lowerBound } == true })
+            else { return false }
+            ends[task.node] = range.upperBound
         }
         return (18...83).contains(branchCount) && (field != .projects || taskCount >= 4)
     }
@@ -124,13 +161,17 @@ struct ExampleSection: Decodable, Sendable {
     let label: String
     let note: String
     let object: SpatialObject?
+    let sketch: ExampleSketch?
+    let finish: String?
+    let tag: String?
+    let comment: String?
     let items: [ExampleBranch]
-    let work: ExampleWork?
     let sheet: [[String]]?
 
     func worksheet() throws -> GridSheet? {
         guard let rows = sheet else { return nil }
-        guard object == nil, (2...8).contains(rows.count), let width = rows.first?.count, (2...4).contains(width),
+        guard object == nil, sketch == nil, (2...8).contains(rows.count), let width = rows.first?.count,
+            (2...4).contains(width),
             rows.allSatisfy({ $0.count == width })
         else { throw MapError.invalidFile }
         var grid = GridSheet(name: label, rows: rows.count, columns: width)
@@ -146,10 +187,11 @@ struct ExampleSection: Decodable, Sendable {
     }
     var branchCount: Int { 1 + items.reduce(0) { $0 + $1.count } }
     var searchText: String {
-        ([label, note, work?.owner ?? ""] + items.map(\.searchText)).joined(separator: " ")
+        ([label, note, tag ?? "", comment ?? ""] + items.map(\.searchText)).joined(separator: " ")
     }
     var valid: Bool {
         label.isCopy(maxBytes: 80) && note.isCopy() && (2...11).contains(items.count)
+            && (sketch == nil || object == nil) && (finish.map { BranchFinish(rawValue: $0) != nil } ?? true)
             && items.allSatisfy { $0.valid(depth: 2) }
     }
 }
@@ -158,21 +200,41 @@ struct ExampleBranch: Decodable, Sendable {
     let label: String
     let icon: MapMarker?
     let box: Bool?
+    let decision: Bool?
+    let importance: CGFloat?
     let children: [Self]?
     var count: Int { 1 + (children?.reduce(0) { $0 + $1.count } ?? 0) }
     var searchText: String { ([label] + (children?.map(\.searchText) ?? [])).joined(separator: " ") }
     func valid(depth: Int) -> Bool {
-        guard depth <= 5, label.isCopy(maxBytes: 110) else { return false }
+        guard importance.map({ (0.1...10).contains($0) }) != false, depth <= 5, label.isCopy(maxBytes: 110) else {
+            return false
+        }
         guard let children else { return true }
         return (1...10).contains(children.count) && children.allSatisfy { $0.valid(depth: depth + 1) }
     }
 }
 
+struct ExampleSource: Decodable, Sendable {
+    let title: String
+    let url: String
+    var link: MapLink { MapLink(name: title, kind: .web, address: url) }
+}
+
+/// The root is zero. Every other endpoint uses the original depth-first reading order.
+struct ExampleRelationship: Decodable, Sendable {
+    let source: Int
+    let target: Int
+    let why: String
+}
+
 struct ExampleWork: Decodable, Sendable {
+    let node: Int
+    let resource: String
+    let notes: String
     let owner: String
     let starts: String
     let ends: String
-    /// One-based section numbers keep the English recipes independent of document IDs.
+    /// Work and connections share preorder indices. Those indices never become document IDs.
     let after: [Int]
     var interval: ClosedRange<ScheduleTime>? {
         guard let first = ScheduleTime(stamp: starts), let last = ScheduleTime(stamp: ends), last >= first

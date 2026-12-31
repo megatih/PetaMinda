@@ -41,7 +41,7 @@ func proofExamples(_ topics: [ExampleTopic], output: URL, verifyCopies: Bool) th
                 try data.write(to: base.appendingPathExtension(suffix), options: .withoutOverwriting)
             }
             let area = scene.bounds.size
-            let scale = 2200 / max(area.width, area.height)
+            let scale = max(1, 3200 / max(area.width, area.height))
             let size = CGSize(width: ceil(scale * area.width) + 60, height: ceil(scale * area.height) + 60)
             try write(MapImage.encode(scene.image(size: size, padding: 30)), "png")
             let gallery = try scene.image(size: CGSize(width: 376, height: 244), padding: 12)
@@ -52,6 +52,8 @@ func proofExamples(_ topics: [ExampleTopic], output: URL, verifyCopies: Bool) th
                     x: position % columns * 380 + 2, y: height - (position / columns + 1) * 248 + 2,
                     width: 376, height: 244))
             if verifyCopies {
+                try write(topic.art.png(), "art.png")
+                try proofWorkspaces(topic, file: file, write: write)
                 let preview = try MapPreview(file).png()
                 guard MapImage.decode(preview) != nil else {
                     throw CheckFailure("Missing preview for \(topic.id)")
@@ -102,4 +104,34 @@ func proofExamples(_ topics: [ExampleTopic], output: URL, verifyCopies: Bool) th
     guard let sheet = contact.makeImage() else { throw MapError.invalidFile }
     try MapImage.encode(sheet).write(to: output.appending(path: "gallery.png"), options: .withoutOverwriting)
     try Data(manifest.utf8).write(to: output.appending(path: "index.csv"), options: .withoutOverwriting)
+}
+
+/// Use the same workspace renderers as the document window and local exports.
+private func proofWorkspaces(_ topic: ExampleTopic, file: MapFile, write: (Data, String) throws -> Void) throws {
+    let diagrams: [String: DiagramKind] = [
+        "Brainstorm": .brainstorm, "Bubble Web": .web, "Bubble Groups": .groups,
+        "Organisational Chart": .organization, "Radial Map": .radial,
+    ]
+    let size = CGSize(width: 2400, height: 1500)
+    for view in topic.views {
+        if let kind = diagrams[view] {
+            try write(DiagramScene(file, kind: kind).png(size: size), kind.rawValue + ".png")
+        } else {
+            switch view {
+            case "Time Map":
+                try write(ScheduleScene(file.map, mode: .time, width: 1600).png(), "time.png")
+            case "Project Management":
+                let work = Set(file.map.ideas.filter { $0.task != nil }.map(\.id))
+                try write(ScheduleScene(file.map, mode: .gantt, width: 1400, only: work).png(), "gantt.png")
+            case "Presentation":
+                guard let deck = file.map.presentations.decks.first else { throw MapError.invalidFile }
+                try write(SlideScene(file, deck: deck).pdf(), "slides.pdf")
+            case "3D Map":
+                let scene = try SpaceScene(file)
+                let lens = try scene.layout.fitted(size: size)
+                try write(MapImage.encode(scene.image(lens: lens)), "space.png")
+            default: throw CheckFailure("Unknown workspace in \(topic.id)")
+            }
+        }
+    }
 }

@@ -12,7 +12,7 @@ EXAMPLES = ROOT / "Packages/MindaKit/Sources/MindaExamples"
 ORIGINALS = EXAMPLES / "Originals"
 LEDGER = DOCS / "qa/Assets.json"
 LICENSES = ("LICENSE", "LICENSES/CC-BY-SA-4.0.txt", "LICENSES/ZIPFoundation.txt")
-PREVIEW = DOCS / "Artwork/Test-an-AI-tutor.png"
+PREVIEW = DOCS / "Artwork/After-SPM.png"
 ICON = ROOT / "PetaMinda/PetaMinda.icon/Assets/Canopy.png"
 
 
@@ -68,7 +68,7 @@ def recipe(row, field, topic, review):
 
 def examples():
     topics = index(text(DOCS / "Topics.md").splitlines(),
-                   r"\| `(\w+)` \| (.+?) \| (.+?) \| .+https://.+ \|")
+                   r"\| `(\w+)` \| (.+?) \| (.+?) \| (?:Original student scenario|.+https://.+) \|")
     reviews = index(text(DOCS / "qa/Examples.md").splitlines(),
                     r"\| (.+?) \(`(\w+)`\) \| .+ \|")
     titles = {key: title for title, (key,) in reviews.items()}

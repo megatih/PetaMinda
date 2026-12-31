@@ -1,496 +1,1302 @@
 [
   {
-    "id": "club",
+    "id": "sport",
     "field": "health",
-    "title": "Room at the table",
-    "purpose": "Build a community supper club that welcomes people who arrive alone.",
-    "alt": "A table for two with tea, rolls and chairs drawn close together.",
-    "art": "club",
-    "intro": "The community hall has a table for twelve and two volunteers for a Thursday supper. Follow a first-time guest from the invitation to the trip home. Try the plan with someone who has never visited the hall.",
+    "title": "Why students are dropping out of school sport",
+    "center": "Why did half our sports group stop coming?",
+    "purpose": "A student investigation with a fair two-week trial and a way to see who still cannot join.",
+    "alt": "Team photos show fewer players beside a football.",
+    "art": "sport",
+    "intro": "Forty pupils joined mixed sports sessions after school. By week six, only twenty were coming. People say students lost interest. Our committee wants to find out which barriers it can change.",
+    "insight": "Compare the same students over time, then test several explanations. Each one should predict a different pattern and suggest a different response.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Use anonymous group counts from another activity. Look for reasons the remaining members might never notice.",
+    "activity": "Group reasons for leaving sport. Mark a possible cause and link it to evidence that would test it.",
+    "views": [
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "orbit",
+    "profile": 2,
     "palette": "Sunrise",
     "typography": "Book Club",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "An invitation",
-        "note": "Write the invitation in ordinary language. Include the price, what happens at the door and a way to ask a question privately. Say that guests can arrive alone.",
-        "object": "envelope",
-        "items": [
-          { "label": "Thursday", "icon": "calendarweek.thu_cal" },
-          { "label": "Twelve seats" },
-          { "label": "Come on your own" },
-          { "label": "What it costs" },
-          {
-            "label": "Reply options",
-            "children": [
-              { "label": "Phone" },
-              { "label": "Paper slip" }
-            ]
-          }
-        ]
+        "source": 8,
+        "target": 19,
+        "why": "The timing change offers a possible cause that the committee can check against a real timetable."
       },
       {
-        "label": "The journey",
-        "note": "Ask a new visitor to trace the trip from the nearest bus stop. Check whether someone arriving late can still find the right entrance and reach a host.",
-        "object": "compass",
-        "items": [
-          { "label": "Bus stop", "icon": "places.home" },
-          {
-            "label": "Entrance",
-            "children": [
-              { "label": "Step-free path" },
-              { "label": "Visible sign" }
-            ]
-          },
-          { "label": "Late arrival" },
-          {
-            "label": "Way home",
-            "children": [
-              { "label": "Last bus" },
-              { "label": "Pickup point" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "At the door",
-        "note": "One volunteer greets people and the other keeps an eye on the room. Offer an introduction, a seat or a quiet minute without insisting on small talk.",
-        "object": "house",
-        "items": [
-          {
-            "label": "Host pair",
-            "icon": "people.team",
-            "children": [
-              { "label": "Door" },
-              { "label": "Table" }
-            ]
-          },
-          {
-            "label": "Guest choice",
-            "children": [
-              { "label": "Introductions" },
-              { "label": "Quiet seat" }
-            ]
-          },
-          { "label": "Name card?" },
-          { "label": "First visit" }
-        ]
-      },
-      {
-        "label": "Around the table",
-        "note": "Start with a short prompt about a favorite meal. Leave a pause before the next prompt. Make it easy to pass, change seats or take a break.",
-        "object": "flower",
-        "items": [
-          { "label": "First prompt", "icon": "people.chat" },
-          { "label": "Bring a story" },
-          { "label": "Listen" },
-          { "label": "Pass a turn" },
-          { "label": "Break space" }
-        ]
-      },
-      {
-        "label": "Menu questions",
-        "note": "Show the menu in advance and give guests a private way to ask the caterer about ingredients. Keep the host’s role and the caterer’s answers clear.",
-        "object": "book",
-        "items": [
-          { "label": "Advance menu", "icon": "places.food" },
-          { "label": "Ingredient list" },
-          { "label": "Caterer contact" },
-          { "label": "Private questions" },
-          { "label": "Alternatives" }
-        ]
-      },
-      {
-        "label": "Before leaving",
-        "note": "Offer a one-question card asking what would make a return visit easier. Tell guests when the next meal is and ask before adding anyone to a contact list.",
-        "object": "calendar",
-        "items": [
-          { "label": "Return visit?", "icon": "symbols.question" },
-          { "label": "One change" },
-          { "label": "Next date" },
-          {
-            "label": "Contact choice",
-            "children": [
-              { "label": "Yes please" },
-              { "label": "No thanks" }
-            ]
-          },
-          { "label": "Host debrief" }
-        ]
+        "source": 16,
+        "target": 40,
+        "why": "The first twelve replies cannot tell us whether the new time works for everybody."
       }
     ],
-    "composition": "cards"
+    "work": [],
+    "sections": [
+      {
+        "label": "What changed?",
+        "note": "Compare attendance at the same stage of the season.",
+        "items": [
+          {
+            "label": "Starting group",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "40 regular participants"
+              }
+            ]
+          },
+          {
+            "label": "Six weeks later",
+            "children": [
+              {
+                "label": "20 still attend"
+              },
+              {
+                "label": "20 have stopped"
+              }
+            ]
+          },
+          {
+            "label": "Calendar clues",
+            "children": [
+              {
+                "label": "Training moved 45 minutes later"
+              },
+              {
+                "label": "Trials for team places began"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
+      },
+      {
+        "label": "What we heard",
+        "note": "Separate what former players said from guesses made by the team.",
+        "items": [
+          {
+            "label": "Optional replies from 12 leavers",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "5 mentioned transport"
+              },
+              {
+                "label": "4 felt sessions were too competitive"
+              },
+              {
+                "label": "3 cited study time"
+              }
+            ]
+          },
+          {
+            "label": "Missing voices",
+            "box": true,
+            "children": [
+              {
+                "label": "8 did not respond"
+              },
+              {
+                "label": "More than one reason may apply"
+              }
+            ]
+          }
+        ],
+        "object": "speaker"
+      },
+      {
+        "label": "Possible barriers",
+        "note": "Look for barriers that could affect several pupils at once.",
+        "items": [
+          {
+            "label": "Last bus leaves first",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Look for",
+                "children": [
+                  {
+                    "label": "Attendance drops among bus riders"
+                  }
+                ]
+              },
+              {
+                "label": "Try",
+                "children": [
+                  {
+                    "label": "Earlier open session"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "No place for beginners",
+            "children": [
+              {
+                "label": "Look for",
+                "children": [
+                  {
+                    "label": "New players leave after team trials"
+                  }
+                ]
+              },
+              {
+                "label": "Try",
+                "children": [
+                  {
+                    "label": "Separate recreational and competitive slots"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Exam workload",
+            "children": [
+              {
+                "label": "Look for",
+                "children": [
+                  {
+                    "label": "Absence peaks near assessments"
+                  }
+                ]
+              },
+              {
+                "label": "Try",
+                "children": [
+                  {
+                    "label": "Shorter drop-in practice"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "What can we learn first?",
+        "note": "Choose a small change whose effect the club could observe without naming anyone.",
+        "items": [
+          {
+            "label": "Week 1",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "Ask former members about available times"
+              },
+              {
+                "label": "Confirm bus timetable with school"
+              }
+            ]
+          },
+          {
+            "label": "Weeks 2–3",
+            "children": [
+              {
+                "label": "Try an earlier session with the same activities"
+              },
+              {
+                "label": "Count returners and new exclusions"
+              }
+            ]
+          },
+          {
+            "label": "If returners are mostly bus riders",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Keep the earlier option under review"
+              }
+            ]
+          },
+          {
+            "label": "If beginners still stay away",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Test a recreational session next"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
+      }
+    ]
   },
   {
-    "id": "claims",
+    "id": "sleep",
     "field": "health",
-    "title": "Read a health headline",
-    "purpose": "Lead a discussion of evidence, context and unanswered questions.",
-    "alt": "A magnifying glass highlights a line in a newspaper article beside a heart symbol.",
-    "art": "claims",
-    "intro": "Imagine a headline claiming that people who visit parks remember more words. It comes from a fictional one-day community survey. Play editor for an afternoon. Your task is to decide what the survey can support.",
+    "title": "Sleep, attention and long-term memory",
+    "center": "How does a memory last?",
+    "purpose": "A study guide that separates memory processes from the evidence available in one test.",
+    "alt": "An open eye, a crescent moon and a notebook suggest learning and recall.",
+    "art": "sleep",
+    "intro": "For a school psychology lesson, two students forget the same facts on a test. One struggled to concentrate in class. The other knew the facts yesterday. Which stages of memory could explain the difference?",
+    "insight": "Place sleep before and after learning in different parts of the diagram. Use a recall task to distinguish paying attention, forming a memory and finding it later.",
+    "use": "Studying & book notes",
+    "reuse": "Choose a different learning task. Describe how you would check understanding immediately and again later without changing anyone’s sleep.",
+    "activity": "Follow the links from attention to recall. Hide the explanation and rehearse it from memory.",
+    "views": [
+      "Bubble Web",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "NIH • Sleep On It",
+        "url": "https://newsinhealth.nih.gov/2013/04/sleep-it"
+      },
+      {
+        "title": "Newbury et al. • Sleep loss before and after learning",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8893218/"
+      }
+    ],
+    "composition": "cards",
+    "profile": 1,
     "palette": "Newsroom",
     "typography": "Headline",
-    "profile": 1,
-    "presentation": "Read the revised headline aloud. Ask which word changed the strength of the claim most and what new evidence would justify a stronger statement.",
-    "sections": [
+    "links": [
       {
-        "label": "Headline",
-        "note": "Copy the claim onto a card. Underline the verb and circle the group described. Mark the difference between visiting a park once and having a habit of going there.",
-        "object": "pencil",
-        "items": [
-          { "label": "Who?", "icon": "people.group" },
-          { "label": "What activity?" },
-          { "label": "Which result?" },
-          { "label": "Time period" },
-          { "label": "Strength of claim" }
-        ]
+        "source": 20,
+        "target": 2,
+        "why": "If the information was never understood, later forgetting cannot be the only explanation."
       },
       {
-        "label": "Find the study",
-        "note": "The sample report describes 80 volunteers who answered a park-use question and completed a word task on the same day. Ask who chose to take part and who might be missing.",
-        "object": "book",
-        "items": [
-          { "label": "80 volunteers", "icon": "documents.checklist" },
-          {
-            "label": "Recruitment",
-            "children": [
-              { "label": "Noticeboard" },
-              { "label": "Self-selection" }
-            ]
-          },
-          { "label": "One day" },
-          { "label": "Question wording" },
-          { "label": "Word task" }
-        ]
-      },
-      {
-        "label": "Read the measure",
-        "note": "The frequent visitors averaged eight words and the other group averaged seven out of twelve. The fictional article omits the spread of scores. Draw what the means alone can show.",
-        "object": "chart",
-        "items": [
-          { "label": "Score out of 12", "icon": "industries.mathematics" },
-          {
-            "label": "Group means",
-            "children": [
-              { "label": "Eight" },
-              { "label": "Seven" }
-            ]
-          },
-          { "label": "Gap of one" },
-          {
-            "label": "What is missing?",
-            "children": [
-              { "label": "Group sizes" },
-              { "label": "Score range" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Other explanations",
-        "note": "Brainstorm circumstances that could influence both answers. Ask the group to separate an interesting possibility from something the survey measured.",
-        "object": "bulb",
-        "items": [
-          { "label": "Free time", "icon": "hardware.clock" },
-          { "label": "Access to a park" },
-          { "label": "Language experience" },
-          { "label": "Reason for joining" },
-          { "label": "Unmeasured factors" }
-        ]
-      },
-      {
-        "label": "Editorial choice",
-        "note": "Describe the difference as an association in this sample. Leave the direction of influence open. A reader should be able to tell how the comparison was made.",
-        "object": "speaker",
-        "items": [
-          { "label": "Use survey language", "icon": "documents.notepad" },
-          { "label": "Name the sample" },
-          { "label": "State the gap" },
-          {
-            "label": "Causation open",
-            "box": true
-          },
-          { "label": "Link to the report" }
-        ]
-      },
-      {
-        "label": "Next questions",
-        "note": "Write a follow-up question for the study team, one for the journalist and one for the reader. Ask the journalist what information they need before writing a headline.",
-        "object": "target",
-        "items": [
-          { "label": "Study team", "icon": "people.chat" },
-          { "label": "Reporter" },
-          { "label": "Reader" },
-          { "label": "Larger sample?" },
-          { "label": "Change over time?" }
-        ]
+        "source": 24,
+        "target": 7,
+        "why": "Difficulty recalling a fact later does not tell us whether the memory changed or the cue was unhelpful."
       }
     ],
-    "composition": "columns"
+    "work": [],
+    "sections": [
+      {
+        "label": "Three jobs of memory",
+        "note": "Describe what a learner does when taking in, holding and retrieving an idea.",
+        "items": [
+          {
+            "label": "Encoding",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "Pay attention"
+              },
+              {
+                "label": "Connect a new fact to something familiar"
+              }
+            ]
+          },
+          {
+            "label": "Consolidation",
+            "children": [
+              {
+                "label": "Memories become more stable over time"
+              }
+            ]
+          },
+          {
+            "label": "Retrieval",
+            "children": [
+              {
+                "label": "Bring information back when needed"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThick",
+        "object": "book"
+      },
+      {
+        "label": "Where sleep fits",
+        "note": "Distinguish attention during a lesson from later recall.",
+        "items": [
+          {
+            "label": "Before learning",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Alertness and attention"
+              },
+              {
+                "label": "Readiness to form new memories"
+              }
+            ]
+          },
+          {
+            "label": "After learning",
+            "children": [
+              {
+                "label": "Supports consolidation"
+              },
+              {
+                "label": "Some learning is strengthened"
+              }
+            ]
+          },
+          {
+            "label": "At the test",
+            "children": [
+              {
+                "label": "Alertness can affect performance"
+              }
+            ]
+          }
+        ],
+        "object": "moon"
+      },
+      {
+        "label": "Two classroom cases",
+        "note": "Look for differences besides sleep that could affect the two results.",
+        "items": [
+          {
+            "label": "Case A",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Weak immediate recall"
+              },
+              {
+                "label": "Weak later recall"
+              },
+              {
+                "label": "Check initial understanding"
+              }
+            ]
+          },
+          {
+            "label": "Case B",
+            "children": [
+              {
+                "label": "Strong immediate recall"
+              },
+              {
+                "label": "Weak later recall"
+              },
+              {
+                "label": "Check retention and retrieval"
+              }
+            ]
+          },
+          {
+            "label": "Other influences",
+            "children": [
+              {
+                "label": "Prior knowledge"
+              },
+              {
+                "label": "Practice"
+              },
+              {
+                "label": "Different test cues"
+              }
+            ]
+          }
+        ],
+        "object": "clock"
+      },
+      {
+        "label": "What the results mean",
+        "note": "State what the comparison cannot establish on its own.",
+        "items": [
+          {
+            "label": "Compare similar tasks",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "Same material"
+              },
+              {
+                "label": "Same delay"
+              },
+              {
+                "label": "Same type of question"
+              }
+            ]
+          },
+          {
+            "label": "Limits",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "A low mark has many possible causes"
+              },
+              {
+                "label": "One classroom case cannot isolate sleep"
+              }
+            ]
+          }
+        ],
+        "object": "chart"
+      },
+      {
+        "label": "Revision challenge",
+        "note": "Explain one way to practise retrieval without looking at the answer.",
+        "items": [
+          {
+            "label": "Close the notebook",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "Name three memory processes"
+              }
+            ]
+          },
+          {
+            "label": "Draw a night between lessons",
+            "children": [
+              {
+                "label": "Mark what happened before and after it"
+              }
+            ]
+          },
+          {
+            "label": "Explain a case",
+            "children": [
+              {
+                "label": "Give two possible explanations"
+              },
+              {
+                "label": "Name missing information"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      }
+    ],
+    "presentation": "Follow the links from attention to recall. Hide the explanation and rehearse it from memory."
   },
   {
-    "id": "streets",
+    "id": "support",
     "field": "health",
-    "title": "An age-friendly block",
-    "purpose": "Ask older neighbors to evaluate an everyday return journey to the shops.",
-    "alt": "A wheeled shopping trolley stands near a shaded bench on the route to the shops.",
-    "art": "streets",
-    "intro": "A neighborhood group is assessing the round trip from an apartment entrance to a grocery shop. Two older residents want different things from the same block. Use their imagined accounts to decide what to observe on a real walk.",
+    "title": "An exam-pressure support week run by students",
+    "center": "Support during exam week",
+    "purpose": "A supervised event programme with clear roles, private routes to help and a simple review.",
+    "alt": "A timetable stands behind a desk, a question box and a speech bubble.",
+    "art": "support",
+    "intro": "Our student welfare team has two weeks to prepare a support week before mock exams. Some students want practical revision help, others want to ask for help privately. How can we offer both?",
+    "insight": "Separate activities students can lead from private support handled by qualified school staff. Follow each activity from the need it meets to the person responsible for it.",
+    "use": "Project & event planning",
+    "reuse": "Replace the sample needs with anonymous suggestions. Confirm who at your school can handle private requests before advertising a service.",
+    "activity": "Inspect the Wednesday session and its staff dependency. Decide what can go ahead if that room closes.",
+    "views": [
+      "Time Map",
+      "Organisational Chart",
+      "Project Management"
+    ],
+    "refs": [
+      {
+        "title": "UNICEF • Exam stress and support for students",
+        "url": "https://www.unicef.org/india/stories/how-deal-anxiety-exams"
+      }
+    ],
+    "composition": "sequence",
+    "profile": 3,
     "palette": "Seagrass",
     "typography": "Conversation",
-    "profile": 3,
-    "sections": [
+    "links": [
       {
-        "label": "Leave home",
-        "note": "One resident has a wheeled trolley. The other wants time to check the street sign. Start at the front door and ask what each person notices first.",
-        "object": "house",
-        "items": [
-          { "label": "Building entrance", "icon": "places.home" },
-          { "label": "Steps or ramp" },
-          { "label": "Street sign" },
-          { "label": "Trolley turn" }
-        ]
+        "source": 10,
+        "target": 20,
+        "why": "The counsellor confirms a private way to request help before students advertise it."
       },
       {
-        "label": "At the crossing",
-        "note": "Ask the residents to describe what signals they use and where they wait. Record the length of the wait, any obstacles to seeing the signal and where the route changes direction.",
-        "object": "clock",
-        "items": [
-          {
-            "label": "Signal",
-            "children": [
-              { "label": "Sight" },
-              { "label": "Sound" }
-            ]
-          },
-          { "label": "Waiting place", "icon": "hardware.clock" },
-          { "label": "Turning traffic" },
-          { "label": "Curb transition" }
-        ]
-      },
-      {
-        "label": "At the shops",
-        "note": "The outward trip ends with an empty trolley. The return starts with a full one. Compare the space at the entrance, beside the shelves and near the checkout.",
-        "object": "briefcase",
-        "items": [
-          { "label": "Doorway", "icon": "documents.checklist" },
-          { "label": "Aisle width" },
-          { "label": "Places to sit" },
-          { "label": "Checkout" },
-          { "label": "Packing space" }
-        ]
-      },
-      {
-        "label": "On the way back",
-        "note": "Pause at a bench in the shade. Ask whether the seat height, approach and location work for both visitors. Record each response without averaging away the difference.",
-        "object": "tree",
-        "items": [
-          { "label": "Bags and trolley" },
-          {
-            "label": "Bench",
-            "icon": "places.nature",
-            "children": [
-              { "label": "Location" },
-              { "label": "Seat height" },
-              { "label": "Space alongside" }
-            ]
-          },
-          { "label": "Rest stop" },
-          { "label": "Preferred route" }
-        ]
-      },
-      {
-        "label": "Pass it on",
-        "note": "Prepare a one-page request for the local street team with a route sketch and two distinct accounts. Ask each participant to check the wording before it leaves the group.",
-        "object": "envelope",
-        "items": [
-          { "label": "Route drawing", "icon": "documents.picture" },
-          { "label": "Two experiences" },
-          { "label": "One small change" },
-          { "label": "Who responds?" },
-          { "label": "Review visit" }
-        ]
+        "source": 6,
+        "target": 45,
+        "why": "A lunchtime session can reach a classmate who has to leave straight after school."
       }
     ],
-    "composition": "talk"
-  },
-  {
-    "id": "shift",
-    "field": "health",
-    "title": "A better shift change",
-    "purpose": "Listen for avoidable work pressure in a team’s handover routine.",
-    "alt": "Two staff badges overlap below a clock that reads four o’clock.",
-    "art": "shift",
-    "intro": "A fictional service desk loses ten minutes at every shift change looking for the last update. Invite the outgoing and incoming teams to draw the same handover separately. Use the differences to redesign one part of the routine.",
-    "palette": "Fountain Pen",
-    "typography": "Swiss",
-    "profile": 2,
-    "sections": [
+    "work": [
       {
-        "label": "Last hour",
-        "note": "The late shift has two customers waiting, one unresolved order and an incoming call. Mark exactly where a person must interrupt an existing task to prepare the handover.",
-        "object": "clock",
-        "items": [
-          { "label": "Open order", "icon": "documents.checklist" },
-          { "label": "Call in progress" },
-          { "label": "Two waiting" },
-          { "label": "Update due" },
-          { "label": "Interruption point" }
-        ]
+        "node": 12,
+        "owner": "Student reps",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-07 09:00:00",
+        "after": [],
+        "resource": "Library and quiet room",
+        "notes": "Gather topic requests without names • Keep personal cases off the board"
       },
       {
-        "label": "Two versions",
-        "note": "Lay both sketches on a table. Circle the first point of disagreement. In this example one team trusts a notebook while the other reads a shared board.",
-        "object": "pencil",
+        "node": 15,
+        "owner": "Teacher lead",
+        "starts": "2027-01-07 09:00:00",
+        "ends": "2027-01-10 09:00:00",
+        "after": [
+          12
+        ],
+        "resource": "Library and quiet room",
+        "notes": "Approve rooms and timetable • Confirm adult cover"
+      },
+      {
+        "node": 18,
+        "owner": "Counsellor",
+        "starts": "2027-01-10 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [
+          15
+        ],
+        "resource": "Library and quiet room",
+        "notes": "Review all material • Agree private contact routes"
+      },
+      {
+        "node": 22,
+        "owner": "Peer helpers",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-18 11:00:00",
+        "after": [
+          15
+        ],
+        "resource": "Library and quiet room",
+        "notes": "Build a revision plan using a fictional student"
+      },
+      {
+        "node": 24,
+        "owner": "Library club",
+        "starts": "2027-01-19 09:00:00",
+        "ends": "2027-01-21 09:00:00",
+        "after": [
+          15
+        ],
+        "resource": "Library and quiet room",
+        "notes": "Run quiet study blocks • Provide a separate break space"
+      },
+      {
+        "node": 27,
+        "owner": "Counsellor",
+        "starts": "2027-01-20 09:00:00",
+        "ends": "2027-01-20 10:00:00",
+        "after": [
+          18
+        ],
+        "resource": "Library and quiet room",
+        "notes": "Answer general questions • Explain how to request private help"
+      },
+      {
+        "node": 30,
+        "owner": "Class reps",
+        "starts": "2027-01-22 09:00:00",
+        "ends": "2027-01-22 10:00:00",
+        "after": [
+          22,
+          24,
+          27
+        ],
+        "resource": "Library and quiet room",
+        "notes": "Collect anonymous feedback • Return room keys and resources"
+      },
+      {
+        "node": 46,
+        "owner": "Teacher lead",
+        "starts": "2027-01-25 09:00:00",
+        "ends": "2027-01-25 09:00:00",
+        "after": [
+          30
+        ],
+        "resource": "Library and quiet room",
+        "notes": "Ask only about the services"
+      }
+    ],
+    "sections": [
+      {
+        "label": "What classmates requested",
+        "note": "Use anonymous requests to choose times and places.",
         "items": [
           {
-            "label": "Outgoing view",
+            "label": "Planning",
             "icon": "people.team",
             "children": [
-              { "label": "Notebook" },
-              { "label": "Spoken update" }
+              {
+                "label": "How to divide revision time"
+              },
+              {
+                "label": "What to do after missing a week"
+              }
             ]
           },
           {
-            "label": "Incoming view",
+            "label": "Places",
             "children": [
-              { "label": "Board" },
-              { "label": "Last timestamp" }
+              {
+                "label": "Quiet space at lunch"
+              },
+              {
+                "label": "Somewhere to take a break"
+              }
             ]
           },
-          { "label": "First mismatch" }
-        ]
-      },
-      {
-        "label": "Workload",
-        "note": "Keep the conversation about the job. Ask which steps compete for time, what can wait and which questions lack a clear owner.",
-        "object": "chart",
-        "items": [
-          { "label": "Time pressure", "icon": "hardware.alarmclock" },
-          { "label": "Double entry" },
-          { "label": "Unclear priority" },
-          { "label": "Waiting customers" },
-          { "label": "No owner" }
-        ]
-      },
-      {
-        "label": "New handover",
-        "note": "Trial a short entry with three items. The next person repeats the immediate task and chooses a time to follow up. Budget paid overlap in the fictional rota.",
-        "object": "book",
-        "items": [
-          { "label": "Open item", "icon": "documents.text" },
-          { "label": "Next action" },
-          { "label": "Named owner" },
-          { "label": "Read back" },
-          { "label": "Follow-up time" }
-        ]
-      },
-      {
-        "label": "Review next week",
-        "note": "Check how long the handover took and ask both teams whether the same questions kept returning. Document an exception the new format handled poorly.",
-        "object": "calendar",
-        "items": [
-          { "label": "Minutes spent", "icon": "hardware.stopwatch" },
-          { "label": "Repeat questions" },
-          { "label": "Late changes" },
-          { "label": "Staff feedback" },
           {
-            "label": "Keep one change",
-            "box": true
+            "label": "Private support",
+            "children": [
+              {
+                "label": "How to contact the counsellor"
+              },
+              {
+                "label": "No public sign-up list"
+              }
+            ]
           }
-        ]
+        ],
+        "finish": "oneArrow",
+        "object": "envelope"
+      },
+      {
+        "label": "Two weeks before",
+        "note": "Confirm staff availability before advertising a session.",
+        "items": [
+          {
+            "label": "Student reps",
+            "icon": "calendar.calendar_blank",
+            "children": [
+              {
+                "label": "Gather topic requests without names"
+              },
+              {
+                "label": "Keep personal cases off the board"
+              }
+            ]
+          },
+          {
+            "label": "Teacher lead",
+            "children": [
+              {
+                "label": "Approve rooms and timetable"
+              },
+              {
+                "label": "Confirm adult cover"
+              }
+            ]
+          },
+          {
+            "label": "Counsellor",
+            "children": [
+              {
+                "label": "Review all material"
+              },
+              {
+                "label": "Agree private contact routes"
+              }
+            ]
+          }
+        ],
+        "object": "calendar"
+      },
+      {
+        "label": "Programme",
+        "note": "Follow a pupil who must catch a bus and check which sessions they can attend.",
+        "items": [
+          {
+            "label": "Monday • peer helpers",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Build a revision plan using a fictional student"
+              }
+            ]
+          },
+          {
+            "label": "Tuesday to Thursday • library club",
+            "children": [
+              {
+                "label": "Run quiet study blocks"
+              },
+              {
+                "label": "Provide a separate break space"
+              }
+            ]
+          },
+          {
+            "label": "Wednesday • counsellor",
+            "children": [
+              {
+                "label": "Answer general questions"
+              },
+              {
+                "label": "Explain how to request private help"
+              }
+            ]
+          },
+          {
+            "label": "Friday • class reps",
+            "children": [
+              {
+                "label": "Collect anonymous feedback"
+              },
+              {
+                "label": "Return room keys and resources"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "clock"
+      },
+      {
+        "label": "Boundaries and backup",
+        "note": "Make it clear where peer help ends and a trusted adult takes over.",
+        "items": [
+          {
+            "label": "Students",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Listen respectfully"
+              },
+              {
+                "label": "Refer personal concerns to trusted staff"
+              }
+            ]
+          },
+          {
+            "label": "Staff unavailable",
+            "children": [
+              {
+                "label": "Postpone the staff session"
+              },
+              {
+                "label": "Share the approved contact route"
+              }
+            ]
+          },
+          {
+            "label": "Room too busy",
+            "children": [
+              {
+                "label": "Use the approved second room"
+              },
+              {
+                "label": "Keep access voluntary"
+              }
+            ]
+          }
+        ],
+        "object": "flag"
+      },
+      {
+        "label": "How we judge it",
+        "note": "Ask about access and usefulness without asking anyone to disclose private worries.",
+        "items": [
+          {
+            "label": "Can pupils find the support contact?",
+            "icon": "flags.greenflag"
+          },
+          {
+            "label": "Did the times work for bus pupils?"
+          },
+          {
+            "label": "What should run again?",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Ask only about the services"
+              }
+            ]
+          }
+        ],
+        "object": "chart"
       }
-    ],
-    "composition": "sequence"
+    ]
   },
   {
-    "id": "cycle",
+    "id": "bodyImage",
     "field": "health",
-    "title": "A city on two wheels",
-    "purpose": "Assess what helps residents choose an active trip to the library.",
-    "alt": "Three books sit in the front basket of a teal city bicycle.",
-    "art": "cycle",
-    "intro": "The public library is redesigning its entrance. A family with a child seat, a person using a handcycle and a visitor carrying several books each describe a trip. Compare where the entrance helps them and where the street still gets in the way.",
-    "palette": "Linden",
-    "typography": "Clear View",
-    "profile": 1,
+    "title": "A student workshop on body image and online advertising",
+    "center": "Who shaped the image in my feed?",
+    "purpose": "A workshop plan with a private participation option and an assessment based on media reasoning.",
+    "alt": "A phone camera sits beside a photo, an editing panel and an advertising tag.",
+    "art": "bodyImage",
+    "intro": "Prepare a 45-minute workshop for a school media club. How can students question appearance-based advertising without asking anyone to evaluate their own body?",
+    "insight": "Start with choices made by the person producing the image. Examine the business motive separately, then give students a chance to redesign the message.",
+    "use": "Writing & content outlines",
+    "reuse": "Swap in another fictional advert. Keep the discussion about production choices, audience and claims.",
+    "activity": "Use the speaker notes to pause before the advertising reveal. Invite the audience to identify a crop.",
+    "views": [
+      "Bubble Groups",
+      "Presentation"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 2,
+    "palette": "Fountain Pen",
+    "typography": "Swiss",
+    "links": [
+      {
+        "source": 7,
+        "target": 36,
+        "why": "The redesign can demonstrate what the product does without comparing bodies."
+      },
+      {
+        "source": 23,
+        "target": 27,
+        "why": "Look for evidence of sponsorship separately from guesses about why someone posted a picture."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "Three riders",
-        "note": "Give each traveler a card showing their starting point and the space their cycle needs. Let the group add one more user of the entrance.",
-        "object": "compass",
+        "label": "Set the ground rules • 5 minutes",
+        "note": "Let participants discuss the advert without commenting on classmates’ bodies.",
         "items": [
-          { "label": "Child seat", "icon": "people.childadult" },
-          { "label": "Handcycle" },
-          { "label": "Full basket" },
-          { "label": "Fourth visitor" }
-        ]
-      },
-      {
-        "label": "Map the trip",
-        "note": "Trace the route along the canal and then the route along the main street. Identify the part where a person must change direction, stop or share a narrow space.",
-        "object": "bridge",
-        "items": [
-          { "label": "Canal path", "icon": "art.image" },
-          { "label": "Main street" },
           {
-            "label": "Crossings",
+            "label": "Fictional campaign",
+            "icon": "documents.book",
             "children": [
-              { "label": "Bridge" },
-              { "label": "Signal" }
+              {
+                "label": "Sportswear promotion"
+              },
+              {
+                "label": "No personal photographs"
+              }
             ]
           },
-          { "label": "Narrow point" },
-          { "label": "Detour" }
-        ]
-      },
-      {
-        "label": "At the entrance",
-        "note": "Include a route from the last stretch of pavement to the library desk. Compare turning room, parking space and the position of the return box.",
-        "object": "house",
-        "items": [
-          { "label": "Turn in", "icon": "symbols.right" },
           {
-            "label": "Cycle parking",
+            "label": "Participation",
             "children": [
-              { "label": "Length" },
-              { "label": "Width" },
-              { "label": "Reach" }
+              {
+                "label": "Listen or write privately"
+              },
+              {
+                "label": "No ranking people’s appearance"
+              }
             ]
           },
-          { "label": "Return box" },
-          { "label": "Door clearance" }
-        ]
-      },
-      {
-        "label": "With books",
-        "note": "Use a sample stack of six books. Follow the task of loading them, unlocking a cycle and joining the return route with another person present.",
-        "object": "book",
-        "items": [
-          { "label": "Book stack", "icon": "documents.books" },
-          { "label": "Load the basket" },
-          { "label": "Unlock" },
-          { "label": "Join the route" },
-          { "label": "Rainy day" }
-        ]
-      },
-      {
-        "label": "Test a change",
-        "note": "Sketch two rack positions on the entrance plan. Invite riders and pedestrians to review each version. Record any issue that moving the rack cannot solve.",
-        "object": "target",
-        "items": [
-          { "label": "Rack by door" },
-          { "label": "Rack by wall" },
-          { "label": "Pedestrian route", "icon": "people.pair" },
-          { "label": "Feedback" },
           {
-            "label": "Second sketch",
-            "box": true
+            "label": "Study how an ad is constructed"
+          }
+        ],
+        "finish": "handDrawn",
+        "object": "flag"
+      },
+      {
+        "label": "Take the advert apart • 10 minutes",
+        "note": "Compare the same image with two crops. Describe what was left out.",
+        "items": [
+          {
+            "label": "Camera",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Lighting"
+              },
+              {
+                "label": "Angle"
+              },
+              {
+                "label": "Pose"
+              }
+            ]
+          },
+          {
+            "label": "Editing",
+            "children": [
+              {
+                "label": "Crop"
+              },
+              {
+                "label": "Colour"
+              },
+              {
+                "label": "Possible retouching"
+              }
+            ]
+          },
+          {
+            "label": "Publication",
+            "children": [
+              {
+                "label": "Caption"
+              },
+              {
+                "label": "Selection from many shots"
+              }
+            ]
+          },
+          {
+            "label": "Ask",
+            "children": [
+              {
+                "label": "Which changes can we observe?"
+              },
+              {
+                "label": "What remains unknown?"
+              }
+            ]
+          }
+        ],
+        "object": "camera"
+      },
+      {
+        "label": "Follow the money • 10 minutes",
+        "note": "Identify the audience, the seller and the action the advert invites.",
+        "items": [
+          {
+            "label": "Brand • what is for sale?",
+            "icon": "documents.clipboard"
+          },
+          {
+            "label": "Creator",
+            "children": [
+              {
+                "label": "Is a partnership disclosed?"
+              }
+            ]
+          },
+          {
+            "label": "Audience",
+            "children": [
+              {
+                "label": "Which feeling does the advert invite?"
+              },
+              {
+                "label": "Which claim needs evidence?"
+              }
+            ]
+          }
+        ],
+        "object": "chart"
+      },
+      {
+        "label": "Separate observation from judgement • 15 minutes",
+        "note": "Invite two descriptions and check which can be supported by the image alone.",
+        "items": [
+          {
+            "label": "Small groups",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Mark one visible choice"
+              },
+              {
+                "label": "Identify one unsupported promise"
+              }
+            ]
+          },
+          {
+            "label": "Rewrite",
+            "children": [
+              {
+                "label": "Show the product in use"
+              },
+              {
+                "label": "Replace appearance claims with verifiable details"
+              }
+            ]
+          },
+          {
+            "label": "Private option • annotate the caption"
+          }
+        ],
+        "object": "pencil"
+      },
+      {
+        "label": "Close • 5 minutes",
+        "note": "Ask everyone to name one question they will take to the next advert they see.",
+        "items": [
+          {
+            "label": "Exit card",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Name one technique"
+              },
+              {
+                "label": "Explain the intended effect"
+              },
+              {
+                "label": "Ask one question of the advertiser"
+              }
+            ]
+          },
+          {
+            "label": "Facilitator",
+            "children": [
+              {
+                "label": "Collect anonymous questions"
+              },
+              {
+                "label": "Offer a school support contact privately"
+              }
+            ]
+          }
+        ],
+        "object": "book"
+      }
+    ],
+    "presentation": "Use the speaker notes to pause before the advertising reveal. Invite the audience to identify a crop."
+  },
+  {
+    "id": "canteen",
+    "field": "health",
+    "title": "A canteen that works for more students",
+    "center": "Can everyone get lunch in time?",
+    "purpose": "Two low-cost proposals that can be compared on time to eat, cost, choice and access.",
+    "alt": "A lunch tray and a clock sit in front of two groups of students.",
+    "art": "canteen",
+    "intro": "Our break lasts 25 minutes. Students at the far end of school reach the canteen late, the cheapest meals often run out and some classmates cannot tell which options fit their needs. What could we redesign?",
+    "insight": "Start with the experience of different students. Generate ideas for ordering, price, information and seating before pairing them into a single change the canteen can test.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Time the route from your classroom. Change the sample budget or lunch window and see which students each idea still misses.",
+    "activity": "Sort suggestions by who benefits. Tag one combination that helps two groups at lunch.",
+    "views": [
+      "Brainstorm",
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "petals",
+    "profile": 1,
+    "palette": "Linden",
+    "typography": "Clear View",
+    "links": [
+      {
+        "source": 3,
+        "target": 49,
+        "why": "Two six-minute walks and a twelve-minute queue leave one minute of a twenty-five-minute break."
+      },
+      {
+        "source": 8,
+        "target": 40,
+        "why": "An earlier menu alone cannot help if the affordable meal is gone by the time a student arrives."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "Whose lunch is hardest?",
+        "note": "Trace a lunch break for pupils with different needs and amounts of time.",
+        "items": [
+          {
+            "label": "Distant classroom",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "6-minute walk"
+              },
+              {
+                "label": "12-minute queue"
+              },
+              {
+                "label": "7 minutes left before return walk"
+              }
+            ]
+          },
+          {
+            "label": "Tight budget",
+            "children": [
+              {
+                "label": "RM5 limit"
+              },
+              {
+                "label": "Lowest-priced option sells out"
+              }
+            ]
+          },
+          {
+            "label": "Dietary needs",
+            "children": [
+              {
+                "label": "Ingredients unclear"
+              },
+              {
+                "label": "Questions slow the line"
+              }
+            ]
+          },
+          {
+            "label": "Limited mobility",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Crowded serving lane"
+              },
+              {
+                "label": "Few reachable seats"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil",
+        "object": "clock"
+      },
+      {
+        "label": "Ideas before break",
+        "note": "Collect suggestions without ruling them out on cost yet.",
+        "items": [
+          {
+            "label": "Menu",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Picture board"
+              },
+              {
+                "label": "Ingredient list checked by vendor"
+              },
+              {
+                "label": "Prices shown in class"
+              }
+            ]
+          },
+          {
+            "label": "Demand",
+            "children": [
+              {
+                "label": "Paper pre-orders"
+              },
+              {
+                "label": "Class totals"
+              },
+              {
+                "label": "Reserve some walk-up portions"
+              }
+            ]
+          },
+          {
+            "label": "Timing",
+            "children": [
+              {
+                "label": "Staggered release"
+              },
+              {
+                "label": "Earlier menu choices"
+              }
+            ]
+          }
+        ],
+        "finish": "dots"
+      },
+      {
+        "label": "Ideas at the counter",
+        "note": "Think about queues, choice and how easily someone can ask a question.",
+        "items": [
+          {
+            "label": "Service",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Separate collection point"
+              },
+              {
+                "label": "One quick-choice lane"
+              }
+            ]
+          },
+          {
+            "label": "Price",
+            "children": [
+              {
+                "label": "Rotating RM5 meal"
+              },
+              {
+                "label": "Smaller optional extras"
+              }
+            ]
+          },
+          {
+            "label": "Access",
+            "children": [
+              {
+                "label": "Low pickup shelf"
+              },
+              {
+                "label": "Keep routes clear"
+              },
+              {
+                "label": "Nearby seating"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Promising combinations",
+        "note": "Pair a change before break with one at the counter.",
+        "items": [
+          {
+            "label": "★ Known price + reserved portions",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Enough low-cost meals for late arrivals"
+              }
+            ]
+          },
+          {
+            "label": "★ Paper order + pickup lane",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Works without a phone"
+              },
+              {
+                "label": "Keep a queue for walk-ups"
+              }
+            ]
+          },
+          {
+            "label": "Ask the vendor",
+            "children": [
+              {
+                "label": "Staff available?"
+              },
+              {
+                "label": "Which menu details can be confirmed?"
+              }
+            ]
+          }
+        ],
+        "tag": "Explore together"
+      },
+      {
+        "label": "One-week test",
+        "note": "Compare waiting times and access on similar days.",
+        "items": [
+          {
+            "label": "Count the whole journey",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Walk both ways"
+              },
+              {
+                "label": "Wait time"
+              },
+              {
+                "label": "Minutes available to eat"
+              }
+            ]
+          },
+          {
+            "label": "Check fairness",
+            "children": [
+              {
+                "label": "RM5 choices left near the end"
+              },
+              {
+                "label": "Access to ingredient information"
+              }
+            ]
+          },
+          {
+            "label": "Listen to workers",
+            "children": [
+              {
+                "label": "Extra preparation time"
+              },
+              {
+                "label": "Which change can they sustain?"
+              }
+            ]
           }
         ]
       }
-    ],
-    "composition": "petals"
+    ]
   }
 ]

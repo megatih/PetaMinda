@@ -11,16 +11,30 @@ struct ExampleSelection {
     }
     var scope: Scope = .all
     var query = ""
+    var purpose: String?
+    var workspace: String?
+    var feature: String?
+    var filterCount: Int { [purpose, workspace, feature].compactMap { $0 }.count }
+    mutating func clearFilters() {
+        purpose = nil
+        workspace = nil
+        feature = nil
+    }
     var id: String?
 
     func results(_ catalog: ExampleCatalog) -> [ExampleTopic] {
-        switch scope {
-        case .all: catalog.results(query: query)
-        case .field(let field): catalog.results(in: field, query: query)
-        case .featured: catalog.results(query: query).filter(\.featured)
-        case .slides: catalog.results(query: query).filter { $0.slideCount > 0 }
-        case .schedule: catalog.results(query: query).filter { $0.taskCount > 0 }
-        case .worksheets: catalog.results(query: query).filter(\.hasWorksheet)
+        catalog.results(query: query).filter { topic in
+            if let purpose, topic.use != purpose { return false }
+            if let workspace, workspace != "Mind Map", !topic.views.contains(workspace) { return false }
+            if let feature, !topic.features.contains(feature) { return false }
+            switch scope {
+            case .all: return true
+            case .field(let field): return topic.field == field
+            case .featured: return topic.featured
+            case .slides: return topic.slideCount > 0
+            case .schedule: return topic.taskCount > 0
+            case .worksheets: return topic.hasWorksheet
+            }
         }
     }
 

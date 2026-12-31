@@ -1,648 +1,1286 @@
 [
   {
-    "id": "film",
+    "id": "memories",
     "field": "creative",
-    "title": "The last ferry",
-    "purpose": "Storyboard a short film around one crossing and a missed connection.",
-    "alt": "A strip of film curls around the bow of a ferry crossing a sunlit bay.",
-    "art": "film",
-    "intro": "A three-minute film follows Lin, a young projectionist carrying a borrowed film reel to a harbor screening. She catches the last ferry. The person with the projector is still on the pier. Tell the story almost entirely through looks and sounds.",
+    "title": "A world where people trade memories",
+    "center": "What if memories were money?",
+    "purpose": "A consistent fictional world and three story ideas that could happen only under its rules.",
+    "alt": "A gold-rimmed coin holds a sunny coast beside a face.",
+    "art": "memories",
+    "intro": "For our school creative writing contest, my friends and I want to imagine a world where people pay with memories. Which rules would give the characters genuinely difficult choices?",
+    "insight": "Invent incompatible possibilities freely before choosing one coherent set of rules. Follow each chosen rule into everyday life and into a character’s dilemma.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Replace the thing people trade or change one rule. Trace which occupations, relationships and plot twists would disappear.",
+    "activity": "Connect a rule about copying memories to a contradiction. Turn the conflict into a new story seed.",
+    "views": [
+      "Brainstorm",
+      "Bubble Web"
+    ],
+    "refs": [],
+    "composition": "cards",
+    "profile": 3,
     "palette": "Firelight",
     "typography": "Gallery",
-    "profile": 3,
-    "presentation": "Show the empty chair from the first shot again. Ask the audience when they understood who was missing and which sound carried that information.",
-    "sections": [
+    "links": [
       {
-        "label": "Opening image",
-        "note": "A deck chair faces the harbor. Lin sets a round tin on the next seat. Cut to the empty space beside it only after the ferry horn sounds.",
-        "object": "camera",
-        "items": [
-          {
-            "label": "Wide shot",
-            "icon": "multimedia.reel",
-            "children": [
-              { "label": "Two chairs" },
-              { "label": "Harbor lights" }
-            ]
-          },
-          {
-            "label": "Cut in",
-            "children": [
-              { "label": "Reel tin" },
-              { "label": "Handwritten label" }
-            ]
-          },
-          { "label": "Hold the gap" },
-          { "label": "One long horn" }
-        ]
+        "source": 29,
+        "target": 35,
+        "why": "Choosing a single owner answers the scarcity problem and gives a sale a lasting cost."
       },
       {
-        "label": "The mistake",
-        "note": "A phone vibrates on the metal seat. Lin turns toward the pier. Her friend is waving a projector case as the space between dock and ferry slowly widens.",
-        "object": "clock",
-        "items": [
-          { "label": "Seat vibration", "icon": "hardware.mobile" },
-          { "label": "Turn" },
-          {
-            "label": "Across the water",
-            "children": [
-              { "label": "Red scarf" },
-              { "label": "Heavy case" }
-            ]
-          },
-          { "label": "No dialogue" },
-          { "label": "Slow reveal" }
-        ]
-      },
-      {
-        "label": "Crossing",
-        "note": "Build an unhurried series of details. The tin rolls, a passenger stops it with a shoe and the passengers look at the label. Someone opens a pocket sketchbook.",
-        "object": "boat",
-        "items": [
-          { "label": "Rolling tin", "icon": "symbols.right" },
-          { "label": "A shoe stops it" },
-          {
-            "label": "Three glances",
-            "children": [
-              { "label": "Lin" },
-              { "label": "Passenger" },
-              { "label": "Child" }
-            ]
-          },
-          { "label": "Blank paper" },
-          { "label": "Ferry wake" }
-        ]
-      },
-      {
-        "label": "A new screen",
-        "note": "Lin draws the first frame from memory. A child adds the second. Pass a pencil along the row as the ferry lights come on. Show one hesitant hand before the first laugh.",
-        "object": "pencil",
-        "items": [
-          { "label": "First frame", "icon": "art.brush" },
-          { "label": "Second frame" },
-          { "label": "Pass the pencil" },
-          {
-            "label": "Hesitation",
-            "children": [
-              { "label": "Blank page" },
-              { "label": "Small smile" }
-            ]
-          },
-          { "label": "Shared laugh" }
-        ]
-      },
-      {
-        "label": "Last shot",
-        "note": "On the far side, the audience waits under a sheet hanging between posts. Lin holds up the sketchbook. Cut on the sound of pages flicking past.",
-        "object": "star",
-        "items": [
-          { "label": "Waiting crowd", "icon": "people.group" },
-          { "label": "White sheet" },
-          { "label": "Book held high" },
-          {
-            "label": "Cut to black",
-            "box": true
-          }
-        ]
-      },
-      {
-        "label": "Sound plan",
-        "note": "Record the seat rattle, horn and page turn as separate cues. Decide which one links the last two shots. Use a beat of silence where a spoken explanation might go.",
-        "object": "speaker",
-        "items": [
-          {
-            "label": "Pier",
-            "children": [
-              { "label": "Footsteps" },
-              { "label": "Horn" }
-            ]
-          },
-          {
-            "label": "Deck",
-            "icon": "symbols.comment",
-            "children": [
-              { "label": "Vibration" },
-              { "label": "Tin on steel" }
-            ]
-          },
-          {
-            "label": "Landing",
-            "children": [
-              { "label": "Wind" },
-              { "label": "Pages" }
-            ]
-          },
-          { "label": "One silence" }
-        ]
-      },
-      {
-        "label": "Production notes",
-        "note": "Arrange permission for the harbor and each performer. Give the team an indoor rehearsal with two chairs and a fan before planning the water shots.",
-        "object": "calendar",
-        "items": [
-          { "label": "Access", "icon": "documents.checklist" },
-          { "label": "Two chairs" },
-          {
-            "label": "Continuity",
-            "children": [
-              { "label": "Red scarf" },
-              { "label": "Tin label" },
-              { "label": "Drawing order" }
-            ]
-          },
-          { "label": "Weather option" },
-          { "label": "Picture edit" },
-          { "label": "Caption sounds" }
-        ]
+        "source": 37,
+        "target": 43,
+        "why": "Different witnesses can honestly remember different details. The plot can turn on which part each saw."
       }
     ],
-    "composition": "ribbon"
+    "work": [],
+    "sections": [
+      {
+        "label": "How might a trade work?",
+        "note": "Imagine completing a single trade. What can each person still remember afterwards?",
+        "items": [
+          {
+            "label": "Transfer",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Seller forgets"
+              },
+              {
+                "label": "Seller keeps a faded echo"
+              },
+              {
+                "label": "Buyer borrows for a day"
+              }
+            ]
+          },
+          {
+            "label": "Value",
+            "children": [
+              {
+                "label": "Intensity"
+              },
+              {
+                "label": "Rarity"
+              },
+              {
+                "label": "Number of people who share it"
+              }
+            ]
+          },
+          {
+            "label": "Storage",
+            "children": [
+              {
+                "label": "Glass coins"
+              },
+              {
+                "label": "Public vault"
+              },
+              {
+                "label": "Memories woven into cloth"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil",
+        "object": "clock"
+      },
+      {
+        "label": "What changes in society?",
+        "note": "Follow one rule into family life, a workplace and a classroom.",
+        "items": [
+          {
+            "label": "Work",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Memory appraisers"
+              },
+              {
+                "label": "Borrowed-skill tutors"
+              },
+              {
+                "label": "People who catalogue lost faces"
+              }
+            ]
+          },
+          {
+            "label": "Family",
+            "children": [
+              {
+                "label": "Shared memory savings"
+              },
+              {
+                "label": "Birthday recollections as gifts"
+              }
+            ]
+          },
+          {
+            "label": "Inequality",
+            "children": [
+              {
+                "label": "Rich collectors of childhoods"
+              },
+              {
+                "label": "People selling their happiest years"
+              }
+            ]
+          },
+          {
+            "label": "Protest",
+            "children": [
+              {
+                "label": "Free story circles"
+              },
+              {
+                "label": "Refusal to price family memories"
+              }
+            ]
+          }
+        ],
+        "finish": "dots",
+        "object": "house"
+      },
+      {
+        "label": "Contradictions to explore",
+        "note": "Try to break a promising rule with a counterexample.",
+        "items": [
+          {
+            "label": "Could copies destroy scarcity?",
+            "icon": "symbols.magnify"
+          },
+          {
+            "label": "Who trains if skills are for sale?",
+            "icon": "symbols.alert"
+          },
+          {
+            "label": "Who owns a shared childhood?"
+          }
+        ],
+        "object": "bulb"
+      },
+      {
+        "label": "Rules we keep",
+        "note": "Keep only rules that make the important choices in the story harder.",
+        "items": [
+          {
+            "label": "★ One coin, one owner",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Seller loses the experience"
+              },
+              {
+                "label": "No duplicate memories"
+              }
+            ]
+          },
+          {
+            "label": "★ Other witnesses remember",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "A shared event leaves several viewpoints"
+              }
+            ]
+          },
+          {
+            "label": "★ Facts can be retold",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "The feeling cannot be recreated"
+              }
+            ]
+          }
+        ],
+        "object": "book",
+        "tag": "Explore together"
+      },
+      {
+        "label": "Story seeds",
+        "note": "Choose a character who benefits from a trade and later regrets it.",
+        "items": [
+          {
+            "label": "The witness",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "A sibling describes a day the hero sold"
+              }
+            ]
+          },
+          {
+            "label": "The collector",
+            "children": [
+              {
+                "label": "Two honest memories disagree about a crime"
+              }
+            ]
+          },
+          {
+            "label": "The market",
+            "children": [
+              {
+                "label": "A child recognises the seller inside a coin"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      }
+    ]
   },
   {
-    "id": "game",
+    "id": "mystery",
     "field": "creative",
-    "title": "Post office in the clouds",
-    "purpose": "Design a small original game about delivering letters between floating islands.",
-    "alt": "A sealed letter floats beside a miniature post office on an island in the clouds.",
-    "art": "game",
-    "intro": "A tiny postal hut floats above a sea of clouds. Every morning the islands drift into a new arrangement. The player has one balloon, two letters and just enough daylight to bring a reply home. Prototype the first day with cards.",
+    "title": "A mystery told across three generations",
+    "center": "The thirteenth mark",
+    "purpose": "A three-generation plot with a fair chain of clues, a reversal and a personal consequence.",
+    "alt": "Two figures stand below a large clock over an old station.",
+    "art": "mystery",
+    "intro": "For a school fiction competition, I am plotting a family mystery. A stationmaster was accused of stealing relief funds. His granddaughter has one weekend before the station is demolished. How can readers solve it just before she does?",
+    "insight": "Separate what actually happened from the order in which the reader learns it. Track each clue through its innocent explanation and its eventual meaning.",
+    "use": "Writing & content outlines",
+    "reuse": "Change the family secret. Check each revelation against the real timeline and remove any clue the narrator could not have seen.",
+    "activity": "Compare the real sequence with the order of the acts. Follow the clue that makes the reveal fair.",
+    "views": [
+      "Bubble Web",
+      "Presentation"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 2,
     "palette": "Quartz",
     "typography": "Humanist",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "The promise",
-        "note": "Give each letter a small human reason to arrive. A baker wants to exchange starters and an astronomer wants someone to hear a new bell. The return trip is part of the job.",
-        "object": "envelope",
-        "items": [
-          { "label": "Baker’s note", "icon": "documents.text" },
-          { "label": "Bell invitation" },
-          { "label": "Bring one reply" },
-          { "label": "End before dusk" }
-        ]
+        "source": 9,
+        "target": 20,
+        "why": "The mechanism undermines Hana’s interpretation without giving away the locker."
       },
       {
-        "label": "Paper sky",
-        "note": "Place three island cards around the post office. One card shows the forecast wind. Leave space to rotate the sky when the evening card is drawn.",
-        "object": "cloud",
-        "items": [
-          { "label": "Home hut", "icon": "places.home" },
-          {
-            "label": "Three islands",
-            "children": [
-              { "label": "Oven Hill" },
-              { "label": "Bell Rock" },
-              { "label": "Cloud Garden" }
-            ]
-          },
-          { "label": "Wind card" },
-          { "label": "Dusk marker" }
-        ]
-      },
-      {
-        "label": "One turn",
-        "note": "First choose the letter you will carry. Follow a wind arrow or spend a ribbon to cross it. Hand over the letter and decide whether to wait for a reply.",
-        "object": "balloon",
-        "items": [
-          {
-            "label": "Load",
-            "icon": "numbers.n1",
-            "children": [
-              { "label": "One letter" },
-              { "label": "One ribbon" }
-            ]
-          },
-          {
-            "label": "Fly",
-            "icon": "numbers.n2",
-            "children": [
-              { "label": "With the wind" },
-              { "label": "Across the wind" }
-            ]
-          },
-          { "label": "Deliver", "icon": "numbers.n3" },
-          { "label": "Wait or leave?" }
-        ]
-      },
-      {
-        "label": "A tricky choice",
-        "note": "A detour through the garden offers a fresh ribbon. The detour uses one of the remaining turns. Ask players to predict the cost before revealing the evening wind.",
-        "object": "compass",
-        "items": [
-          {
-            "label": "Direct flight",
-            "children": [
-              { "label": "Save time" },
-              { "label": "No spare ribbon" }
-            ]
-          },
-          {
-            "label": "Garden stop",
-            "children": [
-              { "label": "Lose a turn" },
-              { "label": "Gain a ribbon" }
-            ]
-          },
-          { "label": "Wind change", "icon": "symbols.bang" },
-          { "label": "Return route" }
-        ]
-      },
-      {
-        "label": "Teach without text",
-        "note": "Give letters different silhouettes and repeat the same mark on the matching mailbox. Use short arrows for wind and a physical stack of daylight cards for time.",
-        "object": "palette",
-        "items": [
-          { "label": "Envelope shape", "icon": "documents.picture" },
-          { "label": "Mailbox mark" },
-          { "label": "Wind arrows" },
-          { "label": "Daylight stack" },
-          { "label": "Sound cue option" }
-        ]
-      },
-      {
-        "label": "Watch a playtest",
-        "note": "Let a player narrate their plan. Write down their first wrong turn and when the return journey became clear. Offer another round after changing a single rule.",
-        "object": "pencil",
-        "items": [
-          { "label": "First move", "icon": "documents.notepad" },
-          { "label": "Wrong turn" },
-          { "label": "Return decision" },
-          { "label": "Too easy?" },
-          {
-            "label": "One rule to try",
-            "box": true
-          }
-        ]
+        "source": 3,
+        "target": 29,
+        "why": "The stain turns an apparent theft into a question about moving the money."
       }
     ],
-    "composition": "talk"
+    "work": [],
+    "sections": [
+      {
+        "label": "What really happened",
+        "note": "Keep this chronology private while drafting. It fixes who could have seen each event.",
+        "items": [
+          {
+            "label": "1958 • grandfather Rahim",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "Moved relief cash during a leak"
+              },
+              {
+                "label": "Logged the new storage locker as 13"
+              },
+              {
+                "label": "Hid a signed handover slip in the clock"
+              },
+              {
+                "label": "Treasurer collected the cash next day"
+              }
+            ]
+          },
+          {
+            "label": "1989 • daughter Hana",
+            "children": [
+              {
+                "label": "Found a torn ledger"
+              },
+              {
+                "label": "Mistook 13 for a time"
+              },
+              {
+                "label": "Hid it to protect her father"
+              }
+            ]
+          },
+          {
+            "label": "Today • granddaughter Leila",
+            "children": [
+              {
+                "label": "Records the clock before demolition"
+              },
+              {
+                "label": "Wants to clear the family name"
+              }
+            ]
+          }
+        ],
+        "finish": "handDrawn",
+        "object": "clock"
+      },
+      {
+        "label": "What the reader sees",
+        "note": "Mark what the reader believes at the end of each act.",
+        "items": [
+          {
+            "label": "Act I",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Auctioneer finds thirteen marks on the dial"
+              },
+              {
+                "label": "Leila hears the theft story"
+              }
+            ]
+          },
+          {
+            "label": "Act II",
+            "children": [
+              {
+                "label": "Hana reveals the ledger"
+              },
+              {
+                "label": "Clockmaker proves twelve-hour mechanism"
+              },
+              {
+                "label": "Town archive shows numbered lockers"
+              }
+            ]
+          },
+          {
+            "label": "Act III",
+            "children": [
+              {
+                "label": "Leila opens the clock case with its keeper"
+              },
+              {
+                "label": "Receipt matches the charity’s deposit book"
+              }
+            ]
+          }
+        ],
+        "object": "book"
+      },
+      {
+        "label": "Clue ledger",
+        "note": "Track where each clue first appears and what it means after the reveal.",
+        "items": [
+          {
+            "label": "Number 13",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "First reading • impossible hour"
+              },
+              {
+                "label": "True reading • locker number"
+              }
+            ]
+          },
+          {
+            "label": "Water stain",
+            "children": [
+              {
+                "label": "First reading • age"
+              },
+              {
+                "label": "True reading • leak behind the old safe"
+              }
+            ]
+          },
+          {
+            "label": "Receipt fragment",
+            "children": [
+              {
+                "label": "First reading • missing cash"
+              },
+              {
+                "label": "True reading • transfer to charity treasurer"
+              }
+            ]
+          }
+        ],
+        "object": "compass"
+      },
+      {
+        "label": "Emotional ending",
+        "note": "Give each generation a different reason for caring about the same object.",
+        "items": [
+          {
+            "label": "Rahim",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Cleared by matching records"
+              }
+            ]
+          },
+          {
+            "label": "Hana",
+            "children": [
+              {
+                "label": "Must explain hiding evidence"
+              }
+            ]
+          },
+          {
+            "label": "Leila",
+            "children": [
+              {
+                "label": "Publish the complete story or protect her mother?"
+              }
+            ]
+          }
+        ],
+        "object": "house"
+      },
+      {
+        "label": "Fairness check",
+        "note": "Check that a careful reader could have noticed the answer before the ending.",
+        "items": [
+          {
+            "label": "Before the reveal",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Show the locker numbers"
+              },
+              {
+                "label": "Let the audience notice the stain"
+              }
+            ]
+          },
+          {
+            "label": "After the reveal",
+            "children": [
+              {
+                "label": "Explain why the receipt survived"
+              },
+              {
+                "label": "Resolve who collected the money"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      }
+    ],
+    "presentation": "Compare the real sequence with the order of the acts. Follow the clue that makes the reveal fair."
   },
   {
-    "id": "sound",
+    "id": "cinema",
     "field": "creative",
-    "title": "A market in stereo",
-    "purpose": "Record an audio postcard with foreground detail and a strong ending.",
-    "alt": "A stereo recorder picks up sounds beside a market stall with a striped awning.",
-    "art": "sound",
-    "intro": "Make a 45-second audio postcard of a weekend fruit market for a friend who has never been there. Build a sense of distance, then bring the listener close to one familiar sound.",
+    "title": "Our student documentary about the last cinema in town",
+    "center": "The last screen in town",
+    "purpose": "A documentary treatment with a shooting list, evidence plan and two possible endings.",
+    "alt": "A cinema, film reel, audience and admission ticket.",
+    "art": "cinema",
+    "intro": "Our media club has twelve minutes of screen time at the student film festival. The town cinema may close. How can we tell the story fairly when the owner and the people trying to save it disagree?",
+    "insight": "Plan the film twice, once by whose evidence is needed and once by the viewing order. Make room for a finding that contradicts the director’s favourite ending.",
+    "use": "Writing & content outlines",
+    "reuse": "Change the threatened place. List the claim each interview can support and the claim that still needs records.",
+    "activity": "Reorder two scenes in the presentation and check when the audience learns why the cinema matters.",
+    "views": [
+      "Bubble Groups",
+      "Presentation"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 1,
     "palette": "Boardwalk",
     "typography": "Workshop",
-    "profile": 1,
-    "sections": [
+    "links": [
       {
-        "label": "Listen first",
-        "note": "Walk the route once with the recorder off. Find a repeated sound that can open and close the piece. Ask permission before recording an identifiable voice.",
-        "object": "speaker",
-        "items": [
-          { "label": "Far crowd", "icon": "people.group" },
-          { "label": "Close sound" },
-          { "label": "Repeated rhythm" },
-          { "label": "Voice permission" }
-        ]
+        "source": 3,
+        "target": 44,
+        "why": "A sold-out special evening cannot establish regular demand."
       },
       {
-        "label": "Three positions",
-        "note": "Mark the entrance, the stall and a quiet side lane. Describe how the sound changes at each place. Keep the stallholder’s working space clear.",
-        "object": "compass",
-        "items": [
-          {
-            "label": "Gate",
-            "children": [
-              { "label": "Cart wheels" },
-              { "label": "Footsteps" }
-            ]
-          },
-          {
-            "label": "Counter",
-            "icon": "places.food",
-            "children": [
-              { "label": "Paper bag" },
-              { "label": "Fruit on scale" }
-            ]
-          },
-          {
-            "label": "Lane",
-            "children": [
-              { "label": "Distant calls" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Make a take",
-        "note": "Leave a few seconds of quiet before the main action. Record an extra stretch of the market ambience for the edit. Note which side of the stall you stood on.",
-        "object": "clock",
-        "items": [
-          { "label": "Lead-in", "icon": "hardware.stopwatch" },
-          { "label": "One exchange" },
-          { "label": "Room to end" },
-          { "label": "Ambient bed" },
-          { "label": "Position note" }
-        ]
-      },
-      {
-        "label": "Edit the arc",
-        "note": "Budget ten seconds for arrival, twenty for the stall and fifteen to drift back out. Let the bag rustle take over from the wheels, then bring the wheels back.",
-        "object": "monitor",
-        "items": [
-          {
-            "label": "Arrival",
-            "icon": "numbers.n1",
-            "children": [
-              { "label": "10 seconds" }
-            ]
-          },
-          {
-            "label": "Stall",
-            "icon": "numbers.n2",
-            "children": [
-              { "label": "20 seconds" }
-            ]
-          },
-          {
-            "label": "Departure",
-            "icon": "numbers.n3",
-            "children": [
-              { "label": "15 seconds" }
-            ]
-          },
-          { "label": "Last sound" }
-        ]
-      },
-      {
-        "label": "Share a copy",
-        "note": "Play the piece through one small speaker and then headphones. Include a short description for listeners who cannot hear the cues. Let the contributor check their credit.",
-        "object": "envelope",
-        "items": [
-          { "label": "Speaker check", "icon": "multimedia.speaker" },
-          { "label": "Headphones" },
-          { "label": "Sound description" },
-          { "label": "Credit" },
-          {
-            "label": "Final cut",
-            "box": true
-          }
-        ]
+        "source": 15,
+        "target": 47,
+        "why": "Prepare a truthful version of the film even if the financial evidence stays private."
       }
     ],
-    "composition": "wings"
+    "work": [],
+    "sections": [
+      {
+        "label": "Central question",
+        "note": "Ask what would disappear if the cinema closed besides the chance to see a film.",
+        "items": [
+          {
+            "label": "Is there still an audience?",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "Normal weekdays"
+              },
+              {
+                "label": "Special screenings"
+              }
+            ]
+          },
+          {
+            "label": "Can the building pay its way?",
+            "children": [
+              {
+                "label": "Operating costs"
+              },
+              {
+                "label": "Repairs"
+              },
+              {
+                "label": "Alternative uses"
+              }
+            ]
+          },
+          {
+            "label": "Who would lose something?",
+            "children": [
+              {
+                "label": "Regulars"
+              },
+              {
+                "label": "Staff"
+              },
+              {
+                "label": "Nearby shops"
+              }
+            ]
+          }
+        ],
+        "finish": "handDrawn",
+        "object": "camera"
+      },
+      {
+        "label": "Voices and evidence",
+        "note": "Distinguish a personal memory from a claim the team can verify independently.",
+        "items": [
+          {
+            "label": "Owner",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Cost records with permission"
+              },
+              {
+                "label": "What would change the decision?"
+              }
+            ]
+          },
+          {
+            "label": "Projectionist",
+            "children": [
+              {
+                "label": "A shift from opening to closing"
+              },
+              {
+                "label": "What happens behind the screen?"
+              }
+            ]
+          },
+          {
+            "label": "Young residents",
+            "children": [
+              {
+                "label": "Film club proposal"
+              },
+              {
+                "label": "What would bring them back?"
+              }
+            ]
+          },
+          {
+            "label": "Local trader",
+            "children": [
+              {
+                "label": "Compare two ordinary evenings"
+              },
+              {
+                "label": "Avoid relying on one memory"
+              }
+            ]
+          }
+        ],
+        "object": "speaker"
+      },
+      {
+        "label": "Twelve-minute cut",
+        "note": "Read the scene timings aloud and decide where the audience needs a pause.",
+        "items": [
+          {
+            "label": "0–2 • enter",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "A projector starts"
+              },
+              {
+                "label": "Three people sit in a large room"
+              }
+            ]
+          },
+          {
+            "label": "2–5 • pressure",
+            "children": [
+              {
+                "label": "Owner’s numbers"
+              },
+              {
+                "label": "Staff describe trade-offs"
+              }
+            ]
+          },
+          {
+            "label": "5–8 • memory",
+            "children": [
+              {
+                "label": "Family photographs with consent"
+              },
+              {
+                "label": "Young people challenge nostalgia"
+              }
+            ]
+          },
+          {
+            "label": "8–11 • test",
+            "children": [
+              {
+                "label": "Follow a community screening"
+              },
+              {
+                "label": "Compare with usual ticket sales"
+              }
+            ]
+          },
+          {
+            "label": "11–12 • outcome",
+            "children": [
+              {
+                "label": "Hold on the closing doors"
+              },
+              {
+                "label": "State what remains undecided"
+              }
+            ]
+          }
+        ],
+        "object": "clock"
+      },
+      {
+        "label": "What could change the ending?",
+        "note": "Keep an alternative ending ready if a planned interview falls through.",
+        "items": [
+          {
+            "label": "Screening fills",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Ask what happens on a normal Tuesday"
+              }
+            ]
+          },
+          {
+            "label": "Screening struggles",
+            "children": [
+              {
+                "label": "Ask what stopped people attending"
+              }
+            ]
+          },
+          {
+            "label": "Owner declines figures",
+            "children": [
+              {
+                "label": "Explain what could not be checked"
+              }
+            ]
+          }
+        ],
+        "object": "bulb"
+      },
+      {
+        "label": "Before showing it",
+        "note": "Confirm permissions and check that the final edit represents each speaker fairly.",
+        "items": [
+          {
+            "label": "Check permissions",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Archive photographs"
+              },
+              {
+                "label": "Identifiable audience members"
+              }
+            ]
+          },
+          {
+            "label": "Verify disputed facts",
+            "children": [
+              {
+                "label": "Offer a chance to respond"
+              },
+              {
+                "label": "Correct the final captions"
+              }
+            ]
+          }
+        ],
+        "object": "flag"
+      }
+    ],
+    "presentation": "Reorder two scenes in the presentation and check when the audience learns why the cinema matters."
   },
   {
-    "id": "mural",
+    "id": "festival",
     "field": "creative",
-    "title": "Four seasons on a wall",
-    "purpose": "Co-design a community mural that changes as you walk past it.",
-    "alt": "A broad brush sweeps a stroke of teal paint across a brick wall.",
-    "art": "mural",
-    "intro": "A courtyard wall has four recessed panels. People walking toward the school see the left edges first. People coming from the market see the right. Make a paper model that tells a different seasonal story in each direction.",
+    "title": "Designing our school’s multicultural arts festival identity",
+    "center": "A festival everyone recognises",
+    "purpose": "Two coherent identity directions and a test plan that gives every partner a voice.",
+    "alt": "A flower design appears beside a printed programme and a ticket.",
+    "art": "festival",
+    "intro": "Five cultural societies share our school arts festival. The student design team needs an identity that works in several scripts, on a banner at the gate and on a phone screen. How can every society help shape it?",
+    "insight": "Collect visual ideas from each community before narrowing the field. Develop each strong idea across several sizes and languages so one beautiful poster cannot decide the whole identity.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Replace the festival, languages and uses. Ask each partner which symbols are appropriate to share and what must stay specific to them.",
+    "activity": "Change the festival sketch, then group possible designs by how well they work on small tickets.",
+    "views": [
+      "Brainstorm",
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "ribbon",
+    "profile": 3,
     "palette": "Wildflower",
     "typography": "Humanist",
-    "profile": 3,
-    "sections": [
+    "links": [
       {
-        "label": "Meet the wall",
-        "note": "Sketch the wall from the two approaches. Mark doors, fixed signs and places where a passerby can pause. Use photographs made with the site owner’s permission.",
-        "object": "house",
-        "items": [
-          { "label": "School approach", "icon": "art.image" },
-          { "label": "Market approach" },
-          { "label": "Four panels" },
-          { "label": "Existing signs" },
-          { "label": "Pause points" }
-        ]
+        "source": 8,
+        "target": 39,
+        "why": "The mark makes the meeting place visible without borrowing a single group’s emblem."
       },
       {
-        "label": "Local seasons",
-        "note": "Ask residents for changes they notice in the yard. Choose four moments that fit their year. The sample follows a tree through rain, new leaves, flowers and fruit.",
-        "object": "sprout",
+        "source": 35,
+        "target": 54,
+        "why": "Shrink both designs before choosing the rhythm idea. A full-size poster can hide this problem."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "Gather the raw material",
+        "note": "Gather shapes, sounds and stories from people willing to share them.",
         "items": [
           {
-            "label": "Rain",
-            "icon": "industries.nature",
+            "label": "Sounds",
+            "icon": "symbols.question",
             "children": [
-              { "label": "Dark bark" },
-              { "label": "Puddles" }
+              {
+                "label": "Overlapping rhythms"
+              },
+              {
+                "label": "Intervals of silence"
+              },
+              {
+                "label": "Call and response"
+              }
             ]
           },
           {
-            "label": "New leaves",
+            "label": "Places",
             "children": [
-              { "label": "Green tips" }
+              {
+                "label": "Shared square"
+              },
+              {
+                "label": "Five paths"
+              },
+              {
+                "label": "Common skyline"
+              }
             ]
           },
           {
-            "label": "Flowers",
+            "label": "Actions",
             "children": [
-              { "label": "Pollinators" }
+              {
+                "label": "Passing food"
+              },
+              {
+                "label": "Weaving"
+              },
+              {
+                "label": "Opening a door"
+              }
             ]
           },
           {
-            "label": "Fruit",
+            "label": "Words",
             "children": [
-              { "label": "Birds" },
-              { "label": "Seed fall" }
+              {
+                "label": "Welcome in each script"
+              },
+              {
+                "label": "Festival name"
+              },
+              {
+                "label": "Short local sayings"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil"
+      },
+      {
+        "label": "Ways to combine",
+        "note": "Try combining two ideas before deciding which is strongest.",
+        "items": [
+          {
+            "label": "One form",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Five paths meeting in a square"
+              }
+            ]
+          },
+          {
+            "label": "One pattern",
+            "children": [
+              {
+                "label": "Rhythms repeated as stripes"
+              }
+            ]
+          },
+          {
+            "label": "One family",
+            "children": [
+              {
+                "label": "Different shapes built on the same grid"
+              }
+            ]
+          }
+        ],
+        "finish": "dots",
+        "object": "brush"
+      },
+      {
+        "label": "Community review",
+        "note": "Ask contributors what a design might suggest outside its original context.",
+        "items": [
+          {
+            "label": "Check meanings",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Ask before using protected motifs"
+              },
+              {
+                "label": "Record where each idea came from"
+              }
+            ]
+          },
+          {
+            "label": "Equal presence",
+            "children": [
+              {
+                "label": "Readable script sizes"
+              },
+              {
+                "label": "No group reduced to decoration"
+              }
+            ]
+          },
+          {
+            "label": "Practical tests",
+            "children": [
+              {
+                "label": "One colour"
+              },
+              {
+                "label": "Distant sign"
+              },
+              {
+                "label": "Small programme icon"
+              }
             ]
           }
         ]
       },
       {
-        "label": "Two readings",
-        "note": "Place the tree on the front faces. Hide the small pollinators along the school-facing edges and birds on the market-facing edges. Test the idea using folded card.",
-        "object": "compass",
+        "label": "Two directions to develop",
+        "note": "Make the two directions different enough to invite a genuine choice.",
         "items": [
           {
-            "label": "Straight on",
+            "label": "★ Meeting paths",
+            "icon": "emotions.thumbup",
+            "box": true,
             "children": [
-              { "label": "Tree silhouette" }
+              {
+                "label": "Mark",
+                "children": [
+                  {
+                    "label": "Open centre with five entrances"
+                  }
+                ]
+              },
+              {
+                "label": "Type",
+                "children": [
+                  {
+                    "label": "Shared baseline and generous space"
+                  }
+                ]
+              },
+              {
+                "label": "Application",
+                "children": [
+                  {
+                    "label": "Street map and banners"
+                  }
+                ]
+              },
+              {
+                "label": "Risk",
+                "children": [
+                  {
+                    "label": "May look like a transport logo"
+                  }
+                ]
+              }
             ]
           },
           {
-            "label": "From school",
+            "label": "★ Shared rhythm",
+            "icon": "emotions.thumbup",
+            "box": true,
             "children": [
-              { "label": "Insects" }
+              {
+                "label": "Mark",
+                "children": [
+                  {
+                    "label": "Five bands in a repeated beat"
+                  }
+                ]
+              },
+              {
+                "label": "Type",
+                "children": [
+                  {
+                    "label": "Flexible blocks for different scripts"
+                  }
+                ]
+              },
+              {
+                "label": "Application",
+                "children": [
+                  {
+                    "label": "Tickets and moving titles"
+                  }
+                ]
+              },
+              {
+                "label": "Risk",
+                "children": [
+                  {
+                    "label": "Fine bands disappear at small sizes"
+                  }
+                ]
+              }
             ]
-          },
-          {
-            "label": "From market",
-            "children": [
-              { "label": "Birds" }
-            ]
-          },
-          { "label": "Folded test", "icon": "art.brush" }
-        ]
+          }
+        ],
+        "sketch": "festival",
+        "tag": "Explore together"
       },
       {
-        "label": "Work together",
-        "note": "Give each group a common scale and a palette with strong light and dark values. Leave one shared shape across the panel boundaries so the wall reads as a single piece.",
-        "object": "palette",
+        "label": "Choose through prototypes",
+        "note": "Compare a small ticket with a distant banner and change the design that loses its shape.",
         "items": [
           {
-            "label": "Group roles",
-            "icon": "people.team",
+            "label": "Make the same three items for each",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "Residents" },
-              { "label": "Students" },
-              { "label": "Artist" }
+              {
+                "label": "Banner"
+              },
+              {
+                "label": "Ticket"
+              },
+              {
+                "label": "Phone icon"
+              }
             ]
           },
-          { "label": "Value contrast" },
-          { "label": "Shared trunk" },
-          { "label": "Panel joins" },
-          { "label": "Signature space" }
-        ]
-      },
-      {
-        "label": "Test at scale",
-        "note": "Photograph the model from standing and seated heights. Ask a first-time viewer to describe the order they noticed. Decide where a large-print caption belongs.",
-        "object": "camera",
-        "items": [
-          { "label": "Two heights", "icon": "documents.picture" },
-          { "label": "First impression" },
-          { "label": "Legible forms?" },
-          { "label": "Caption location" },
-          { "label": "Second model" }
-        ]
-      },
-      {
-        "label": "Keep it alive",
-        "note": "Agree on who can approve future alterations. Store the color samples alongside a photograph of the finished wall and a list of people who want credit.",
-        "object": "calendar",
-        "items": [
-          { "label": "Site permission", "icon": "symbols.tick" },
-          { "label": "Color record" },
-          { "label": "Artist credits" },
-          { "label": "Care contact" },
           {
-            "label": "Annual walk",
-            "box": true
+            "label": "Ask each group",
+            "children": [
+              {
+                "label": "What feels recognisable?"
+              },
+              {
+                "label": "What has been overlooked?"
+              }
+            ]
+          },
+          {
+            "label": "Decision",
+            "children": [
+              {
+                "label": "Keep the stronger system"
+              },
+              {
+                "label": "Return disputed symbols for revision"
+              }
+            ]
           }
         ]
       }
-    ],
-    "composition": "petals"
+    ]
   },
   {
-    "id": "stage",
+    "id": "band",
     "field": "creative",
-    "title": "The traveling stage",
-    "purpose": "Shape a performance from local stories in two languages.",
-    "alt": "Red curtains part around a circle of light on a stage.",
-    "art": "stage",
-    "intro": "A small theater group collects stories about waiting for a bus. The stage fits in a van. At each stop the audience brings a different mix of languages. Plan a twenty-minute show that a newcomer can follow from either side of the room.",
+    "title": "Our band’s first audition went badly",
+    "center": "Can our band earn a second audition?",
+    "purpose": "A rehearsal plan that protects the strongest part of the performance and tests each proposed fix.",
+    "alt": "A microphone, a drum and music notes surround a rehearsal mixer.",
+    "art": "band",
+    "intro": "Our band has one more chance to audition for the school arts night. The judges praised the chorus but heard a shaky opening, a buried vocal and a confused ending. We have three rehearsals left.",
+    "insight": "Separate what the recording reveals from what each member thinks caused it. Vote on fixes, assign rehearsal time and listen again from the audience’s position.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Pick a real performance. Mark three moments in the recording and ask each member to suggest a cause before assigning blame.",
+    "activity": "Read the rehearsal comments and add one listening test that would tell the band if its timing improved.",
+    "views": [
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "cards",
+    "profile": 2,
     "palette": "Rosewood",
     "typography": "Book Club",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "Collect stories",
-        "note": "Invite one memory of a late bus and one of an unexpected conversation. Confirm how each contributor wants their words used, changed and credited.",
-        "object": "book",
-        "items": [
-          { "label": "Late bus", "icon": "hardware.clock" },
-          { "label": "A stranger speaks" },
-          {
-            "label": "Permission",
-            "children": [
-              { "label": "Use" },
-              { "label": "Adapt" },
-              { "label": "Credit" }
-            ]
-          },
-          { "label": "Keep private" }
-        ]
+        "source": 12,
+        "target": 26,
+        "why": "A common start can solve an entry problem without cutting the introduction."
       },
       {
-        "label": "Find the spine",
-        "note": "Follow a paper ticket as it changes hands. One person wants to go home, one is starting a night shift and the third has nowhere in particular to be.",
-        "object": "pencil",
-        "items": [
-          { "label": "Paper ticket", "icon": "documents.text" },
-          {
-            "label": "Three travelers",
-            "children": [
-              { "label": "Going home" },
-              { "label": "Starting work" },
-              { "label": "Passing time" }
-            ]
-          },
-          { "label": "Shared bench" },
-          { "label": "Last departure" }
-        ]
-      },
-      {
-        "label": "Two languages",
-        "note": "Let one performer tell the first memory in their language and a second show the action before answering in another. Give the audience a visual anchor at each change.",
-        "object": "speaker",
-        "items": [
-          { "label": "First memory", "icon": "people.chat" },
-          { "label": "Repeat a gesture" },
-          { "label": "Second voice" },
-          { "label": "Shared refrain" },
-          {
-            "label": "Caption cards",
-            "children": [
-              { "label": "Large type" },
-              { "label": "Clear sightline" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Carry the set",
-        "note": "Pack the bench, timetable and ticket roll in the order they will be unloaded. Mark a second arrangement for rooms with a narrow entrance.",
-        "object": "briefcase",
-        "items": [
-          { "label": "Folding bench", "icon": "hardware.tools" },
-          { "label": "Timetable board" },
-          { "label": "Ticket roll" },
-          { "label": "Narrow room" },
-          { "label": "Load order" }
-        ]
-      },
-      {
-        "label": "Rehearse",
-        "note": "Time the opening at four minutes, the three encounters at four minutes each and the ending at four. Try one rehearsal without speech to see which actions remain clear.",
-        "object": "clock",
-        "items": [
-          {
-            "label": "Opening",
-            "children": [
-              { "label": "4 minutes" }
-            ]
-          },
-          {
-            "label": "Encounters",
-            "icon": "hardware.stopwatch",
-            "children": [
-              { "label": "Three scenes" },
-              { "label": "12 minutes" }
-            ]
-          },
-          {
-            "label": "Ending",
-            "children": [
-              { "label": "4 minutes" }
-            ]
-          },
-          { "label": "Silent run" }
-        ]
-      },
-      {
-        "label": "After the show",
-        "note": "Give audience members a card for a word or drawing they remember. Read the cards with the performers and ask contributors which changes they welcome before the next stop.",
-        "object": "envelope",
-        "items": [
-          { "label": "Audience cards", "icon": "documents.notepad" },
-          { "label": "Performer circle" },
-          { "label": "Contributor check" },
-          { "label": "Next venue" },
-          {
-            "label": "Revise the ending",
-            "box": true
-          }
-        ]
+        "source": 5,
+        "target": 39,
+        "why": "The singer’s position on stage cannot tell us what the audience hears."
       }
     ],
-    "composition": "cards"
+    "work": [],
+    "sections": [
+      {
+        "label": "Replay the audition",
+        "note": "Locate the first moment the recording drifts from the intended beat.",
+        "items": [
+          {
+            "label": "Opening • 0:12",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Two instruments enter early"
+              }
+            ]
+          },
+          {
+            "label": "Verse • 0:50",
+            "children": [
+              {
+                "label": "Lyrics hard to hear at the back"
+              }
+            ]
+          },
+          {
+            "label": "Chorus • 1:15",
+            "children": [
+              {
+                "label": "Judges liked the shared rhythm"
+              }
+            ]
+          },
+          {
+            "label": "Final bars • 3:20",
+            "children": [
+              {
+                "label": "Two different endings"
+              }
+            ]
+          }
+        ],
+        "finish": "lines",
+        "object": "speaker"
+      },
+      {
+        "label": "What each member heard",
+        "note": "Compare what members heard on stage with what the recording captured.",
+        "items": [
+          {
+            "label": "Drummer",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "No agreed count-in"
+              }
+            ]
+          },
+          {
+            "label": "Singer",
+            "children": [
+              {
+                "label": "Keys and guitar fill the same moments"
+              }
+            ]
+          },
+          {
+            "label": "Guitarist",
+            "children": [
+              {
+                "label": "Could not see the final cue"
+              }
+            ]
+          },
+          {
+            "label": "Keyboard player",
+            "children": [
+              {
+                "label": "Last rehearsal used an older arrangement"
+              }
+            ]
+          }
+        ],
+        "comment": "Let’s mark the exact moment we lose the beat before choosing a fix.",
+        "object": "clock"
+      },
+      {
+        "label": "Keep, change or drop",
+        "note": "Separate a useful rehearsal habit from a change that needs testing.",
+        "items": [
+          {
+            "label": "Keep",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Chorus rhythm"
+              },
+              {
+                "label": "Short introduction"
+              }
+            ]
+          },
+          {
+            "label": "Drop",
+            "children": [
+              {
+                "label": "Extra fills during lines of singing"
+              }
+            ]
+          },
+          {
+            "label": "Try",
+            "children": [
+              {
+                "label": "One count-in"
+              },
+              {
+                "label": "Quieter verse arrangement"
+              },
+              {
+                "label": "Shared ending cue"
+              }
+            ]
+          }
+        ],
+        "object": "gear"
+      },
+      {
+        "label": "Vote and assign",
+        "note": "Give the most supported change an owner and a repeatable listening test.",
+        "items": [
+          {
+            "label": "Ten dots • two per member",
+            "icon": "people.chat",
+            "box": true,
+            "children": [
+              {
+                "label": "Verse balance • 4"
+              },
+              {
+                "label": "Common ending • 4"
+              },
+              {
+                "label": "Opening • 2"
+              }
+            ]
+          },
+          {
+            "label": "Rehearsal 1 • musical lead",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Mark one agreed arrangement"
+              },
+              {
+                "label": "Practise the ending and opening"
+              }
+            ]
+          },
+          {
+            "label": "Rehearsal 2 • singer and players",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Compare two verse versions"
+              },
+              {
+                "label": "Ask a listener at the back"
+              }
+            ]
+          },
+          {
+            "label": "Rehearsal 3 • whole band",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Record a full take"
+              },
+              {
+                "label": "Check all three trouble spots"
+              }
+            ]
+          }
+        ],
+        "object": "chart"
+      },
+      {
+        "label": "Ready for the second audition?",
+        "note": "Play the same section again and compare both recordings at the same point.",
+        "items": [
+          {
+            "label": "Can a listener repeat the words?",
+            "icon": "flags.greenflag"
+          },
+          {
+            "label": "Do we start and stop together?"
+          },
+          {
+            "label": "Did the chorus keep its energy?"
+          }
+        ],
+        "object": "trophy",
+        "tag": "Follow up"
+      }
+    ]
   }
 ]

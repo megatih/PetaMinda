@@ -1,599 +1,1395 @@
 [
   {
-    "id": "commons",
+    "id": "beach",
     "field": "earth",
-    "title": "The grazing commons",
-    "purpose": "Compare seasonal land needs from the perspectives of herders and neighbors.",
-    "alt": "A long-haired cow and calf stand among yellow wildflowers below snowy peaks.",
-    "art": "commons",
-    "intro": "A fictional upland community shares seasonal grazing land. A family needs a route for moving cattle, a village depends on the spring and another group is restoring a grass slope. Use a transparent sheet for each account, then make one map of the points of agreement.",
+    "title": "Geography challenge • our disappearing beach",
+    "center": "What could protect our beach?",
+    "purpose": "A geography presentation comparing three strategies, with the maps and interviews needed to defend a choice.",
+    "alt": "Three curving shorelines meet the sea below a row of houses.",
+    "art": "beach",
+    "intro": "Our geography class has a shoreline map, interviews and a planning challenge. We must defend one proposal for a fictional fishing town in front of a mock council. Whose needs could our favourite plan overlook?",
+    "insight": "Separate the town’s priorities from the proposals. Compare every option against the same shoreline, neighbours and time horizon. Leave engineering conclusions to a site assessment.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Replace the imagined shoreline with another site. Add its land use, access needs, local evidence and groups likely to carry the cost.",
+    "activity": "Trace the links from shoreline evidence to a proposed response. Flag what the next survey must check.",
+    "views": [
+      "3D Map",
+      "Bubble Web"
+    ],
+    "refs": [
+      {
+        "title": "NOAA repository • Shoreline management options",
+        "url": "https://repository.library.noaa.gov/view/noaa/50861/noaa_50861_DS1.pdf#page=5"
+      }
+    ],
+    "composition": "columns",
+    "profile": 1,
     "palette": "Moss",
     "typography": "Book Club",
-    "profile": 1,
-    "presentation": "Remove one route from the shared map and ask who loses access. Restore it, then invite a different group to redraw the agreement for a dry year.",
-    "sections": [
+    "links": [
       {
-        "label": "Seasonal round",
-        "note": "Start with a calendar drawn by the herding families. Choose a range of possible dates for departure and return. Mark the decisions that depend on weather.",
-        "object": "mountain",
-        "items": [
-          { "label": "Lower meadows", "icon": "places.home" },
-          {
-            "label": "Spring route",
-            "children": [
-              { "label": "Stream crossing" },
-              { "label": "Rest area" }
-            ]
-          },
-          { "label": "High pasture" },
-          {
-            "label": "Return window",
-            "children": [
-              { "label": "Early snow" },
-              { "label": "Grass condition" }
-            ]
-          }
-        ]
+        "source": 5,
+        "target": 45,
+        "why": "A new building inland is only a workable option if fishers can still reach their boats."
       },
       {
-        "label": "Water points",
-        "note": "Walk the paper route from the spring to the lower fields. Ask who needs water at each place, when they arrive and which path they use to reach it.",
-        "object": "cloud",
-        "items": [
-          { "label": "Spring", "icon": "industries.nature" },
-          { "label": "Village supply" },
-          {
-            "label": "Troughs",
-            "children": [
-              { "label": "Upper trail" },
-              { "label": "Lower trail" }
-            ]
-          },
-          { "label": "Dry season" },
-          { "label": "Access paths" }
-        ]
-      },
-      {
-        "label": "Different voices",
-        "note": "Ask whose account is missing from the meeting. Include people who tend animals daily, those who move seasonally and people who manage fields or care work at home.",
-        "object": "house",
-        "items": [
-          {
-            "label": "Herders",
-            "icon": "people.group",
-            "children": [
-              { "label": "Mobile families" },
-              { "label": "Hired workers" }
-            ]
-          },
-          {
-            "label": "Neighbors",
-            "children": [
-              { "label": "Water users" },
-              { "label": "Growers" }
-            ]
-          },
-          { "label": "Women’s group" },
-          { "label": "Young people" }
-        ]
-      },
-      {
-        "label": "Read the grass",
-        "note": "Compare a set of fictional dated photographs with notes from local observers. Identify where the records agree about exposed soil and where they refer to different seasons.",
-        "object": "sprout",
-        "items": [
-          { "label": "Photo pairs", "icon": "documents.picture" },
-          { "label": "Local observations" },
-          { "label": "Season and place" },
-          {
-            "label": "Open soil",
-            "children": [
-              { "label": "Recurring" },
-              { "label": "New patch" }
-            ]
-          },
-          { "label": "Missing dates" }
-        ]
-      },
-      {
-        "label": "Share a route",
-        "note": "A restoration area overlaps the usual stream crossing. Sketch a detour and a time-limited crossing. Compare the extra travel, water access and likely effects on the slope.",
-        "object": "bridge",
-        "items": [
-          { "label": "Overlap", "icon": "symbols.bang" },
-          {
-            "label": "Detour",
-            "children": [
-              { "label": "Extra time" },
-              { "label": "Steep ground" }
-            ]
-          },
-          {
-            "label": "Timed crossing",
-            "children": [
-              { "label": "Who opens it?" },
-              { "label": "Water access" }
-            ]
-          },
-          { "label": "Trial choice" }
-        ]
-      },
-      {
-        "label": "Review together",
-        "note": "Agree on a short review after the first movement. Name a contact for a blocked route, a place to record concerns and a way to reopen the decision.",
-        "object": "calendar",
-        "items": [
-          { "label": "Meeting date", "icon": "calendar.calendar_blank" },
-          { "label": "Contact person" },
-          { "label": "Concerns log" },
-          { "label": "Dry-year option" },
-          {
-            "label": "Revisit the route",
-            "box": true
-          }
-        ]
+        "source": 9,
+        "target": 27,
+        "why": "Review effects beyond the immediate project boundary before choosing a preferred option."
       }
     ],
-    "composition": "petals"
+    "work": [],
+    "sections": [
+      {
+        "label": "What cannot be ignored?",
+        "note": "Locate the people and activities affected at different points along the shore.",
+        "items": [
+          {
+            "label": "People",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Homes near the shore"
+              },
+              {
+                "label": "Tenants as well as owners"
+              },
+              {
+                "label": "Access to fishing boats"
+              }
+            ]
+          },
+          {
+            "label": "Place",
+            "children": [
+              {
+                "label": "Beach width at several dates"
+              },
+              {
+                "label": "Nearby habitat"
+              },
+              {
+                "label": "Neighbouring beaches"
+              }
+            ]
+          },
+          {
+            "label": "Time",
+            "children": [
+              {
+                "label": "Near-term disruption"
+              },
+              {
+                "label": "Long-term upkeep"
+              },
+              {
+                "label": "Future shoreline uncertainty"
+              }
+            ]
+          },
+          {
+            "label": "Fairness",
+            "children": [
+              {
+                "label": "Who pays?"
+              },
+              {
+                "label": "Who has a say?"
+              },
+              {
+                "label": "Who might have to move?"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "object": "boat",
+        "tag": "Criteria"
+      },
+      {
+        "label": "Three approaches to study",
+        "note": "Compare each approach over the same stretch of coast and the same period.",
+        "items": [
+          {
+            "label": "Protect a built edge",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "Aim",
+                "children": [
+                  {
+                    "label": "Keep key facilities in place"
+                  }
+                ]
+              },
+              {
+                "label": "Possible cost",
+                "children": [
+                  {
+                    "label": "Construction and ongoing repairs"
+                  }
+                ]
+              },
+              {
+                "label": "People affected",
+                "children": [
+                  {
+                    "label": "Beach users and adjacent owners"
+                  }
+                ]
+              },
+              {
+                "label": "Evidence needed",
+                "children": [
+                  {
+                    "label": "Study effects along the coast"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Restore a natural buffer",
+            "box": true,
+            "children": [
+              {
+                "label": "Aim",
+                "children": [
+                  {
+                    "label": "Provide space for dunes and habitat"
+                  }
+                ]
+              },
+              {
+                "label": "Possible cost",
+                "children": [
+                  {
+                    "label": "Land and years of maintenance"
+                  }
+                ]
+              },
+              {
+                "label": "People affected",
+                "children": [
+                  {
+                    "label": "Users of the existing shore path"
+                  }
+                ]
+              },
+              {
+                "label": "Evidence needed",
+                "children": [
+                  {
+                    "label": "Check available width and sand supply"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Move selected uses inland",
+            "box": true,
+            "children": [
+              {
+                "label": "Aim",
+                "children": [
+                  {
+                    "label": "Reduce dependence on the exposed strip"
+                  }
+                ]
+              },
+              {
+                "label": "Possible cost",
+                "children": [
+                  {
+                    "label": "New sites and relocation support"
+                  }
+                ]
+              },
+              {
+                "label": "People affected",
+                "children": [
+                  {
+                    "label": "Families and boat businesses"
+                  }
+                ]
+              },
+              {
+                "label": "Evidence needed",
+                "children": [
+                  {
+                    "label": "Agreed sites and livelihood access"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "object": "tree"
+      },
+      {
+        "label": "Our class recommendation",
+        "note": "Specify the missing observations that could reverse the class recommendation.",
+        "items": [
+          {
+            "label": "Gather missing facts",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Independent coastal assessment"
+              },
+              {
+                "label": "Residents mark essential routes"
+              }
+            ]
+          },
+          {
+            "label": "Test a combination",
+            "children": [
+              {
+                "label": "Different responses for different stretches"
+              }
+            ]
+          },
+          {
+            "label": "Revisit conditions",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "New shoreline survey"
+              },
+              {
+                "label": "Loss of livelihood access"
+              },
+              {
+                "label": "Maintenance cost beyond budget"
+              }
+            ]
+          },
+          {
+            "label": "Prepare for questions",
+            "children": [
+              {
+                "label": "Name one cost to neighbours"
+              },
+              {
+                "label": "Say what could change our choice"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
+      }
+    ]
   },
   {
-    "id": "shade",
+    "id": "corridor",
     "field": "earth",
-    "title": "Shade at three",
-    "purpose": "Trace a hot afternoon across a neighborhood and choose sites to study.",
-    "alt": "A wide tree canopy shelters a bench from the afternoon sun.",
-    "art": "shade",
-    "intro": "At three in the afternoon, a student traces the walk from the library to a bus stop. The route is imaginary. Use it to plan a seated mapping exercise with local residents and decide which sites deserve closer study.",
+    "title": "Eco-club challenge • reconnecting a divided forest",
+    "center": "Two forests, one wildlife corridor",
+    "purpose": "Two model corridors and a checklist for judging whether an animal can cross the whole landscape.",
+    "alt": "A road cuts through trees and interrupts a line of animal tracks.",
+    "art": "corridor",
+    "intro": "Our eco-club is designing a model for a youth conservation challenge. A proposed road separates two areas used by tapirs. How could our model show a complete route from shelter to food?",
+    "insight": "Think about the whole journey through the habitat, including where an animal enters and leaves a crossing. Separate early ideas from the evidence needed to select one.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Replace the tapir with a species that uses trees or water. Decide which parts of the plan would change.",
+    "activity": "Connect two habitat ideas across the road. Explain how an animal could reach the other forest.",
+    "views": [
+      "Brainstorm",
+      "Bubble Web"
+    ],
+    "refs": [],
+    "composition": "cards",
+    "profile": 2,
     "palette": "Sunrise",
     "typography": "Humanist",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "Draw the route",
-        "note": "Start with a simple plan. Mark the places where the student walks, crosses or waits. Ask a second person to trace the same trip with a pushchair.",
-        "object": "book",
-        "items": [
-          { "label": "Library steps", "icon": "documents.book" },
-          { "label": "Crossing" },
-          { "label": "Shopfront" },
-          { "label": "Bus stop" },
-          { "label": "Waiting places" }
-        ]
+        "source": 6,
+        "target": 40,
+        "why": "A route used only in one season could be missed by a short visit."
       },
       {
-        "label": "What casts shade?",
-        "note": "Use dated street images to outline shade on the pavement. Compare two sides of the street and mark the time of each picture. Leave a gap where the view is blocked.",
-        "object": "tree",
-        "items": [
-          { "label": "Tree crowns", "icon": "places.nature" },
-          { "label": "Awnings" },
-          { "label": "Wall shadows" },
-          {
-            "label": "Time of image",
-            "children": [
-              { "label": "Morning" },
-              { "label": "Three o’clock" }
-            ]
-          },
-          { "label": "Unknown area" }
-        ]
-      },
-      {
-        "label": "Who waits?",
-        "note": "Make a separate card for a bus passenger, a vendor and a school group. Put the duration and purpose of each stop on the back of the card.",
-        "object": "clock",
-        "items": [
-          { "label": "Passengers", "icon": "people.group" },
-          { "label": "Street vendor" },
-          { "label": "School group" },
-          {
-            "label": "Time spent",
-            "children": [
-              { "label": "Passing" },
-              { "label": "Waiting" },
-              { "label": "Working" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Compare two sites",
-        "note": "The stop has a long wait with little cover. The crossing is shaded but has a narrow path. Ask residents which issue matters most and what the map cannot show.",
-        "object": "compass",
-        "items": [
-          {
-            "label": "Bus stop",
-            "children": [
-              { "label": "Long wait" },
-              { "label": "Little cover" }
-            ]
-          },
-          {
-            "label": "Crossing",
-            "children": [
-              { "label": "Narrow path" },
-              { "label": "Existing tree" }
-            ]
-          },
-          { "label": "Community vote", "icon": "people.pair" },
-          { "label": "Missing evidence" }
-        ]
-      },
-      {
-        "label": "Study proposal",
-        "note": "Choose two locations for repeat observations at the same time. Keep shade coverage, surface temperature and personal experience as different measures. Ask who would maintain a proposed change.",
-        "object": "pencil",
-        "items": [
-          { "label": "Two locations", "icon": "documents.checklist" },
-          { "label": "Repeat views" },
-          {
-            "label": "Measures",
-            "children": [
-              { "label": "Shade" },
-              { "label": "Surface reading" },
-              { "label": "Reported comfort" }
-            ]
-          },
-          { "label": "Maintenance" },
-          {
-            "label": "Site to study",
-            "box": true
-          }
-        ]
+        "source": 24,
+        "target": 33,
+        "why": "The gap between two willing owners can break an otherwise continuous route."
       }
     ],
-    "composition": "cards"
+    "work": [],
+    "sections": [
+      {
+        "label": "What might the animals need?",
+        "note": "Follow an animal from food to shelter. A line across a map may still be unusable.",
+        "items": [
+          {
+            "label": "Places",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Food"
+              },
+              {
+                "label": "Water"
+              },
+              {
+                "label": "Cover"
+              },
+              {
+                "label": "Seasonal routes"
+              }
+            ]
+          },
+          {
+            "label": "Missing evidence",
+            "children": [
+              {
+                "label": "Tracks by season"
+              },
+              {
+                "label": "Existing crossing points"
+              },
+              {
+                "label": "Areas animals avoid"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil",
+        "object": "tree"
+      },
+      {
+        "label": "Ways around the barrier",
+        "note": "Sketch more than one way to avoid a busy crossing.",
+        "items": [
+          {
+            "label": "Avoid the split",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Shift the planned route"
+              },
+              {
+                "label": "Keep a wider forest strip"
+              }
+            ]
+          },
+          {
+            "label": "Cross the road corridor",
+            "children": [
+              {
+                "label": "Vegetated bridge"
+              },
+              {
+                "label": "Use space beneath a raised section"
+              }
+            ]
+          },
+          {
+            "label": "Follow existing features",
+            "children": [
+              {
+                "label": "Streamside corridor"
+              },
+              {
+                "label": "Connected strips of woodland"
+              }
+            ]
+          }
+        ],
+        "finish": "dots",
+        "object": "bridge"
+      },
+      {
+        "label": "What connects the ends?",
+        "note": "Inspect both entrances and the habitat beyond them.",
+        "items": [
+          {
+            "label": "On farms",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Voluntary habitat strips"
+              },
+              {
+                "label": "Agreements with neighbours"
+              }
+            ]
+          },
+          {
+            "label": "On public land",
+            "children": [
+              {
+                "label": "Restore shade and cover"
+              },
+              {
+                "label": "Protect existing trees"
+              }
+            ]
+          },
+          {
+            "label": "Reduce disturbance",
+            "children": [
+              {
+                "label": "Quieter approaches"
+              },
+              {
+                "label": "Keep access routes away"
+              }
+            ]
+          }
+        ],
+        "object": "sprout"
+      },
+      {
+        "label": "Pair and test ideas",
+        "note": "Pair a crossing idea with a way to protect its approaches.",
+        "items": [
+          {
+            "label": "★ Stream route + adjoining cover",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Check who controls each parcel"
+              }
+            ]
+          },
+          {
+            "label": "★ Bridge + forest strip",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Check whether the route leads to food"
+              }
+            ]
+          },
+          {
+            "label": "Bigger alternative",
+            "children": [
+              {
+                "label": "Redraw the road before design is fixed"
+              }
+            ]
+          }
+        ],
+        "object": "pencil",
+        "tag": "Explore together"
+      },
+      {
+        "label": "How would we know?",
+        "note": "Decide what counts as evidence of a successful crossing.",
+        "items": [
+          {
+            "label": "Before and after",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Compare seasonal records on supplied maps"
+              },
+              {
+                "label": "Observe both entrances"
+              }
+            ]
+          },
+          {
+            "label": "Signs of a problem",
+            "children": [
+              {
+                "label": "Animals approach then turn back"
+              },
+              {
+                "label": "Only one side is used"
+              }
+            ]
+          },
+          {
+            "label": "Partners",
+            "children": [
+              {
+                "label": "Ecologists"
+              },
+              {
+                "label": "Landowners"
+              },
+              {
+                "label": "Road planners"
+              }
+            ]
+          }
+        ],
+        "object": "camera"
+      }
+    ]
   },
   {
-    "id": "highseas",
+    "id": "pacific",
     "field": "earth",
-    "title": "Beyond the shore",
-    "purpose": "Explore whose work makes a high-seas conservation proposal credible.",
-    "alt": "A whale sends up a plume of water as it surfaces under circling birds.",
-    "art": "highseas",
-    "intro": "An imaginary chain of undersea mountains is being considered for a conservation proposal. The school debate uses the international effort to protect biodiversity beyond national jurisdiction as a starting point. The boundaries and stakeholders here are fictional.",
+    "title": "How El Niño reshapes Pacific weather",
+    "center": "How does El Niño move the rain?",
+    "purpose": "A revision diagram connecting ocean and atmosphere, with a way to interpret an unfamiliar weather map.",
+    "alt": "Wind blows over a warm surface current between sunshine and rain clouds.",
+    "art": "pacific",
+    "intro": "Two diagrams show very different Pacific Ocean conditions. How do winds, ocean temperature and rising air fit together, and why can the pattern change rainfall far away?",
+    "insight": "Read all three Pacific states along the same five lines. Then explain the links between them instead of memorising a list of places that get wet or dry.",
+    "use": "Studying & book notes",
+    "reuse": "Cover one row of each Pacific state. Use the other rows to predict what the missing row should show.",
+    "activity": "Use the 3D objects to locate rain and ocean branches. Present the chain from winds to rainfall.",
+    "views": [
+      "3D Map",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "NOAA • Effects of ENSO in the Pacific",
+        "url": "https://noaa.gov/jetstream/tropical/enso/enso-patterns"
+      },
+      {
+        "title": "NOAA • ENSO in a nutshell",
+        "url": "https://www.climate.gov/news-features/blogs/enso/what-el-nino-southern-oscillation-enso-nutshell"
+      }
+    ],
+    "composition": "cards",
+    "profile": 2,
     "palette": "Reef at Night",
     "typography": "Humanist",
-    "profile": 2,
-    "presentation": "Give each participant a chance to change one part of the suggested boundary. End with a disputed question and a plan for collecting better evidence.",
-    "sections": [
+    "links": [
       {
-        "label": "A place offshore",
-        "note": "Mark the chain on a general ocean chart. Use a separate layer for administrative boundaries. Ask which parts of the drawing are observed and which are only proposed.",
-        "object": "globe",
-        "items": [
-          { "label": "Open ocean", "icon": "places.earth" },
-          { "label": "Seamount chain" },
-          { "label": "Depth contours" },
-          {
-            "label": "Boundaries",
-            "children": [
-              { "label": "Existing" },
-              { "label": "Proposed" }
-            ]
-          },
-          { "label": "Adjacent waters" }
-        ]
+        "source": 9,
+        "target": 39,
+        "why": "Stronger upwelling brings more cool water to the surface in the eastern Pacific."
       },
       {
-        "label": "Life on the move",
-        "note": "Map sightings by season and by observer effort. A gap in sightings may mean few vessels passed there. Include what is known about the seabed as well as the surface.",
-        "object": "boat",
-        "items": [
-          {
-            "label": "Whale records",
-            "icon": "calendar.calendar_blank",
-            "children": [
-              { "label": "Season" },
-              { "label": "Route" }
-            ]
-          },
-          { "label": "Seabirds" },
-          { "label": "Seabed images" },
-          {
-            "label": "Observation effort",
-            "children": [
-              { "label": "Ship days" },
-              { "label": "Survey tracks" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Uses today",
-        "note": "Overlay fishing activity, shipping routes and research journeys separately. Ask how a proposed boundary would affect work that takes place elsewhere on the same route.",
-        "object": "compass",
-        "items": [
-          { "label": "Fishing grounds" },
-          { "label": "Transit lanes" },
-          { "label": "Research", "icon": "industries.testtubes" },
-          { "label": "Shared routes" },
-          { "label": "Seasonal changes" }
-        ]
-      },
-      {
-        "label": "Who contributes?",
-        "note": "Build a list of contributors before asking for a decision. Include coastal communities and smaller research teams. Make room for evidence offered in different languages.",
-        "object": "speaker",
-        "items": [
-          { "label": "Scientists", "icon": "people.team" },
-          { "label": "Coastal groups" },
-          { "label": "Vessel crews" },
-          { "label": "Public agencies" },
-          {
-            "label": "Participation",
-            "children": [
-              { "label": "Translation" },
-              { "label": "Meeting access" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Compare shapes",
-        "note": "Sketch two alternative areas around the chain. Consider a fixed core and a broader seasonal buffer. Describe how each option could be monitored and which interests it overlooks.",
-        "object": "pencil",
-        "items": [
-          {
-            "label": "Core area",
-            "children": [
-              { "label": "Habitat" },
-              { "label": "Extent" }
-            ]
-          },
-          {
-            "label": "Buffer",
-            "children": [
-              { "label": "Season" },
-              { "label": "Flexibility" }
-            ]
-          },
-          { "label": "Evidence gap", "icon": "symbols.question" },
-          { "label": "Cost to monitor" }
-        ]
-      },
-      {
-        "label": "Track the outcome",
-        "note": "Choose one ecological measure and one measure of participation. Explain the starting condition and reporting period for each. Decide when to revisit the proposal.",
-        "object": "chart",
-        "items": [
-          { "label": "Starting record" },
-          { "label": "Repeat survey", "icon": "finance.chart" },
-          { "label": "Who reports?" },
-          { "label": "Access to findings" },
-          {
-            "label": "Review date",
-            "box": true
-          }
-        ]
+        "source": 26,
+        "target": 55,
+        "why": "Follow the warmer surface and rising air before placing the main belt of rain."
       }
     ],
-    "composition": "orbit"
+    "work": [],
+    "sections": [
+      {
+        "label": "Pacific map key",
+        "note": "Orient the Pacific first. Locate the coast where colder water can rise.",
+        "items": [
+          {
+            "label": "West",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "Indonesia and nearby seas"
+              }
+            ]
+          },
+          {
+            "label": "East",
+            "children": [
+              {
+                "label": "Pacific coast of South America"
+              }
+            ]
+          },
+          {
+            "label": "Trade winds",
+            "children": [
+              {
+                "label": "Near-equator winds that usually blow west"
+              }
+            ]
+          },
+          {
+            "label": "Upwelling",
+            "children": [
+              {
+                "label": "Cooler deep water rises towards the surface"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThick",
+        "object": "globe"
+      },
+      {
+        "label": "Three Pacific states",
+        "note": "Compare wind direction, warm water and rainfall in the same order for all three states.",
+        "items": [
+          {
+            "label": "Usual pattern",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Winds",
+                "children": [
+                  {
+                    "label": "Push warm surface water west"
+                  }
+                ]
+              },
+              {
+                "label": "Warmest water",
+                "children": [
+                  {
+                    "label": "Concentrated in the west"
+                  }
+                ]
+              },
+              {
+                "label": "Upwelling",
+                "children": [
+                  {
+                    "label": "Cooler water rises in east"
+                  }
+                ]
+              },
+              {
+                "label": "Rising air",
+                "children": [
+                  {
+                    "label": "Favours warm western waters"
+                  }
+                ]
+              },
+              {
+                "label": "Rain belt",
+                "children": [
+                  {
+                    "label": "Often farther west"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "El Niño",
+            "children": [
+              {
+                "label": "Winds",
+                "children": [
+                  {
+                    "label": "Weaken across the equatorial Pacific"
+                  }
+                ]
+              },
+              {
+                "label": "Warmest water",
+                "children": [
+                  {
+                    "label": "Extends farther east"
+                  }
+                ]
+              },
+              {
+                "label": "Upwelling",
+                "children": [
+                  {
+                    "label": "Cooling effect weakens in east"
+                  }
+                ]
+              },
+              {
+                "label": "Rising air",
+                "children": [
+                  {
+                    "label": "Shifts towards central or eastern Pacific"
+                  }
+                ]
+              },
+              {
+                "label": "Rain belt",
+                "children": [
+                  {
+                    "label": "Moves eastward"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "La Niña",
+            "children": [
+              {
+                "label": "Winds",
+                "children": [
+                  {
+                    "label": "Strengthen towards the west"
+                  }
+                ]
+              },
+              {
+                "label": "Warmest water",
+                "children": [
+                  {
+                    "label": "Pushed farther west"
+                  }
+                ]
+              },
+              {
+                "label": "Upwelling",
+                "children": [
+                  {
+                    "label": "Stronger eastern cooling"
+                  }
+                ]
+              },
+              {
+                "label": "Rising air",
+                "children": [
+                  {
+                    "label": "More concentrated towards west"
+                  }
+                ]
+              },
+              {
+                "label": "Rain belt",
+                "children": [
+                  {
+                    "label": "Often shifts farther west"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "object": "boat"
+      },
+      {
+        "label": "Links across the ocean",
+        "note": "Follow the air above warm water before predicting changes in rain elsewhere.",
+        "items": [
+          {
+            "label": "Warm water and rising air",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Changes where clouds develop"
+              }
+            ]
+          },
+          {
+            "label": "Shifting tropical rainfall",
+            "children": [
+              {
+                "label": "Can influence distant weather patterns"
+              }
+            ]
+          },
+          {
+            "label": "Local limits",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Season matters"
+              },
+              {
+                "label": "Other weather systems still matter"
+              }
+            ]
+          }
+        ],
+        "object": "cloud"
+      },
+      {
+        "label": "Read an unseen diagram",
+        "note": "Hide the labels and use the arrows to justify your interpretation.",
+        "items": [
+          {
+            "label": "Check wind arrows",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "Find unusually warm or cool water"
+              }
+            ]
+          },
+          {
+            "label": "Predict the rain shift",
+            "children": [
+              {
+                "label": "State a tendency"
+              },
+              {
+                "label": "Avoid a guaranteed local forecast"
+              }
+            ]
+          }
+        ],
+        "object": "compass"
+      }
+    ],
+    "presentation": "Use the 3D objects to locate rain and ocean branches. Present the chain from winds to rainfall."
   },
   {
-    "id": "river",
+    "id": "garden",
     "field": "earth",
-    "title": "A river of wrappers",
-    "purpose": "Follow litter from a market street to the coast and identify decision points.",
-    "alt": "A discarded wrapper lies on the bank of a winding river.",
-    "art": "river",
-    "intro": "Follow a fictional snack wrapper from a market stall to the shore. Use route arrows on a paper map and place a decision card wherever a person or service could interrupt the journey.",
+    "title": "Turning unused school grounds into a wildlife garden",
+    "center": "A wildlife garden on school grounds",
+    "purpose": "A one-term habitat project with spending limits, an accessible route and a holiday care plan.",
+    "alt": "A path connects a flower and a tree beside an observation notebook.",
+    "art": "garden",
+    "intro": "Our environmental club has one term, RM900 and a patch of ground nobody uses. We want a habitat that can survive the school holidays and still leave room for wheelchair users to reach the classrooms.",
+    "insight": "Treat the garden, the path and the handover as one project. Set measures before work starts so the club can distinguish a neat garden from a useful habitat.",
+    "use": "Project & event planning",
+    "reuse": "Use a site at your school. Change the rainfall, holiday dates or budget and identify which jobs have to move.",
+    "activity": "Move planting after approval. Check how many weeks remain for observations before handover.",
+    "views": [
+      "Time Map",
+      "3D Map",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "wings",
+    "profile": 3,
     "palette": "River Delta",
     "typography": "Folio",
-    "profile": 3,
+    "links": [
+      {
+        "source": 9,
+        "target": 20,
+        "why": "The garden footprint can change without using space that other pupils need."
+      },
+      {
+        "source": 7,
+        "target": 36,
+        "why": "Later observations mean more if the next club knows what was present at the start."
+      }
+    ],
+    "work": [
+      {
+        "node": 2,
+        "owner": "Grounds team",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-06 09:00:00",
+        "after": [],
+        "resource": "Garden plot and survey log",
+        "notes": "Approve the area and suitable plants • Check access and maintenance needs"
+      },
+      {
+        "node": 5,
+        "owner": "Nature team",
+        "starts": "2027-01-06 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [
+          2
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Sketch sunny and shaded zones • Record existing cover and wildlife signs"
+      },
+      {
+        "node": 8,
+        "owner": "Access group",
+        "starts": "2027-01-06 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [
+          2
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Mark the route that must remain clear"
+      },
+      {
+        "node": 11,
+        "owner": "Habitat group",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-17 09:00:00",
+        "after": [
+          5,
+          8
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Sheltered patch • Locally appropriate plant mix"
+      },
+      {
+        "node": 14,
+        "owner": "Treasurer",
+        "starts": "2027-01-17 09:00:00",
+        "ends": "2027-01-22 09:00:00",
+        "after": [
+          11
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Plants RM400 • Materials RM250 • Labels RM100 • Reserve RM150"
+      },
+      {
+        "node": 23,
+        "owner": "Grounds team",
+        "starts": "2027-01-25 09:00:00",
+        "ends": "2027-01-30 09:00:00",
+        "after": [
+          14
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Prepare approved site • Review path after installation"
+      },
+      {
+        "node": 26,
+        "owner": "Club volunteers",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-08 09:00:00",
+        "after": [
+          23
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Label two different habitat zones • Record what was planted"
+      },
+      {
+        "node": 29,
+        "owner": "Media team",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-12 09:00:00",
+        "after": [
+          23
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Explain what visitors can observe • Invite younger classes to compare plots"
+      },
+      {
+        "node": 33,
+        "owner": "Survey group",
+        "starts": "2027-02-15 09:00:00",
+        "ends": "2027-03-05 09:00:00",
+        "after": [
+          26,
+          29
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Repeat visits at comparable times • Note weather and observation time"
+      },
+      {
+        "node": 36,
+        "owner": "Nature team",
+        "starts": "2027-03-05 09:00:00",
+        "ends": "2027-03-09 09:00:00",
+        "after": [
+          33
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Plant survival • Signs of shelter use • Route remains clear"
+      },
+      {
+        "node": 40,
+        "owner": "Club lead",
+        "starts": "2027-03-12 09:00:00",
+        "ends": "2027-03-12 09:00:00",
+        "after": [
+          36
+        ],
+        "resource": "Garden plot and survey log",
+        "notes": "Confirm a staff-approved care rota • Give next term’s club a site record"
+      }
+    ],
     "sections": [
       {
-        "label": "At the stall",
-        "note": "Ask the vendor how snacks arrive and which packages are chosen locally. Record the options available before a customer makes a purchase.",
-        "object": "house",
+        "label": "Week 1 • permission and baseline",
+        "note": "Record the starting conditions before adding plants.",
         "items": [
-          { "label": "Supplier pack", "icon": "transport.truck" },
-          { "label": "Single serving" },
-          { "label": "Returnable tub" },
-          { "label": "Customer choice" }
-        ]
-      },
-      {
-        "label": "End of market",
-        "note": "The market closes at dusk. The nearest bin fills before the collection round. Compare the location of discarded wrappers with the times vendors pack up.",
-        "object": "clock",
-        "items": [
-          { "label": "Full bin", "icon": "symbols.bang" },
-          { "label": "Closing time" },
-          { "label": "Wind across stalls" },
           {
-            "label": "Collection",
+            "label": "Teacher and grounds team",
+            "icon": "people.team",
             "children": [
-              { "label": "Next round" },
-              { "label": "Missed pickup" }
+              {
+                "label": "Approve the area and suitable plants"
+              },
+              {
+                "label": "Check access and maintenance needs"
+              }
+            ]
+          },
+          {
+            "label": "Nature team",
+            "children": [
+              {
+                "label": "Sketch sunny and shaded zones"
+              },
+              {
+                "label": "Record existing cover and wildlife signs"
+              }
+            ]
+          },
+          {
+            "label": "Student access group",
+            "children": [
+              {
+                "label": "Mark the route that must remain clear"
+              }
             ]
           }
-        ]
+        ],
+        "finish": "oneArrow"
       },
       {
-        "label": "After rain",
-        "note": "Trace the possible path along the curb to a drain. Separate a wrapper actually seen on a photograph from a route inferred from the street slope.",
-        "object": "cloud",
-        "items": [
-          { "label": "Curb" },
-          { "label": "Drain opening" },
-          { "label": "Channel" },
-          {
-            "label": "Evidence",
-            "icon": "documents.picture",
-            "children": [
-              { "label": "Seen" },
-              { "label": "Inferred" }
-            ]
-          },
-          { "label": "Alternative path" }
-        ]
-      },
-      {
-        "label": "Downstream",
-        "note": "The story has more than one ending. A wrapper may lodge on a bank, be collected, move downstream or break into smaller pieces. Mark unknowns on the map.",
-        "object": "boat",
-        "items": [
-          { "label": "Riverbank", "icon": "industries.nature" },
-          { "label": "Collection point" },
-          { "label": "Estuary" },
-          { "label": "Smaller fragments" },
-          { "label": "Unknown outcome" }
-        ]
-      },
-      {
-        "label": "Where to act",
-        "note": "Compare changing the packaging with changing bin capacity and closing-time collection. Pick a measure that can be repeated on equally busy market days.",
-        "object": "target",
+        "label": "Weeks 2–3 • design",
+        "note": "Check the path and the quotation together. What can change if the price rises?",
         "items": [
           {
-            "label": "Prevent",
+            "label": "Habitat group",
+            "icon": "calendar.calendar_blank",
             "children": [
-              { "label": "Reuse" },
-              { "label": "Less packaging" }
+              {
+                "label": "Sheltered patch"
+              },
+              {
+                "label": "Locally appropriate plant mix"
+              }
             ]
           },
           {
-            "label": "Collect",
+            "label": "Treasurer",
             "children": [
-              { "label": "Bin capacity" },
-              { "label": "Pickup time" }
+              {
+                "label": "Plants RM400"
+              },
+              {
+                "label": "Materials RM250"
+              },
+              {
+                "label": "Labels RM100"
+              },
+              {
+                "label": "Reserve RM150"
+              }
             ]
           },
-          { "label": "Repeat count", "icon": "documents.checklist" },
           {
-            "label": "Choose one trial",
-            "box": true
+            "label": "If the quote rises",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Reduce first plot size"
+              },
+              {
+                "label": "Protect the access route"
+              }
+            ]
+          }
+        ],
+        "object": "flower"
+      },
+      {
+        "label": "Weeks 4–6 • create and explain",
+        "note": "Keep an accessible route while the plots are being prepared.",
+        "items": [
+          {
+            "label": "Grounds team",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Prepare approved site"
+              },
+              {
+                "label": "Review path after installation"
+              }
+            ]
+          },
+          {
+            "label": "Club volunteers",
+            "children": [
+              {
+                "label": "Label two different habitat zones"
+              },
+              {
+                "label": "Record what was planted"
+              }
+            ]
+          },
+          {
+            "label": "Media team",
+            "children": [
+              {
+                "label": "Explain what visitors can observe"
+              },
+              {
+                "label": "Invite younger classes to compare plots"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "sprout"
+      },
+      {
+        "label": "Weeks 7–10 • learn and hand over",
+        "note": "Repeat the first count under similar conditions. Name who takes care of the garden during holidays.",
+        "items": [
+          {
+            "label": "Survey group",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Repeat visits at comparable times"
+              },
+              {
+                "label": "Note weather and observation time"
+              }
+            ]
+          },
+          {
+            "label": "Compare with baseline",
+            "children": [
+              {
+                "label": "Plant survival"
+              },
+              {
+                "label": "Signs of shelter use"
+              },
+              {
+                "label": "Route remains clear"
+              }
+            ]
+          },
+          {
+            "label": "Before holidays",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Confirm a staff-approved care rota"
+              },
+              {
+                "label": "Give next term’s club a site record"
+              }
+            ]
+          },
+          {
+            "label": "If cover is missing",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Delay the second plot"
+              },
+              {
+                "label": "Keep the first one manageable"
+              }
+            ]
           }
         ]
       }
-    ],
-    "composition": "ribbon"
+    ]
   },
   {
-    "id": "rain",
+    "id": "stargazing",
     "field": "earth",
-    "title": "Who gets the water?",
-    "purpose": "Compare time, access and decision-making around a shared water point.",
-    "alt": "A drop falls from a shared tap into a blue jug beside a yellow cup.",
-    "art": "rain",
-    "intro": "Two families share a water point with a school and a small workshop. A community meeting has one change to make this month. Draw the trip and the wait before inviting people to compare three options. The household records are fictional.",
+    "title": "Sports practice and stargazing on one campus",
+    "center": "Can football and astronomy share the field?",
+    "purpose": "A joint proposal that protects necessary lighting, gives both clubs time and can be revised after a trial.",
+    "alt": "A screen separates a lit football field from a telescope under a star.",
+    "art": "stargazing",
+    "intro": "Our astronomy club wants dark evenings for observations. Sports teams need practice time and boarding students use the path beside the field. We have one meeting to propose a fair timetable.",
+    "insight": "Separate where light is needed from when it is needed. A vote can recommend a schedule, while staff remain responsible for site conditions and supervision.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Plot real club schedules, walking routes and staff availability. Give each group a way to report what did not work.",
+    "activity": "Add an objection from each club and mark the compromise both could test on the same evening.",
+    "views": [
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "cards",
+    "profile": 1,
     "palette": "Harbor",
     "typography": "Journal",
-    "profile": 1,
-    "sections": [
+    "links": [
       {
-        "label": "The daily trip",
-        "note": "Separate the time it takes to reach the water point from time spent in line and the return journey. Put a dot at the parts of the route people find difficult.",
-        "object": "compass",
-        "items": [
-          { "label": "Outbound walk", "icon": "places.home" },
-          { "label": "Queue" },
-          { "label": "Fill containers" },
-          { "label": "Return trip" },
-          { "label": "Difficult section" }
-        ]
+        "source": 4,
+        "target": 22,
+        "why": "Keeping both coached practices makes a different astronomy night worth testing."
       },
       {
-        "label": "Time diary",
-        "note": "In this example household A spends 15 minutes walking out, 20 waiting and 20 returning. Household B spends ten, 35 and 15. These totals exclude filling time.",
-        "object": "clock",
-        "items": [
-          {
-            "label": "Family A",
-            "children": [
-              { "label": "15 out" },
-              { "label": "20 waiting" },
-              { "label": "20 back" }
-            ]
-          },
-          {
-            "label": "Family B",
-            "children": [
-              { "label": "10 out" },
-              { "label": "35 waiting" },
-              { "label": "15 back" }
-            ]
-          },
-          {
-            "label": "Partial totals",
-            "icon": "hardware.stopwatch",
-            "children": [
-              { "label": "55 minutes" },
-              { "label": "60 minutes" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Who carries it?",
-        "note": "Ask about paid work, school and caregiving. Let people describe the choices that lie behind their schedules. Do not assume everyone in a household shares the work equally.",
-        "object": "speaker",
-        "items": [
-          { "label": "Who makes trips?", "icon": "people.childadult" },
-          { "label": "Work hours" },
-          { "label": "School day" },
-          { "label": "Care duties" },
-          { "label": "Time lost" }
-        ]
-      },
-      {
-        "label": "At the meeting",
-        "note": "Ask who can make a proposal and who has a vote. Invite people who cannot attend to submit a paper response. Read proposals aloud in the languages used by the families.",
-        "object": "book",
-        "items": [
-          { "label": "Speaking turns", "icon": "people.chat" },
-          { "label": "Women’s voices" },
-          { "label": "Young people" },
-          { "label": "Language access" },
-          { "label": "Written response" }
-        ]
-      },
-      {
-        "label": "Three choices",
-        "note": "Compare extending hours, shortening the route and improving repair reporting. Which households would benefit, which would see little change and who would maintain it?",
-        "object": "gear",
-        "items": [
-          {
-            "label": "Longer hours",
-            "children": [
-              { "label": "Staff time" },
-              { "label": "Queue length" }
-            ]
-          },
-          {
-            "label": "Nearer point",
-            "children": [
-              { "label": "Site access" },
-              { "label": "Upkeep" }
-            ]
-          },
-          {
-            "label": "Repair log",
-            "icon": "hardware.tools",
-            "children": [
-              { "label": "Clear contact" },
-              { "label": "Response time" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "After one month",
-        "note": "Repeat the time diaries with the same definitions. Look at the longest waits as well as the average. Bring the result back to the people who supplied the records.",
-        "object": "chart",
-        "items": [
-          { "label": "Repeat the diary", "icon": "calendar.calendar_blank" },
-          { "label": "Longest wait" },
-          { "label": "Household feedback" },
-          { "label": "Who gained time?" },
-          {
-            "label": "Keep or change",
-            "box": true
-          }
-        ]
+        "source": 11,
+        "target": 39,
+        "why": "The vote can only become a booking if a teacher is available."
       }
     ],
-    "composition": "wings"
+    "work": [],
+    "sections": [
+      {
+        "label": "Who uses the field?",
+        "note": "Give each group a reason for needing the space at a particular time.",
+        "items": [
+          {
+            "label": "Football captain",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Two full practice slots"
+              },
+              {
+                "label": "Coach available Tuesday and Thursday"
+              }
+            ]
+          },
+          {
+            "label": "Astronomy club",
+            "children": [
+              {
+                "label": "One dark session"
+              },
+              {
+                "label": "Clear western view"
+              }
+            ]
+          },
+          {
+            "label": "Boarders",
+            "children": [
+              {
+                "label": "Path in use every evening"
+              }
+            ]
+          },
+          {
+            "label": "Duty teacher",
+            "children": [
+              {
+                "label": "Supervision required"
+              },
+              {
+                "label": "School controls lighting"
+              }
+            ]
+          }
+        ],
+        "finish": "lines",
+        "object": "telescope"
+      },
+      {
+        "label": "Where is the conflict?",
+        "note": "Separate the light needed for play from light spilling towards the telescope.",
+        "items": [
+          {
+            "label": "Timing",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Both clubs prefer Thursday"
+              }
+            ]
+          },
+          {
+            "label": "Location",
+            "children": [
+              {
+                "label": "Floodlights affect the telescope view"
+              }
+            ]
+          },
+          {
+            "label": "Non-negotiable",
+            "children": [
+              {
+                "label": "Keep required path lighting"
+              },
+              {
+                "label": "Staff approval for venues"
+              }
+            ]
+          }
+        ],
+        "comment": "Can we try the shield from the telescope position while practice is running?",
+        "object": "bulb"
+      },
+      {
+        "label": "Three proposals",
+        "note": "Test each proposal from the field and from the observing position.",
+        "items": [
+          {
+            "label": "Separate evenings",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Tuesday and Thursday sport"
+              },
+              {
+                "label": "Wednesday astronomy"
+              }
+            ]
+          },
+          {
+            "label": "Share Thursday",
+            "children": [
+              {
+                "label": "Practice ends earlier"
+              },
+              {
+                "label": "Shorter time for both"
+              }
+            ]
+          },
+          {
+            "label": "Different observation site",
+            "children": [
+              {
+                "label": "Check the science courtyard"
+              },
+              {
+                "label": "Possible blocked view"
+              }
+            ]
+          }
+        ],
+        "object": "clock"
+      },
+      {
+        "label": "Vote and trial",
+        "note": "Agree in advance what would count as a successful evening for both groups.",
+        "items": [
+          {
+            "label": "Separate evenings • 8",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Shared evening • 3"
+              },
+              {
+                "label": "Move site • 2"
+              }
+            ]
+          },
+          {
+            "label": "Objection",
+            "icon": "people.chat",
+            "box": true,
+            "children": [
+              {
+                "label": "Wednesday may be cloudy"
+              },
+              {
+                "label": "Name a backup date"
+              }
+            ]
+          },
+          {
+            "label": "Club reps • Friday",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Confirm Wednesday supervisor"
+              },
+              {
+                "label": "Ask about alternative site"
+              }
+            ]
+          },
+          {
+            "label": "After four weeks",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Compare practice and observation time"
+              },
+              {
+                "label": "Invite boarders’ feedback"
+              },
+              {
+                "label": "Revise with staff"
+              }
+            ]
+          }
+        ],
+        "object": "calendar",
+        "tag": "Follow up"
+      }
+    ]
   }
 ]

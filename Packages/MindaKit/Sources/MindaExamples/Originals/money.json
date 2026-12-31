@@ -1,781 +1,1401 @@
 [
   {
-    "id": "coffee",
+    "id": "trade",
     "field": "money",
-    "title": "The price of a cup",
-    "purpose": "Follow a bag of coffee through a fictional café’s costs and sales.",
-    "alt": "Coffee cherries and roasted beans sit beside a cup topped with leaf-shaped foam.",
-    "art": "coffee",
-    "intro": "On a fictional Saturday the Kettle Café opens one bag of coffee. All prices are in invented market tokens. Follow the beans from the bag to the till and test one change in the worksheet. This is a simplified costing exercise.",
+    "title": "Why trade when one country makes both goods faster?",
+    "center": "Why trade if we make both goods faster?",
+    "purpose": "A worked example separating absolute advantage, comparative advantage and the range of mutually useful exchanges.",
+    "alt": "Matching clocks sit above a solar panel and desks with trade arrows between them.",
+    "art": "trade",
+    "intro": "In a classroom economy, North can make more solar panels and more desks than South in the same time. What could North possibly gain by trading with South?",
+    "insight": "First compare output for equal hours. Then change the unit of comparison to what each island gives up. A proposed trade only makes sense after both opportunity costs are visible.",
+    "use": "Studying & book notes",
+    "reuse": "Change South’s outputs and calculate both opportunity costs again. Look for the point where the advantage switches or disappears.",
+    "activity": "Change the exchange price from three desks to four. Compare both islands’ gains before presenting.",
+    "views": [
+      "Radial Map",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "Federal Reserve Bank of St. Louis • Why countries trade",
+        "url": "https://www.stlouisfed.org/open-vault/2024/mar/international-trade-benefits-risks"
+      }
+    ],
+    "composition": "wings",
+    "profile": 3,
     "palette": "Spice Market",
     "typography": "Folio",
-    "profile": 3,
-    "presentation": "Cut the bag size in half on the worksheet. Ask which costs change per cup, which costs stay fixed for the day and which information is still missing.",
+    "links": [
+      {
+        "source": 9,
+        "target": 22,
+        "why": "The larger producer can give up more of one good to make another. Compare alternative uses of the same hours."
+      },
+      {
+        "source": 18,
+        "target": 35,
+        "why": "South can obtain a panel through trade while giving up one fewer desk."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "One bag",
-        "note": "The attached table divides 1,000 grams by 20 grams per cup. It assumes every gram goes into a drink. Try changing the first number to 900 and explain the new yield.",
+        "label": "Start with equal time",
+        "note": "Give both teams equal hours. Higher output in both goods does not settle the trade question.",
         "items": [
-          { "label": "1,000 grams", "icon": "industries.mathematics" },
-          { "label": "20 g per cup" },
           {
-            "label": "50 cups",
-            "box": true
-          },
-          {
-            "label": "Assumptions",
+            "label": "One team on each island",
+            "icon": "documents.book",
             "children": [
-              { "label": "No spills" },
-              { "label": "Equal measures" }
+              {
+                "label": "40 working hours"
+              },
+              {
+                "label": "Equal quality"
+              },
+              {
+                "label": "Constant production rates"
+              }
             ]
           },
-          { "label": "Try 900 g" }
+          {
+            "label": "North • 10 panels or 20 desks"
+          },
+          {
+            "label": "South • 4 panels or 16 desks"
+          },
+          {
+            "label": "Absolute advantage",
+            "children": [
+              {
+                "label": "North produces more of either good"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThick"
+      },
+      {
+        "label": "What does one item cost?",
+        "note": "Measure the desks forgone for one panel, then reverse the units for one desk.",
+        "items": [
+          {
+            "label": "North gives up",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "One panel",
+                "children": [
+                  {
+                    "label": "20 ÷ 10 = 2 desks"
+                  }
+                ]
+              },
+              {
+                "label": "One desk",
+                "children": [
+                  {
+                    "label": "10 ÷ 20 = ½ panel"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "South gives up",
+            "children": [
+              {
+                "label": "One panel",
+                "children": [
+                  {
+                    "label": "16 ÷ 4 = 4 desks"
+                  }
+                ]
+              },
+              {
+                "label": "One desk",
+                "children": [
+                  {
+                    "label": "4 ÷ 16 = ¼ panel"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Comparative advantage",
+            "children": [
+              {
+                "label": "Lower opportunity cost"
+              },
+              {
+                "label": "North for panels"
+              },
+              {
+                "label": "South for desks"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Try an exchange",
+        "note": "The middle and right columns in the cost rows represent North and South. The trade price is desks per panel. North sells a panel and South buys it. Compare the gains at prices of two, three and four.",
+        "items": [
+          {
+            "label": "Proposed deal",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "North sends one panel"
+              },
+              {
+                "label": "South sends three desks"
+              }
+            ]
+          },
+          {
+            "label": "North’s view",
+            "children": [
+              {
+                "label": "Gives up two desks to make a panel"
+              },
+              {
+                "label": "Receives three desks"
+              },
+              {
+                "label": "Gains one desk equivalent"
+              }
+            ]
+          },
+          {
+            "label": "South’s view",
+            "children": [
+              {
+                "label": "Making a panel would cost four desks"
+              },
+              {
+                "label": "Pays three instead"
+              },
+              {
+                "label": "Saves one desk equivalent"
+              }
+            ]
+          }
         ],
         "sheet": [
           [
-            "Batch",
-            "Amount"
+            "In 40 h",
+            "Panels",
+            "Desks"
           ],
           [
-            "Grams",
-            "1000"
-          ],
-          [
-            "Per cup",
+            "North",
+            "10",
             "20"
           ],
           [
-            "Cups",
-            "=B2/B3"
+            "South",
+            "4",
+            "16"
+          ],
+          [
+            "Desk cost",
+            "=C2/B2",
+            "=C3/B3"
+          ],
+          [
+            "Panel cost",
+            "=B2/C2",
+            "=B3/C3"
+          ],
+          [
+            "Deal",
+            "3",
+            "desks"
+          ],
+          [
+            "North gain",
+            "=B6-B4",
+            "desks"
+          ],
+          [
+            "South gain",
+            "desks",
+            "=C4-B6"
           ]
         ]
       },
       {
-        "label": "Selling price",
-        "note": "Each of the 50 cups sells for four tokens. The takings are 200 tokens before subtracting any costs. Note what would change if part of the bag remained unsold.",
-        "object": "briefcase",
+        "label": "Where does the deal stop working?",
+        "note": "Try a price at each end of the interval and ask who no longer benefits.",
         "items": [
           {
-            "label": "Cup price",
-            "icon": "finance.cash",
-            "children": [
-              { "label": "4 tokens" }
-            ]
-          },
-          { "label": "50 sold" },
-          {
-            "label": "Takings",
-            "children": [
-              { "label": "200 tokens" }
-            ]
-          },
-          { "label": "Unsold portion?" }
-        ]
-      },
-      {
-        "label": "What goes in",
-        "note": "The bag costs 40 tokens. Milk and cups together cost 35 for the 50 drinks. Dividing 75 by 50 gives a direct cost of 1.50 per drink in this example.",
-        "object": "book",
-        "items": [
-          {
-            "label": "Beans",
-            "children": [
-              { "label": "40 tokens" }
-            ]
+            "label": "2 desks • no gain for North",
+            "icon": "documents.clipboard"
           },
           {
-            "label": "Milk and cups",
-            "children": [
-              { "label": "35 tokens" }
-            ]
+            "label": "4 desks • no gain for South"
           },
           {
-            "label": "Direct cost",
-            "icon": "finance.money",
-            "children": [
-              { "label": "75 in total" },
-              { "label": "1.50 a cup" }
-            ]
-          },
-          { "label": "Missing ingredients" }
-        ]
-      },
-      {
-        "label": "Open the doors",
-        "note": "Allow 60 tokens for the team’s time and 30 for the room and equipment that day. In this exercise those costs remain the same if ten fewer cups sell.",
-        "object": "clock",
-        "items": [
-          {
-            "label": "Team time",
-            "icon": "people.team",
-            "children": [
-              { "label": "60 tokens" }
-            ]
+            "label": "Between 2 and 4 • both gain before shipping"
           },
           {
-            "label": "Space and kit",
+            "label": "Real world questions",
             "children": [
-              { "label": "30 tokens" }
+              {
+                "label": "Shipping costs"
+              },
+              {
+                "label": "Switching jobs"
+              },
+              {
+                "label": "Who receives the gains?"
+              }
             ]
-          },
-          {
-            "label": "Day total",
-            "children": [
-              { "label": "90 tokens" }
-            ]
-          },
-          { "label": "Fixed for today" }
-        ]
-      },
-      {
-        "label": "Read the result",
-        "note": "Subtract the 75 in direct costs and the 90 for the day from the 200 collected. The remaining 35 covers anything omitted from this classroom model.",
-        "object": "chart",
-        "items": [
-          { "label": "Revenue", "icon": "finance.chart" },
-          { "label": "Less direct costs" },
-          { "label": "Less day costs" },
-          {
-            "label": "35 left",
-            "box": true
-          },
-          { "label": "What is missing?" }
-        ]
-      },
-      {
-        "label": "Price shock",
-        "note": "Suppose the bag costs ten tokens more next week. Keep everything else the same for a first comparison. Which additional assumptions would you check before using this as a real forecast?",
-        "object": "sprout",
-        "items": [
-          { "label": "Costlier bag", "icon": "symbols.bang" },
-          { "label": "Extra 10" },
-          { "label": "What stays fixed?" },
-          {
-            "label": "Revised amount",
-            "children": [
-              { "label": "25 left" }
-            ]
-          },
-          { "label": "Ask the supplier" }
+          }
         ]
       }
     ],
-    "composition": "petals"
+    "presentation": "Change the exchange price from three desks to four. Compare both islands’ gains before presenting."
   },
   {
-    "id": "gold",
+    "id": "traffic",
     "field": "money",
-    "title": "Why does gold move?",
-    "purpose": "Separate changes in the quoted gold price from local costs and currencies.",
-    "alt": "Two gold bars rest below a balance with its pans at different heights.",
-    "art": "gold",
-    "intro": "A newspaper reports that the gold price was steady, yet the local shop’s quote changed. Work through two fictional days using a fixed weight and invented currencies A and B. This is an exercise in reading a price, with no prediction or recommendation.",
+    "title": "Can we reduce the morning traffic outside school?",
+    "center": "Can we cut the school-gate traffic?",
+    "purpose": "A recommendation to the school transport panel with a cost per trip removed and a condition that would change the answer.",
+    "alt": "A school, bus and car share a map with overlapping journey circles.",
+    "art": "traffic",
+    "intro": "Our economics class has been given a fictional school with 500 morning car trips. It wants 100 fewer trips for a pilot cost of at most RM4,000 a month. Some families could use either proposed service.",
+    "insight": "Compare costs and access on the same monthly basis. Remove journeys counted twice before deciding whether the combined offer reaches the target.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Replace the trip count, prices and overlap. Check which households gain an option and which still have none.",
+    "activity": "Change the overlap from 20 to 30 trips. Check whether the gate still meets its target.",
+    "views": [
+      "Radial Map"
+    ],
+    "refs": [],
+    "composition": "columns",
+    "profile": 2,
     "palette": "Sandbar",
     "typography": "Book Club",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "Day one",
-        "note": "A sample quote is 80 A for one unit of weight. One A exchanges for three B. Check the table by multiplying the quote by the rate, then change the rate to 3.2.",
-        "items": [
-          { "label": "One weight unit", "icon": "finance.scales" },
-          {
-            "label": "Quoted price",
-            "children": [
-              { "label": "80 A" }
-            ]
-          },
-          {
-            "label": "Exchange rate",
-            "children": [
-              { "label": "3 B per A" }
-            ]
-          },
-          {
-            "label": "240 B",
-            "box": true
-          }
-        ],
-        "sheet": [
-          [
-            "Item",
-            "Value"
-          ],
-          [
-            "Quote",
-            "80"
-          ],
-          [
-            "Rate",
-            "3"
-          ],
-          [
-            "Local",
-            "=B2*B3"
-          ]
-        ]
+        "source": 37,
+        "target": 42,
+        "why": "A household offered both choices may switch only one car journey."
       },
       {
-        "label": "Day two",
-        "note": "The quote is still 80 A. It now takes 3.2 B to buy one A in the example. The converted value is 256 B, a change of 16 B even though the first price did not move.",
-        "object": "calendar",
-        "items": [
-          { "label": "Same quote", "icon": "symbols.tick" },
-          {
-            "label": "New rate",
-            "children": [
-              { "label": "3.2 B per A" }
-            ]
-          },
-          {
-            "label": "Converted value",
-            "children": [
-              { "label": "256 B" }
-            ]
-          },
-          {
-            "label": "Difference",
-            "children": [
-              { "label": "16 B" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Read the ticket",
-        "note": "The shop adds 12 B for making and handling the sample item. Compare the shelf price with the converted value using the same weight, purity and date.",
-        "object": "pencil",
-        "items": [
-          { "label": "Weight", "icon": "documents.checklist" },
-          { "label": "Purity" },
-          {
-            "label": "Added cost",
-            "children": [
-              { "label": "12 B" }
-            ]
-          },
-          {
-            "label": "Shelf price",
-            "children": [
-              { "label": "268 B" }
-            ]
-          },
-          { "label": "Date of quote" }
-        ]
-      },
-      {
-        "label": "Interpret a headline",
-        "note": "A report may discuss supply, demand, currency changes or expectations. Look for the units and dates behind the comparison. Ask which proposed explanation has evidence in the article.",
-        "object": "globe",
-        "items": [
-          { "label": "Market used", "icon": "places.earth" },
-          { "label": "Time period" },
-          {
-            "label": "Possible factors",
-            "children": [
-              { "label": "Supply" },
-              { "label": "Demand" },
-              { "label": "Expectations" }
-            ]
-          },
-          { "label": "Currency" },
-          { "label": "Evidence given" }
-        ]
-      },
-      {
-        "label": "Report back",
-        "note": "Show the conversion in writing. Explain which part of the change comes from the exchange rate in this example and which part is a separate charge.",
-        "object": "speaker",
-        "items": [
-          { "label": "Two dates", "icon": "calendar.calendar_blank" },
-          { "label": "Currency labels" },
-          { "label": "Show the arithmetic" },
-          { "label": "Extra charges" },
-          {
-            "label": "Explain the gap",
-            "box": true
-          }
-        ]
+        "source": 3,
+        "target": 56,
+        "why": "The apparent 125-trip effect can lose 25 duplicate journeys and still just meet the goal."
       }
     ],
-    "composition": "orbit"
-  },
-  {
-    "id": "rent",
-    "field": "money",
-    "title": "Rent and the commute",
-    "purpose": "Compare the time and cash costs of two sample homes.",
-    "alt": "Two houses stand behind a bus stop on the same road.",
-    "art": "rent",
-    "intro": "Sam is comparing two imaginary homes over twenty workdays. Both prices use the same fictional currency. Keep rent, travel time and expenses separate long enough to see the tradeoffs. No actual neighborhood or rental offer is represented.",
-    "palette": "Harbor",
-    "typography": "Swiss",
-    "profile": 1,
+    "work": [],
     "sections": [
       {
-        "label": "Home A",
-        "note": "The first month includes 740 for rent and 110 for the bus. The sheet adds those amounts. What monthly bus cost would bring the total to 900?",
+        "label": "The school’s goals",
+        "note": "Keep the target of 400 arrivals separate from the monthly budget.",
         "items": [
           {
-            "label": "Rent",
-            "icon": "places.home",
+            "label": "Reduce daily car trips",
+            "icon": "symbols.magnify",
             "children": [
-              { "label": "740" }
+              {
+                "label": "From 500 to 400 or fewer"
+              }
             ]
           },
           {
-            "label": "Bus",
+            "label": "Budget",
             "children": [
-              { "label": "110" }
+              {
+                "label": "RM4,000 per month"
+              },
+              {
+                "label": "20 school days"
+              }
             ]
           },
           {
-            "label": "850 per month",
-            "box": true
+            "label": "Fairness",
+            "children": [
+              {
+                "label": "Include early classes"
+              },
+              {
+                "label": "Consider students staying for clubs"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
+      },
+      {
+        "label": "Compare three proposals",
+        "note": "Count the same type of journey for all three proposals.",
+        "items": [
+          {
+            "label": "Feeder bus",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "Monthly cost",
+                "children": [
+                  {
+                    "label": "RM3,000"
+                  }
+                ]
+              },
+              {
+                "label": "Daily trips removed",
+                "children": [
+                  {
+                    "label": "80"
+                  }
+                ]
+              },
+              {
+                "label": "Who may miss out?",
+                "children": [
+                  {
+                    "label": "Families outside the route"
+                  }
+                ]
+              },
+              {
+                "label": "What to verify?",
+                "children": [
+                  {
+                    "label": "Actual riders switching from cars"
+                  }
+                ]
+              }
+            ]
           },
-          { "label": "Try another fare" }
+          {
+            "label": "School-approved shared rides",
+            "box": true,
+            "children": [
+              {
+                "label": "Monthly cost",
+                "children": [
+                  {
+                    "label": "RM800"
+                  }
+                ]
+              },
+              {
+                "label": "Daily trips removed",
+                "children": [
+                  {
+                    "label": "45"
+                  }
+                ]
+              },
+              {
+                "label": "Who may miss out?",
+                "children": [
+                  {
+                    "label": "Students with late activities"
+                  }
+                ]
+              },
+              {
+                "label": "What to verify?",
+                "children": [
+                  {
+                    "label": "Number of separate cars replaced"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Combined trial",
+            "box": true,
+            "children": [
+              {
+                "label": "Monthly cost",
+                "children": [
+                  {
+                    "label": "RM3,800"
+                  }
+                ]
+              },
+              {
+                "label": "Daily trips removed",
+                "children": [
+                  {
+                    "label": "105 after overlap"
+                  }
+                ]
+              },
+              {
+                "label": "Who may miss out?",
+                "children": [
+                  {
+                    "label": "Students with unusual schedules"
+                  }
+                ]
+              },
+              {
+                "label": "What to verify?",
+                "children": [
+                  {
+                    "label": "Households in both forecasts"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Count once",
+        "note": "Subtract trips included in both counts. Excess above zero means the overlap is impossible. A zero reduction has no cost per trip and division gives an error. Compare remaining arrivals with 400 and spending with RM4,000.",
+        "items": [
+          {
+            "label": "First estimate",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "80 + 45 = 125"
+              }
+            ]
+          },
+          {
+            "label": "Overlap",
+            "children": [
+              {
+                "label": "20 trips included twice"
+              }
+            ]
+          },
+          {
+            "label": "Net reduction",
+            "children": [
+              {
+                "label": "125 − 20 = 105"
+              },
+              {
+                "label": "395 trips remain"
+              }
+            ]
+          },
+          {
+            "label": "Monthly result",
+            "children": [
+              {
+                "label": "105 × 20 = 2,100 trips removed"
+              },
+              {
+                "label": "About RM1.81 per trip"
+              }
+            ]
+          },
+          {
+            "label": "If overlap is 30",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Only 95 removed"
+              },
+              {
+                "label": "Misses the target"
+              }
+            ]
+          }
         ],
         "sheet": [
           [
-            "Home A",
-            "Month"
-          ],
-          [
-            "Rent",
-            "740"
+            "Gate",
+            "Trips",
+            "Budget",
+            "RM"
           ],
           [
             "Bus",
-            "110"
+            "80",
+            "Bus",
+            "3000"
           ],
           [
+            "Shared",
+            "45",
+            "Shared",
+            "800"
+          ],
+          [
+            "Overlap",
+            "20",
+            "Days",
+            "20"
+          ],
+          [
+            "Removed",
+            "=B2+B3-B4",
             "Total",
-            "=B2+B3"
+            "=D2+D3"
+          ],
+          [
+            "Excess",
+            "=MAX(0,B4-MIN(B2,B3))",
+            "Per trip",
+            "=ROUND(D5/(B5*D4),2)"
+          ],
+          [
+            "Baseline",
+            "500",
+            "Left",
+            "=B7-B5"
           ]
         ]
       },
       {
-        "label": "Home B",
-        "note": "The second home is closer to work. Rent is 890 and travel costs 30 per month. The combined amount is 920. Check that the difference from Home A is 70.",
-        "object": "house",
+        "label": "Class recommendation",
+        "note": "Test the conclusion again with 30 overlapping trips.",
         "items": [
           {
-            "label": "Rent",
+            "label": "Ask families",
+            "icon": "symbols.tick",
             "children": [
-              { "label": "890" }
+              {
+                "label": "Which option would they actually use?"
+              }
             ]
           },
           {
-            "label": "Travel",
-            "icon": "finance.money",
+            "label": "Present the combined pilot",
             "children": [
-              { "label": "30" }
+              {
+                "label": "Only if overlap is at most 25"
+              },
+              {
+                "label": "Staff and families manage travel arrangements"
+              }
             ]
           },
           {
-            "label": "Total",
+            "label": "After one month",
             "children": [
-              { "label": "920" }
-            ]
-          },
-          {
-            "label": "Monthly gap",
-            "children": [
-              { "label": "70" }
+              {
+                "label": "Compare gate counts at the same hour"
+              },
+              {
+                "label": "Report actual cost and access gaps"
+              }
             ]
           }
-        ]
-      },
-      {
-        "label": "Time on the road",
-        "note": "The daily round trip takes 90 minutes from A and 30 minutes from B. Across twenty workdays the totals are 30 hours and ten hours. Leave the value of time for Sam to describe.",
-        "object": "clock",
-        "items": [
-          { "label": "Twenty days", "icon": "calendar.calendar_blank" },
-          {
-            "label": "Daily minutes",
-            "children": [
-              { "label": "A takes 90" },
-              { "label": "B takes 30" }
-            ]
-          },
-          {
-            "label": "Monthly hours",
-            "children": [
-              { "label": "A takes 30" },
-              { "label": "B takes 10" }
-            ]
-          },
-          { "label": "Time gap" }
-        ]
-      },
-      {
-        "label": "Life around work",
-        "note": "Map a late shift, an evening class and a family visit. Consider the service times as well as the scheduled travel time. Record which trip would be difficult from each address.",
-        "object": "tree",
-        "items": [
-          { "label": "Late shift", "icon": "hardware.clock" },
-          { "label": "Evening class" },
-          { "label": "Family visit" },
-          { "label": "Last bus" },
-          { "label": "Walking distance" }
-        ]
-      },
-      {
-        "label": "What is missing?",
-        "note": "Both examples leave out moving expenses, utilities and deposits. List an information source for each item before comparing the two homes again.",
-        "object": "briefcase",
-        "items": [
-          {
-            "label": "One-time costs",
-            "icon": "documents.checklist",
-            "children": [
-              { "label": "Deposit" },
-              { "label": "Moving day" }
-            ]
-          },
-          {
-            "label": "Recurring costs",
-            "children": [
-              { "label": "Utilities" },
-              { "label": "Other trips" }
-            ]
-          },
-          { "label": "Unusual month" },
-          { "label": "Information source" }
-        ]
-      },
-      {
-        "label": "Sam’s priorities",
-        "note": "Ask two readers to state different priorities for Sam and reach a conclusion for each. Keep the arithmetic visible even when the conclusions differ.",
-        "object": "target",
-        "items": [
-          { "label": "Lower cash total", "icon": "finance.cash" },
-          { "label": "Shorter commute" },
-          { "label": "Reliable late trip" },
-          { "label": "Visits" },
-          {
-            "label": "Two conclusions",
-            "box": true
-          }
-        ]
+        ],
+        "tag": "Check"
       }
-    ],
-    "composition": "columns"
+    ]
   },
   {
-    "id": "remit",
+    "id": "rates",
     "field": "money",
-    "title": "A transfer across borders",
-    "purpose": "Read two fictional remittance quotes from the recipient’s perspective.",
-    "alt": "Two coin purses are connected by curved arrows pointing in opposite directions.",
-    "art": "remit",
-    "intro": "A sender has exactly 100 units of currency A including fees. Two imaginary providers quote different exchange rates into currency B. Follow the amount from the sender to a recipient. Real prices, timing and payout terms vary.",
-    "palette": "River Delta",
-    "typography": "Humanist",
-    "profile": 3,
+    "title": "Why interest rates matter to students and families",
+    "center": "One rate rise, three different effects",
+    "purpose": "A revision map linking a rate change to household budgets, investment and prices over time.",
+    "alt": "An interest-rate dial connects savers, families, shops and prices.",
+    "art": "rates",
+    "intro": "My savings account, a family loan and a shop near school all react differently to a rate rise. In economics class, how can I explain who feels it first and why prices may still rise?",
+    "insight": "Trace the same change through different contracts and time periods. Keep the effect on borrowing costs separate from the later effect on demand and inflation.",
+    "use": "Studying & book notes",
+    "reuse": "Change the balance or the amount of the rate rise passed on by a bank. Ask which households feel it now, later or very little.",
+    "activity": "Change the borrower’s new rate. Compare the change in interest with the fixed-rate example.",
+    "views": [
+      "Bubble Web",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "Bank of England • Interest rates",
+        "url": "https://www.bankofengland.co.uk/explainers/what-are-interest-rates"
+      }
+    ],
+    "composition": "wings",
+    "profile": 1,
+    "palette": "Harbor",
+    "typography": "Swiss",
+    "links": [
+      {
+        "source": 13,
+        "target": 44,
+        "why": "A change at the central bank and the end of a household’s fixed term need not happen together."
+      },
+      {
+        "source": 28,
+        "target": 42,
+        "why": "The example assumes the whole change passes through. Test a smaller change on a different account."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "First quote",
-        "note": "Offer A subtracts one unit of A and converts the remaining 99 at four B per A. The attached worksheet calculates 396 B. Try changing the fee from one to two.",
+        "label": "Read the headline",
+        "note": "Read a one-point rise in a rate separately from a change in the size of the balance.",
         "items": [
           {
-            "label": "Budget",
-            "icon": "finance.cash",
+            "label": "Policy rate • central bank rate",
+            "icon": "documents.book"
+          },
+          {
+            "label": "Retail rates",
             "children": [
-              { "label": "100 A" }
+              {
+                "label": "Banks set borrowing and savings rates"
+              },
+              {
+                "label": "Changes can differ"
+              }
             ]
           },
           {
-            "label": "Fee",
+            "label": "Example change",
             "children": [
-              { "label": "1 A" }
+              {
+                "label": "4% to 5%"
+              },
+              {
+                "label": "One percentage point"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThick"
+      },
+      {
+        "label": "Who feels it first?",
+        "note": "Ask whose rate changes now and whose may stay fixed.",
+        "items": [
+          {
+            "label": "Variable-rate borrower",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Cost may rise after a reset"
+              },
+              {
+                "label": "Less room for other spending"
+              }
             ]
           },
           {
-            "label": "Convert",
+            "label": "Fixed-rate borrower",
             "children": [
-              { "label": "99 A" },
-              { "label": "4 B per A" }
+              {
+                "label": "Rate unchanged during fixed term"
+              },
+              {
+                "label": "Review when term ends"
+              }
             ]
           },
           {
-            "label": "396 B",
-            "box": true
+            "label": "Student saver",
+            "children": [
+              {
+                "label": "Interest income may rise"
+              },
+              {
+                "label": "May save more or spend some"
+              }
+            ]
+          },
+          {
+            "label": "Shop planning a new branch",
+            "children": [
+              {
+                "label": "Higher borrowing cost"
+              },
+              {
+                "label": "Expansion may be postponed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Illustrative one-year comparison",
+        "note": "Use the same balance for one year of simple interest. The saver’s rates are separate fictional inputs. The fixed row keeps its original rate for the whole year.",
+        "items": [
+          {
+            "label": "Balance held at 10,000 units",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Simple interest only"
+              },
+              {
+                "label": "No fees or repayments"
+              }
+            ]
+          },
+          {
+            "label": "At 4% • 400 units"
+          },
+          {
+            "label": "At 5% • 500 units"
+          },
+          {
+            "label": "100 units extra over one year"
           }
         ],
         "sheet": [
           [
-            "Offer A",
-            "Amount"
+            "Balance",
+            "10000",
+            "Old %",
+            "New %"
           ],
           [
-            "Budget",
-            "100"
+            "Borrower",
+            "=B1",
+            "4",
+            "5"
           ],
           [
-            "Fee",
-            "1"
+            "Saver",
+            "=B1",
+            "2",
+            "2.5"
           ],
           [
-            "Rate",
+            "Fixed",
+            "=B1",
+            "4",
             "4"
           ],
           [
-            "Payout",
-            "=(B2-B3)*B4"
+            "Interest",
+            "Old",
+            "New",
+            "Change"
+          ],
+          [
+            "Fixed",
+            "=B4*C4/100",
+            "=B4*D4/100",
+            "=C6-B6"
+          ],
+          [
+            "Saver",
+            "=B3*C3/100",
+            "=B3*D3/100",
+            "=C7-B7"
+          ],
+          [
+            "Borrower",
+            "=B2*C2/100",
+            "=B2*D2/100",
+            "=C8-B8"
           ]
         ]
       },
       {
-        "label": "Second quote",
-        "note": "Offer B subtracts two A from the same budget and converts the remaining 98 at 4.02 B per A. The result is 393.96 B before any receiving charge.",
-        "object": "envelope",
+        "label": "From spending to prices",
+        "note": "Track how one family’s spending decision might affect a shop.",
         "items": [
-          { "label": "Same budget", "icon": "symbols.tick" },
           {
-            "label": "Fee",
+            "label": "Several households cut spending",
+            "icon": "documents.clipboard",
             "children": [
-              { "label": "2 A" }
+              {
+                "label": "Weaker demand for some goods"
+              }
             ]
           },
           {
-            "label": "Rate",
+            "label": "Businesses delay investment",
             "children": [
-              { "label": "4.02 B per A" }
+              {
+                "label": "Less demand for equipment"
+              }
             ]
           },
           {
-            "label": "Payout",
+            "label": "Slower demand growth",
             "children": [
-              { "label": "393.96 B" }
+              {
+                "label": "Can reduce pressure on prices"
+              },
+              {
+                "label": "Effect takes time"
+              }
+            ]
+          },
+          {
+            "label": "Other forces",
+            "children": [
+              {
+                "label": "Energy costs"
+              },
+              {
+                "label": "Supply disruptions"
+              },
+              {
+                "label": "Exchange rates"
+              }
             ]
           }
         ]
       },
       {
-        "label": "At collection",
-        "note": "Assume Offer A now has a collection charge of three B at the destination. Its net amount falls to 393 B. Give the receiving charge its own currency label.",
-        "object": "house",
+        "label": "What the headline cannot tell us",
+        "note": "Name a reason why two households might respond differently.",
         "items": [
-          { "label": "Collection fee", "icon": "finance.money" },
-          { "label": "Three B" },
           {
-            "label": "Revised amount",
-            "children": [
-              { "label": "393 B" }
-            ]
+            "label": "Did every account change equally?",
+            "icon": "symbols.tick"
           },
-          { "label": "Offer B unchanged" }
+          {
+            "label": "Prices can still rise more slowly"
+          },
+          {
+            "label": "Which effects are still to come?"
+          }
         ]
+      }
+    ],
+    "presentation": "Change the borrower’s new rate. Compare the change in interest with the fixed-rate example."
+  },
+  {
+    "id": "automation",
+    "field": "money",
+    "title": "Automation and the jobs awaiting school leavers",
+    "center": "Will automation mean better first jobs?",
+    "purpose": "An evidence-led essay with a counterargument and a conclusion that states what further information is needed.",
+    "alt": "A robot and two people share a production line.",
+    "art": "automation",
+    "intro": "For our school careers issue, I am writing an economics essay about a factory that says its new machines mean better jobs for school leavers. Which figures help me judge the claim?",
+    "insight": "Give the headline a fair numerical test. Then separate the number of jobs, the work people do and who shares the value of higher output.",
+    "use": "Writing & content outlines",
+    "reuse": "Replace the two production periods. Include one possible benefit and one cost that cannot be read from the output figures alone.",
+    "activity": "Restore paid hours to 1,000 and compare productivity. Revise the claim in your presentation.",
+    "views": [
+      "Radial Map",
+      "Presentation"
+    ],
+    "refs": [],
+    "composition": "ribbon",
+    "profile": 3,
+    "palette": "River Delta",
+    "typography": "Humanist",
+    "links": [
+      {
+        "source": 20,
+        "target": 28,
+        "why": "Fewer total hours could mean fewer workers, shorter shifts or both."
       },
       {
-        "label": "Compare fairly",
-        "note": "Before the extra charge the two amounts differ by 2.04 B in favor of A. With the charge, B delivers 0.96 B more. Trace exactly where the comparison changed.",
-        "object": "chart",
+        "source": 34,
+        "target": 41,
+        "why": "Productivity is visible in this month’s figures. Lower total costs and future orders still need separate evidence."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "Introduction",
+        "note": "Frame a claim that distinguishes a change in tasks from a change in jobs.",
         "items": [
-          { "label": "Fixed sender cost", "icon": "finance.scales" },
+          {
+            "label": "Claim • automation improves every job",
+            "icon": "documents.book"
+          },
+          {
+            "label": "Define better",
+            "children": [
+              {
+                "label": "Pay"
+              },
+              {
+                "label": "Hours"
+              },
+              {
+                "label": "Security"
+              },
+              {
+                "label": "Skill and control"
+              }
+            ]
+          },
+          {
+            "label": "Productivity and job quality can diverge"
+          }
+        ],
+        "finish": "handDrawn"
+      },
+      {
+        "label": "Paragraph 1 • measure output",
+        "note": "Divide each period’s units by its own paid hours. Compare the changes with the starting values. What evidence about headcount, hourly pay or hours per person would you still need?",
+        "items": [
           {
             "label": "Before",
+            "icon": "symbols.magnify",
             "children": [
-              { "label": "2.04 B gap" }
+              {
+                "label": "1,000 units"
+              },
+              {
+                "label": "1,000 paid hours"
+              },
+              {
+                "label": "1 unit per hour"
+              }
             ]
           },
           {
             "label": "After",
             "children": [
-              { "label": "0.96 B gap" }
+              {
+                "label": "1,200 units"
+              },
+              {
+                "label": "800 paid hours"
+              },
+              {
+                "label": "1.5 units per hour"
+              }
             ]
           },
-          { "label": "Currency check" }
-        ]
-      },
-      {
-        "label": "More than a number",
-        "note": "Select questions a recipient would ask about timing, collection and support. Keep the answers separate from the sample arithmetic. A quoted amount alone leaves these matters open.",
-        "object": "clock",
-        "items": [
-          { "label": "Delivery time", "icon": "hardware.clock" },
-          { "label": "Pickup distance" },
-          { "label": "Access needs" },
-          { "label": "Quote expiry" },
-          { "label": "Help if delayed" }
-        ]
-      },
-      {
-        "label": "Read it aloud",
-        "note": "One person reads the terms while a second person follows the calculation. Swap roles and identify the first missing piece of information. Explain why the rate alone was insufficient.",
-        "object": "speaker",
-        "items": [
-          { "label": "Sender’s view", "icon": "people.pair" },
-          { "label": "Recipient’s view" },
-          { "label": "Show all charges" },
-          { "label": "Missing term" },
           {
-            "label": "Explain the change",
-            "box": true
-          }
-        ]
-      }
-    ],
-    "composition": "wings"
-  },
-  {
-    "id": "basket",
-    "field": "money",
-    "title": "The weekly basket",
-    "purpose": "Measure a price change with a fixed list and see what a substitution changes.",
-    "alt": "A woven basket holds a baguette, a carton, fruit and vegetables.",
-    "art": "basket",
-    "intro": "A class is comparing the same shopping list over two weeks. Each price is a made-up number of tokens. Keep the quantities fixed in the first comparison, then decide what happens when a shopper changes the list.",
-    "palette": "Orchard",
-    "typography": "Humanist",
-    "profile": 2,
-    "sections": [
-      {
-        "label": "Week one",
-        "note": "Two bags of flour at three tokens cost six. Three portions of fruit at two cost six. One pack of tea costs one. Check the sum in the attached sheet and change one line at a time.",
-        "items": [
-          {
-            "label": "Flour",
-            "icon": "places.food",
+            "label": "Explain",
             "children": [
-              { "label": "Two bags" },
-              { "label": "Three each" }
+              {
+                "label": "Output up 20%"
+              },
+              {
+                "label": "Hours down 20%"
+              },
+              {
+                "label": "Output per hour up 50%"
+              }
             ]
-          },
-          {
-            "label": "Fruit",
-            "children": [
-              { "label": "Three portions" },
-              { "label": "Two each" }
-            ]
-          },
-          {
-            "label": "Tea",
-            "children": [
-              { "label": "One pack" },
-              { "label": "One token" }
-            ]
-          },
-          {
-            "label": "13 tokens",
-            "box": true
           }
         ],
         "sheet": [
           [
-            "Basket",
-            "Cost"
+            "Metric",
+            "Before",
+            "After",
+            "Change %"
           ],
           [
-            "Flour",
-            "6"
+            "Units",
+            "1000",
+            "1200",
+            "=(C2/B2-1)*100"
           ],
           [
-            "Fruit",
-            "6"
+            "Hours",
+            "1000",
+            "800",
+            "=(C3/B3-1)*100"
           ],
           [
-            "Tea",
-            "1"
-          ],
-          [
-            "Total",
-            "=SUM(B2:B4)"
+            "Units/h",
+            "=B2/B3",
+            "=C2/C3",
+            "=(C4/B4-1)*100"
           ]
         ]
       },
       {
-        "label": "Week two",
-        "note": "The flour now costs four tokens a bag. The fruit and tea prices remain the same. The original list now costs 15. Use the worksheet to put eight in the flour row.",
-        "object": "calendar",
+        "label": "Paragraph 2 • follow the work",
+        "note": "Identify which tasks moved and where new work appeared.",
         "items": [
-          { "label": "Same quantities", "icon": "symbols.tick" },
           {
-            "label": "Flour",
+            "label": "Less repetitive packing",
+            "icon": "documents.clipboard"
+          },
+          {
+            "label": "Tasks added",
             "children": [
-              { "label": "Eight total" }
+              {
+                "label": "Equipment monitoring"
+              },
+              {
+                "label": "Quality checks"
+              }
             ]
           },
           {
-            "label": "Fruit",
+            "label": "Evidence missing",
             "children": [
-              { "label": "Six total" }
+              {
+                "label": "Headcount"
+              },
+              {
+                "label": "Hours per worker"
+              },
+              {
+                "label": "Training access"
+              },
+              {
+                "label": "Entry-level places before and after"
+              }
             ]
-          },
-          {
-            "label": "Tea",
-            "children": [
-              { "label": "One total" }
-            ]
-          },
-          {
-            "label": "15 tokens",
-            "box": true
           }
         ]
       },
       {
-        "label": "Measure the rise",
-        "note": "The difference is two tokens. Divide two by the original 13 and multiply by 100 to get about 15.4 percent. Ask why dividing by the new total answers a different question.",
-        "object": "chart",
+        "label": "Paragraph 3 • strongest opposing case",
+        "note": "Give the strongest objection enough evidence to challenge the first claim.",
         "items": [
           {
-            "label": "Change",
-            "icon": "industries.mathematics",
+            "label": "Employer",
+            "icon": "symbols.question",
             "children": [
-              { "label": "Two tokens" }
+              {
+                "label": "Lower unit cost could win new orders"
+              }
             ]
           },
           {
-            "label": "Starting value",
-            "children": [
-              { "label": "13 tokens" }
-            ]
+            "label": "Workers • fewer hours can reduce income"
           },
           {
-            "label": "Relative change",
+            "label": "Test both",
             "children": [
-              { "label": "2 divided by 13" }
+              {
+                "label": "Track wages and contracts"
+              },
+              {
+                "label": "Follow new orders over time"
+              }
             ]
-          },
-          { "label": "About 15.4%" }
+          }
         ]
       },
       {
-        "label": "A shopper adapts",
-        "note": "Suppose the shopper buys one fewer portion of fruit at two tokens. The new bill returns to 13. What changed about the things carried home?",
-        "object": "sprout",
+        "label": "Conclusion",
+        "note": "Explain what additional evidence would be needed to say how workers fared.",
         "items": [
-          { "label": "One less portion", "icon": "industries.nature" },
-          { "label": "Two saved" },
           {
-            "label": "Bill",
+            "label": "What we can say",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "13 tokens" }
+              {
+                "label": "More units per paid hour in this example"
+              }
             ]
           },
-          { "label": "Changed contents" },
-          { "label": "Same value?" }
-        ]
-      },
-      {
-        "label": "Scope of the claim",
-        "note": "The class measured a tiny list in one shop. A wider measure would have to consider how different households spend their money and how prices vary between shops.",
-        "object": "book",
-        "items": [
-          { "label": "One location", "icon": "places.home" },
-          { "label": "Three items" },
-          { "label": "Other households" },
-          { "label": "Other shops" },
           {
-            "label": "Name the basket",
-            "box": true
+            "label": "What we cannot say",
+            "children": [
+              {
+                "label": "Everyone earned more"
+              },
+              {
+                "label": "Automation alone caused the change"
+              }
+            ]
+          },
+          {
+            "label": "Judgement",
+            "children": [
+              {
+                "label": "Compare training, pay and job stability before calling it better"
+              }
+            ]
           }
         ]
       }
     ],
-    "composition": "ribbon"
+    "presentation": "Restore paid hours to 1,000 and compare productivity. Revise the claim in your presentation."
+  },
+  {
+    "id": "championship",
+    "field": "money",
+    "title": "Does hosting an interschool championship pay off?",
+    "center": "Does hosting the finals pay off?",
+    "purpose": "A meeting record separating the school’s cash result from the town’s estimated extra sales.",
+    "alt": "A bus and football arrive at a school beside a shop.",
+    "art": "championship",
+    "intro": "Our economics class is holding a mock meeting about hosting an interschool championship. Organisers count every ringgit visitors spend as a gain. Local traders and the school bursar disagree.",
+    "insight": "Give the organiser, nearby traders and the wider town different columns. Spending moved from one local shop to another is different from spending brought in by visitors.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Change visitor spending, attendance or the hosting fee. Ask whether the same group still gains or loses.",
+    "activity": "Change sponsorship in the worksheet. Compare the school balance with extra sales before voting.",
+    "views": [
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "talk",
+    "profile": 2,
+    "palette": "Orchard",
+    "typography": "Humanist",
+    "links": [
+      {
+        "source": 17,
+        "target": 42,
+        "why": "The school must balance its own event account even if nearby shops gain customers."
+      },
+      {
+        "source": 23,
+        "target": 47,
+        "why": "Without this check, moving customers from one local stall to another can look like extra demand."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "What needs measuring?",
+        "note": "Draw a line between the organiser’s account and spending in nearby shops.",
+        "items": [
+          {
+            "label": "School’s event account",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Income received by organisers"
+              },
+              {
+                "label": "Costs the school must pay"
+              }
+            ]
+          },
+          {
+            "label": "Local shop sales",
+            "children": [
+              {
+                "label": "Visitor purchases"
+              },
+              {
+                "label": "Resident spending moved between shops"
+              }
+            ]
+          },
+          {
+            "label": "Wider effects",
+            "children": [
+              {
+                "label": "Volunteer time"
+              },
+              {
+                "label": "Disruption"
+              },
+              {
+                "label": "Who gets paid?"
+              }
+            ]
+          }
+        ],
+        "finish": "lines"
+      },
+      {
+        "label": "Sample accounts",
+        "note": "School income less costs gives the organiser’s balance. In the shops column, multiply visiting groups by spending per group. Add resident purchases and subtract displaced spending. These extra sales exclude entry fees and do not tell us profit.",
+        "items": [
+          {
+            "label": "Organisers",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Fees RM8,000"
+              },
+              {
+                "label": "Sponsorship RM3,000"
+              },
+              {
+                "label": "Costs RM12,000"
+              },
+              {
+                "label": "RM1,000 shortfall"
+              }
+            ]
+          },
+          {
+            "label": "Visiting families",
+            "children": [
+              {
+                "label": "200 groups × RM40"
+              },
+              {
+                "label": "RM8,000 spent at nearby shops"
+              }
+            ]
+          },
+          {
+            "label": "Local families",
+            "children": [
+              {
+                "label": "RM3,000 at event stalls"
+              },
+              {
+                "label": "RM2,000 would be spent locally anyway"
+              }
+            ]
+          },
+          {
+            "label": "Extra local sales estimate",
+            "children": [
+              {
+                "label": "RM8,000 + RM1,000 = RM9,000"
+              },
+              {
+                "label": "Before costs, conditional on visitor assumptions"
+              }
+            ]
+          }
+        ],
+        "comment": "Could the shops do well while the school still loses money?",
+        "sheet": [
+          [
+            "School",
+            "RM",
+            "Shops",
+            "RM"
+          ],
+          [
+            "Fees",
+            "8000",
+            "Visitors",
+            "200"
+          ],
+          [
+            "Sponsor",
+            "3000",
+            "Spend",
+            "40"
+          ],
+          [
+            "Costs",
+            "12000",
+            "Residents",
+            "3000"
+          ],
+          [
+            "Balance",
+            "=B2+B3-B4",
+            "Displaced",
+            "2000"
+          ],
+          [
+            "Result",
+            "=B5",
+            "Extra sales",
+            "=D2*D3+D4-D5"
+          ]
+        ]
+      },
+      {
+        "label": "What each group said",
+        "note": "Ask who bears the shortfall and who receives the extra sales.",
+        "items": [
+          {
+            "label": "Bursar",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Shop receipts cannot pay the school’s bill"
+              }
+            ]
+          },
+          {
+            "label": "Traders",
+            "children": [
+              {
+                "label": "Ask visiting teams to stay for lunch"
+              }
+            ]
+          },
+          {
+            "label": "Students",
+            "children": [
+              {
+                "label": "Keep a free viewing area"
+              },
+              {
+                "label": "Rotate volunteer shifts"
+              }
+            ]
+          },
+          {
+            "label": "Neighbours",
+            "children": [
+              {
+                "label": "Plan around weekend disruption"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Vote and next steps",
+        "note": "Record the condition attached to the winning vote before announcing a bid.",
+        "items": [
+          {
+            "label": "Conditional bid • 8",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Decline • 3"
+              },
+              {
+                "label": "Abstain • 1"
+              }
+            ]
+          },
+          {
+            "label": "Condition",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Cover the RM1,000 gap without extra pupil fees"
+              }
+            ]
+          },
+          {
+            "label": "Finance group • Friday",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Check a written sponsor offer"
+              }
+            ]
+          },
+          {
+            "label": "Survey group • next meet",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Distinguish visitors from residents"
+              },
+              {
+                "label": "Check how much spending was displaced"
+              }
+            ]
+          },
+          {
+            "label": "If the gap remains",
+            "icon": "people.chat",
+            "box": true,
+            "children": [
+              {
+                "label": "Return to a class vote"
+              },
+              {
+                "label": "Do not promise to host"
+              }
+            ]
+          }
+        ],
+        "tag": "Follow up"
+      }
+    ]
   }
 ]

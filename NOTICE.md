@@ -14,7 +14,7 @@ The [English example recipes](Packages/MindaKit/Sources/MindaExamples/Originals)
 
 For example, a translation of a particular map might carry this credit.
 
-> Adapted from [Test an AI tutor](https://github.com/megatih/PetaMinda) by PetaMinda contributors, © 2026. Translated and revised for a bilingual class. The source example and this adaptation are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+> Adapted from [My path after SPM](https://github.com/megatih/PetaMinda) by PetaMinda contributors, © 2026. Translated and revised for a bilingual class. The source example and this adaptation are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Use the actual title and describe the changes you made. Preserve existing notices. In PetaMinda, choose **File → Export a Copy… → Credits…** or open **Credits in This Map** in the illustration library. Copy the relevant notices to the place where you publish the work. A graphic or interchange copy can omit native metadata.
 

@@ -32,11 +32,11 @@ nonisolated extension HelpBook {
             [
                 .init(
                     "Narrow the list",
-                    "Choose File → Example Maps, or Browse Examples on the welcome screen. Choose a field or look for slides, scheduled projects or worksheets. Press Command-F to search titles, ideas and notes within your selection. Press Escape to clear your search. If there are no matches, choose Show All Examples to clear both filters."
+                    "Choose File → Example Maps, or Browse Examples on the welcome screen. Choose a field or look for slides, scheduled projects or worksheets. Use Filter Examples to combine a purpose, workspace and feature. Press Command-F to search titles, ideas and notes within your selection. Press Escape to clear your search. If there are no matches, choose Show All Examples to clear both filters."
                 ),
                 .init(
                     "Look closer",
-                    "Select a map in the list. Navigate with the arrow keys. Pinch to zoom, scroll to pan or press Command-1 to see actual size. Press Command-0 to fit the whole map again."
+                    "Select a map in the list. Choose Try This to see a short activity, the recommended workspaces, and ways to adapt the map. Navigate with the arrow keys. Pinch to zoom, scroll to pan or press Command-1 to see actual size. Press Command-0 to fit the whole map again."
                 ),
                 .init(
                     "Make it yours",

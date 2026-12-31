@@ -34,8 +34,8 @@ struct IllustrationTests {
                 try checkAlpha(decoded, key: item.rawValue)
             }
         }
-        let first = try ExampleIllustration.visitors.png()
-        #expect(try ExampleIllustration.visitors.png() == first)
+        let first = try ExampleIllustration.assignments.png()
+        #expect(try ExampleIllustration.assignments.png() == first)
     }
 
     private func checkAlpha(_ image: CGImage, key: String) throws {

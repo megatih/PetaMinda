@@ -4,13 +4,13 @@ A native, offline mind mapping app for macOS. Start a map, press Shift-Command-B
 
 **Source preview · 0.2.0**
 
-The editor includes branch drawing, flowcharts, automatic layout, ten workspaces, 3D maps, narrated presentations, movie export, task scheduling, split editing, rich notes, media, search and an offline guide. Explore **60 original illustrated maps** or start with five guided activities, 44 themes and a personal template library.
+Draw branches and flowcharts, arrange ideas automatically, schedule tasks or turn a map into a narrated presentation. The editor has ten workspaces, split editing, 3D maps, movie export, rich notes, media, search and an offline guide. Start with one of [60 illustrated student maps](#inside-the-examples), five guided activities, 44 themes or a personal template.
 
 The IMX and IMTX renderer has been checked against 60 English and Japanese maps. Local publishing, printing, IMX copies and optional password protection are included. Windows interoperability is unverified. Keep the originals of important files.
 
-![A map with six illustrated branches showing how to check an AI tutor’s answer to a fraction problem.](specs/Artwork/Test-an-AI-tutor.png)
+![Mind map comparing three routes after SPM](specs/Artwork/After-SPM.png)
 
-*Test an AI tutor* by PetaMinda contributors, [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). This is the [editable education example](Packages/MindaKit/Sources/MindaExamples/Originals/learning.json) as drawn by PetaMinda.
+*My path after SPM* compares three routes after Malaysia’s secondary school exams against one family budget. [Education map source](Packages/MindaKit/Sources/MindaExamples/Originals/learning.json) by PetaMinda contributors, [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
 
 [Build and run](#build-and-run) · [Try a map](#try-it) · [Examples](#inside-the-examples) · [Changes](CHANGELOG.md) · [Local files and privacy](SECURITY.md)
 
@@ -42,7 +42,7 @@ To upgrade, save your work, quit the installed copy, update the source, then run
 ## Try it
 
 * Choose **Try This Map** to explore a short journey. Choose **New Mind Map** to begin with a central idea.
-* Choose **Browse Examples…** or **File → Example Maps…**. Filter by field, slides, worksheets or scheduled tasks. Press Command-F to search the text and notes. Use the arrow keys to browse, Command-1 for actual size and Command-0 to fit. Press Return to open an editable copy.
+* Choose **Browse Examples…** or **File → Example Maps…**. Pick a field or a collection, then use **Filter Examples** to narrow the list by purpose, workspace or feature. Press Command-F to search the text and notes. Use the arrow keys to browse, Command-1 for actual size and Command-0 to fit. Press Return to open an editable copy.
 * Choose **File → Import Map or Collection…** and select an IMX or IMTX file. Select a template to make a new copy. A map opens in a new native window.
 * Double-click an idea or press Space to edit it. Return confirms your changes. Escape cancels.
 * Save with Command-S. **File → Save All** saves all edited documents and asks for a destination for an untitled map. The new `.petaminda` package contains a versioned graph, the map's resources and a preview generated from the document. Imported files stay unchanged.
@@ -153,11 +153,21 @@ Save the password somewhere safe. The app can’t recover it. Earlier versions, 
 
 ## Inside the examples
 
-* Open **Test an AI tutor**. Read the central note and try the fraction problem before looking at the worked answer. The Presentation workspace has a teaching sequence with speaker notes.
-* Try **Solar on the school roof** in Project Management. Inspect the calendar and follow a dependency to the next stage.
-* Choose **The price of a cup** and open the small worksheet to change a number. The cost and revenue branches give you a worked comparison.
+The [student collection](specs/Topics.md) has five English maps in each of 12 fields. In **File → Example Maps…**, select a map and choose **Try This** for an activity and a way to adapt it. Every map opens as a new document. Previously saved copies retain their own content and illustrations.
 
-Every example opens as a new document. Save a copy anywhere on your Mac. The example includes the original credit in its central note. The attribution for the example text remains available if you remove its illustration. When sharing an adapted example, describe your changes and keep the [original credit and license](NOTICE.md) with your copy. See the [topic sources](specs/Topics.md), [illustrations](specs/Artwork.md) and [map reviews](specs/qa/Examples.md).
+| What you want to do | Example | Try it in a copy |
+| --- | --- | --- |
+| Compare options | My path after SPM | In the worksheet, enter RM3,000 in aid for the foundation programme. Does it now fit the RM12,000 budget? |
+| Brainstorm | A science roadshow for schools without labs | Group ideas in Brainstorm. Tag two experiments that would work without a lab. |
+| Revise a book | Power and guilt in Macbeth | Follow the links in Bubble Web and present the scene that best supports your argument. |
+| Outline a video | Finding a planet we cannot see | Sketch a fourth dip in the brightness graph, explore the 3D model and rehearse the explanation in Presentation. |
+| Plan a project | Producing our school yearbook | Delay the photo team by three days in Project Management. Check which dates move in Time Map. |
+| Run a meeting | AI in our assignments • student council meeting | Read the council’s comments in Bubble Groups. Add a case where you would expect a classmate to disclose AI help. |
+| Plan your studies | Catching up after a missed school term | Move the second study block in Time Map. Check how much time remains for revision. |
+
+The maps include 18 schedules, 18 presentations, 15 editable worksheets and three sketches. Sample dates, prices and teams are illustrative. All ten workspaces are represented across the collection.
+
+Save a copy anywhere on your Mac. The example includes the original credit in its central note. The attribution for the example text remains available if you remove its illustration. When sharing an adapted example, describe your changes and keep the [original credit and license](NOTICE.md) with your copy. See the [topic sources](specs/Topics.md), [illustrations](specs/Artwork.md) and [map reviews](specs/qa/Examples.md).
 
 ## Development
 
@@ -171,11 +181,18 @@ Use Python 3.9 or later for the verification scripts. The first command checks t
 
 To measure drawing, editing, navigation and memory use, see the [benchmark guide](specs/qa/Performance.md). The [release contract](specs/Release.md) describes the accessibility checks. The benchmark guide also covers [preparing for translations](specs/qa/Performance.md#preparing-for-translations).
 
-To render PetaMinda’s 60 new English examples into a folder, run the following command on a Metal-capable Mac. It creates live previews, a contact sheet, editable documents, local IMX copies, single-page PDFs and an index of the maps. Choose a new destination on each run.
+### Review the student collection offline
+
+On a Metal-capable Mac, choose an unused output folder and run these commands from the project root. Keep the generated files together. Open `Review.html` in a browser to filter examples, inspect full-size maps and compare workspace previews with the branch outlines.
 
 ```sh
+mkdir -p build
 swift run --package-path Packages/MindaKit -c release minda-check --examples build/examples
+python3 script/example_review.py build/examples
+open build/examples/Review.html
 ```
+
+The folder includes native documents, an **Editable Maps.zip** archive, print PDFs, illustrations, local IMX copies and previews made by reopening those copies in PetaMinda. The [verification ledger](specs/qa/Examples.md) lists each map’s activity and measurements. The generated review stays outside the app and repository.
 
 ### Repeat the release checks
 

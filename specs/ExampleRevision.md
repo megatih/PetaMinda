@@ -1,0 +1,13 @@
+# M12R · Student collection
+
+The [library specification](Examples.md) applies with the following updates for the student collection. The offline review and personal Release build were completed on 31 December 2026. See the [build and test record](qa/Progress.md).
+
+## Acceptance criteria
+
+1. Retain the twelve field keys and the five topics in each field in [approved order](Topics.md). Use a new stable topic key for each replacement. A saved copy keeps its own contents and credits. Never resolve an older document against a new topic.
+2. Preserve the approved centre, branch labels, grouping and reading order. Allow short phrases, equations and units where they clarify an idea. Four examples have three primary branches. Compare the 3,048 branches and the two explained connections per map against the approved review. Resolve endpoints in preorder, where zero is the centre. Keep the reason in the source idea’s note.
+3. Use the student’s actual task to choose features. Keep constraints, comparable alternatives and actions distinct. Study maps should lead to recall, and presentations should tell a story the speaker can rehearse. Every example has original art, meaningful markers, an activity and a way to adapt the document. A reader can search the gallery by subject, purpose, feature or workspace.
+4. Attach schedules to actionable ideas at any depth. Preserve their dependencies, assignees and resource notes. Use grouping lanes when a phase has multiple tasks. Dates use an illustrative 2027 school calendar. Check dependent movement when the yearbook photo task slips. Require 18 schedules, 18 presentations, three editable sketches and 15 worksheets including all five Economics maps.
+5. Verify copies in the editor and native packages, check glyphs, contrast, boundaries and pictures, and reread local IMX exports. A boundary’s translucent background encloses content by design. Measure its outline against the glyphs. Pressure-test calculations, invalid endpoints and corrupt resources. Exercise all recommended workspaces with the native renderer. Keep Windows interoperability marked unverified.
+6. Record evidence in the [review ledger](qa/Examples.md). Supply a local review gallery with full-size images, branch notes, connections, workspace previews, PDFs and independent native copies. Keep the proof output, private comparison material and original Windows assets outside the app and public source.
+7. After review and authorization, stage a locally signed Release app for manual installation. Verify the packaged content against the reviewed maps and launch a disposable copy. Leave the installed app untouched. Publish only source and independent artwork.

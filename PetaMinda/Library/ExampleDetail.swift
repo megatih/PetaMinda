@@ -4,6 +4,7 @@ import SwiftUI
 struct ExampleDetail: View {
     let topic: ExampleTopic
     let opening: Bool
+    @Binding var guide: Bool
     let open: () -> Void
     @State private var proof: ExampleProof?
     @State private var errorMessage: String?
@@ -13,6 +14,13 @@ struct ExampleDetail: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             header
+            HStack(alignment: .firstTextBaseline) {
+                Text(topic.use).font(.callout).foregroundStyle(.secondary)
+                Spacer(minLength: 4)
+                Button("Try This", systemImage: "lightbulb") { guide.toggle() }
+                    .accessibilityIdentifier("example-activity")
+                    .popover(isPresented: $guide) { activity }
+            }
             Group {
                 if let proof {
                     ExamplePreview(topic: topic, proof: proof, zoom: zoom)
@@ -66,6 +74,33 @@ struct ExampleDetail: View {
         }
     }
 
+    private var activity: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("Try this").font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                    Spacer()
+                    Button("Done") { guide = false }.keyboardShortcut(.cancelAction)
+                        .accessibilityIdentifier("example-activity-done")
+                }
+                Text(topic.activity)
+                Label("Recommended workspaces", systemImage: "square.grid.2x2").font(.headline)
+                Text(topic.views.joined(separator: " · "))
+                Label("Features in this map", systemImage: "wrench.and.screwdriver").font(.headline)
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), alignment: .leading)], alignment: .leading) {
+                    ForEach(topic.features, id: \.self) { name in
+                        Text(name).font(.callout).padding(.horizontal, 9).padding(.vertical, 4)
+                            .background(.quaternary, in: Capsule())
+                    }
+                }
+                Label("Make it yours", systemImage: "pencil").font(.headline)
+                Text(topic.reuse)
+            }
+            .fixedSize(horizontal: false, vertical: true).padding(20)
+        }
+        .frame(width: 398, height: 420)
+    }
+
     private var header: some View {
         HStack(spacing: 16) {
             Group {
@@ -80,9 +115,9 @@ struct ExampleDetail: View {
             .accessibilityElement()
             .accessibilityLabel(topic.alt)
             VStack(alignment: .leading, spacing: 6) {
-                Text(topic.title).font(.system(.largeTitle, design: .rounded, weight: .bold))
+                Text(topic.title).font(.system(.title, design: .rounded, weight: .bold))
                     .accessibilityAddTraits(.isHeader)
-                Text(topic.purpose).font(.title3)
+                Text(topic.purpose).font(.body)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 14) {
                     Label("\(topic.branchCount) branches", systemImage: "point.3.connected.trianglepath.dotted")

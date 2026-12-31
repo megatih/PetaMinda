@@ -92,8 +92,8 @@ import Testing
 
     @Test func intactCreditsAndDestinations() async throws {
         let catalog = try ExampleCatalog.bundled()
-        let transit = try #require(catalog.topics.first { $0.id == "rail" })
-        let space = try #require(catalog.topics.first { $0.id == "cosmos" })
+        let transit = try #require(catalog.topics.first { $0.id == "moving" })
+        let space = try #require(catalog.topics.first { $0.id == "transit" })
         let art = try await ShelfArtwork.load(transit)
         let second = try await ShelfArtwork.load(space)
         let starter = try art.newMap()

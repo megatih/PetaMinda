@@ -10,7 +10,7 @@ import Testing
         let catalog = try ExampleCatalog.bundled()
         var picker = ExampleSelection()
         let all = picker.results(catalog)
-        #expect(all.count == 60 && picker.current(all)?.id == "tutor")
+        #expect(all.count == 60 && picker.current(all)?.id == "spm")
         for field in ExampleField.allCases {
             picker.scope = .field(field)
             let results = picker.results(catalog)
@@ -23,21 +23,30 @@ import Testing
                 picker.query = ""
             }
         }
+        picker.reset()
+        picker.workspace = "Project Management"
+        picker.feature = "Worksheet"
+        picker.purpose = all.first { $0.id == "yearbook" }?.use
+        #expect(Set(picker.results(catalog).map(\.id)) == ["yearbook", "fieldTrip", "esports"])
+        picker.query = "yearbook"
+        #expect(picker.results(catalog).map(\.id) == ["yearbook"])
+        picker.reset()
+        #expect(picker.filterCount == 0)
         picker.scope = .featured
         #expect(picker.results(catalog).count == 12)
         picker.scope = .slides
         #expect(picker.results(catalog).count == 18)
         picker.scope = .worksheets
-        #expect(picker.results(catalog).count == 5)
+        #expect(picker.results(catalog).count == 15)
         picker.scope = .schedule
         #expect(picker.results(catalog).allSatisfy { $0.taskCount > 0 })
         picker.query = "nonexistent item"
         #expect(picker.current(picker.results(catalog)) == nil)
         picker.reset()
         #expect(picker.results(catalog).count == 60)
-        picker.id = "tutor"
-        picker.query = "coffee"
-        #expect(picker.current(picker.results(catalog))?.id != "tutor")
+        picker.id = "spm"
+        picker.query = "macbeth"
+        #expect(picker.current(picker.results(catalog))?.id != "spm")
     }
 
     @Test func liveImages() async throws {
@@ -59,7 +68,7 @@ import Testing
     }
 
     @Test func previewViewport() async throws {
-        let topic = try #require(ExampleCatalog.bundled().topics.first { $0.id == "cosmos" })
+        let topic = try #require(ExampleCatalog.bundled().topics.first { $0.id == "coaster" })
         let proof = try await ExampleProof.render(topic)
         let preview = ExampleScrollView(frame: CGRect(x: 0, y: 0, width: 740, height: 450))
         preview.display(proof, topic: topic)

@@ -1,591 +1,1347 @@
 [
   {
-    "id": "repair",
+    "id": "debateTrip",
     "field": "business",
-    "title": "A second life for lamps",
-    "purpose": "Pilot a neighborhood repair counter from intake to handover.",
-    "alt": "An adjustable teal desk lamp shines on a toolbox and an open-ended wrench.",
-    "art": "repair",
-    "intro": "The fictional Loop Workshop has a counter in a public market for four Saturdays. A qualified repair partner does all technical work. The counter offers a clear decision and a reliable return date. Bring a sample ticket to the pilot review.",
+    "title": "A student business to fund our debate trip",
+    "center": "What can we sell to fund the debate trip?",
+    "purpose": "A student business choice with a minimum order target and a reason to walk away.",
+    "alt": "A trophy stands behind a bag, a badge and a notebook, with a gold coin to one side.",
+    "art": "debateTrip",
+    "intro": "Our debate team needs RM1,200 for travel. The school will let us use RM600 of starting cash and we have six weeks. Three products look popular. Which can actually earn enough?",
+    "insight": "A large profit per item can hide an impossible first purchase. Use both the cash needed before delivery and the number of paying buyers to judge each product.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Replace the sample supplier quotes, buyer estimates and cash limit. Include any extra fees before deciding how many sales are needed.",
+    "activity": "Change the batch budget. Check which product can meet both the upfront limit and the fundraising target.",
+    "views": [
+      "Radial Map"
+    ],
+    "refs": [],
+    "composition": "wings",
+    "profile": 3,
     "palette": "Persimmon",
     "typography": "Humanist",
-    "profile": 3,
-    "presentation": "Compare a repair, a referral and an unclaimed lamp. Where does a customer lose track of the next step? Change one word on the ticket or one handover in the process.",
-    "sections": [
+    "links": [
       {
-        "label": "Set the offer",
-        "note": "Start with portable desk lamps. Keep the trial small enough to return every item before the market closes for the season.",
-        "object": "bulb",
-        "items": [
-          { "label": "Four Saturdays", "icon": "calendar.calendar_blank" },
-          { "label": "Six slots a day" },
-          {
-            "label": "In scope",
-            "children": [
-              { "label": "Desk lamps" },
-              { "label": "Local pickup" }
-            ]
-          },
-          {
-            "label": "Refer elsewhere",
-            "children": [
-              { "label": "Built-in lighting" },
-              { "label": "Other appliances" }
-            ]
-          }
-        ]
+        "source": 6,
+        "target": 21,
+        "why": "Totes sell at the biggest margin but a single target-sized order is RM360 beyond our cash limit."
       },
       {
-        "label": "At the counter",
-        "note": "Trace one example through the pilot. Ticket L07 belongs to a green reading lamp with a cracked shade. Give the owner a matching receipt and a choice of contact method.",
-        "object": "pencil",
-        "items": [
-          { "label": "Ticket L07", "icon": "documents.notepad" },
-          { "label": "Owner’s account" },
-          {
-            "label": "Record condition",
-            "children": [
-              { "label": "Shade" },
-              { "label": "Base" },
-              { "label": "Loose accessories" }
-            ]
-          },
-          {
-            "label": "Return preference",
-            "children": [
-              { "label": "Call" },
-              { "label": "Paper slip" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Partner review",
-        "note": "Send the item and its ticket together to the repair partner. Ask for availability, an estimate and an explanation in plain language. Agree on a point at which the owner can decline.",
-        "object": "hammer",
-        "items": [
-          { "label": "Transfer log" },
-          {
-            "label": "Estimate",
-            "icon": "finance.cash",
-            "children": [
-              { "label": "Parts" },
-              { "label": "Labor" },
-              { "label": "Time" }
-            ]
-          },
-          {
-            "label": "Decision",
-            "children": [
-              { "label": "Approve" },
-              { "label": "Collect as is" },
-              { "label": "Seek another quote" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Waiting shelf",
-        "note": "A lamp can be waiting for a part, a decision or a pickup. A single status and a date for the next update keep the counter and the workshop in sync.",
-        "object": "clock",
-        "items": [
-          { "label": "One current status" },
-          {
-            "label": "Waiting for",
-            "children": [
-              { "label": "Owner" },
-              { "label": "Part" },
-              { "label": "Collection" }
-            ]
-          },
-          { "label": "Next update", "icon": "hardware.alarmclock" },
-          { "label": "Shelf number" },
-          { "label": "Named contact" }
-        ]
-      },
-      {
-        "label": "Return",
-        "note": "The repair partner signs off completed work. Match the receipt and item at collection. Keep the owner’s questions with their ticket until the issue is closed.",
-        "object": "envelope",
-        "items": [
-          { "label": "Partner record", "icon": "symbols.tick" },
-          { "label": "Match ticket" },
-          {
-            "label": "Explain outcome",
-            "children": [
-              { "label": "Work done" },
-              { "label": "Open questions" }
-            ]
-          },
-          { "label": "Return accessories" },
-          { "label": "Close the job" }
-        ]
-      },
-      {
-        "label": "Pilot review",
-        "note": "Compare the number accepted with the number returned. Separate declined estimates and referrals from completed repairs. Ask what visitors would want the counter to handle next month.",
-        "object": "chart",
-        "items": [
-          { "label": "Accepted count" },
-          {
-            "label": "Outcomes",
-            "icon": "industries.piechart",
-            "children": [
-              { "label": "Repaired" },
-              { "label": "Declined" },
-              { "label": "Referred" }
-            ]
-          },
-          { "label": "Days on shelf" },
-          { "label": "Missed updates" },
-          {
-            "label": "Continue or revise",
-            "box": true
-          }
-        ]
+        "source": 45,
+        "target": 54,
+        "why": "Twenty people can change their minds before the notebook plan misses its target, assuming no additional costs."
       }
     ],
-    "composition": "cards"
+    "work": [],
+    "sections": [
+      {
+        "label": "Rules before we choose",
+        "note": "Keep the cost of the first batch separate from the amount the team wants to raise.",
+        "items": [
+          {
+            "label": "Target",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "RM1,200 after product costs"
+              },
+              {
+                "label": "Six weeks"
+              }
+            ]
+          },
+          {
+            "label": "Cash available",
+            "children": [
+              {
+                "label": "RM600 for one batch"
+              },
+              {
+                "label": "No borrowing"
+              },
+              {
+                "label": "Advance payments held until delivery"
+              }
+            ]
+          },
+          {
+            "label": "Evidence",
+            "children": [
+              {
+                "label": "Supplier quote including delivery"
+              },
+              {
+                "label": "Paid orders count more than a poll"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
+      },
+      {
+        "label": "Three product ideas",
+        "note": "Calculate the margin per sale first. The final row shows cash left after buying enough of each item.",
+        "items": [
+          {
+            "label": "Printed totes",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "Cost and selling price",
+                "children": [
+                  {
+                    "label": "RM8 → RM18"
+                  }
+                ]
+              },
+              {
+                "label": "Gain per sale",
+                "children": [
+                  {
+                    "label": "RM10"
+                  }
+                ]
+              },
+              {
+                "label": "Sales needed",
+                "children": [
+                  {
+                    "label": "120"
+                  }
+                ]
+              },
+              {
+                "label": "Cash for target batch",
+                "children": [
+                  {
+                    "label": "RM960"
+                  }
+                ]
+              },
+              {
+                "label": "Interested students",
+                "children": [
+                  {
+                    "label": "135"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Club badges",
+            "box": true,
+            "children": [
+              {
+                "label": "Cost and selling price",
+                "children": [
+                  {
+                    "label": "RM2 → RM6"
+                  }
+                ]
+              },
+              {
+                "label": "Gain per sale",
+                "children": [
+                  {
+                    "label": "RM4"
+                  }
+                ]
+              },
+              {
+                "label": "Sales needed",
+                "children": [
+                  {
+                    "label": "300"
+                  }
+                ]
+              },
+              {
+                "label": "Cash for target batch",
+                "children": [
+                  {
+                    "label": "RM600"
+                  }
+                ]
+              },
+              {
+                "label": "Interested students",
+                "children": [
+                  {
+                    "label": "210"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Custom notebooks",
+            "box": true,
+            "children": [
+              {
+                "label": "Cost and selling price",
+                "children": [
+                  {
+                    "label": "RM4 → RM12"
+                  }
+                ]
+              },
+              {
+                "label": "Gain per sale",
+                "children": [
+                  {
+                    "label": "RM8"
+                  }
+                ]
+              },
+              {
+                "label": "Sales needed",
+                "children": [
+                  {
+                    "label": "150"
+                  }
+                ]
+              },
+              {
+                "label": "Cash for target batch",
+                "children": [
+                  {
+                    "label": "RM600"
+                  }
+                ]
+              },
+              {
+                "label": "Interested students",
+                "children": [
+                  {
+                    "label": "170"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sheet": [
+          [
+            "Item",
+            "Bag",
+            "Badge",
+            "Book"
+          ],
+          [
+            "Cost",
+            "8",
+            "2",
+            "4"
+          ],
+          [
+            "Price",
+            "18",
+            "6",
+            "12"
+          ],
+          [
+            "Margin",
+            "=B3-B2",
+            "=C3-C2",
+            "=D3-D2"
+          ],
+          [
+            "Sales",
+            "=1200/B4",
+            "=1200/C4",
+            "=1200/D4"
+          ],
+          [
+            "Batch",
+            "=B2*B5",
+            "=C2*C5",
+            "=D2*D5"
+          ],
+          [
+            "Budget",
+            "600",
+            "=B7",
+            "=B7"
+          ],
+          [
+            "Left",
+            "=B7-B6",
+            "=C7-C6",
+            "=D7-D6"
+          ]
+        ]
+      },
+      {
+        "label": "What will we do?",
+        "note": "Interest is a weaker signal than an order. Check the order count before spending money.",
+        "items": [
+          {
+            "label": "Totes",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Ask about smaller batches"
+              },
+              {
+                "label": "Check delivery dates"
+              }
+            ]
+          },
+          {
+            "label": "Badges",
+            "children": [
+              {
+                "label": "90 more buyers needed"
+              }
+            ]
+          },
+          {
+            "label": "Notebooks",
+            "children": [
+              {
+                "label": "Enough interest on paper"
+              },
+              {
+                "label": "Check 150 firm orders"
+              }
+            ]
+          },
+          {
+            "label": "Before ordering",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Confirm school approval and refund rules"
+              },
+              {
+                "label": "Count paid commitments"
+              },
+              {
+                "label": "Stop if the figures fail"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
+      }
+    ]
   },
   {
-    "id": "harvest",
+    "id": "magazine",
     "field": "business",
-    "title": "Harvest box co-op",
-    "purpose": "Plan the first Friday delivery for a women-led grower cooperative.",
-    "alt": "Carrots, apples and leafy greens spill over the rim of a wooden produce crate.",
-    "art": "harvest",
-    "intro": "Five growers want to sell 24 mixed boxes by Friday. The women who lead the co-op want a packing plan that recognizes work at home, at the stall and behind the wheel. All quantities are for a rehearsal.",
+    "title": "Keeping the student magazine free and independent",
+    "center": "Can we keep the school magazine free?",
+    "purpose": "Two ways to publish a free issue and an editorial boundary the whole team can explain.",
+    "alt": "A photo, a shop and a ticket surround an illustrated magazine.",
+    "art": "magazine",
+    "intro": "Our student editors want to reach every class, including pupils without phones. Printing costs RM900 an issue. A sponsor wants to approve any story about local shops. What else could fund us?",
+    "insight": "First invent ways to fund, produce and share the magazine. Only then pair ideas and test whether the editors keep their independence.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Change the printing quote or remove a sponsor. Find a combination that still reaches pupils without a device.",
+    "activity": "Move a funding idea into a new group and link it to the editorial risk it might create.",
+    "views": [
+      "Brainstorm",
+      "Bubble Web"
+    ],
+    "refs": [],
+    "composition": "petals",
+    "profile": 2,
     "palette": "Orchard",
     "typography": "Book Club",
-    "profile": 2,
+    "links": [
+      {
+        "source": 28,
+        "target": 43,
+        "why": "A sponsor can buy an advert without buying the right to approve a story."
+      },
+      {
+        "source": 25,
+        "target": 39,
+        "why": "A cheaper format must still reach classmates who cannot use a personal device."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "Agree together",
-        "note": "Give each grower a turn to say what can be picked, who can travel and which duties need to move. Choose a rotating coordinator before taking orders.",
-        "object": "sprout",
+        "label": "Ways to raise money",
+        "note": "Keep independent funding ideas even if they start small.",
         "items": [
-          { "label": "Five voices", "icon": "people.team" },
-          { "label": "Likely harvest" },
-          { "label": "Pickup needs" },
           {
-            "label": "Coordinator",
+            "label": "Readers",
+            "icon": "symbols.question",
             "children": [
-              { "label": "This week" },
-              { "label": "Next week" }
+              {
+                "label": "Optional supporter copies"
+              },
+              {
+                "label": "Student art postcards"
+              },
+              {
+                "label": "Alumni contributions"
+              }
+            ]
+          },
+          {
+            "label": "Local partners",
+            "children": [
+              {
+                "label": "Small paid adverts"
+              },
+              {
+                "label": "Multiple sponsors"
+              },
+              {
+                "label": "Community arts grant"
+              }
+            ]
+          },
+          {
+            "label": "Events",
+            "children": [
+              {
+                "label": "Poetry night"
+              },
+              {
+                "label": "Student comics fair"
+              },
+              {
+                "label": "Illustration workshop"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil",
+        "object": "book"
+      },
+      {
+        "label": "Ways to cut costs",
+        "note": "Circle costs that can fall without losing access for readers.",
+        "items": [
+          {
+            "label": "Paper",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Fewer colour pages"
+              },
+              {
+                "label": "Shared class sets"
+              },
+              {
+                "label": "Smaller print run"
+              }
+            ]
+          },
+          {
+            "label": "Digital",
+            "children": [
+              {
+                "label": "School intranet edition"
+              },
+              {
+                "label": "Audio edition"
+              },
+              {
+                "label": "Printable class copy"
+              }
+            ]
+          }
+        ],
+        "finish": "dots"
+      },
+      {
+        "label": "What must survive?",
+        "note": "Ask who would decide what appears on the cover if a sponsor objects.",
+        "items": [
+          {
+            "label": "Access",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "A copy in every class"
+              },
+              {
+                "label": "Large-print option"
+              }
+            ]
+          },
+          {
+            "label": "Independence",
+            "children": [
+              {
+                "label": "Editors choose stories"
+              },
+              {
+                "label": "Adverts clearly marked"
+              }
+            ]
+          },
+          {
+            "label": "Permission",
+            "children": [
+              {
+                "label": "Teacher checks school rules"
+              },
+              {
+                "label": "Creators approve their work"
+              }
             ]
           }
         ]
       },
       {
-        "label": "Build a box",
-        "note": "The trial box has one bunch of greens, three carrots and two apples. Twenty-four boxes need 24 bunches, 72 carrots and 48 apples. Keep sample and damaged produce separate.",
-        "object": "flower",
+        "label": "Ideas worth combining",
+        "note": "Pair a saving with a source of income and try to break the combination.",
         "items": [
           {
-            "label": "Greens",
+            "label": "★ Print partners",
+            "icon": "emotions.thumbup",
+            "box": true,
             "children": [
-              { "label": "24 bunches" }
+              {
+                "label": "Three approved adverts at RM200"
+              },
+              {
+                "label": "RM300 net from postcards"
+              },
+              {
+                "label": "Covers RM900"
+              }
             ]
           },
           {
-            "label": "Carrots",
+            "label": "★ Smaller edition",
+            "icon": "emotions.thumbup",
+            "box": true,
             "children": [
-              { "label": "72 pieces" }
+              {
+                "label": "Class sets plus audio"
+              },
+              {
+                "label": "Get a second quote"
+              },
+              {
+                "label": "Fund through a workshop"
+              }
             ]
           },
           {
-            "label": "Apples",
+            "label": "Reject",
             "children": [
-              { "label": "48 pieces" }
+              {
+                "label": "One sponsor controls coverage"
+              }
             ]
-          },
-          { "label": "Swap list", "icon": "industries.nature" },
-          { "label": "Sample box" }
-        ]
+          }
+        ],
+        "tag": "Explore together"
       },
       {
-        "label": "Take orders",
-        "note": "Accept 16 pickup orders and eight for delivery. Keep one order number per box. Confirm substitutions by Thursday noon, leaving a clear option to decline.",
-        "object": "calendar",
+        "label": "Test one issue",
+        "note": "Look at readers reached as well as money collected.",
         "items": [
           {
-            "label": "Pickup",
+            "label": "Distribution team",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "16 boxes" }
+              {
+                "label": "Check every class receives it"
+              }
             ]
           },
           {
-            "label": "Delivery",
+            "label": "Finance team",
             "children": [
-              { "label": "8 boxes" }
+              {
+                "label": "Count income after costs"
+              },
+              {
+                "label": "Find backup if one advert falls through"
+              }
             ]
           },
-          { "label": "Cutoff", "icon": "calendarweek.thu_cal" },
-          { "label": "No substitute?" },
-          { "label": "Waiting list" }
-        ]
-      },
-      {
-        "label": "Divide work",
-        "note": "Pair each responsibility with a time estimate. Record the time spent contacting buyers and arranging transport as well as time spent packing.",
-        "object": "clock",
-        "items": [
-          { "label": "Call buyers", "icon": "hardware.mobile" },
-          { "label": "Pick and count" },
-          { "label": "Pack in pairs" },
-          { "label": "Label by route" },
-          { "label": "Drive" },
-          { "label": "Cover care duties" }
-        ]
-      },
-      {
-        "label": "Friday route",
-        "note": "Use the covered market as the collection point. Load the farthest stop first. Bring the delivery list back to the coordinator, including missed drops.",
-        "object": "bridge",
-        "items": [
-          { "label": "Market table", "icon": "calendarweek.fri_cal" },
           {
-            "label": "Two streets",
+            "label": "Editors",
             "children": [
-              { "label": "Hill Road" },
-              { "label": "Lake Lane" }
+              {
+                "label": "Publish sponsor list"
+              },
+              {
+                "label": "Invite readers to flag concerns"
+              }
             ]
-          },
-          { "label": "Missed drop" },
-          { "label": "Return crates" },
-          { "label": "Confirm totals" }
-        ]
-      },
-      {
-        "label": "Share the result",
-        "note": "Review paid hours, produce supplied and common costs together. Ask whether the agreed split still feels fair after counting less visible work.",
-        "object": "chart",
-        "items": [
-          { "label": "Sales", "icon": "finance.money" },
-          {
-            "label": "Common costs",
-            "children": [
-              { "label": "Crates" },
-              { "label": "Transport" }
-            ]
-          },
-          { "label": "Hours by role" },
-          { "label": "Grower review" },
-          { "label": "One change" }
+          }
         ]
       }
-    ],
-    "composition": "ribbon"
+    ]
   },
   {
-    "id": "desk",
+    "id": "studio",
     "field": "business",
-    "title": "A human handoff",
-    "purpose": "Decide when a small shop should send an AI-assisted reply for review.",
-    "alt": "A customer service headset surrounds a sealed reply envelope.",
-    "art": "desk",
-    "intro": "A shop uses an assistant to draft routine replies. A buyer asks to change an address on an order already sent. This offline role-play gives one person the draft, another the order record and a third the customer’s question.",
+    "title": "Why our student design studio lost customers",
+    "center": "Why didn’t more clubs hire us?",
+    "purpose": "A team retrospective with one testable improvement, a named owner and a follow-up measure.",
+    "alt": "Enquiries funnel from three chat bubbles into a sketchbook.",
+    "art": "studio",
+    "intro": "Our young entrepreneurs’ club makes posters for school events. Of 24 clubs that asked for details, only six paid for a design. One teammate blames the price. Others think our replies took too long.",
+    "insight": "Use the order path to locate where interest disappeared. Compare customer comments with the counts before voting on what to change.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Enter the steps in your own student business. Mark the largest loss and collect evidence before changing the price.",
+    "activity": "Compare the votes with lost enquiries. Add a comment explaining which change you would try first.",
+    "views": [
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "talk",
+    "profile": 2,
     "palette": "Harbor",
     "typography": "Conversation",
-    "profile": 2,
+    "links": [
+      {
+        "source": 7,
+        "target": 22,
+        "why": "The largest loss comes after quoting, so the first test changes what customers see there."
+      },
+      {
+        "source": 18,
+        "target": 37,
+        "why": "A fast reply may matter as much as the advertised price. Keep that possibility visible."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "Read the request",
-        "note": "Separate the request from the order status. A change of address and a question about dispatch are different requests even when they share one message.",
-        "object": "envelope",
+        "label": "Follow the enquiries",
+        "note": "Find the largest loss between two steps. A lost enquiry is different from a lost customer.",
         "items": [
-          { "label": "What changed?", "icon": "symbols.question" },
-          { "label": "Order status" },
-          { "label": "Missing details" },
-          { "label": "Customer’s words" }
-        ]
-      },
-      {
-        "label": "Mark the draft",
-        "note": "The sample draft says the address is updated and delivery will be on time. Underline each promise. Circle anything that cannot be checked in the supplied record.",
-        "object": "pencil",
-        "items": [
-          { "label": "Address changed?" },
-          { "label": "On time?", "icon": "symbols.bang" },
-          { "label": "Unsupported promise" },
-          { "label": "Unclear source" }
-        ]
-      },
-      {
-        "label": "Choose an owner",
-        "note": "Use the example shop’s own rules. Dispatch questions go to the shipping desk. A refund exception goes to a supervisor. Hand unresolved questions to the person who can answer them.",
-        "object": "briefcase",
-        "items": [
-          { "label": "Shipping desk", "icon": "transport.truck" },
-          { "label": "Refund exception" },
-          { "label": "Routine hours" },
           {
-            "label": "Escalate uncertainty",
-            "box": true
+            "label": "24 asked for details",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "18 received a quote"
+              },
+              {
+                "label": "6 never received one"
+              }
+            ]
+          },
+          {
+            "label": "18 saw the quote",
+            "children": [
+              {
+                "label": "8 placed an order"
+              },
+              {
+                "label": "10 stopped here"
+              }
+            ]
+          },
+          {
+            "label": "8 ordered",
+            "children": [
+              {
+                "label": "6 paid and received posters"
+              },
+              {
+                "label": "2 cancelled"
+              }
+            ]
+          }
+        ],
+        "finish": "lines",
+        "object": "chart"
+      },
+      {
+        "label": "What people said",
+        "note": "Compare comments from people who ordered with those who walked away.",
+        "items": [
+          {
+            "label": "Customers",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Price looked different from the flyer"
+              },
+              {
+                "label": "Unsure how many changes were included"
+              }
+            ]
+          },
+          {
+            "label": "Designers",
+            "children": [
+              {
+                "label": "Repeated revisions took too long"
+              }
+            ]
+          },
+          {
+            "label": "Secretary",
+            "children": [
+              {
+                "label": "Several replies went out after the event deadline"
+              }
+            ]
+          },
+          {
+            "label": "What is missing?",
+            "children": [
+              {
+                "label": "Most of the ten did not reply to our survey"
+              }
+            ]
+          }
+        ],
+        "comment": "Can we log the time of the first reply alongside the time of the enquiry?"
+      },
+      {
+        "label": "Vote on possible fixes",
+        "note": "Ask which step in the enquiry record each suggestion might change.",
+        "items": [
+          {
+            "label": "Clear package and price • 5",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "State revision limit and deadline"
+              }
+            ]
+          },
+          {
+            "label": "Faster replies • 3",
+            "box": true,
+            "icon": "emotions.thumbup",
+            "children": [
+              {
+                "label": "Name a daily inbox owner"
+              }
+            ]
+          },
+          {
+            "label": "Lower prices • 1",
+            "box": true,
+            "icon": "emotions.thumbup",
+            "children": [
+              {
+                "label": "Check time costs first"
+              }
+            ]
           }
         ]
       },
       {
-        "label": "Write back",
-        "note": "Acknowledge the request and explain what is known. In the sample, the parcel has left and the shipping desk will check the change. Specify when to expect an update.",
-        "object": "speaker",
+        "label": "Our next two events",
+        "note": "Keep a comparable count at both events so the team can judge the change.",
         "items": [
-          { "label": "Acknowledge" },
-          { "label": "Known facts", "icon": "symbols.tick" },
-          { "label": "Next check" },
-          { "label": "Update time" },
-          { "label": "Read it aloud" }
-        ]
-      },
-      {
-        "label": "Review",
-        "note": "Compare both versions with the order record. Ask the customer in the exercise which answer made the next action clear. Save a short rule for the next draft.",
-        "object": "book",
-        "items": [
-          { "label": "Promise count" },
-          { "label": "Clear owner" },
-          { "label": "Useful wording", "icon": "symbols.comment" },
-          { "label": "One new rule" }
-        ]
+          {
+            "label": "Jen • Monday",
+            "icon": "emotions.thumbup",
+            "children": [
+              {
+                "label": "Write a plain-language quote"
+              },
+              {
+                "label": "Keep the existing price"
+              }
+            ]
+          },
+          {
+            "label": "Ali • each enquiry",
+            "children": [
+              {
+                "label": "Log when a quote is sent"
+              },
+              {
+                "label": "Ask why a club declined, if willing"
+              }
+            ]
+          },
+          {
+            "label": "Review • after event two",
+            "children": [
+              {
+                "label": "Compare orders per quote"
+              },
+              {
+                "label": "Track late replies and cancellations"
+              },
+              {
+                "label": "Check hours per paid job"
+              }
+            ]
+          }
+        ],
+        "tag": "Follow up"
       }
-    ],
-    "composition": "talk"
+    ]
   },
   {
-    "id": "freight",
+    "id": "bookSwap",
     "field": "business",
-    "title": "A delayed shipment",
-    "purpose": "Keep a bicycle shop running when a container misses its sailing.",
-    "alt": "A ship carries stacks of colorful containers across choppy water.",
-    "art": "freight",
-    "intro": "A bicycle shop expects 80 replacement lights on Monday. The container missed its sailing. The fictional store has 24 lights on hand, 10 already reserved and a weekend ride to support. Plan the next 48 hours with the facts available.",
+    "title": "Running a second-hand textbook exchange as a business",
+    "center": "A textbook resale service we can trust",
+    "purpose": "A four-week resale plan with a simple commission model and a way to account for every book.",
+    "alt": "A buyer, a barcode tag and a banknote surround a used textbook.",
+    "art": "bookSwap",
+    "intro": "Our school enterprise group wants to help younger pupils buy the correct books for less. Sellers still own the books until collection. How do we keep editions, prices and payments straight?",
+    "insight": "Follow a book and its money on separate branches. One numbered tag must connect both journeys, including the case where a book never sells.",
+    "use": "Project & event planning",
+    "reuse": "Change the fee, setup cost or return date. Trace a sold copy, an unsold copy and a disputed edition from start to finish.",
+    "activity": "Move the catalogue deadline in Project Management. Check whether buyers could still collect books on sale day.",
+    "views": [
+      "Time Map",
+      "Organisational Chart",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 1,
     "palette": "Atlas",
     "typography": "Swiss",
-    "profile": 1,
-    "presentation": "Ask each department for one reversible decision and one commitment it needs someone else to approve. Revisit both after a revised sailing notice.",
-    "sections": [
+    "links": [
       {
-        "label": "Confirm the delay",
-        "note": "Record the last confirmed location and timestamp. Keep the old arrival date visible as a superseded estimate. Ask the forwarder for the next update time.",
-        "object": "boat",
-        "items": [
-          { "label": "Missed sailing", "icon": "symbols.bang" },
-          {
-            "label": "Shipment",
-            "children": [
-              { "label": "80 lights" },
-              { "label": "One container" }
-            ]
-          },
-          { "label": "Last location" },
-          {
-            "label": "Forwarder",
-            "children": [
-              { "label": "New sailing" },
-              { "label": "Check-in time" }
-            ]
-          }
-        ]
+        "source": 15,
+        "target": 24,
+        "why": "The same number stops two identical copies from being credited to the wrong seller."
       },
       {
-        "label": "Count stock",
-        "note": "Physically count the 24 lights. Ten belong to confirmed orders. Mark those units on the sheet so the sales team can see that fourteen are available.",
-        "object": "gear",
+        "source": 10,
+        "target": 32,
+        "why": "Only the fee belongs to the student enterprise. The rest of each payment belongs to the seller."
+      }
+    ],
+    "work": [
+      {
+        "node": 2,
+        "owner": "Teacher sponsor",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-06 09:00:00",
+        "after": [],
+        "resource": "Numbered stock register",
+        "notes": "Approve payment and refund process • Keep school-owned loan books out"
+      },
+      {
+        "node": 5,
+        "owner": "Subject reps",
+        "starts": "2027-01-05 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [],
+        "resource": "Numbered stock register",
+        "notes": "List required titles and editions • Flag changed syllabuses"
+      },
+      {
+        "node": 12,
+        "owner": "Intake team",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-14 09:00:00",
+        "after": [
+          2,
+          5
+        ],
+        "resource": "Numbered stock register",
+        "notes": "Check owner and edition • Grade condition • Assign book ID"
+      },
+      {
+        "node": 16,
+        "owner": "Catalogue team",
+        "starts": "2027-01-14 09:00:00",
+        "ends": "2027-01-18 09:00:00",
+        "after": [
+          12
+        ],
+        "resource": "Numbered stock register",
+        "notes": "Show price, edition and defects • Use IDs instead of pupil names"
+      },
+      {
+        "node": 19,
+        "owner": "Buyers",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-22 09:00:00",
+        "after": [
+          16
+        ],
+        "resource": "Numbered stock register",
+        "notes": "Compare edition with class list • Inspect before paying"
+      },
+      {
+        "node": 23,
+        "owner": "Treasurer and staff",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-22 09:00:00",
+        "after": [
+          16
+        ],
+        "resource": "Numbered stock register",
+        "notes": "Record sale against book ID • Issue receipt"
+      },
+      {
+        "node": 34,
+        "owner": "Sales team",
+        "starts": "2027-01-25 09:00:00",
+        "ends": "2027-01-27 09:00:00",
+        "after": [
+          19,
+          23
+        ],
+        "resource": "Numbered stock register",
+        "notes": "Match payment to receipt • Confirm seller paid"
+      },
+      {
+        "node": 37,
+        "owner": "Returns team",
+        "starts": "2027-01-25 09:00:00",
+        "ends": "2027-01-27 09:00:00",
+        "after": [
+          19
+        ],
+        "resource": "Numbered stock register",
+        "notes": "Return by ID • Get collection tick"
+      },
+      {
+        "node": 42,
+        "owner": "Treasurer",
+        "starts": "2027-01-29 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          34,
+          37
+        ],
+        "resource": "Numbered stock register",
+        "notes": "Books received = sold + returned + unresolved • Resolve open entries before closing"
+      }
+    ],
+    "sections": [
+      {
+        "label": "Agree the rules • week 1",
+        "note": "A seller and a buyer need to know who decides whether a book is acceptable.",
         "items": [
           {
-            "label": "Shelf count",
+            "label": "Teacher sponsor",
+            "icon": "people.team",
+            "children": [
+              {
+                "label": "Approve payment and refund process"
+              },
+              {
+                "label": "Keep school-owned loan books out"
+              }
+            ]
+          },
+          {
+            "label": "Subject reps",
+            "children": [
+              {
+                "label": "List required titles and editions"
+              },
+              {
+                "label": "Flag changed syllabuses"
+              }
+            ]
+          },
+          {
+            "label": "Sellers",
+            "children": [
+              {
+                "label": "Choose an asking price"
+              },
+              {
+                "label": "Agree the fee and return date"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "book"
+      },
+      {
+        "label": "Book journey • weeks 2–3",
+        "note": "Follow one numbered book and check who holds it at each handover.",
+        "items": [
+          {
+            "label": "Intake team",
+            "icon": "calendar.calendar_blank",
+            "children": [
+              {
+                "label": "Check owner and edition"
+              },
+              {
+                "label": "Grade condition"
+              },
+              {
+                "label": "Assign book ID"
+              }
+            ]
+          },
+          {
+            "label": "Catalogue team",
+            "children": [
+              {
+                "label": "Show price, edition and defects"
+              },
+              {
+                "label": "Use IDs instead of pupil names"
+              }
+            ]
+          },
+          {
+            "label": "Buyer",
+            "children": [
+              {
+                "label": "Compare edition with class list"
+              },
+              {
+                "label": "Inspect before paying"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      },
+      {
+        "label": "Money journey • sale week",
+        "note": "A sale brings in money that may still belong to the seller.",
+        "items": [
+          {
+            "label": "Treasurer with staff",
             "icon": "documents.checklist",
             "children": [
-              { "label": "24 units" }
+              {
+                "label": "Record sale against book ID"
+              },
+              {
+                "label": "Issue receipt"
+              }
             ]
           },
           {
-            "label": "Reserved",
+            "label": "Example sale",
             "children": [
-              { "label": "10 units" }
+              {
+                "label": "RM20 received"
+              },
+              {
+                "label": "RM18 to seller"
+              },
+              {
+                "label": "RM2 service fee"
+              }
             ]
           },
           {
-            "label": "14 available",
-            "box": true
-          },
-          { "label": "Second count" }
-        ]
-      },
-      {
-        "label": "Weekend needs",
-        "note": "The ride organizer needs 12 lights. Allocating all twelve leaves two available for the shop floor. Ask when the organizer needs a firm answer.",
-        "object": "flag",
-        "items": [
-          {
-            "label": "Ride request",
+            "label": "Costs",
             "children": [
-              { "label": "12 lights" },
-              { "label": "Decision time" }
-            ]
-          },
-          {
-            "label": "If accepted",
-            "children": [
-              { "label": "Two left" }
-            ]
-          },
-          { "label": "Shop floor", "icon": "places.home" },
-          { "label": "Other commitments" }
-        ]
-      },
-      {
-        "label": "Find options",
-        "note": "Call a neighboring store about a temporary transfer. Compare a regional supplier’s smaller batch with waiting for the container. Keep compatibility and returns on the same sheet as price.",
-        "object": "compass",
-        "items": [
-          {
-            "label": "Nearby store",
-            "children": [
-              { "label": "Borrow" },
-              { "label": "Transfer" }
-            ]
-          },
-          {
-            "label": "Small batch",
-            "icon": "transport.truck",
-            "children": [
-              { "label": "Price" },
-              { "label": "Arrival" },
-              { "label": "Returns" }
-            ]
-          },
-          {
-            "label": "Wait",
-            "children": [
-              { "label": "Stock gap" },
-              { "label": "Lower handling" }
+              {
+                "label": "RM80 for labels and setup"
+              },
+              {
+                "label": "40 sales cover setup"
+              }
             ]
           }
-        ]
+        ],
+        "finish": "oneArrow",
+        "object": "chart"
       },
       {
-        "label": "Inform people",
-        "note": "Tell reserved buyers what has been set aside. Give walk-in staff wording for uncertain delivery dates. Coordinate one update to the ride organizer.",
-        "object": "envelope",
+        "label": "Close • week 4",
+        "note": "Match every intake number to a return, a payment or an unresolved query.",
         "items": [
-          { "label": "Order holders", "icon": "people.addressbook" },
-          { "label": "Store team" },
-          { "label": "Ride lead" },
-          { "label": "Public stock sign" },
-          { "label": "Next message", "icon": "hardware.clock" }
-        ]
-      },
-      {
-        "label": "Decision log",
-        "note": "Document the choice with the information that was available. Set a review when the carrier confirms space. Compare actual landed cost and lost sales at month end.",
-        "object": "book",
-        "items": [
-          { "label": "Who agreed?", "icon": "industries.judge" },
-          { "label": "What changed?" },
-          { "label": "Carrier response" },
           {
-            "label": "Month end",
+            "label": "Sold copies",
+            "icon": "hardware.clock",
             "children": [
-              { "label": "Total cost" },
-              { "label": "Missed sales" }
+              {
+                "label": "Match payment to receipt"
+              },
+              {
+                "label": "Confirm seller paid"
+              }
             ]
           },
-          { "label": "Backup supplier" }
-        ]
+          {
+            "label": "Unsold copies",
+            "children": [
+              {
+                "label": "Return by ID"
+              },
+              {
+                "label": "Get collection tick"
+              }
+            ]
+          },
+          {
+            "label": "Disputed copy",
+            "children": [
+              {
+                "label": "Hold settlement for staff review"
+              }
+            ]
+          },
+          {
+            "label": "Final check",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Books received = sold + returned + unresolved"
+              },
+              {
+                "label": "Resolve open entries before closing"
+              }
+            ]
+          }
+        ],
+        "object": "flag"
       }
-    ],
-    "composition": "sequence"
+    ]
   },
   {
-    "id": "walk",
+    "id": "calculators",
     "field": "business",
-    "title": "An artisan walk",
-    "purpose": "Design a paid, small-group tour with neighborhood makers.",
-    "alt": "A red clay vase with a painted zigzag turns on a potter’s wheel.",
-    "art": "walk",
-    "intro": "Potter Mira and printer Jo invite a trial group to walk between their studios. Each host sets the limits for their own space. Build an itinerary that pays both makers, leaves time for a pause and offers an alternative to stairs.",
+    "title": "Pitching a calculator rental service",
+    "center": "A calculator library worth funding?",
+    "purpose": "A five-minute pitch for a limited trial with an honest answer about running costs.",
+    "alt": "A calculator and a borrowing ticket stand on a shared classroom desk.",
+    "art": "calculators",
+    "intro": "Our Young Enterprise team has five minutes to convince a school panel to fund a calculator loan service. We need to show who would use it, how returns would work and whether it can pay for replacements.",
+    "insight": "Build the pitch around the panel’s likely objections. Separate the one-off cost of buying calculators from the amount needed to keep lending them.",
+    "use": "Writing & content outlines",
+    "reuse": "Replace the demand survey, calculator price and trial length. Keep an option for classmates who cannot pay.",
+    "activity": "Change the number of paid loans. Rehearse the pitch using the revised break-even point.",
+    "views": [
+      "Radial Map",
+      "Presentation"
+    ],
+    "refs": [],
+    "composition": "ribbon",
+    "profile": 3,
     "palette": "Raku",
     "typography": "Folio",
-    "profile": 3,
+    "links": [
+      {
+        "source": 6,
+        "target": 10,
+        "why": "Peak demand sets the number to buy. Total interest alone would overstate the initial need."
+      },
+      {
+        "source": 18,
+        "target": 27,
+        "why": "Test the budget with fewer paying borrowers so the service can remain open to everyone."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "Meet the hosts",
-        "note": "Ask each maker what part of their work they enjoy explaining and what stays private. Agree on a group size for the smaller studio.",
-        "object": "palette",
+        "label": "Need • 45 seconds",
+        "note": "Open with a student who needs a calculator for one term.",
         "items": [
-          { "label": "Pottery", "icon": "art.brush" },
-          { "label": "Print shop" },
-          { "label": "Six places" },
-          { "label": "Private workspace" },
-          { "label": "Visitor questions" }
-        ]
-      },
-      {
-        "label": "First stop",
-        "note": "Open with a finished bowl and a rough study of the same shape. Have the group identify one choice the maker made along the way.",
-        "object": "clock",
-        "items": [
-          { "label": "Bowl and sketch" },
           {
-            "label": "Shape",
+            "label": "Student story",
+            "icon": "documents.book",
             "children": [
-              { "label": "Foot" },
-              { "label": "Rim" }
+              {
+                "label": "Two classes share calculators before tests"
+              }
             ]
           },
-          { "label": "Ask Mira", "icon": "people.chat" },
-          { "label": "Time to browse" }
-        ]
-      },
-      {
-        "label": "Between studios",
-        "note": "Walk the route at a visitor’s pace. Arrange a seated print demonstration at the ground-floor table for guests who choose the step-free route.",
-        "object": "bridge",
-        "items": [
-          { "label": "Lane crossing" },
-          { "label": "Rest bench" },
-          { "label": "Step-free route", "icon": "places.home" },
-          { "label": "Rain alternative" },
-          { "label": "Meeting time" }
-        ]
-      },
-      {
-        "label": "Second stop",
-        "note": "Jo can demonstrate how a motif changes between a block and a print. Keep the drying rack out of photographs at the maker’s request.",
-        "object": "brush",
-        "items": [
-          { "label": "Choose a motif" },
-          { "label": "Block to paper" },
-          { "label": "Compare prints", "icon": "documents.picture" },
-          { "label": "Photo agreement" },
-          { "label": "Buy direct" }
-        ]
-      },
-      {
-        "label": "Pay and review",
-        "note": "Separate host fees, guide time and materials. Confirm the minimum booking with both hosts. Ask for a private review from each maker before advertising a second walk.",
-        "object": "briefcase",
-        "items": [
           {
-            "label": "Fees",
-            "icon": "finance.money",
+            "label": "Anonymous class poll",
             "children": [
-              { "label": "Two hosts" },
-              { "label": "Guide" },
-              { "label": "Materials" }
+              {
+                "label": "18 interested"
+              },
+              {
+                "label": "12 need one on the same day"
+              }
             ]
           },
-          { "label": "Booking minimum" },
-          { "label": "Cancellations" },
-          { "label": "Host feedback" },
           {
-            "label": "Run again?",
-            "box": true
+            "label": "Gap",
+            "children": [
+              {
+                "label": "Only four spare calculators now"
+              }
+            ]
+          }
+        ],
+        "finish": "handDrawn"
+      },
+      {
+        "label": "Proposal • 75 seconds",
+        "note": "Explain what happens from borrowing to return, including who keeps the record.",
+        "items": [
+          {
+            "label": "Request eight more",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Twelve available in total"
+              }
+            ]
+          },
+          {
+            "label": "Loan rules",
+            "children": [
+              {
+                "label": "Approved model"
+              },
+              {
+                "label": "Staff-supervised issue and return"
+              },
+              {
+                "label": "Fair waiting list"
+              }
+            ]
+          },
+          {
+            "label": "Access",
+            "children": [
+              {
+                "label": "Small contribution if possible"
+              },
+              {
+                "label": "Discreet fee waiver"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Money • 75 seconds",
+        "note": "One device costs RM60. At RM2 per paid loan, 30 loans recover that price before other costs.",
+        "items": [
+          {
+            "label": "Initial request",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "8 × RM60 = RM480"
+              }
+            ]
+          },
+          {
+            "label": "Replacement goal",
+            "children": [
+              {
+                "label": "One RM60 calculator per term"
+              }
+            ]
+          },
+          {
+            "label": "Possible income",
+            "children": [
+              {
+                "label": "30 paid loans × RM2 = RM60"
+              }
+            ]
+          },
+          {
+            "label": "Challenge",
+            "children": [
+              {
+                "label": "Only 20 paid loans would leave RM20 short"
+              }
+            ]
+          }
+        ],
+        "sheet": [
+          [
+            "Trial",
+            "Amount"
+          ],
+          [
+            "Cost RM",
+            "60"
+          ],
+          [
+            "Fee RM",
+            "2"
+          ],
+          [
+            "Loans",
+            "30"
+          ],
+          [
+            "Net RM",
+            "=B4*B3-B2"
+          ]
+        ]
+      },
+      {
+        "label": "Risks • 60 seconds",
+        "note": "Name the person who would handle a missing calculator before asking for funding.",
+        "items": [
+          {
+            "label": "Late returns",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Reminder and spare list"
+              }
+            ]
+          },
+          {
+            "label": "Damage",
+            "children": [
+              {
+                "label": "Check at handover"
+              },
+              {
+                "label": "Teacher resolves disputes"
+              }
+            ]
+          },
+          {
+            "label": "Exam week",
+            "children": [
+              {
+                "label": "Confirm permitted models with teachers"
+              },
+              {
+                "label": "Book ahead"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Ask • 45 seconds",
+        "note": "Finish with a specific decision the audience can make today.",
+        "items": [
+          {
+            "label": "Approve one term",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Fund eight units"
+              },
+              {
+                "label": "Identify a backup for any shortfall"
+              }
+            ]
+          },
+          {
+            "label": "Report back",
+            "children": [
+              {
+                "label": "Loans fulfilled"
+              },
+              {
+                "label": "Requests missed"
+              },
+              {
+                "label": "Net replacement fund"
+              }
+            ]
           }
         ]
       }
     ],
-    "composition": "petals"
+    "presentation": "Change the number of paid loans. Rehearse the pitch using the revised break-even point."
   }
 ]

@@ -21,6 +21,8 @@ Each row is a sequence of individually verifiable tasks. A task ID combines the 
 | M13 | a. Reconcile feature matrix. b. Profile performance, memory and accessibility. c. Exercise clean installs and source builds. d. Audit notices, artifacts and release documentation. | All in-scope tests and gates green, no unresolved blockers. |
 | [M13 follow-up](qa/Qualification.md) | R01–R09 check windows and accessibility. F01–F15 cover local commands and exchange. E01–E10 cover the approved examples. W01–W08 govern cleanup, evidence and delivery. | Repeat Q1–Q6 on the candidate and independent sources. Keep device and assistive checks open until observed. |
 
+**Build 3 status.** The 0.3.0 source preview was published. Q1, Q2, Q4 and Q5 passed on both trees. Q3 and Q6 have [five skipped live checks](qa/Qualification.md#live-checks) in total on each tree. See the [verification record](qa/Progress.md#source-preview-handoff) for the tested revision and release limits.
+
 The ten workspaces are Mind Map, Brainstorm, Bubble Web, Bubble Groups, Organisational Chart, Radial Map, Time Map, Project Management, Presentation and 3D Map.
 
 ## Content brief

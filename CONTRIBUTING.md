@@ -27,6 +27,10 @@ Update the [topic register](specs/Topics.md), [artwork record](specs/Artwork.md)
 
 Run `script/verify.sh --ui` on a Mac. For a focused GUI check run `script/ui-check.sh independentWindows`. These scripts set up a temporary folder of independent exchange files, removed after the test. The package and app tests also run separately without the GUI suite.
 
+Record the paired gallery session separately from the isolated window scenarios. The paired session repeats the hosted tests. Report the actual counts for the revision under review. Keep accessibility automation, AppKit marked-text tests and simulated display routing separate from the [five live checks](specs/qa/Qualification.md#live-checks). A skipped check stays unverified.
+
+For a documentation update, run `python3 -B script/source_check.py` from the repository root and check the staged diff with `git diff --cached --check`. Identify the tested application revision when publishing results in a later documentation commit. Keep reports, exported documents and locally signed apps outside Git.
+
 An optional file compatibility run accepts a directory containing IMX and IMTX files you own. Use an empty output directory outside the public source tree. This creates PNG renderings and a JSON report. Treat them as private.
 
 ```sh

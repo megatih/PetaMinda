@@ -411,7 +411,7 @@ Live speech and VoiceOver actions, Full Keyboard Access traversal and Japanese i
 
 ### Final candidate and independent source export
 
-The two runs used the same 628-file Git tree `e98c80bab54fb6de1d1b535f988ded384c8d5d92`. Compared file bytes and executable modes before and after the checks. The test results below also apply to a publication tree whose only changes are these two final QA records, subject to a fresh diff, source audit and independent documentation check. The private handoff record binds the publication tree and commit to the tested tree and each signed build.
+The two runs used the same 628-file Git tree `e98c80bab54fb6de1d1b535f988ded384c8d5d92`. Compared file bytes and executable modes before and after the checks. Only this ledger and the qualification checklist changed between that test run and the [original publication](#source-preview-handoff). The private handoff record binds the publication tree and commit to the tested tree and each signed build.
 
 | Evidence from 31 December 2026 | Candidate | Clean export |
 | --- | ---: | ---: |
@@ -435,4 +435,10 @@ The two runs used the same 628-file Git tree `e98c80bab54fb6de1d1b535f988ded384c
 * **Q6.** Matched all 553 cited test declarations with observed passing results from each tree. Rechecked 540 Office exports per tree and compared text and pixels from 23 independently rendered fixture pages. Verified task dates, progress, resource costs and totals in the three spreadsheets. The shorter legacy DOC outline omits a contents page. No Windows execution or external application compatibility claim follows from these checks.
 * **Visual and semantic inspection.** Removed embedded thumbnails before editing and rendering all 30 English and 30 Japanese originals. Checked both scale proofs, overlays, differences, intrinsic gallery size and two fitted windows. All 300 image files matched across runs. Three gallery heights differed from reference by one white row. Japanese character spacing varies slightly and small table text benefits from zoom. Repeated all student activities on separate copies. Both runs reproduced the owner-approved index, gallery, 398 PNG files and rendered pixels of 182 PDF pages. After mapping fresh identifiers the only differences in the editable material were 18 random seeds on sketch marks. Only the spray tool reads those values. All marks here were lines, pencil, text or ellipses. Each native and IMX pair retained identical sketch data.
 
-**Decision.** Both trees passed all 17 independently runnable gates. The five named live checks on each tree remain open. The owner authorized publication of the verified source preview and a separate local Release-configuration preview with those limitations. Keep the qualified handoff pending until the live evidence is complete.
+## Source preview handoff
+
+On 31 December 2026 the [0.3.0 (3) source preview](https://github.com/megatih/PetaMinda/commit/3e17b6795ee5bab59918a77e11eb056182f1b63b) was merged into `main`. The local merge and the independently fetched GitHub commit matched, with tree `876f7081e42e9f30da6765100f2b5bdee5029bdc`. The source audit covered 628 files and 19 commits at publication. Both the publication tree and a fresh export passed the documentation and asset checks. Only public source, documentation and original project assets are distributed.
+
+All 52 files in the separately staged local app matched the signed candidate. The staged copy passed the disposable launch, replacement, backup, recovery and refusal checks. The installed copy remained unchanged. A later recheck confirmed the same signed products and evidence after cleanup.
+
+**Preview decision.** Each tree passed 17 independently runnable gates. The [five live checks](Qualification.md#live-checks) were explicitly skipped for this preview, leaving 34 passed and 10 skipped entries across the two trees. The automated keyboard, accessibility, marked-text and presentation checks retain their own results. Q3 and Q6 remain incomplete for full personal release qualification. Documentation changes following the preview merge leave the application at 0.3.0 (3).

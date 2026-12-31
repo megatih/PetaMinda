@@ -19,3 +19,9 @@ Keep the original installation read-only. Original examples, previews, media, UI
 ## Publication
 
 The project uses GPL-3.0-only for code and CC BY-SA 4.0 for original examples and artwork. Maintain third-party notices. Use local signing without a development team. Publish a clean source history at megatih/PetaMinda after M3 passes. Publish each further passing milestone from a sanitized source snapshot. No distribution binaries, personal Git metadata, Apple team IDs or private reference files. The source must build independently of this checkout.
+
+## Offline preview scope
+
+The [workflow index](Features.md) records the local and system equivalents, internal actions and exclusions. The independent application has no service, activation or reference-installation dependency. The [exchange contract](Exchange.md) distinguishes portable drawing records from optional PetaMinda editing information. Share a native copy when every editing detail matters. Review private notes and embedded media before sending any copy.
+
+Use the [qualification checklist](qa/Qualification.md) for the status of each release gate. An explicitly labelled preview can document unavailable live checks. A qualified personal build requires those observations in addition to both sets of automated evidence.

@@ -80,13 +80,17 @@ final class ScheduleBoard: NSSplitView, ScheduleSurfaceOwner {
         guard window != nil else { return }
         pane.surface = self
         Task { @MainActor [weak self] in
-            guard let self, let window, editor.activeSchedule === pane, editor.draft == nil,
+            guard let self, let window, pane.surface === self, editor.activeSchedule === pane, editor.draft == nil,
                 !(window.firstResponder is NSTextView)
             else { return }
+            // An accessibility action or click may already have picked a
+            // control while the split view was completing its first layout.
+            if let focused = window.firstResponder as? NSView, focused.isDescendant(of: self) { return }
             takeFocus()
         }
     }
     func takeFocus() {
+        if chartVisible && window?.firstResponder === chart { return }
         if chartVisible && (pane.mode == .time || pane.linking != nil) {
             window?.makeFirstResponder(chart)
         } else {
@@ -130,12 +134,16 @@ final class ScheduleBoard: NSSplitView, ScheduleSurfaceOwner {
         if let width = pane.preferredTableWidth { return width }
         // Start on a column boundary where space permits. The user can
         // still drag the divider or scroll sideways to see every field.
-        let limit = bounds.width * 0.55
+        // At the standard window width keep the dates together. Leaving
+        // forty percent for the chart fits the complete five-column list.
+        let limit = bounds.width * 0.60
         var next: CGFloat = 0
-        for field in table.tableColumns {
-            let width = field.width + table.intercellSpacing.width
-            if next + width > limit { break }
-            next += width
+        for index in table.tableColumns.indices {
+            // NSTableView includes its own margins and spacing in this rect.
+            // Summing preferred widths can leave part of the next date showing.
+            let edge = table.rect(ofColumn: index).maxX
+            if edge > limit { break }
+            next = edge
         }
         return next > 0 ? next + 2 : bounds.width * 0.49
     }

@@ -2,7 +2,9 @@
 
 A native, offline mind mapping app for macOS. Start a map, press Shift-Command-B to add ideas, or open an IMX map as an editable copy. Work stays on your Mac.
 
-**Source preview · 0.2.0**
+**Source preview · 0.3.0 (build 3)**
+
+Personal release qualification is still open. Live VoiceOver, Full Keyboard Access, Japanese input, microphone recording and extended-display checks remain outstanding. The [audit checklist](specs/qa/Qualification.md) separates the automated results from the live checks.
 
 Draw branches and flowcharts, arrange ideas automatically, schedule tasks or turn a map into a narrated presentation. The editor has ten workspaces, split editing, 3D maps, movie export, rich notes, media, search and an offline guide. Start with one of [60 illustrated student maps](#inside-the-examples), five guided activities, 44 themes or a personal template.
 
@@ -139,7 +141,7 @@ The English interface supports Unicode map text. See the [font substitutions](sp
 ### Importing and sharing
 
 * Choose **File → Import Other Format…** with Control-Command-I. Review the outline and limitations before creating a document. Read supported outlines from Word, OPML, indented text, FreeMind, MindManager, NovaMind and XMind files. The additional legacy adapters are experimental. Recognized fields and variants are listed in the [file exchange notes](specs/Exchange.md).
-* Choose **File → Export a Copy…** with Control-Command-E. Check the preview and changes before selecting a destination. For iMindMap choose IMX or IMTX. The local round-trip tests cover editable copies of two collections and all 60 of their examples. Some data has no interchange equivalent. Prefer the native document for continued editing.
+* Choose **File → Export a Copy…** with Control-Command-E. Check the preview and changes before selecting a destination. For iMindMap choose IMX or IMTX. The local round-trip tests cover editable copies of two collections and all 60 of their examples. Check attachments, notes, slide media and editable drawing sources before sharing. PetaMinda can reopen these through a supplementary archive member. Other readers can ignore it. Keep a fresh native copy before editing an export in another app. Prefer the native document for continued editing.
 * Export a Word, Excel, PowerPoint or OpenDocument file to edit a report elsewhere. The Office formats were tested with local readers and LibreOffice. Microsoft Office interoperability remains unverified.
 * For a drawing, choose the view, range and size. PNG, JPEG and PDF include timeline, task, presentation and 3D options. SVG and compressed SVG support the flat diagrams. For interactive reading, create an offline web page. External links are disabled by default.
 * **Pack & Go** creates a portable .petapack with attachments. Select which linked files to embed. Remaining links can be reconnected on another Mac. Choose **Audio Notes** for numbered clips or Wave files.
@@ -165,6 +167,8 @@ The [student collection](specs/Topics.md) has five English maps in each of 12 fi
 | Run a meeting | AI in our assignments • student council meeting | Read the council’s comments in Bubble Groups. Add a case where you would expect a classmate to disclose AI help. |
 | Plan your studies | Catching up after a missed school term | Move the second study block in Time Map. Check how much time remains for revision. |
 
+Filter by **3D objects** or **Sectors** to explore spatial and radial examples. In the calculator rental worksheet, increase loans from 30 to 40 to test profit. Change cost or the fee to see the break-even count move. Use `=ROUNDUP(B2/B3,0)` for whole units. The table editor also understands MEDIAN, PRODUCT, SQRT, INT, ROUNDDOWN and anchored cell references.
+
 The maps include 18 schedules, 18 presentations, 15 editable worksheets and three sketches. Sample dates, prices and teams are illustrative. All ten workspaces are represented across the collection.
 
 Save a copy anywhere on your Mac. The example includes the original credit in its central note. The attribution for the example text remains available if you remove its illustration. When sharing an adapted example, describe your changes and keep the [original credit and license](NOTICE.md) with your copy. See the [topic sources](specs/Topics.md), [illustrations](specs/Artwork.md) and [map reviews](specs/qa/Examples.md).
@@ -177,7 +181,7 @@ Save a copy anywhere on your Mac. The example includes the original credit in it
 ./script/verify.sh --ui
 ```
 
-Use Python 3.9 or later for the verification scripts. The first command checks the local documentation, example records, license texts and approved artwork, tests the Swift package and enforces the coverage limits. The second also builds Debug and Release, runs app tests and checks local signing and sandbox entitlements. The third includes GUI tests and needs an unlocked Mac with Xcode automation available. The UI tests use temporary, independently authored files. Logs and Xcode results stay under `build/`.
+Use Python 3.9 or later for the verification scripts. The first command checks the local documentation, example records, license texts and approved artwork, tests the Swift package and enforces the coverage limits. The second also builds Debug and Release, runs app tests and checks local signing and sandbox entitlements. The third includes GUI tests and needs an unlocked Mac with Xcode automation available. It runs the hosted tests with both galleries and then every window scenario in a separate runner. The UI tests use temporary, independently authored files. Logs and Xcode results stay under `build/`.
 
 To measure drawing, editing, navigation and memory use, see the [benchmark guide](specs/qa/Performance.md). The [release contract](specs/Release.md) describes the accessibility checks. The benchmark guide also covers [preparing for translations](specs/qa/Performance.md#preparing-for-translations).
 
@@ -192,7 +196,7 @@ python3 script/example_review.py build/examples
 open build/examples/Review.html
 ```
 
-The folder includes native documents, an **Editable Maps.zip** archive, print PDFs, illustrations, local IMX copies and previews made by reopening those copies in PetaMinda. The [verification ledger](specs/qa/Examples.md) lists each map’s activity and measurements. The generated review stays outside the app and repository.
+The folder includes native documents, an **Editable Maps.zip** archive, print PDFs, illustrations, local IMX copies and previews made by reopening those copies in PetaMinda. The [verification ledger](specs/qa/Examples.md) lists each map’s activity and measurements. See the [worked examples](specs/qa/Activities.md) for changed inputs and results. The generated review stays outside the app and repository.
 
 ### Repeat the release checks
 

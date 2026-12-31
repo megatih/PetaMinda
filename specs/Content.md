@@ -37,3 +37,9 @@ Use the [MS-CFB header](https://learn.microsoft.com/en-us/openspecs/windows_prot
 ### Find and filter behavior
 
 Fresh static inspection identifies regular expressions in Find and a filter editor with all/any logic. Cover branch text and notes, icon, tag and file, email or web address criteria. Combine equality, difference, presence, absence, contains and prefix. Add explicit search fields for comments, attached filenames, picture captions and audio. Offer four projections to show or hide matches with parents or descendants. Detached results keep their original identity, with a temporary box where a curved branch has no visible parent. Restore hidden and folded state on exit. Allow named filters, next/previous wrapping, selecting all, spelling review and one-step plain-title replacement. Bound patterns and report invalid expressions without silently clearing the filter. M08 adds date, completion, assignment and predecessor conditions once task data is available.
+
+## Numeric worksheet extensions
+
+Support ROUNDUP and ROUNDDOWN (away from and toward zero), SQRT, INT, PRODUCT and MEDIAN. Accept a bounded number of decimal places, propagate range errors and reject nonfinite inputs, invalid arity and negative square roots. Absolute column and row markers must survive structural edits while still following their referenced cells. Keep the operation budget and numeric-only grammar.
+
+Use 15 significant decimal digits for worksheet rounding decisions. A binary approximation close to a decimal boundary must not add a cent to a whole amount, drop a cent when rounding toward zero, or reverse a half-away-from-zero tie. Include negative amounts, negative places, formula-generated inputs and small magnitudes.

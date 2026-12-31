@@ -74,6 +74,38 @@ struct CatalogTests {
         }
     }
 
+    @Test func revisedActivities() throws {
+        let catalog = try ExampleCatalog.bundled()
+        let lunch = try #require(catalog.topics.first { $0.id == "lunchAccess" })
+        #expect(lunch.art.rawValue == "lunchAccess")
+        #expect(ExampleIllustration(rawValue: "canteen") == nil)
+        var older = try lunch.makeMap()
+        older.map.metadata["example"] = "canteen"
+        older.map.metadata["credit"] = "Earlier edition"
+        older.map.ideas[0].title = "My original menu"
+        let saved = try NativePackage.decode(NativePackage.encode(older))
+        #expect(saved.map == older.map && saved.resources == older.resources)
+        for item in catalog.topics {
+            #expect(item.features.contains("3D objects") == item.sections.contains { $0.object != nil })
+            #expect(item.features.contains("Sectors") == item.views.contains("Radial Map"))
+        }
+        let game = try #require(catalog.topics.first { $0.art == .esports })
+        #expect(game.work.suffix(7).allSatisfy {
+            $0.starts.hasPrefix("2027-02-06 ") && $0.ends.hasPrefix("2027-02-06 ")
+        })
+        let rental = try #require(catalog.topics.first { $0.art == .calculators })
+        var grid = try #require(try rental.sections.compactMap { try $0.worksheet() }.first)
+        #expect(grid.values().suffix(2).map { $0.last } == ["0", "30"])
+        grid[3, 1] = "40"
+        #expect(grid.values().suffix(2).map { $0.last } == ["20", "30"])
+        grid[1, 1] = "61"
+        #expect(grid.values().suffix(2).map { $0.last } == ["19", "31"])
+        grid[2, 1] = "3"
+        #expect(grid.values().suffix(2).map { $0.last } == ["59", "21"])
+        grid[2, 1] = "0"
+        #expect(grid.values().last?.last == "#DIV/0!")
+    }
+
     @Test func yearbookDeadline() throws {
         let yearbook = try #require(ExampleCatalog.bundled().topics.first { $0.art == .yearbook })
         var map = try yearbook.makeMap().map

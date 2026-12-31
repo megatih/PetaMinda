@@ -1031,13 +1031,13 @@
     "presentation": "Use the speaker notes to pause before the advertising reveal. Invite the audience to identify a crop."
   },
   {
-    "id": "canteen",
+    "id": "lunchAccess",
     "field": "health",
     "title": "A canteen that works for more students",
     "center": "Can everyone get lunch in time?",
     "purpose": "Two low-cost proposals that can be compared on time to eat, cost, choice and access.",
     "alt": "A lunch tray and a clock sit in front of two groups of students.",
-    "art": "canteen",
+    "art": "lunchAccess",
     "intro": "Our break lasts 25 minutes. Students at the far end of school reach the canteen late, the cheapest meals often run out and some classmates cannot tell which options fit their needs. What could we redesign?",
     "insight": "Start with the experience of different students. Generate ideas for ordering, price, information and seating before pairing them into a single change the canteen can test.",
     "use": "Brainstorming & ideation",

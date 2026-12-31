@@ -13,22 +13,24 @@ public struct ExchangeFile: Sendable {
 /// Use the same descriptions for previews and write results. A notice
 /// identifies an actual conversion in this document, not a general alert.
 public enum ExchangeNotice: String, Sendable, CaseIterable {
+    case editingData = "The copy includes extra PetaMinda editing data. Check attachments, notes, artwork and presentation media before sharing. Other readers may ignore this data."
     case localLinks = "Links to files and child maps on this Mac are omitted."
     case attachments = "Some attachments or audio clips are omitted. Use Pack & Go to include local files."
+    case embeddedMedia = "Only PetaMinda may be able to reopen some embedded files or audio clips."
     case stroke =
         "This copy fixes branch widths and bends. They can behave differently when you move or unfold ideas."
     case type = "Some shape and line treatments use their nearest available style."
-    case layouts = "View-specific arrangements, 3D settings and saved filters stay in the native map."
+    case layouts = "View-specific arrangements, 3D settings and saved filters may be unavailable in other readers."
     case task =
         "Time Map membership, task badges, swimlanes, milestones, status and dependency offsets may differ."
-    case deck = "Presentation slides and media stay in the native map."
+    case deck = "Other readers may omit presentation slides and media."
     case icons = "Personal icons, emoji or custom sizes may use a picture or be omitted."
-    case draws = "Editable sketch or table sources become pictures."
+    case draws = "Other readers may show only a picture of each sketch or table."
     case labels = "Some text formatting, edge spacing or caption details may change."
     case content = "Some note formatting, tag groups, link labels and playback preferences may change."
     case placement = "Some pins, visibility and position settings may differ."
-    case background = "Custom background artwork stays in the native map."
-    case boundary = "Custom boundaries stay in the native map."
+    case background = "Other readers may omit custom background artwork."
+    case boundary = "Other readers may omit custom boundaries."
     case credits = "Copy the map credits separately when you share example text or illustrations."
     case metadata = "Additional source properties outside the supported schema are omitted."
     case connections = "Some relationship styling or control points may change."

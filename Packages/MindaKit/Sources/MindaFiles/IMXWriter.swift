@@ -103,6 +103,7 @@ final class IMXBuilder {
         files["data.xml"] = try document.encoded()
         files["mapmeta.xml"] = try metadata().encoded()
         files["mapappmeta.xml"] = try application().encoded()
+        try IMXEdits.append(file, to: &files, notices: &notices)
         return files
     }
 
@@ -159,10 +160,10 @@ final class IMXBuilder {
         set("Keywords", "")
         set("Background", paper)
         set("MindMapModelVersion", version)
-        set("LayoutState", "false")
-        set("LayoutCenterState", "false")
-        set("LayoutCondenseState", "false")
-        set("LayoutCondenseAllState", "false")
+        set("LayoutState", String(map.arrangement.automatic))
+        set("LayoutCenterState", String(map.arrangement.centered))
+        set("LayoutCondenseState", String(map.arrangement.compact))
+        set("LayoutCondenseAllState", String(map.arrangement.compact))
         set("ThemeUUId", map.id.uuidString)
         func options(_ key: String) -> XMLTree {
             meta.add(key, ["name": map.theme.name, "id": "1", "uuid": UUID().uuidString, "userDefined": "true"])

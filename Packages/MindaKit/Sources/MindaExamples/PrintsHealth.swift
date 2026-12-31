@@ -44,7 +44,7 @@ extension PaperStudio {
         place(.tag, 57, 150, 0.63, -13, .coral)
     }
 
-    func canteen() {
+    func lunchAccess() {
         wash(.ivory)
         sprig(43, 146, -24, 0.81)
         sprig(156, 152, 20, 0.82, .teal)

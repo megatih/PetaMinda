@@ -86,6 +86,8 @@ public struct ExampleTopic: Decodable, Sendable, Identifiable {
     public var features: [String] {
         var labels = [String]()
         if hasWorksheet { labels.append("Worksheet") }
+        if sections.contains(where: { $0.object != nil }) { labels.append("3D objects") }
+        if views.contains("Radial Map") { labels.append("Sectors") }
         if taskCount > 0 { labels += ["Tasks", "Milestones", "Dependencies"] }
         if presentation != nil { labels.append("Speaker notes") }
         if sections.contains(where: { $0.sketch != nil }) { labels.append("Sketch") }

@@ -100,7 +100,7 @@ private final class Arithmetic {
     private func identifier() -> String {
         skipSpaces()
         let start = cursor
-        while (65...90).contains(next) || (48...57).contains(next) { cursor += 1 }
+        while next == 36 || (65...90).contains(next) || (48...57).contains(next) { cursor += 1 }
         return String(decoding: bytes[start..<cursor], as: UTF8.self)
     }
 
@@ -156,9 +156,9 @@ private final class Arithmetic {
             return value
         }
         if next == 35 { throw FormulaIssue.reference }
-        if (65...90).contains(next) {
+        if next == 36 || (65...90).contains(next) {
             let word = identifier()
-            if let address = CellAddress(word) { return try table.number(address) ?? 0 }
+            if let address = CellAddress(reference: word) { return try table.number(address) ?? 0 }
             guard match(40) else { throw FormulaIssue.name }
             return try function(word)
         }
@@ -172,18 +172,22 @@ private final class Arithmetic {
         guard let number = Double(String(decoding: bytes[start..<cursor], as: UTF8.self)) else {
             throw FormulaIssue.value
         }
+        guard number.isFinite else { throw FormulaIssue.invalid }
         return number
     }
 
     private func function(_ word: String) throws -> Double {
-        guard ["SUM", "AVERAGE", "COUNT", "MIN", "MAX", "ROUND", "ABS"].contains(word) else {
+        guard [
+            "SUM", "AVERAGE", "COUNT", "MIN", "MAX", "ROUND", "ABS", "INT", "SQRT",
+            "MEDIAN", "PRODUCT", "ROUNDUP", "ROUNDDOWN",
+        ].contains(word) else {
             throw FormulaIssue.name
         }
         var values = [Double]()
         repeat {
             let start = cursor
-            if let first = CellAddress(identifier()), match(58) {
-                guard let last = CellAddress(identifier()), table.sheet.contains(first), table.sheet.contains(last)
+            if let first = CellAddress(reference: identifier()), match(58) {
+                guard let last = CellAddress(reference: identifier()), table.sheet.contains(first), table.sheet.contains(last)
                 else {
                     throw FormulaIssue.reference
                 }
@@ -196,7 +200,9 @@ private final class Arithmetic {
                 }
             } else {
                 cursor = start
-                values.append(try sum())
+                let value = try sum()
+                guard value.isFinite else { throw FormulaIssue.invalid }
+                values.append(value)
             }
         } while match(44)
         guard match(41) else { throw FormulaIssue.value }
@@ -209,10 +215,38 @@ private final class Arithmetic {
             guard !values.isEmpty else { throw FormulaIssue.zero }
             return values.reduce(0, +) / Double(values.count)
         case "ABS" where values.count == 1: return abs(values[0])
-        case "ROUND" where values.count == 2 && abs(values[1]) <= 15:
-            let multiplier = pow(10.0, values[1].rounded(.towardZero))
-            return (values[0] * multiplier).rounded() / multiplier
+        case "PRODUCT": return values.isEmpty ? 0 : values.reduce(1, *)
+        case "INT" where values.count == 1: return floor(values[0])
+        case "SQRT" where values.count == 1:
+            guard values[0] >= 0 else { throw FormulaIssue.invalid }
+            return sqrt(values[0])
+        case "MEDIAN":
+            guard !values.isEmpty else { throw FormulaIssue.invalid }
+            values.sort()
+            let mid = values.count / 2
+            return values.count.isMultiple(of: 2) ? values[mid - 1] / 2 + values[mid] / 2 : values[mid]
+        case "ROUND", "ROUNDUP", "ROUNDDOWN":
+            guard values.count == 2, abs(values[1]) <= 15 else { throw FormulaIssue.value }
+            let mode: Decimal.RoundingMode = word == "ROUNDUP" ? .up : word == "ROUNDDOWN" ? .down : .plain
+            return try rounded(values[0], places: Int(values[1]), mode: mode)
         default: throw FormulaIssue.value
         }
+    }
+
+    private func rounded(_ value: Double, places: Int, mode: Decimal.RoundingMode) throws -> Double {
+        // Decide on the decimal amount. Multiplying a binary fraction by
+        // a power of ten can put it on the wrong side of a whole cent.
+        if value == 0 { return 0 }
+        let size = abs(value)
+        let sign = value < 0 ? -1.0 : 1.0
+        // Outside Decimal's useful range even the finest permitted step
+        // dwarfs a tiny value or cannot change a very large Double.
+        if size < 1e-100 { return mode == .up ? sign * pow(10.0, -Double(places)) : 0 }
+        if size > 1e100 { return value }
+        guard var amount = Decimal(string: String(format: "%.15g", size), locale: Locale(identifier: "en_US_POSIX"))
+        else { throw FormulaIssue.invalid }
+        var result = Decimal()
+        NSDecimalRound(&result, &amount, places, mode)
+        return result == 0 ? 0 : sign * NSDecimalNumber(decimal: result).doubleValue
     }
 }

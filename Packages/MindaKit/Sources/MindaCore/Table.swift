@@ -19,6 +19,21 @@ public struct CellAddress: Hashable, Codable, Sendable {
         else { return nil }
         self.init(number - 1, value - 1)
     }
+    // Absolute markers affect copying, but structural edits still follow the cell.
+    init?(reference: String) {
+        guard reference.contains("$") else { self.init(reference); return }
+        guard reference.utf8.count <= 12 else { return nil }
+        let column = reference.dropFirst(reference.hasPrefix("$") ? 1 : 0).prefix(while: { $0.isLetter })
+        let suffix = reference.dropFirst(column.count + (reference.hasPrefix("$") ? 1 : 0))
+        let row = suffix.dropFirst(suffix.hasPrefix("$") ? 1 : 0)
+        guard !column.isEmpty, row.allSatisfy({ $0.isNumber }) else { return nil }
+        self.init(String(column) + String(row))
+    }
+    func reference(like original: String) -> String {
+        let fixed = original.hasPrefix("$")
+        let rowFixed = original.dropFirst(fixed ? 1 : 0).contains("$")
+        return (fixed ? "$" : "") + Self.columnName(column) + (rowFixed ? "$" : "") + String(row + 1)
+    }
     public var name: String { Self.columnName(column) + "\(row+1)" }
     public static func columnName(_ index: Int) -> String {
         guard (0..<18278).contains(index) else { return "?" }
@@ -139,7 +154,7 @@ public struct GridSheet: Codable, Equatable, Sendable {
         }
         styles = moved
         let pattern = try NSRegularExpression(
-            pattern: #"(?i)(?<![A-Z0-9_])[A-Z]{1,3}[1-9][0-9]{0,5}(?![A-Z0-9_])"#)
+            pattern: #"(?i)(?<![A-Z0-9_$])[$]?[A-Z]{1,3}[$]?[1-9][0-9]{0,5}(?![A-Z0-9_$])"#)
         for r in cells.indices {
             for c in cells[r].indices where cells[r][c].hasPrefix("=") {
                 let text = cells[r][c] as NSString
@@ -147,8 +162,9 @@ public struct GridSheet: Codable, Equatable, Sendable {
                 for result in pattern.matches(in: text as String, range: NSRange(location: 0, length: text.length))
                     .reversed()
                 {
-                    guard let old = CellAddress(text.substring(with: result.range)) else { continue }
-                    output.replaceCharacters(in: result.range, with: remap(old)?.name ?? "#REF!")
+                    let source = text.substring(with: result.range)
+                    guard let old = CellAddress(reference: source) else { continue }
+                    output.replaceCharacters(in: result.range, with: remap(old)?.reference(like: source) ?? "#REF!")
                 }
                 cells[r][c] = output as String
             }

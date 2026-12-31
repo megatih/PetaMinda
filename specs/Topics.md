@@ -24,7 +24,7 @@ These 60 English maps cover seven ways to use a mind map in high school. All ope
 | 07 | Keeping the student magazine free and independent | Brainstorming & ideation | Brainstorm, Bubble Web | Cards, Boundaries, Tags, 3D objects | Move a funding idea into a new group and link it to the editorial risk it might create. |
 | 08 | Why our student design studio lost customers | Meetings & retrospectives | Bubble Groups | Tags, Comments, 3D objects | Compare the votes with lost enquiries. Add a comment explaining which change you would try first. |
 | 09 | Running a second-hand textbook exchange as a business | Project & event planning | Time Map, Organisational Chart, Project Management | Milestones, Dependencies, 3D objects | Move the catalogue deadline in Project Management. Check whether buyers could still collect books on sale day. |
-| 10 | Pitching a calculator rental service | Writing & content outlines | Radial Map, Presentation | Worksheet, Speaker notes, Sectors | Change the number of paid loans. Rehearse the pitch using the revised break-even point. |
+| 10 | Pitching a calculator rental service | Writing & content outlines | Radial Map, Presentation | Worksheet, Speaker notes, Sectors | Change paid loans to 40 and check profit. Then raise the cost to RM61 or change the fee. Explain the new break-even loan count in your pitch. |
 
 ## Science
 
@@ -161,7 +161,7 @@ The stable key links the illustration and the English recipe. The title names th
 | `sleep` | Sleep, attention and long-term memory | A study guide that separates memory processes from the evidence available in one test. | [NIH • Sleep On It](https://newsinhealth.nih.gov/2013/04/sleep-it) · [Newbury et al. • Sleep loss before and after learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC8893218/) |
 | `support` | An exam-pressure support week run by students | A supervised event programme with clear roles, private routes to help and a simple review. | [UNICEF • Exam stress and support for students](https://www.unicef.org/india/stories/how-deal-anxiety-exams) |
 | `bodyImage` | A student workshop on body image and online advertising | A workshop plan with a private participation option and an assessment based on media reasoning. | Original student scenario |
-| `canteen` | A canteen that works for more students | Two low-cost proposals that can be compared on time to eat, cost, choice and access. | Original student scenario |
+| `lunchAccess` | A canteen that works for more students | Two low-cost proposals that can be compared on time to eat, cost, choice and access. | Original student scenario |
 | `president` | My first term as a club president | A ten-week leadership plan that measures involvement as well as whether the showcase happened. | Original student scenario |
 | `placement` | Choosing a school-holiday work placement | A placement choice, a list of questions for each host and a reflection plan that can change my career ideas. | Original student scenario |
 | `speech` | Giving my first whole-school talk | A twelve-week practice path with a realistic rehearsal, fallback and feedback record. | Original student scenario |

@@ -18,7 +18,7 @@ EXPECTED = {
     "CFBundleIdentifier": ID, "CFBundlePackageType": "APPL",
     "CFBundleSupportedPlatforms": ["MacOSX"], "CFBundleExecutable": "PetaMinda",
     "CFBundleIconName": "PetaMinda", "LSMinimumSystemVersion": "27.3",
-    "CFBundleShortVersionString": "0.2.0", "CFBundleVersion": "2",
+    "CFBundleShortVersionString": "0.3.0", "CFBundleVersion": "3",
     "CFBundleDevelopmentRegion": "en",
 }
 PIN = {

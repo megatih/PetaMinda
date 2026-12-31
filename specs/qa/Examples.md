@@ -1,10 +1,10 @@
 # Student example verification
 
-31 December 2026 · English · Source preview 0.2.0 (2)
+31 December 2026 · English · Source preview 0.3.0 (3)
 
 Each row was compared to the approved central label, ordered tree and two relationship endpoints and explanations. The development proof opens the native package, makes an independent edit, rereads an IMX copy, exports a one-page PDF and renders the recommended workspaces. The numbers count branches below the centre. Work counts include milestones and exclude swimlane headings. The reading check describes an exercise to try in an independent copy.
 
-The collection has 3,048 branches, 120 cross-links, 273 main notes, 15 editable worksheets, three editable sketches, 18 schedules and 18 prepared presentations. The signed personal build matched the reviewed collection. The 60 Mind Map previews and 115 additional workspace previews cover all ten workspaces. Windows interoperability remains unverified. See the [build record](Progress.md).
+The collection has 3,048 branches, 120 cross-links, 273 main notes, 15 editable worksheets, three editable sketches, 18 schedules and 18 prepared presentations. The [activity log](Activities.md) records the worked outcomes and the [qualification checklist](Qualification.md) tracks the signed app checks. The 60 Mind Map previews and 115 additional workspace previews cover all ten workspaces. Windows interoperability remains unverified. See the [build record](Progress.md).
 
 For fresh evidence run `swift run --package-path Packages/MindaKit minda-check --examples build/MapProofs` with an unused output directory, followed by `python3 script/example_review.py build/MapProofs`. See the [feature matrix](../Topics.md), [artwork](../Artwork.md) and [acceptance criteria](../ExampleRevision.md).
 
@@ -19,7 +19,7 @@ For fresh evidence run `swift run --package-path Packages/MindaKit minda-check -
 | Keeping the student magazine free and independent (`magazine`) | 52 | 3 | 6 | 0 | 0 | Move a funding idea into a new group and link it to the editorial risk it might create. |
 | Why our student design studio lost customers (`studio`) | 38 | 3 | 6 | 0 | 0 | Compare the votes with lost enquiries. Add a comment explaining which change you would try first. |
 | Running a second-hand textbook exchange as a business (`bookSwap`) | 44 | 3 | 5 | 9 | 0 | Move the catalogue deadline in Project Management. Check whether buyers could still collect books on sale day. |
-| Pitching a calculator rental service (`calculators`) | 44 | 3 | 5 | 0 | 7 | Change the number of paid loans. Rehearse the pitch using the revised break-even point. |
+| Pitching a calculator rental service (`calculators`) | 44 | 3 | 5 | 0 | 7 | Change paid loans to 40 and check profit. Then raise the cost to RM61 or change the fee. Explain the new break-even loan count in your pitch. |
 | Reading the Earth’s moving plates (`plates`) | 48 | 4 | 5 | 0 | 7 | Rotate the 3D Map to find the mountain. Follow the plate movements that could build one. |
 | Energy on a roller coaster (`coaster`) | 46 | 3 | 5 | 0 | 7 | Change the starting height and predict the speed change. Check the energy left at the second hill. |
 | Finding a planet we cannot see (`transit`) | 46 | 3 | 7 | 0 | 7 | Edit the brightness sketch to add a fourth dip. Present your prediction before explaining it. |
@@ -39,7 +39,7 @@ For fresh evidence run `swift run --package-path Packages/MindaKit minda-check -
 | Sleep, attention and long-term memory (`sleep`) | 46 | 3 | 6 | 0 | 7 | Follow the links from attention to recall. Hide the explanation and rehearse it from memory. |
 | An exam-pressure support week run by students (`support`) | 47 | 3 | 6 | 8 | 0 | Inspect the Wednesday session and its staff dependency. Decide what can go ahead if that room closes. |
 | A student workshop on body image and online advertising (`bodyImage`) | 46 | 3 | 5 | 0 | 7 | Use the speaker notes to pause before the advertising reveal. Invite the audience to identify a crop. |
-| A canteen that works for more students (`canteen`) | 57 | 3 | 7 | 0 | 0 | Sort suggestions by who benefits. Tag one combination that helps two groups at lunch. |
+| A canteen that works for more students (`lunchAccess`) | 57 | 3 | 7 | 0 | 0 | Sort suggestions by who benefits. Tag one combination that helps two groups at lunch. |
 | My first term as a club president (`president`) | 56 | 3 | 7 | 7 | 0 | Open Organisational Chart to review shared duties. In Time Map check who will handle the showcase. |
 | Choosing a school-holiday work placement (`placement`) | 52 | 4 | 5 | 0 | 0 | Change the importance of reliable travel in Radial Map and reconsider both placements using the same criteria. |
 | Giving my first whole-school talk (`speech`) | 47 | 3 | 6 | 9 | 0 | Move the venue rehearsal and check the remaining time before the whole-school talk. |

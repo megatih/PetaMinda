@@ -14,6 +14,41 @@ import Testing
         window.isReleasedWhenClosed = false
         return window
     }
+    @Test func emptyDatesAreReadable() throws {
+        let panel = window()
+        defer { panel.close() }
+        let editor = WorkspaceTests().sample()
+        editor.changeWorkspace(.project)
+        let pane = try #require(editor.activeSchedule)
+        let board = ScheduleBoard(editor: editor, pane: pane)
+        panel.contentView = board
+        panel.setContentSize(CGSize(width: 1160, height: 760))
+        board.refresh()
+        board.layoutSubtreeIfNeeded()
+        let table = board.table
+        #expect(board.chart.visibleRect.width >= 460)
+        board.takeFocus()
+        #expect(panel.firstResponder === table)
+        try #require(board.chart.accessibilityPerformPress())
+        editor.focusActive()
+        #expect(panel.firstResponder === board.chart)
+        for column in ["start", "finish"] {
+            let index = table.column(withIdentifier: .init(column))
+            try #require(index >= 0)
+            let row = try #require(pane.scene?.rowPositions["a"])
+            let view = try #require(table.view(atColumn: index, row: row, makeIfNecessary: true) as? NSTableCellView)
+            let field = try #require(view.textField)
+            #expect(field.stringValue == "Not scheduled")
+            #expect(field.textColor == .labelColor && !field.isEditable)
+            #expect(table.visibleRect.contains(field.convert(field.bounds, to: table)))
+        }
+        pane.preferredTableWidth = 300
+        panel.setContentSize(CGSize(width: 650, height: 425))
+        board.layoutSubtreeIfNeeded()
+        #expect(table.visibleRect.width <= 300 && board.chart.visibleRect.width >= 300)
+        #expect(table.bounds.width > table.visibleRect.width)
+    }
+
     @Test func ganttTracksTable() throws {
         let panel = window()
         defer { panel.close() }

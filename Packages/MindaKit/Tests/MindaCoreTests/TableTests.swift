@@ -83,6 +83,45 @@ struct TableTests {
         #expect(sheet.values()[0][0] == "12.00")
     }
 
+    @Test func decimalRounding() {
+        let cases = [
+            ("ROUNDUP(1.1,2)", "1.1"), ("ROUNDDOWN(0.29,2)", "0.29"),
+            ("ROUND(-1.005,2)", "-1.01"), ("ROUNDUP(0.1+0.2,1)", "0.3"),
+            ("ROUNDUP(-12.2,-1)", "-20"), ("ROUNDDOWN(-12.2,-1)", "-10"),
+            ("ROUNDUP(1e-200,2)", "0.01"), ("ROUND(1e200,2)", "1e+200"),
+            ("ROUND(-0.001,2)", "0"), ("ROUNDUP(-1.0000001,2)", "-1.01"),
+        ]
+        var sheet = GridSheet(rows: cases.count, columns: 1)
+        for (row, entry) in cases.enumerated() { sheet[row, 0] = "=" + entry.0 }
+        for (entry, output) in zip(cases, sheet.values()) {
+            #expect(output[0] == entry.1, "\(entry.0) gave \(output[0])")
+        }
+    }
+
+    @Test func worksheetExtensions() throws {
+        var grid = GridSheet(rows: 4, columns: 4)
+        let rows = [
+            ["61", "2", "=ROUNDUP($A$1/B$1,0)", "=ROUNDDOWN(-3.59,1)"],
+            ["=INT(-2.1)", "=SQRT(81)", "=MEDIAN(A1:B2)", "=PRODUCT(A1:B1,2)"],
+            ["=SQRT(-1)", "=ROUNDUP(10,16)", "=MEDIAN(A1:B1,4)", "=1e999"],
+            ["=PRODUCT(4,A1:B1)", "=$A1", "=SUM($A$1:$B1)", "=SQRT(1,2)"],
+        ]
+        for (r, row) in rows.enumerated() {
+            for (c, value) in row.enumerated() { grid[r, c] = value }
+        }
+        #expect(grid.values() == [
+            ["61", "2", "31", "-3.5"], ["-3", "9", "5.5", "244"],
+            ["#NUM!", "#VALUE!", "4", "#NUM!"], ["488", "61", "63", "#VALUE!"],
+        ])
+        try grid.edit(.insertRow, at: CellAddress(0, 0))
+        try grid.edit(.insertColumn, at: CellAddress(0, 0))
+        #expect(grid[1, 3] == "=ROUNDUP($B$2/C$2,0)")
+        #expect(grid[4, 3] == "=SUM($B$2:$C2)")
+        #expect(grid.values()[1][3] == "31")
+        try grid.edit(.deleteColumn, at: CellAddress(0, 1))
+        #expect(grid.values()[1][2] == "#REF!")
+    }
+
     @Test func untrustedExpressionsAreBounded() {
         var sheet = GridSheet(rows: 5, columns: 2)
         sheet[0, 0] = "=" + String(repeating: "(", count: 8000)

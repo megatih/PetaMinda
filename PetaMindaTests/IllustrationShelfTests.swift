@@ -8,6 +8,16 @@ import Testing
 @testable import PetaMinda
 
 @MainActor struct IllustrationShelfTests {
+    @Test func copiedNotice() throws {
+        let board = NSPasteboard.withUniqueName()
+        defer { board.releaseGlobally() }
+        let topic = try #require(ExampleCatalog.bundled().topics.first { $0.id == "transit" })
+        let text = try topic.makeMap().contentCredits.joined(separator: "\n")
+        try #require(text.contains("CC BY-SA"))
+        #expect(MapCredits.copy(text, to: board))
+        #expect(board.string(forType: .string) == text)
+    }
+
     @Test func libraryHasOneOwningEditor() throws {
         let first = WorkspaceTests().sample()
         let second = WorkspaceTests().sample()

@@ -54,6 +54,50 @@ struct StructureTests {
         #expect(e.issue == nil)
     }
 
+    @Test func japaneseFieldEditor() async throws {
+        let window = PlanningCanvasTests().window()
+        defer { window.close() }
+        let host = try #require(window.contentView)
+        let session = try editor()
+        let title = InlineTitle(in: host, editor: session)
+        let original = session.document.file
+        let area = CGRect(x: 100, y: 100, width: 240, height: 36)
+        let current = NSRange(location: NSNotFound, length: 0)
+        for cancel in [true, false] {
+            session.rename()
+            title.refresh(session.draft, in: area, scale: 1)
+            let field = try #require(host.subviews.compactMap { $0 as? NSTextField }.first)
+            let clock = ContinuousClock()
+            let stop = clock.now + .seconds(3)
+            while field.currentEditor() == nil && clock.now < stop {
+                try await Task.sleep(for: .milliseconds(10))
+            }
+            let view = try #require(field.currentEditor() as? NSTextView)
+            view.selectAll(nil)
+            for text in ["にほんのもり", "日本の森"] {
+                let end = NSRange(location: text.utf16.count, length: 0)
+                view.setMarkedText(text, selectedRange: end, replacementRange: current)
+                #expect(view.hasMarkedText() && view.string == text)
+                #expect(view.markedRange() == NSRange(location: 0, length: text.utf16.count))
+                title.refresh(session.draft, in: area.offsetBy(dx: 12, dy: 0), scale: 1)
+                #expect(field.currentEditor() === view && session.primary == "a")
+                #expect(session.document.file == original)
+            }
+            view.insertText("日本の森", replacementRange: current)
+            #expect(!view.hasMarkedText() && view.string == "日本の森")
+            #expect(session.document.file == original)
+            #expect(field.currentEditor() === view && session.document.file == original)
+            let action = cancel ? #selector(NSResponder.cancelOperation(_:)) : #selector(NSResponder.insertNewline(_:))
+            try #require(title.control(field, textView: view, doCommandBy: action))
+            #expect(!title.editing && session.draft == nil)
+            if cancel { #expect(session.document.file == original) }
+        }
+        let saved = try NativePackage.decode(NativePackage.encode(session.document.file))
+        #expect(saved.map.idea("a")?.title == "日本の森")
+        let copy = try IMXReader.read(IMXWriter.write(saved).data)
+        #expect(copy.map.idea("a")?.title == "日本の森")
+    }
+
     @Test func freeStandingIdeas() throws {
         let e = try editor()
         e.writeNote(MapNote([NoteSpan("History")]), to: "a")

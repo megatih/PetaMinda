@@ -19,6 +19,7 @@ Each row is a sequence of individually verifiable tasks. A task ID combines the 
 | M12 | a. Verify contemporary topics. b. Design original illustration families. c. Author 60 English maps in 12 fields. d. Generate live thumbnails. | Editorial, quality, layout, accessibility, provenance and license review for each. |
 | [M12R](ExampleRevision.md) | a. Replace the library with 60 student maps. b. Connect hands-on activities to native features. c. Review all ten workspaces. d. Verify the personal build. | [Per-map checks](qa/Examples.md), independent copies, offline gallery and signed local app. |
 | M13 | a. Reconcile feature matrix. b. Profile performance, memory and accessibility. c. Exercise clean installs and source builds. d. Audit notices, artifacts and release documentation. | All in-scope tests and gates green, no unresolved blockers. |
+| [M13 follow-up](qa/Qualification.md) | R01–R09 check windows and accessibility. F01–F15 cover local commands and exchange. E01–E10 cover the approved examples. W01–W08 govern cleanup, evidence and delivery. | Repeat Q1–Q6 on the candidate and independent sources. Keep device and assistive checks open until observed. |
 
 The ten workspaces are Mind Map, Brainstorm, Bubble Web, Bubble Groups, Organisational Chart, Radial Map, Time Map, Project Management, Presentation and 3D Map.
 

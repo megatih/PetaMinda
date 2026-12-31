@@ -52,6 +52,8 @@ function options(id,items){for(const item of [...new Set(items)].sort())el(id).a
 for(const m of maps){
  const has=key=>m.sections.some(s=>s[key]!=null);
  m.features=['Icons','Branch artwork','Relationships','Notes'];
+ if(has('object'))m.features.push('3D objects');
+ if(m.views.includes('Radial Map'))m.features.push('Sectors');
  if(has('sheet'))m.features.push('Worksheet');
  if(m.work.length)m.features.push('Tasks','Milestones','Dependencies');
  if(m.presentation)m.features.push('Speaker notes');

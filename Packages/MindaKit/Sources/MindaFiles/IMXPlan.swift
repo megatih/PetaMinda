@@ -18,6 +18,13 @@ enum IMXPlan {
         record.priority = priority
         record.progress = completion
         if completion == 100 { record.status = .complete }
+        guard let kind = PlanKind(rawValue: task["pmKind"] ?? record.kind.rawValue),
+            let status = TaskStatus(rawValue: task["pmStatus"] ?? record.status.rawValue),
+            let member = Bool(task["pmTimeMap"] ?? String(record.inTimeMap))
+        else { throw ScheduleError.invalidTask }
+        record.kind = kind
+        record.status = status
+        record.inTimeMap = member
         record.managed = task.child("IsProjectManaged")?.text.lowercased() != "false"
         record.assignee = task.child("TaskTo")?.text ?? ""
         record.summary = task.child("TaskBody")?.text ?? ""
@@ -28,11 +35,13 @@ enum IMXPlan {
                     ProjectResource(try child.required("ResourceName"), cost: child["ResourceCost"] ?? ""))
             }
             if child.name == "Predecessor" {
-                guard let kind = DependencyKind(rawValue: child["PredecessorType"] ?? "") else {
+                guard let kind = DependencyKind(rawValue: child["PredecessorType"] ?? ""),
+                    let lag = Int(child["pmLag"] ?? "0")
+                else {
                     throw ScheduleError.invalidDependency
                 }
                 record.predecessors.append(
-                    TaskDependency(source: try child.required("PredecessorStructureId"), kind: kind))
+                    TaskDependency(source: try child.required("PredecessorStructureId"), kind: kind, lag: lag))
             }
         }
         try record.validate()

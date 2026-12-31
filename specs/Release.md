@@ -287,3 +287,13 @@ Use one unmodified PNG of the independent education example in the README, outsi
 ### D3. Final review
 
 Repeat Q1–Q6 on the candidate and independently staged sources. Review the files present, executable modes, symlinks, package checks, signed Release contents, all public commits and source-only provenance. Keep local Xcode settings, personal history and all work products private. Publish a passing source snapshot to the approved main branch, verify its identity and confirm the local build independently. List measured evidence, consent-dependent checks and unverified platforms separately. Do not modify system choices, publish a binary or imply that local static and round-trip testing proves Windows behavior.
+
+## Combined window qualification
+
+Follow the [audit checklist](qa/Qualification.md). Exercise both gallery tests in the same runner as well as separately, preserving all assertions. Ensure the second launch owns the foreground window before keyboard input. Identify a command in the actual open menu, including when a menu bar has an identical title. Every reported control must open, expose choices and dismiss. An inaccessible or missing control fails the check. Preserve user system preferences and isolate test content.
+
+## Personal preview and qualification
+
+Record each distributable candidate using one marketing version and one whole-number build across all targets. This feature candidate advances 0.2.0 (2) to 0.3.0 (3). It keeps the version 2 document boundary. A new published build must increase the build number and never roll back the marketing version. A repeat build of the same source is a verification run.
+
+A source preview may report outstanding device or assisted interaction checks explicitly. Reserve the qualified designation and Ready to Install handoff for the reviewed candidate with complete evidence from both trees. Compare the build product, staged copy, source tree and Git commit. Treat a missing, stale, failed or skipped check as an open item. Keep review artifacts, private traces, cleanup decisions and receipts out of Git.

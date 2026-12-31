@@ -6,85 +6,99 @@ import MindaRender
 /// An identifier is shared by the library record and each translated edition.
 /// Resources are located by this allowlist, never a document-supplied path.
 public enum ExampleIllustration: String, Sendable, Codable, CaseIterable {
-    case tutor, voices, eclipse, evidence, visitors
-    case repair, harvest, desk, freight, walk
-    case lunar, cosmos, ice, shells, cooling
-    case grid, robot, signal, phone, power
-    case commons, shade, highseas, river, rain
-    case club, claims, streets, shift, cycle
-    case portfolio, practice, boundaries, mentor, pivot
-    case sun, drill, field, archive, canteen
-    case film, game, sound, mural, stage
-    case coffee, gold, rent, remit, basket
-    case report, access, memory, welcome, stadium
-    case rail, supper, wardrobe, watch, village
+    case spm, catchup, macbeth, roadshow, assignments
+    case debateTrip, magazine, studio, bookSwap, calculators
+    case plates, coaster, transit, ions, lake
+    case laptops, campus, browser, offline, livestream
+    case beach, corridor, pacific, garden, stargazing
+    case sport, sleep, support, bodyImage, canteen
+    case president, placement, speech, career, scholarship
+    case yearbook, fieldTrip, graduation, grant, robotics
+    case memories, mystery, cinema, festival, band
+    case trade, traffic, rates, automation, championship
+    case groupChat, vote, publicSpace, uniform, supplies
+    case moving, esports, channel, chores, studySpace
 
     public var featured: Bool {
         switch self {
-        case .tutor, .repair, .lunar, .grid, .commons, .club, .portfolio, .sun, .film, .coffee, .report, .rail:
+        case .spm, .debateTrip, .plates, .laptops, .beach, .sport, .president, .yearbook, .memories, .trade,
+            .groupChat, .moving:
             true
         default: false
         }
     }
 
-    /// Every copy carries an ordinary PNG. No drawing code or catalog path is
-    /// needed to view, replace or resize the picture later.
+    /// Every map embeds a copy of the original drawing.
     public func png() throws -> Data {
         if featured {
             return try ExampleResources.read(rawValue, extension: "png", limit: 4 * 1024 * 1024)
         }
-        let studio = try PaperStudio()
+        return try draw()
+    }
+
+    package func draw() throws -> Data {
+        let studio = try PaperStudio(side: featured ? 1024 : 768)
         switch self {
-        case .voices: studio.voices()
-        case .eclipse: studio.eclipse()
-        case .evidence: studio.evidence()
-        case .visitors: studio.visitors()
-        case .harvest: studio.harvest()
-        case .desk: studio.desk()
-        case .freight: studio.freight()
-        case .walk: studio.walk()
-        case .cosmos: studio.cosmos()
-        case .ice: studio.ice()
-        case .shells: studio.shells()
-        case .cooling: studio.cooling()
-        case .robot: studio.robot()
-        case .signal: studio.signal()
-        case .phone: studio.phone()
-        case .power: studio.power()
-        case .shade: studio.shade()
-        case .highseas: studio.highseas()
-        case .river: studio.river()
-        case .rain: studio.rain()
-        case .claims: studio.claims()
-        case .streets: studio.streets()
-        case .shift: studio.shift()
-        case .cycle: studio.cycle()
-        case .practice: studio.practice()
-        case .boundaries: studio.boundaries()
-        case .mentor: studio.mentor()
-        case .pivot: studio.pivot()
-        case .drill: studio.drill()
-        case .field: studio.field()
-        case .archive: studio.archive()
+        case .spm: studio.spm()
+        case .catchup: studio.catchup()
+        case .macbeth: studio.macbeth()
+        case .roadshow: studio.roadshow()
+        case .assignments: studio.assignments()
+        case .debateTrip: studio.debateTrip()
+        case .magazine: studio.magazine()
+        case .studio: studio.studio()
+        case .bookSwap: studio.bookSwap()
+        case .calculators: studio.calculators()
+        case .plates: studio.plates()
+        case .coaster: studio.coaster()
+        case .transit: studio.transit()
+        case .ions: studio.ions()
+        case .lake: studio.lake()
+        case .laptops: studio.laptops()
+        case .campus: studio.campus()
+        case .browser: studio.browser()
+        case .offline: studio.offline()
+        case .livestream: studio.livestream()
+        case .beach: studio.beach()
+        case .corridor: studio.corridor()
+        case .pacific: studio.pacific()
+        case .garden: studio.garden()
+        case .stargazing: studio.stargazing()
+        case .sport: studio.sport()
+        case .sleep: studio.sleep()
+        case .support: studio.support()
+        case .bodyImage: studio.bodyImage()
         case .canteen: studio.canteen()
-        case .game: studio.game()
-        case .sound: studio.sound()
-        case .mural: studio.mural()
-        case .stage: studio.stage()
-        case .gold: studio.gold()
-        case .rent: studio.rent()
-        case .remit: studio.remit()
-        case .basket: studio.basket()
-        case .access: studio.access()
-        case .memory: studio.memory()
-        case .welcome: studio.welcome()
-        case .stadium: studio.stadium()
-        case .supper: studio.supper()
-        case .wardrobe: studio.wardrobe()
-        case .watch: studio.watch()
-        case .village: studio.village()
-        case .tutor, .repair, .lunar, .grid, .commons, .club, .portfolio, .sun, .film, .coffee, .report, .rail:
-            throw MapError.invalidFile
+        case .president: studio.president()
+        case .placement: studio.placement()
+        case .speech: studio.speech()
+        case .career: studio.career()
+        case .scholarship: studio.scholarship()
+        case .yearbook: studio.yearbook()
+        case .fieldTrip: studio.fieldTrip()
+        case .graduation: studio.graduation()
+        case .grant: studio.grant()
+        case .robotics: studio.robotics()
+        case .memories: studio.memories()
+        case .mystery: studio.mystery()
+        case .cinema: studio.cinema()
+        case .festival: studio.festival()
+        case .band: studio.band()
+        case .trade: studio.trade()
+        case .traffic: studio.traffic()
+        case .rates: studio.rates()
+        case .automation: studio.automation()
+        case .championship: studio.championship()
+        case .groupChat: studio.groupChat()
+        case .vote: studio.vote()
+        case .publicSpace: studio.publicSpace()
+        case .uniform: studio.uniform()
+        case .supplies: studio.supplies()
+        case .moving: studio.moving()
+        case .esports: studio.esports()
+        case .channel: studio.channel()
+        case .chores: studio.chores()
+        case .studySpace: studio.studySpace()
         }
         return try MapImage.encode(studio.proof())
     }

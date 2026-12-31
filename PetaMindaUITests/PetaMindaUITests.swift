@@ -1369,8 +1369,13 @@ struct PetaMindaUITests {
         func preview(_ id: String) -> XCUIElement {
             window.descendants(matching: .any)["example-preview-" + id].firstMatch
         }
-        try #require(preview("tutor").waitForExistence(timeout: 9))
+        try #require(preview("spm").waitForExistence(timeout: 9))
         Attachment.record(window.screenshot().pngRepresentation, named: "Examples.png")
+        let activity = window.buttons["example-activity"].firstMatch
+        try #require(activity.waitForExistence(timeout: 4))
+        activity.click()
+        try #require(app.staticTexts["Make it yours"].firstMatch.waitForExistence(timeout: 4))
+        app.typeKey(.escape, modifierFlags: [])
         let credit = window.links["example-license"].firstMatch
         try #require(credit.waitForExistence(timeout: 4))
         credit.click()
@@ -1379,12 +1384,12 @@ struct PetaMindaUITests {
         Attachment.record(window.screenshot().pngRepresentation, named: "Example credits.png")
         dismiss.click()
         try #require(dismiss.waitForNonExistence(timeout: 4))
-        let row = window.staticTexts["Words we share"].firstMatch
+        let row = window.staticTexts["Catching up after a missed school term"].firstMatch
         try #require(row.waitForExistence(timeout: 5))
         row.click()
-        try #require(preview("voices").waitForExistence(timeout: 5))
+        try #require(preview("catchup").waitForExistence(timeout: 5))
         app.typeKey(.downArrow, modifierFlags: [])
-        try #require(preview("eclipse").waitForExistence(timeout: 5))
+        try #require(preview("macbeth").waitForExistence(timeout: 5))
         app.typeKey("1", modifierFlags: .command)
         Attachment.record(window.screenshot().pngRepresentation, named: "Example detail.png")
         app.typeKey("0", modifierFlags: .command)
@@ -1392,20 +1397,20 @@ struct PetaMindaUITests {
         try #require(filter.waitForExistence(timeout: 3))
         filter.click()
         app.menuItems["Economics"].firstMatch.click()
-        try #require(preview("coffee").waitForExistence(timeout: 6))
+        try #require(preview("trade").waitForExistence(timeout: 6))
         app.typeKey("f", modifierFlags: .command)
         app.typeText("unknownxyz")
         let clear = window.buttons["example-clear"].firstMatch
         try #require(clear.waitForExistence(timeout: 4))
         clear.click()
         app.typeKey("f", modifierFlags: .command)
-        app.typeText("galaxies")
-        try #require(preview("cosmos").waitForExistence(timeout: 5))
+        app.typeText("hidden planet")
+        try #require(preview("transit").waitForExistence(timeout: 5))
         Attachment.record(window.screenshot().pngRepresentation, named: "Example search.png")
         app.typeKey(.return, modifierFlags: [])
         try #require(canvas(app).waitForExistence(timeout: 6))
         let original = try #require(canvas(app).value as? String)
-        #expect(original.replacingOccurrences(of: "\n", with: " ") == "A map of galaxies")
+        #expect(original.replacingOccurrences(of: "\n", with: " ") == "How do we find a hidden planet?")
         app.typeKey(.space, modifierFlags: [])
         try edit(app, title: "My star chart")
         let file = app.menuBars.menuBarItems["File"]
@@ -1418,12 +1423,12 @@ struct PetaMindaUITests {
         capture(app, "Fresh example")
         file.click()
         file.menuItems["Example Maps…"].firstMatch.click()
-        try #require(preview("cosmos").waitForExistence(timeout: 5))
+        try #require(preview("transit").waitForExistence(timeout: 5))
         app.typeKey(.escape, modifierFlags: [])
         let count = window.staticTexts["60 examples"].firstMatch
         let reset = count.waitForExistence(timeout: 4)
         capture(app, "Example reset")
-        try #require(reset && preview("cosmos").exists)
+        try #require(reset && preview("transit").exists)
         app.typeKey("w", modifierFlags: .command)
         try #require(window.waitForNonExistence(timeout: 4))
     }
@@ -1840,7 +1845,7 @@ struct PetaMindaUITests {
         func gallery() throws {
             app.typeKey("j", modifierFlags: [.shift, .command])
             try #require(search.waitForExistence(timeout: 5))
-            try #require(app.buttons["art-tutor"].firstMatch.waitForExistence(timeout: 5))
+            try #require(app.buttons["art-spm"].firstMatch.waitForExistence(timeout: 5))
         }
         try gallery()
         search.click()
@@ -1849,15 +1854,15 @@ struct PetaMindaUITests {
         try #require(clear.waitForExistence(timeout: 3))
         #expect(!apply.isEnabled)
         clear.click()
-        let first = app.buttons["art-tutor"].firstMatch
+        let first = app.buttons["art-spm"].firstMatch
         try #require(first.waitForExistence(timeout: 3))
         first.click()
         app.typeKey(.rightArrow, modifierFlags: [])
-        #expect(app.buttons["art-voices"].firstMatch.isSelected)
+        #expect(app.buttons["art-catchup"].firstMatch.isSelected)
         capture(app, "Illustration shelf")
         search.click()
-        search.typeText("galaxies")
-        let cosmos = app.buttons["art-cosmos"].firstMatch
+        search.typeText("Finding a planet")
+        let cosmos = app.buttons["art-transit"].firstMatch
         try #require(cosmos.waitForExistence(timeout: 3))
         cosmos.click()
         let license = app.links["art-license"].firstMatch
@@ -1870,7 +1875,7 @@ struct PetaMindaUITests {
         capture(app, "Illustration search")
         apply.click()
         try #require(search.waitForNonExistence(timeout: 5))
-        #expect((map.value as? String)?.contains("space telescope") == true)
+        #expect((map.value as? String)?.contains("brightness") == true)
         capture(app, "Attached illustration")
         try gallery()
         let credits = app.buttons["art-credits"].firstMatch

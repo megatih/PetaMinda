@@ -25,25 +25,66 @@ struct CatalogTests {
         #expect(sizes.allSatisfy { (18...83).contains($0) })
         let median = (sizes[29] + sizes[30]) / 2
         #expect((40...48).contains(median))
-        #expect(sizes.first! <= 24 && sizes.last! >= 72)
+        #expect(sizes.first == 38 && sizes.last == 68 && sizes.reduce(0, +) == 3048)
         #expect(catalog.results(query: "   ").count == 60)
-        #expect(catalog.results(query: "LUNAR   flyby").map(\.id) == ["lunar"])
-        #expect(catalog.results(in: .science, query: "around the moon").first?.title == "Around the Moon")
+        #expect(catalog.results(query: "MACBETH   guilt").map(\.id) == ["macbeth"])
+        #expect(
+            catalog.results(in: .science, query: "roller coaster").first?.title == "Energy on a roller coaster")
         #expect(catalog.results(in: .society, query: "lunar").isEmpty)
         #expect(catalog.results(query: "XQZ355X").isEmpty)
     }
 
-    @Test func workedCorrections() throws {
-        let catalog = try ExampleCatalog.bundled()
-        let bulletin = try #require(catalog.topics.first { $0.id == "report" })
-        let combined = try #require(bulletin.sections.flatMap(\.items).first { $0.label == "Combined" })
-        #expect(combined.children?.map(\.label) == ["1,000 before", "937 now"])
-        for topic in catalog.topics {
-            let map = try topic.makeMap().map
-            for idea in map.ideas {
-                #expect(idea.title.count >= 2, "\(topic.id) contains a title fragment")
+    @Test func approvedContent() throws {
+        let topics = try ExampleCatalog.bundled().topics
+        #expect(Set(topics.map(\.use)).count == 7)
+        #expect(Set(topics.flatMap(\.views)).count == 9)
+        #expect(Set(topics.map(\.activity)).count == 60)
+        #expect(topics.filter { $0.taskCount > 0 }.count == 18)
+        #expect(topics.filter(\.hasWorksheet).count == 15)
+        #expect(topics.filter { $0.slideCount > 0 }.count == 18)
+        for topic in topics {
+            let file = try topic.makeMap()
+            let map = file.map
+            #expect(Set(topic.sections.map(\.note)).count == topic.sections.count)
+            #expect(map.ideas.allSatisfy { !$0.title.isEmpty })
+            #expect(map.connections.count == 2)
+            for (link, edge) in zip(topic.links, map.connections) {
+                #expect(map.ideas[link.source].id == edge.from)
+                #expect(map.ideas[link.target].id == edge.to)
+                #expect(map.ideas[link.source].content.note?.text.contains(link.why) == true)
+            }
+            #expect(map.ideas.contains { $0.branchFinish != .plain })
+            #expect(map.ideas.compactMap(\.task).filter { $0.kind != .lane }.count == topic.taskCount)
+            if topic.taskCount > 0 {
+                let network = try ScheduleNetwork(map)
+                #expect(network.conflicts.isEmpty && !network.successors.isEmpty)
+                #expect(map.ideas.contains { $0.task?.kind == .milestone })
+            }
+            if topic.views.contains("Brainstorm") {
+                #expect(!map.boundaries.isEmpty && map.ideas.contains { $0.diagram.card == .group })
+            }
+            if topic.features.contains("Sketch") {
+                let picture = try #require(map.pictures.first { $0.sourceType == .sketch })
+                let sketch = try Sketch.read(file.source(for: picture))
+                #expect(!sketch.marks.isEmpty)
+            }
+            if topic.views.contains("3D Map") {
+                #expect(map.ideas.contains { $0.spatial.object != nil })
             }
         }
+    }
+
+    @Test func yearbookDeadline() throws {
+        let yearbook = try #require(ExampleCatalog.bundled().topics.first { $0.art == .yearbook })
+        var map = try yearbook.makeMap().map
+        let photos = try #require(map.ideas.first { $0.title == "Photo team" })
+        let editors = try #require(map.ideas.first { $0.title == "Section editors" })
+        let start = try #require(editors.task?.start)
+        let delay = 3 * ScheduleTime.day
+        try map.changeTasks([photos.id]) { try $0.shift(delay) }
+        #expect(map.idea(editors.id)?.task?.start.seconds == start.seconds + delay)
+        #expect(map.ideas.contains { $0.task?.kind == .lane })
+        #expect(try ScheduleNetwork(map).conflicts.isEmpty)
     }
 
     @Test func damagedResource() throws {
@@ -64,7 +105,25 @@ struct CatalogTests {
         try verify("id", "../moved")
         try verify("id", catalog.topics[0].id)
         try verify("title", "")
+        try verify("center", "")
+        try verify("activity", "")
+        try verify("links", [])
+        try verify(
+            "links",
+            [
+                ["source": 1, "target": 1, "why": "Loop"],
+                ["source": 1, "target": 500, "why": "Missing target"],
+            ])
+        try verify(
+            "work",
+            [
+                [
+                    "node": 2, "starts": "2027-01-04 09:00:00", "ends": "2027-01-04 10:00:00",
+                    "owner": "Editor", "resource": "Desk", "notes": "Review", "after": [2],
+                ]
+            ])
         try verify("alt", "")
+        try verify("insight", "")
         try verify("sections", [])
         try verify("art", "../mask.png")
         rows.removeLast()
@@ -76,7 +135,7 @@ struct CatalogTests {
 
     @Test func workingFigures() throws {
         let topics = try ExampleCatalog.decode(ExampleCatalog.source(.money), for: .money)
-        let answers = ["coffee": "50", "gold": "240", "rent": "850", "remit": "396", "basket": "13"]
+        let answers = ["trade": "1", "traffic": "395", "rates": "100", "automation": "50", "championship": "9000"]
         for sample in topics {
             let file = try sample.makeMap()
             let table = try #require(file.map.pictures.first { $0.sourceType == .table })
@@ -86,7 +145,12 @@ struct CatalogTests {
             #expect(sheet.values().last?.last == answer, "\(sample.id) calculation")
             #expect(sheet[sheet.rows - 1, sheet.columns - 1].hasPrefix("="))
             let original = sheet.values().last?.last
-            sheet[1, 1] = "9"
+            switch sample.art {
+            case .trade: sheet[5, 1] = "4"
+            case .rates: sheet[1, 3] = "6"
+            case .championship: sheet[1, 3] = "100"
+            default: sheet[1, 1] = "90"
+            }
             #expect(sheet.values().last?.last != original)
             #expect(table.alternateText?.contains(answer) == true)
             #expect(try NativePackage.decode(NativePackage.encode(file)).table(for: table) == book)
@@ -116,8 +180,9 @@ struct CatalogTests {
                 let root = try #require(tree.roots.first)
                 #expect(tree.roots.count == 1 && tree.visible.count == topic.branchCount + 1)
                 #expect(map.ideas.count == topic.branchCount + 1)
-                #expect(map.idea(root)?.title.replacingOccurrences(of: "\n", with: " ") == topic.title)
+                #expect(map.idea(root)?.title.replacingOccurrences(of: "\n", with: " ") == topic.center)
                 #expect(map.idea(root)?.content.note?.text.contains(topic.purpose) == true)
+                #expect(map.idea(root)?.content.note?.text.contains(topic.insight) == true)
                 #expect(map.idea(root)?.content.note?.text.hasSuffix(topic.credit) == true)
                 #expect(
                     topic.credit.contains("https://github.com/megatih/PetaMinda")
@@ -143,13 +208,16 @@ struct CatalogTests {
                     let network = try ScheduleNetwork(map)
                     let jobs = map.ideas.compactMap(\.task)
                     #expect(network.conflicts.isEmpty && !network.successors.isEmpty)
-                    #expect(network.order.count == topic.taskCount && jobs.count == topic.taskCount)
+                    #expect(
+                        network.order.count == jobs.count
+                            && jobs.filter { $0.kind != .lane }.count == topic.taskCount)
                     #expect(jobs.allSatisfy { !$0.assignee.isEmpty && !$0.notes.isEmpty })
                     #expect(jobs.contains { $0.kind == .milestone })
                     seenPlans += 1
                 }
                 if let deck = map.presentations.decks.first {
                     #expect(deck.slides.count == topic.slideCount)
+                    #expect(deck.slides.last?.style.notes.contains(topic.insight) == true)
                     #expect(deck.slides.allSatisfy { !$0.style.notes.isEmpty })
                     presentations += 1
                 }

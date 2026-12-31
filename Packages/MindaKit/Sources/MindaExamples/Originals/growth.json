@@ -1,581 +1,1401 @@
 [
   {
-    "id": "portfolio",
+    "id": "president",
     "field": "growth",
-    "title": "Proof of a skill",
-    "purpose": "Build a portfolio that shows your judgment when AI helps with a project.",
-    "alt": "An open yellow portfolio holds paintings of a flower, a swallow, coral and mountains.",
-    "art": "portfolio",
-    "intro": "Rin is applying for a design apprenticeship. A writing assistant helped turn rough notes into a first draft of a park sign. Build a portfolio page that shows which choices were Rin’s and how a visitor changed the outcome.",
+    "title": "My first term as a club president",
+    "center": "My first term as club president",
+    "purpose": "A ten-week leadership plan that measures involvement as well as whether the showcase happened.",
+    "alt": "A student with a club badge stands between members, a calendar and a robot model.",
+    "art": "president",
+    "intro": "I was elected president of a 32-member club. The same four people do most of the work, new members rarely speak and our showcase is ten weeks away. How can I lead without doing everything myself?",
+    "insight": "Separate my responsibilities from the team’s decisions. Turn the problem of uneven participation into roles new members can try before the showcase.",
+    "use": "Personal & career planning",
+    "reuse": "Write your own club’s next commitment. Name one responsibility you should share and one decision your teacher must approve.",
+    "activity": "Open Organisational Chart to review shared duties. In Time Map check who will handle the showcase.",
+    "views": [
+      "Time Map",
+      "Organisational Chart"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 1,
     "palette": "Tangerine",
     "typography": "Workshop",
-    "profile": 1,
-    "presentation": "Ask the audience to point to the strongest evidence of independent judgment. If all they can see is the finished sign, show the rejected draft and explain the decision again.",
-    "sections": [
+    "links": [
       {
-        "label": "The brief",
-        "note": "Visitors keep walking past the entrance to the community garden. The park team asks for a sign that can be understood at a glance. Describe the visitor before describing the lettering.",
-        "object": "pencil",
-        "items": [
-          {
-            "label": "Setting",
-            "icon": "places.nature",
-            "children": [
-              { "label": "Garden path" },
-              { "label": "Two gates" }
-            ]
-          },
-          {
-            "label": "Visitor",
-            "children": [
-              { "label": "First visit" },
-              { "label": "Carrying bags" }
-            ]
-          },
-          {
-            "label": "Constraint",
-            "children": [
-              { "label": "Small panel" },
-              { "label": "Short reading time" }
-            ]
-          }
-        ]
+        "source": 17,
+        "target": 39,
+        "why": "A practice session gives new members a chance to lead without making the main event their first attempt."
       },
       {
-        "label": "Own contribution",
-        "note": "Rin watched people approach the junction, drew the two gates and made a list of words that appear on the park map. Put these pieces on the page in the order they were made.",
-        "object": "palette",
-        "items": [
-          { "label": "Observations", "icon": "symbols.magnify" },
-          { "label": "Route sketch" },
-          {
-            "label": "Word list",
-            "children": [
-              { "label": "Entrance" },
-              { "label": "North gate" },
-              { "label": "Garden" }
-            ]
-          },
-          { "label": "First layout" },
-          { "label": "Unanswered question" }
-        ]
-      },
-      {
-        "label": "Assistant’s draft",
-        "note": "The fictional draft used the phrase Botanical Experience and gave no direction. Keep the wording with the reason it failed. Make the role of the tool visible in a short credit.",
-        "object": "monitor",
-        "items": [
-          {
-            "label": "Input",
-            "icon": "documents.notepad",
-            "children": [
-              { "label": "Audience" },
-              { "label": "Word limit" }
-            ]
-          },
-          { "label": "Draft wording" },
-          {
-            "label": "What failed?",
-            "children": [
-              { "label": "Unfamiliar term" },
-              { "label": "No direction" }
-            ]
-          },
-          { "label": "Tool credit" }
-        ]
-      },
-      {
-        "label": "Rin’s decision",
-        "note": "Use Garden entrance and the name of the gate already printed on the visitor map. Place a direction arrow beside it. Record the tradeoff between a short phrase and a full destination name.",
-        "object": "compass",
-        "items": [
-          { "label": "Use familiar words", "icon": "symbols.tick" },
-          { "label": "Match the map" },
-          { "label": "Show direction" },
-          {
-            "label": "Compare versions",
-            "children": [
-              { "label": "Short" },
-              { "label": "Descriptive" }
-            ]
-          },
-          { "label": "Final choice" }
-        ]
-      },
-      {
-        "label": "Visitor test",
-        "note": "Give a volunteer a paper plan and a starting point. Ask them to point out the turn. Capture the first response and one suggestion before showing the other version.",
-        "object": "target",
-        "items": [
-          { "label": "Start point" },
-          { "label": "First response", "icon": "people.chat" },
-          { "label": "Missed turn?" },
-          { "label": "Visitor wording" },
-          { "label": "Second attempt" }
-        ]
-      },
-      {
-        "label": "Portfolio page",
-        "note": "Lead with the problem, show the drafts at the same scale and caption the decision. End with a question about testing the sign from the other entrance.",
-        "object": "book",
-        "items": [
-          { "label": "Problem", "icon": "documents.picture" },
-          { "label": "Two drafts" },
-          {
-            "label": "Evidence",
-            "children": [
-              { "label": "Sketch" },
-              { "label": "Feedback" }
-            ]
-          },
-          { "label": "Disclosure" },
-          {
-            "label": "What I would test",
-            "box": true
-          }
-        ]
+        "source": 9,
+        "target": 41,
+        "why": "Booking and spending require a separate adult decision before the event."
       }
     ],
-    "composition": "cards"
-  },
-  {
-    "id": "practice",
-    "field": "growth",
-    "title": "A month of jazz",
-    "purpose": "Design a practice routine around a short improvised phrase.",
-    "alt": "Two notes float beside the curved bell of a gold saxophone.",
-    "art": "practice",
-    "intro": "Pick three notes you enjoy playing and a rhythm you can remember. Over four weeks, turn that tiny idea into a question and an answer. Each practice ends with a short recording or a written description in your own words.",
-    "palette": "Firelight",
-    "typography": "Folio",
-    "profile": 3,
-    "sections": [
+    "work": [
       {
-        "label": "Week one",
-        "note": "Make a phrase that fits in a single breath. Let the last beat be silent. Sing the phrase before trying it on an instrument and notice which details survive.",
-        "object": "speaker",
-        "items": [
-          { "label": "Three notes", "icon": "numbers.n1" },
-          {
-            "label": "Pulse",
-            "children": [
-              { "label": "Clap" },
-              { "label": "Tap" }
-            ]
-          },
-          { "label": "Sing the shape" },
-          { "label": "Play it back" },
-          { "label": "Rest at the end" }
-        ]
+        "node": 13,
+        "owner": "President",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [],
+        "resource": "Club register",
+        "notes": "Current picture • Ask privately • Check my habits"
       },
       {
-        "label": "Week two",
-        "note": "Keep the pitches fixed. Move the start of the phrase to a different beat, hold the final note or double a short rhythm. Pick one change that makes you want to reply.",
-        "object": "clock",
-        "items": [
-          { "label": "Shift the start", "icon": "numbers.n2" },
-          {
-            "label": "Change length",
-            "children": [
-              { "label": "Long tail" },
-              { "label": "Short ending" }
-            ]
-          },
-          { "label": "Repeat a rhythm" },
-          { "label": "Keep a favorite" },
-          { "label": "Describe the feel" }
-        ]
+        "node": 25,
+        "owner": "President",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-22 09:00:00",
+        "after": [
+          13
+        ],
+        "resource": "Club register",
+        "notes": "Build team • Display team • Hosting team"
       },
       {
-        "label": "Week three",
-        "note": "Invite a friend to answer or leave a gap in a recording for your own response. Make the reply recognizable by using one element from the question.",
-        "object": "star",
-        "items": [
-          {
-            "label": "Call",
-            "icon": "numbers.n3",
-            "children": [
-              { "label": "Opening rhythm" },
-              { "label": "Last pitch" }
-            ]
-          },
-          { "label": "A gap" },
-          {
-            "label": "Answer",
-            "children": [
-              { "label": "Echo" },
-              { "label": "Surprise" }
-            ]
-          },
-          { "label": "Swap roles" },
-          { "label": "Second take" }
-        ]
+        "node": 29,
+        "owner": "Pair leaders",
+        "starts": "2027-01-22 09:00:00",
+        "ends": "2027-02-12 09:00:00",
+        "after": [
+          25
+        ],
+        "resource": "Club register",
+        "notes": "One outcome • A deadline • Room to make choices"
       },
       {
-        "label": "Week four",
-        "note": "Make a miniature set with a beginning, two exchanges and a clear ending. Choose one recording to play for someone and give them a specific thing to listen for.",
-        "object": "calendar",
-        "items": [
-          { "label": "Opening", "icon": "numbers.n4" },
-          {
-            "label": "Two exchanges",
-            "children": [
-              { "label": "Soft reply" },
-              { "label": "Louder reply" }
-            ]
-          },
-          { "label": "Shared ending" },
-          { "label": "Keep one take" },
-          { "label": "Ask a listener" }
-        ]
+        "node": 38,
+        "owner": "Members",
+        "starts": "2027-02-15 09:00:00",
+        "ends": "2027-02-19 09:00:00",
+        "after": [
+          29
+        ],
+        "resource": "Club register",
+        "notes": "Rehearse with new hosts"
       },
       {
-        "label": "Listen back",
-        "note": "Compare the first and last takes at the same volume. Mark a moment where the phrase sounds intentional. Let that moment suggest a new constraint for the next month.",
-        "object": "book",
-        "items": [
-          { "label": "First take", "icon": "multimedia.speaker" },
-          { "label": "Last take" },
-          { "label": "A strong pause" },
-          { "label": "One surprise" },
-          {
-            "label": "Next phrase",
-            "box": true
-          }
-        ]
+        "node": 40,
+        "owner": "Members",
+        "starts": "2027-02-22 09:00:00",
+        "ends": "2027-02-26 09:00:00",
+        "after": [
+          38
+        ],
+        "resource": "Club register",
+        "notes": "Confirm venue and spending with teacher"
+      },
+      {
+        "node": 42,
+        "owner": "Members",
+        "starts": "2027-03-01 09:00:00",
+        "ends": "2027-03-05 09:00:00",
+        "after": [
+          40
+        ],
+        "resource": "Club register",
+        "notes": "Run the showcase • Rotate visible roles"
+      },
+      {
+        "node": 45,
+        "owner": "President",
+        "starts": "2027-03-08 09:00:00",
+        "ends": "2027-03-08 09:00:00",
+        "after": [
+          42
+        ],
+        "resource": "Club register",
+        "notes": "Ask members what they owned • Record the next leaders’ suggestions"
       }
     ],
-    "composition": "ribbon"
-  },
-  {
-    "id": "boundaries",
-    "field": "growth",
-    "title": "A quieter evening",
-    "purpose": "Experiment with a shared screen boundary and reflect on its effects.",
-    "alt": "A phone shows a crossed-out bell under a crescent moon.",
-    "art": "boundaries",
-    "intro": "A household wants an hour in the evening when nobody feels obliged to answer a message. One person is on call twice a week. Design a seven-day trial that everyone can change.",
-    "palette": "Northern Sky",
-    "typography": "Humanist",
-    "profile": 2,
     "sections": [
       {
-        "label": "Ask first",
-        "note": "Each person describes one thing they want to keep, one interruption they would like to avoid and a time when being reachable matters.",
-        "object": "speaker",
+        "label": "What has changed for me?",
+        "note": "Name decisions you can take yourself and those that need other people.",
         "items": [
           {
-            "label": "Keep",
+            "label": "My duties",
+            "icon": "symbols.magnify",
             "children": [
-              { "label": "Music" },
-              { "label": "Family calls" }
+              {
+                "label": "Chair meetings"
+              },
+              {
+                "label": "Follow up decisions"
+              },
+              {
+                "label": "Report back to members"
+              }
             ]
           },
           {
-            "label": "Pause",
-            "icon": "hardware.mobile",
+            "label": "Shared decisions",
             "children": [
-              { "label": "Work chat" },
-              { "label": "Breaking news" }
+              {
+                "label": "Choose the showcase idea"
+              },
+              {
+                "label": "Agree who leads each part"
+              }
             ]
           },
-          { "label": "Reachable when?" },
-          { "label": "Shared priority" }
-        ]
-      },
-      {
-        "label": "Choose an hour",
-        "note": "Try the hour after supper on ordinary nights. Put the on-call nights on the same calendar. Agree on an exception before the evening starts.",
-        "object": "clock",
-        "items": [
-          { "label": "After supper", "icon": "hardware.clock" },
-          { "label": "On-call nights" },
-          { "label": "Weekend plans" },
-          { "label": "Travel days" },
           {
-            "label": "Trial window",
-            "box": true
+            "label": "Teacher approval",
+            "children": [
+              {
+                "label": "Spending"
+              },
+              {
+                "label": "Venues"
+              },
+              {
+                "label": "Outside guests"
+              }
+            ]
           }
-        ]
+        ],
+        "finish": "road",
+        "object": "briefcase"
       },
       {
-        "label": "Make room",
-        "note": "Offer a charging place, a book and an activity that people can join halfway through. Include people who need a device for reading or communication.",
-        "object": "house",
-        "items": [
-          { "label": "Charging shelf" },
-          { "label": "Read aloud", "icon": "documents.book" },
-          { "label": "Table game" },
-          {
-            "label": "Device access",
-            "children": [
-              { "label": "Reader" },
-              { "label": "Communication" }
-            ]
-          },
-          { "label": "Join later" }
-        ]
-      },
-      {
-        "label": "Handle an exception",
-        "note": "A relative wants to share news during the quiet hour. Discuss how to signal an important call and how someone can leave the activity without an explanation.",
-        "object": "envelope",
-        "items": [
-          { "label": "Family news", "icon": "people.childadult" },
-          { "label": "Important call" },
-          { "label": "Step away" },
-          { "label": "Return when ready" }
-        ]
-      },
-      {
-        "label": "Look back",
-        "note": "Ask each person whether the agreement felt useful. A rule that adds pressure deserves another look. Write down the smallest change everyone still wants.",
-        "object": "calendar",
-        "items": [
-          { "label": "Seven evenings", "icon": "calendar.calendar_blank" },
-          { "label": "What worked?" },
-          { "label": "Where it got awkward" },
-          { "label": "Keep or drop?" },
-          { "label": "Another week" }
-        ]
-      }
-    ],
-    "composition": "orbit"
-  },
-  {
-    "id": "mentor",
-    "field": "growth",
-    "title": "First day as a mentor",
-    "purpose": "Choose a volunteer role and prepare for a first meeting.",
-    "alt": "A speech bubble links two armchairs set out for a conversation.",
-    "art": "mentor",
-    "intro": "A community workshop has two volunteer openings. One is a weekly portfolio conversation with an adult learner. The other is a monthly practice interview. Choose a role, then plan a first meeting where the learner owns the agenda.",
-    "palette": "Aubergine",
-    "typography": "Conversation",
-    "profile": 1,
-    "sections": [
-      {
-        "label": "Time I can offer",
-        "note": "Look at the next six weeks on a real calendar. Include travel and preparation. Name the dates you cannot attend before making a commitment.",
-        "object": "clock",
-        "items": [
-          { "label": "Weekly slot", "icon": "calendar.calendar_blank" },
-          { "label": "Monthly slot" },
-          { "label": "Travel each way" },
-          { "label": "Preparation" },
-          { "label": "Known absences" }
-        ]
-      },
-      {
-        "label": "Choose a role",
-        "note": "Match what you can offer to what the learner has requested. A good fit might be careful listening and detailed feedback on one example of work.",
-        "object": "compass",
+        "label": "Weeks 1–2 • listen",
+        "note": "Find out who has stopped volunteering and give them a private way to respond.",
         "items": [
           {
-            "label": "Portfolio review",
-            "icon": "industries.briefcase",
-            "children": [
-              { "label": "Look together" },
-              { "label": "Ask about choices" }
-            ]
-          },
-          {
-            "label": "Interview",
-            "children": [
-              { "label": "Practice answers" },
-              { "label": "Offer feedback" }
-            ]
-          },
-          { "label": "My limits" },
-          { "label": "Coordinator" }
-        ]
-      },
-      {
-        "label": "First hello",
-        "note": "Ask how the learner wants to be addressed and what a useful conversation would look like. Let them choose between sharing work and talking through a problem.",
-        "object": "speaker",
-        "items": [
-          { "label": "Preferred name", "icon": "people.chat" },
-          { "label": "Goal today" },
-          {
-            "label": "Ways to start",
-            "children": [
-              { "label": "Show work" },
-              { "label": "Discuss a question" }
-            ]
-          },
-          { "label": "Time check" },
-          { "label": "Agree a focus" }
-        ]
-      },
-      {
-        "label": "Feedback",
-        "note": "Point to one concrete choice and describe its effect. Ask permission before suggesting a change. Leave time for the learner to disagree or try a different version.",
-        "object": "pencil",
-        "items": [
-          { "label": "What I noticed", "icon": "symbols.magnify" },
-          { "label": "Its effect" },
-          { "label": "Ask first" },
-          { "label": "Possible change" },
-          { "label": "Learner’s response" }
-        ]
-      },
-      {
-        "label": "Leave a record",
-        "note": "Write one action for each person, decide what both want to keep private and agree on a way to contact the coordinator. Give the learner their notes.",
-        "object": "book",
-        "items": [
-          {
-            "label": "Next step",
+            "label": "Current picture",
             "icon": "documents.checklist",
             "children": [
-              { "label": "For learner" },
-              { "label": "For mentor" }
+              {
+                "label": "32 members"
+              },
+              {
+                "label": "4 regular organisers"
+              },
+              {
+                "label": "Only 2 new members spoke last term"
+              }
             ]
           },
-          { "label": "Keep private" },
-          { "label": "Coordinator contact" },
-          { "label": "Next date" },
           {
-            "label": "Return notes",
-            "box": true
+            "label": "Ask privately",
+            "children": [
+              {
+                "label": "What would you like to try?"
+              },
+              {
+                "label": "What makes it hard to join?"
+              }
+            ]
+          },
+          {
+            "label": "Check my habits",
+            "children": [
+              {
+                "label": "Do I answer every question?"
+              },
+              {
+                "label": "Who gets interrupted?"
+              }
+            ]
           }
-        ]
+        ],
+        "object": "book"
+      },
+      {
+        "label": "Weeks 3–6 • share the work",
+        "note": "Give each pair a real decision as well as a task.",
+        "items": [
+          {
+            "label": "Pair experienced and new members",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Build team"
+              },
+              {
+                "label": "Display team"
+              },
+              {
+                "label": "Hosting team"
+              }
+            ]
+          },
+          {
+            "label": "Give each pair",
+            "children": [
+              {
+                "label": "One outcome"
+              },
+              {
+                "label": "A deadline"
+              },
+              {
+                "label": "Room to make choices"
+              }
+            ]
+          },
+          {
+            "label": "My role",
+            "children": [
+              {
+                "label": "Clear obstacles"
+              },
+              {
+                "label": "Check progress weekly"
+              },
+              {
+                "label": "Ask before taking over"
+              }
+            ]
+          }
+        ],
+        "finish": "road",
+        "object": "gear"
+      },
+      {
+        "label": "Weeks 7–10 • showcase",
+        "note": "Work backwards from the showcase to see when members need help.",
+        "items": [
+          {
+            "label": "Week 7",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Rehearse with new hosts"
+              }
+            ]
+          },
+          {
+            "label": "Week 8",
+            "children": [
+              {
+                "label": "Confirm venue and spending with teacher"
+              }
+            ]
+          },
+          {
+            "label": "Week 9",
+            "children": [
+              {
+                "label": "Run the showcase"
+              },
+              {
+                "label": "Rotate visible roles"
+              }
+            ]
+          },
+          {
+            "label": "Week 10",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Ask members what they owned"
+              },
+              {
+                "label": "Record the next leaders’ suggestions"
+              }
+            ]
+          }
+        ],
+        "object": "trophy"
+      },
+      {
+        "label": "How I will judge myself",
+        "note": "Count how many different people led something alongside what the club produced.",
+        "items": [
+          {
+            "label": "Delivery",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "Showcase completed within budget"
+              }
+            ]
+          },
+          {
+            "label": "Participation",
+            "children": [
+              {
+                "label": "How many members led a task?"
+              },
+              {
+                "label": "Who wants to return?"
+              }
+            ]
+          },
+          {
+            "label": "If the same four still do everything",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Split large jobs"
+              },
+              {
+                "label": "Ask what kept others out"
+              }
+            ]
+          }
+        ],
+        "object": "chart",
+        "tag": "Review"
       }
-    ],
-    "composition": "talk"
+    ]
   },
   {
-    "id": "pivot",
+    "id": "placement",
     "field": "growth",
-    "title": "Try a new trade",
-    "purpose": "Explore a mid-career move through interviews and a low-cost work sample.",
-    "alt": "A pair of work boots sits at a fork in a path with two signposts pointing in different directions.",
-    "art": "pivot",
-    "intro": "Asha coordinates a small retail team and is curious about exhibition work. She has two free Saturdays to explore the change before committing to a course. Use a sample floor plan and two career conversations to test her assumptions.",
-    "palette": "Boardwalk",
-    "typography": "Swiss",
+    "title": "Choosing a school-holiday work placement",
+    "center": "Which work placement should I try?",
+    "purpose": "A placement choice, a list of questions for each host and a reflection plan that can change my career ideas.",
+    "alt": "Two badges hang above a microphone and a design computer.",
+    "art": "placement",
+    "intro": "I have two weeks of school holidays and offers of a supervised observation placement at a radio station or a design office. I am curious about both. Which would teach me more about the work I might enjoy?",
+    "insight": "Set the conditions for a placement first. Apply the same questions to both offers and distinguish a famous workplace from a useful learning opportunity.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Use real offers with your school and family. Replace the sample travel costs and check what a pupil is allowed to do at each site.",
+    "activity": "Change the importance of reliable travel in Radial Map and reconsider both placements using the same criteria.",
+    "views": [
+      "Radial Map"
+    ],
+    "refs": [],
+    "composition": "columns",
     "profile": 3,
-    "sections": [
+    "palette": "Firelight",
+    "typography": "Folio",
+    "links": [
       {
-        "label": "What carries over",
-        "note": "Asha already allocates shelf space, briefs a team and adapts when a delivery is late. Ask for a recent example of each skill that she could explain to a gallery manager.",
-        "object": "briefcase",
-        "items": [
-          { "label": "Display planning", "icon": "documents.picture" },
-          { "label": "Team briefing" },
-          {
-            "label": "Late delivery",
-            "children": [
-              { "label": "New order" },
-              { "label": "Clear update" }
-            ]
-          },
-          {
-            "label": "Evidence",
-            "children": [
-              { "label": "Photo" },
-              { "label": "Checklist" }
-            ]
-          }
-        ]
+        "source": 12,
+        "target": 41,
+        "why": "Two agreed remote days would bring the second placement within the travel budget."
       },
       {
-        "label": "Unknowns",
-        "note": "List which parts of exhibition work Asha has only seen as a visitor. Mark each assumption so she can return to it after speaking to people doing the job.",
-        "object": "bulb",
-        "items": [
-          { "label": "Daily duties", "icon": "symbols.question" },
-          { "label": "Opening nights" },
-          { "label": "Quiet weeks" },
-          { "label": "Travel" },
-          {
-            "label": "Entry routes",
-            "children": [
-              { "label": "Assistant role" },
-              { "label": "Short course" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Talk to two people",
-        "note": "Ask an installer and a coordinator the same opening question about their last working day. Then ask what changed at short notice and who helped resolve it.",
-        "object": "speaker",
-        "items": [
-          {
-            "label": "Installer",
-            "icon": "hardware.tools",
-            "children": [
-              { "label": "Last job" },
-              { "label": "Tools used" }
-            ]
-          },
-          {
-            "label": "Coordinator",
-            "icon": "people.team",
-            "children": [
-              { "label": "Schedule" },
-              { "label": "Team size" }
-            ]
-          },
-          { "label": "A surprise" },
-          { "label": "Common theme" }
-        ]
-      },
-      {
-        "label": "First Saturday",
-        "note": "Draw a small show of six posters on a fictional gallery plan. Label the entrance, a quiet place to stop and the sequence a visitor might follow. Record the time needed to revise the plan.",
-        "object": "pencil",
-        "items": [
-          { "label": "Paper gallery" },
-          { "label": "Six posters", "icon": "art.brush" },
-          {
-            "label": "Visitor route",
-            "children": [
-              { "label": "Entrance" },
-              { "label": "Pause" },
-              { "label": "Exit" }
-            ]
-          },
-          { "label": "Time spent" },
-          { "label": "Revision" }
-        ]
-      },
-      {
-        "label": "Second Saturday",
-        "note": "Give a friend a visitor card and a question to answer from the posters. Watch their route. Ask them to describe one point where they felt lost.",
-        "object": "target",
-        "items": [
-          { "label": "Visitor task", "icon": "documents.checklist" },
-          { "label": "Observe" },
-          { "label": "Ask for feedback" },
-          { "label": "Change one label" },
-          { "label": "Try again" }
-        ]
-      },
-      {
-        "label": "Choose a next step",
-        "note": "Compare the tasks Asha enjoyed with the work the two interviewees described. Name a piece of evidence that would make her reconsider each choice.",
-        "object": "calendar",
-        "items": [
-          { "label": "What felt familiar?" },
-          { "label": "What surprised me?", "icon": "symbols.star" },
-          {
-            "label": "Options",
-            "children": [
-              { "label": "Shadow a team" },
-              { "label": "Explore training" },
-              { "label": "Stay for now" }
-            ]
-          },
-          {
-            "label": "Review in a month",
-            "box": true
-          }
-        ]
+        "source": 29,
+        "target": 42,
+        "why": "An affordable schedule still needs a named person responsible for the learning experience."
       }
     ],
-    "composition": "wings"
+    "work": [],
+    "sections": [
+      {
+        "label": "What I need",
+        "note": "Separate requirements that must be met from features that make a placement attractive.",
+        "items": [
+          {
+            "label": "Essentials",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Family and school agreement"
+              },
+              {
+                "label": "Named supervisor"
+              },
+              {
+                "label": "Reliable travel",
+                "importance": 2
+              }
+            ]
+          },
+          {
+            "label": "Learning",
+            "children": [
+              {
+                "label": "Observe a real team"
+              },
+              {
+                "label": "Try a suitable task"
+              },
+              {
+                "label": "Get feedback"
+              }
+            ]
+          },
+          {
+            "label": "Practical limit",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Ten weekdays"
+              },
+              {
+                "label": "RM150 travel budget"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
+      },
+      {
+        "label": "Two offers",
+        "note": "Estimate the whole ten-day journey and check supervision at both hosts.",
+        "items": [
+          {
+            "label": "Community radio",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "What I can try",
+                "children": [
+                  {
+                    "label": "Draft a short interview introduction"
+                  }
+                ]
+              },
+              {
+                "label": "Supervisor",
+                "children": [
+                  {
+                    "label": "Presenter confirmed"
+                  }
+                ]
+              },
+              {
+                "label": "Learning evidence",
+                "children": [
+                  {
+                    "label": "Feedback on a recorded practice"
+                  }
+                ]
+              },
+              {
+                "label": "Travel for ten days",
+                "children": [
+                  {
+                    "label": "RM8 daily = RM80"
+                  }
+                ]
+              },
+              {
+                "label": "Main unknown",
+                "children": [
+                  {
+                    "label": "May I keep a practice clip?"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Design office",
+            "box": true,
+            "children": [
+              {
+                "label": "What I can try",
+                "children": [
+                  {
+                    "label": "Make a paper model from a brief"
+                  }
+                ]
+              },
+              {
+                "label": "Supervisor",
+                "children": [
+                  {
+                    "label": "Awaiting confirmation"
+                  }
+                ]
+              },
+              {
+                "label": "Learning evidence",
+                "children": [
+                  {
+                    "label": "Review with a designer"
+                  }
+                ]
+              },
+              {
+                "label": "Travel for ten days",
+                "children": [
+                  {
+                    "label": "RM18 daily = RM180"
+                  }
+                ]
+              },
+              {
+                "label": "Main unknown",
+                "children": [
+                  {
+                    "label": "Could two days be remote?"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "object": "briefcase"
+      },
+      {
+        "label": "Before I choose",
+        "note": "Ask both supervisors the same questions. Keep unconfirmed arrangements open.",
+        "items": [
+          {
+            "label": "Contact both hosts",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Confirm hours and permitted tasks"
+              },
+              {
+                "label": "Ask about feedback"
+              }
+            ]
+          },
+          {
+            "label": "Resolve the gaps",
+            "children": [
+              {
+                "label": "Eight design-office trips cost RM144"
+              },
+              {
+                "label": "Confirm supervision on remote days"
+              }
+            ]
+          },
+          {
+            "label": "Apply essentials",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Keep unconfirmed offers pending"
+              },
+              {
+                "label": "Choose by learning value among passes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "What I will bring back",
+        "note": "Use a daily example to explain what kind of work you would try next.",
+        "items": [
+          {
+            "label": "Daily note",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "One task I enjoyed"
+              },
+              {
+                "label": "One unexpected difficulty"
+              }
+            ]
+          },
+          {
+            "label": "Final reflection",
+            "children": [
+              {
+                "label": "What kind of work suited me?"
+              },
+              {
+                "label": "Which skill should I explore next?"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
+      }
+    ]
+  },
+  {
+    "id": "speech",
+    "field": "growth",
+    "title": "Giving my first whole-school talk",
+    "center": "My first whole-school talk",
+    "purpose": "A twelve-week practice path with a realistic rehearsal, fallback and feedback record.",
+    "alt": "A microphone stands above three groups of listeners.",
+    "art": "speech",
+    "intro": "I have twelve weeks to turn our science fair project into a ten-minute assembly talk for younger pupils, classmates and teachers. I know the subject but lose my place when someone interrupts.",
+    "insight": "Give understanding, timing and recovery separate practice plans. Each rehearsal asks a different listener for evidence that a skill improved.",
+    "use": "Personal & career planning",
+    "reuse": "Set a different time limit. Choose one behaviour to practise and one way a listener can show whether your message landed.",
+    "activity": "Move the venue rehearsal and check the remaining time before the whole-school talk.",
+    "views": [
+      "Time Map"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 2,
+    "palette": "Northern Sky",
+    "typography": "Humanist",
+    "links": [
+      {
+        "source": 4,
+        "target": 25,
+        "why": "A listener’s retelling is a stronger check of clarity than asking whether they liked the talk."
+      },
+      {
+        "source": 10,
+        "target": 31,
+        "why": "The same short cue can restore the thread after either a question or a lost slide."
+      }
+    ],
+    "work": [
+      {
+        "node": 12,
+        "owner": "Speaker",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [],
+        "resource": "Practice recording",
+        "notes": "Record a first attempt • Mark jargon and detours"
+      },
+      {
+        "node": 15,
+        "owner": "Speaker",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [
+          12
+        ],
+        "resource": "Practice recording",
+        "notes": "Choose one problem • Explain why it matters"
+      },
+      {
+        "node": 18,
+        "owner": "Speaker",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          15
+        ],
+        "resource": "Practice recording",
+        "notes": "Two-minute opening • Six-minute demonstration • Two-minute conclusion"
+      },
+      {
+        "node": 23,
+        "owner": "Study partner",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-08 09:00:00",
+        "after": [
+          18
+        ],
+        "resource": "Practice recording",
+        "notes": "Try it on a younger pupil • Ask them to retell it"
+      },
+      {
+        "node": 26,
+        "owner": "Speaker",
+        "starts": "2027-02-08 09:00:00",
+        "ends": "2027-02-15 09:00:00",
+        "after": [
+          23
+        ],
+        "resource": "Practice recording",
+        "notes": "Time each section • Cut a detail before speaking faster"
+      },
+      {
+        "node": 29,
+        "owner": "Speaker",
+        "starts": "2027-02-15 09:00:00",
+        "ends": "2027-02-26 09:00:00",
+        "after": [
+          26
+        ],
+        "resource": "Practice recording",
+        "notes": "Friend interrupts once • Return using a keyword card"
+      },
+      {
+        "node": 33,
+        "owner": "Classmates",
+        "starts": "2027-03-01 09:00:00",
+        "ends": "2027-03-05 09:00:00",
+        "after": [
+          29
+        ],
+        "resource": "Practice recording",
+        "notes": "Collect the first confusing point"
+      },
+      {
+        "node": 35,
+        "owner": "Stage team",
+        "starts": "2027-03-08 09:00:00",
+        "ends": "2027-03-19 09:00:00",
+        "after": [
+          33
+        ],
+        "resource": "Practice recording",
+        "notes": "Check sightlines and microphone • Try a talk without slides"
+      },
+      {
+        "node": 38,
+        "owner": "Speaker",
+        "starts": "2027-03-26 09:00:00",
+        "ends": "2027-03-26 09:00:00",
+        "after": [
+          35
+        ],
+        "resource": "Practice recording",
+        "notes": "Deliver the full talk twice • Keep a short version ready"
+      }
+    ],
+    "sections": [
+      {
+        "label": "What success looks like",
+        "note": "Describe what the audience should remember after leaving the hall.",
+        "items": [
+          {
+            "label": "Audience",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Explain the problem in their own words"
+              },
+              {
+                "label": "Remember one finding"
+              }
+            ]
+          },
+          {
+            "label": "Timing",
+            "children": [
+              {
+                "label": "Finish in ten minutes"
+              },
+              {
+                "label": "Leave time for questions afterwards"
+              }
+            ]
+          },
+          {
+            "label": "Recovery",
+            "children": [
+              {
+                "label": "Find my place after a question"
+              },
+              {
+                "label": "Continue without projected slides"
+              }
+            ]
+          }
+        ],
+        "finish": "road",
+        "object": "target"
+      },
+      {
+        "label": "Weeks 1–4 • shape the story",
+        "note": "Use one incident to anchor the talk. Remove detail that does not help the listener.",
+        "items": [
+          {
+            "label": "Week 1",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Record a first attempt"
+              },
+              {
+                "label": "Mark jargon and detours"
+              }
+            ]
+          },
+          {
+            "label": "Week 2",
+            "children": [
+              {
+                "label": "Choose one problem"
+              },
+              {
+                "label": "Explain why it matters"
+              }
+            ]
+          },
+          {
+            "label": "Weeks 3–4",
+            "children": [
+              {
+                "label": "Two-minute opening"
+              },
+              {
+                "label": "Six-minute demonstration"
+              },
+              {
+                "label": "Two-minute conclusion"
+              }
+            ]
+          }
+        ],
+        "object": "book"
+      },
+      {
+        "label": "Weeks 5–8 • practise different skills",
+        "note": "Rehearse one skill at a time so you can hear what changed.",
+        "items": [
+          {
+            "label": "Clarity",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Try it on a younger pupil"
+              },
+              {
+                "label": "Ask them to retell it"
+              }
+            ]
+          },
+          {
+            "label": "Pace",
+            "children": [
+              {
+                "label": "Time each section"
+              },
+              {
+                "label": "Cut a detail before speaking faster"
+              }
+            ]
+          },
+          {
+            "label": "Recovery",
+            "children": [
+              {
+                "label": "Friend interrupts once"
+              },
+              {
+                "label": "Return using a keyword card"
+              }
+            ]
+          }
+        ],
+        "finish": "road",
+        "object": "clock"
+      },
+      {
+        "label": "Weeks 9–12 • face the room",
+        "note": "Move from a few listeners to the actual venue before the event.",
+        "items": [
+          {
+            "label": "Small audience",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Collect the first confusing point"
+              }
+            ]
+          },
+          {
+            "label": "Venue rehearsal",
+            "children": [
+              {
+                "label": "Check sightlines and microphone"
+              },
+              {
+                "label": "Try a talk without slides"
+              }
+            ]
+          },
+          {
+            "label": "Final week",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Deliver the full talk twice"
+              },
+              {
+                "label": "Keep a short version ready"
+              }
+            ]
+          }
+        ],
+        "object": "speaker"
+      },
+      {
+        "label": "After the event",
+        "note": "Compare the first and final recordings using the same questions.",
+        "items": [
+          {
+            "label": "Compare with first recording",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "Timing"
+              },
+              {
+                "label": "Clarity"
+              },
+              {
+                "label": "Recovery"
+              }
+            ]
+          },
+          {
+            "label": "Save audience questions",
+            "children": [
+              {
+                "label": "Choose the next skill to practise"
+              }
+            ]
+          }
+        ],
+        "object": "envelope",
+        "tag": "Review"
+      }
+    ]
+  },
+  {
+    "id": "career",
+    "field": "growth",
+    "title": "My career interests and my family’s expectations",
+    "center": "The future my family wants and the one I imagine",
+    "purpose": "A personal exploration plan and a family conversation based on work samples and questions still to investigate.",
+    "alt": "A notebook, pencil and route map lead to a digital model.",
+    "art": "career",
+    "intro": "My family wants me to study engineering. I love animation. Our conversations keep ending in an argument about job security. How can I show what interests me while taking their concerns seriously?",
+    "insight": "Separate interests from assumptions about careers. Test the work itself before arguing over job titles, and leave space for a third option that neither side considered.",
+    "use": "Personal & career planning",
+    "reuse": "Replace the two interests and family concerns. Choose a small task that mirrors real work in each field.",
+    "activity": "Connect a family concern to a small experiment that could give both sides evidence.",
+    "views": [
+      "Bubble Web"
+    ],
+    "refs": [],
+    "composition": "wings",
+    "profile": 1,
+    "palette": "Aubergine",
+    "typography": "Conversation",
+    "links": [
+      {
+        "source": 17,
+        "target": 34,
+        "why": "Ask about actual employment arrangements and compare more than one role before drawing a conclusion."
+      },
+      {
+        "source": 4,
+        "target": 30,
+        "why": "A common interest can reveal a third project that tests both creative and technical work."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "What each of us values",
+        "note": "Write down each person’s main concern in words they recognise.",
+        "items": [
+          {
+            "label": "Me",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Telling stories"
+              },
+              {
+                "label": "Making things move"
+              },
+              {
+                "label": "Learning by doing"
+              }
+            ]
+          },
+          {
+            "label": "Family",
+            "children": [
+              {
+                "label": "Affordable training"
+              },
+              {
+                "label": "A stable way to earn"
+              },
+              {
+                "label": "Options if plans change"
+              }
+            ]
+          },
+          {
+            "label": "Shared",
+            "children": [
+              {
+                "label": "A skill worth developing"
+              },
+              {
+                "label": "A future I can sustain"
+              }
+            ]
+          }
+        ],
+        "finish": "road"
+      },
+      {
+        "label": "What we are assuming",
+        "note": "Mark assumptions that can be checked by trying a small piece of work.",
+        "items": [
+          {
+            "label": "About engineering",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Every job is mostly calculation"
+              }
+            ]
+          },
+          {
+            "label": "About animation",
+            "children": [
+              {
+                "label": "All work is freelance"
+              }
+            ]
+          },
+          {
+            "label": "Evidence still needed",
+            "children": [
+              {
+                "label": "Different roles"
+              },
+              {
+                "label": "Training routes and costs"
+              },
+              {
+                "label": "Typical working days"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Try three kinds of work",
+        "note": "Choose experiences that reveal everyday tasks as well as attractive outcomes.",
+        "items": [
+          {
+            "label": "Animation",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Storyboard a 20-second scene"
+              },
+              {
+                "label": "Revise it after feedback"
+              }
+            ]
+          },
+          {
+            "label": "Engineering",
+            "children": [
+              {
+                "label": "Model a simple moving linkage on paper"
+              },
+              {
+                "label": "Explain why the motion changes"
+              }
+            ]
+          },
+          {
+            "label": "Possible overlap",
+            "children": [
+              {
+                "label": "Animate how a mechanism works"
+              },
+              {
+                "label": "Ask who creates technical visuals"
+              }
+            ]
+          }
+        ],
+        "finish": "road",
+        "object": "gear"
+      },
+      {
+        "label": "Six-week exploration",
+        "note": "Save a piece of work and a reflection from each trial.",
+        "items": [
+          {
+            "label": "Weeks 1–2",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Ask one practitioner in each field the same questions"
+              }
+            ]
+          },
+          {
+            "label": "Weeks 3–4",
+            "children": [
+              {
+                "label": "Complete both small trials"
+              },
+              {
+                "label": "Record what held my attention"
+              }
+            ]
+          },
+          {
+            "label": "Week 5",
+            "children": [
+              {
+                "label": "Show the combined project to a teacher"
+              },
+              {
+                "label": "Ask where I need more practice"
+              }
+            ]
+          },
+          {
+            "label": "Week 6",
+            "children": [
+              {
+                "label": "Review my notes with family"
+              },
+              {
+                "label": "Agree which subjects keep options open"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Conversation plan",
+        "note": "Start the conversation with evidence and ask what still worries the family.",
+        "items": [
+          {
+            "label": "Start with shared values",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "Show the work samples"
+              }
+            ]
+          },
+          {
+            "label": "Discuss one concern at a time",
+            "children": [
+              {
+                "label": "Separate evidence from guesses"
+              }
+            ]
+          },
+          {
+            "label": "Decide the next experiment",
+            "children": [
+              {
+                "label": "Avoid forcing a lifelong choice today"
+              }
+            ]
+          }
+        ],
+        "tag": "Review"
+      }
+    ]
+  },
+  {
+    "id": "scholarship",
+    "field": "growth",
+    "title": "Writing a scholarship essay with evidence",
+    "center": "Which story belongs in my scholarship essay?",
+    "purpose": "A 600-word outline with an evidence check and a clear distinction between individual and team contributions.",
+    "alt": "A group of students, a laptop and a pencil fill an essay page.",
+    "art": "scholarship",
+    "intro": "A 600-word school-leaver scholarship essay asks about leadership, a setback and future contribution. I helped run a coding club for younger pupils. How do I explain what I did while giving my teammates credit?",
+    "insight": "Build an evidence bank before outlining the essay. Match each claim to a specific action and use one episode to answer several parts of the prompt.",
+    "use": "Writing & content outlines",
+    "reuse": "Replace the scholarship criteria and your experience. Drop any claim you cannot support with a specific moment or record.",
+    "activity": "Move a piece of evidence in the outline. Present the revised argument without reading the whole essay.",
+    "views": [
+      "Bubble Groups",
+      "Presentation"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 3,
+    "palette": "Boardwalk",
+    "typography": "Swiss",
+    "links": [
+      {
+        "source": 12,
+        "target": 23,
+        "why": "The contrast between registrations and empty seats supplies the opening scene."
+      },
+      {
+        "source": 18,
+        "target": 30,
+        "why": "Giving the partner credit makes the applicant’s own leadership easier to see."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "What the panel asks",
+        "note": "Underline the qualities the question actually asks you to demonstrate.",
+        "items": [
+          {
+            "label": "Leadership",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "What did I change?"
+              }
+            ]
+          },
+          {
+            "label": "Setback",
+            "children": [
+              {
+                "label": "What went wrong?"
+              },
+              {
+                "label": "What did I learn?"
+              }
+            ]
+          },
+          {
+            "label": "Future contribution",
+            "children": [
+              {
+                "label": "Who benefits?"
+              },
+              {
+                "label": "Why this course?"
+              }
+            ]
+          }
+        ],
+        "finish": "handDrawn",
+        "object": "cap"
+      },
+      {
+        "label": "Evidence I can use",
+        "note": "Distinguish what you did from what the whole team achieved.",
+        "items": [
+          {
+            "label": "Problem",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "First workshop drew 6 of 30 sign-ups"
+              }
+            ]
+          },
+          {
+            "label": "My action",
+            "children": [
+              {
+                "label": "Asked absentees about timing"
+              },
+              {
+                "label": "Proposed two weekend sessions"
+              }
+            ]
+          },
+          {
+            "label": "Team action",
+            "children": [
+              {
+                "label": "Volunteers prepared the laptops"
+              },
+              {
+                "label": "Partner offered space"
+              }
+            ]
+          },
+          {
+            "label": "Result",
+            "children": [
+              {
+                "label": "18 of 30 attended next time"
+              },
+              {
+                "label": "Other changes also happened"
+              }
+            ]
+          }
+        ],
+        "object": "book"
+      },
+      {
+        "label": "Essay structure",
+        "note": "Link each claim to a specific action, result and lesson.",
+        "items": [
+          {
+            "label": "Opening • 70 words",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "Empty tables and a full sign-up sheet"
+              }
+            ]
+          },
+          {
+            "label": "Setback • 120 words",
+            "children": [
+              {
+                "label": "My wrong assumption about evenings"
+              }
+            ]
+          },
+          {
+            "label": "Leadership • 160 words",
+            "children": [
+              {
+                "label": "What I asked"
+              },
+              {
+                "label": "What I proposed"
+              },
+              {
+                "label": "What others did"
+              }
+            ]
+          },
+          {
+            "label": "Reflection • 110 words",
+            "children": [
+              {
+                "label": "Why participation changed"
+              },
+              {
+                "label": "What remains uncertain"
+              }
+            ]
+          },
+          {
+            "label": "Future • 140 words",
+            "children": [
+              {
+                "label": "Computing skills I need"
+              },
+              {
+                "label": "A network of student coding clubs"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      },
+      {
+        "label": "Final reader check",
+        "note": "Ask a reader unfamiliar with the project which claim is least convincing.",
+        "items": [
+          {
+            "label": "Does every paragraph answer the prompt?",
+            "icon": "symbols.question"
+          },
+          {
+            "label": "Verify numbers",
+            "children": [
+              {
+                "label": "Use the attendance record"
+              },
+              {
+                "label": "Check permission for names"
+              }
+            ]
+          },
+          {
+            "label": "Read aloud",
+            "children": [
+              {
+                "label": "Remove generic praise"
+              },
+              {
+                "label": "Stay within 600 words"
+              }
+            ]
+          }
+        ],
+        "object": "envelope"
+      }
+    ],
+    "presentation": "Move a piece of evidence in the outline. Present the revised argument without reading the whole essay."
   }
 ]

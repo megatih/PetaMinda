@@ -4,6 +4,15 @@
 
 The English interface and 60 illustrated examples target macOS 27.3 or later. This is a source preview for local builds. The full window and accessibility checks are still pending. See [building PetaMinda](README.md#build-and-run) and [what the checks cover](specs/qa/Progress.md).
 
+### Student collection · 31 December 2026
+
+* Replaced all 60 built-in examples and illustrations across 12 fields. The [new collection](specs/Topics.md) covers seven ways to use a mind map at school. Existing saved maps keep their contents and credits.
+* Added purpose, workspace and feature filters to **File → Example Maps…**. Choose **Try This** for a practical exercise and ideas for adapting it. Escape dismisses the activity first.
+* Explore linked ideas, decision shapes, meeting comments, editable sketches, worksheets, presentations and schedules with owners and dependencies. The example dates use an illustrative 2027 school year.
+* Generate an [offline review gallery](README.md#review-the-student-collection-offline) from the app’s rendering code, including native copies and local IMX previews.
+
+This revision keeps the existing application version, build number and document format.
+
 ### Before editing an older map
 
 Duplicate any map you need to keep using with an earlier preview. This build reads native versions 1 and 2. The first save after editing, including an autosave, writes version 2. Earlier previews reject the newer format. This prevents them from dropping later features such as notes, tasks or slides. The same boundary applies to protected native maps, templates and native maps inside travel copies. Keep older versions of your documents when reverting the application.

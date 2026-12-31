@@ -70,7 +70,11 @@ public enum FlowSymbol: String, Codable, CaseIterable, Sendable {
 
 extension Idea {
     public var flowSymbol: FlowSymbol? {
-        get { kind == .flow ? FlowSymbol(rawValue: style.shape) : nil }
+        get {
+            // A decision box can belong to a branch. Standalone flowchart items remain roots.
+            if kind == .box && style.shape == FlowSymbol.decision.rawValue { return .decision }
+            return kind == .flow ? FlowSymbol(rawValue: style.shape) : nil
+        }
         set { if let newValue, kind == .flow { style.shape = newValue.rawValue } }
     }
 }

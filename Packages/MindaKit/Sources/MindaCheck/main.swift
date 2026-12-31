@@ -218,7 +218,7 @@ func check(_ args: [String]) throws {
         guard let subject = ExampleIllustration(rawValue: args[1]) else {
             throw CheckFailure("Unknown illustration")
         }
-        try subject.png().write(to: URL(filePath: args[2]), options: .atomic)
+        try subject.draw().write(to: URL(filePath: args[2]), options: .atomic)
         return
     }
     if directory == "--illustrations", args.count == 2 {

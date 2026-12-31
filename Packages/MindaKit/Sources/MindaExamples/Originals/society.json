@@ -1,614 +1,1328 @@
 [
   {
-    "id": "report",
+    "id": "groupChat",
     "field": "society",
-    "title": "Election night desk",
-    "purpose": "Prepare a nonpartisan local newsroom to handle partial results and corrections.",
-    "alt": "A studio lamp lights a ballot box and a red broadcast microphone.",
-    "art": "report",
-    "intro": "In the fictional town of Westport, the community newsroom has received returns from three of eight districts. One result is about to be corrected. Decide what can go into a short radio update without predicting the outcome.",
+    "title": "Cyberbullying in our class group chat",
+    "center": "A classmate is being targeted online. What can I do?",
+    "purpose": "A private support plan that identifies a trusted adult, a reporting route and a follow-up.",
+    "alt": "A group conversation branches into support, a trusted adult and privacy.",
+    "art": "groupChat",
+    "intro": "Several classmates keep mocking a student in our class chat. Some call it a joke and others forward it. I want to help without making the situation worse or spreading the messages further.",
+    "insight": "Separate immediate safety from longer-term support. Choose actions based on what is happening and what the student needs, while keeping harmful details out of the map.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Practise with a fictional situation and your school’s approved contacts. Keep real names, usernames and images out of the exercise.",
+    "activity": "Follow the support and reporting routes. Mark the point where a trusted adult should help.",
+    "views": [
+      "Bubble Web"
+    ],
+    "refs": [
+      {
+        "title": "UNICEF • Cyberbullying and how to stop it",
+        "url": "https://www.unicef.org/eca/cyberbullying-what-it-and-how-stop-it"
+      }
+    ],
+    "composition": "columns",
+    "profile": 1,
     "palette": "Newsroom",
     "typography": "Book Club",
-    "profile": 1,
-    "presentation": "Read the draft bulletin to a partner who cannot see the results board. Ask which districts are still missing, where the numbers came from and which earlier figure changed.",
+    "links": [
+      {
+        "source": 11,
+        "target": 31,
+        "why": "Support can happen away from the chat, where the student has more control over who hears the story."
+      },
+      {
+        "source": 32,
+        "target": 37,
+        "why": "The student and their supporter should know whom to approach if the first report does not stop the behaviour."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "At the desk",
-        "note": "Assign a reader, a second checker and a producer. Keep a written record of who changed the update and when it was read. Give one person responsibility for logging unanswered questions.",
-        "object": "speaker",
+        "label": "Check immediate safety",
+        "note": "Find the route to a trusted adult first. Use a fictional situation for this exercise.",
         "items": [
-          { "label": "Reader", "icon": "people.group" },
-          { "label": "Second check" },
-          { "label": "Producer" },
           {
-            "label": "Update log",
+            "label": "Threat or immediate danger",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
             "children": [
-              { "label": "Author" },
-              { "label": "Time" },
-              { "label": "Version" }
+              {
+                "label": "Get help from a trusted adult now"
+              },
+              {
+                "label": "Seek local emergency help when necessary"
+              }
             ]
           },
-          { "label": "Questions line" }
-        ]
+          {
+            "label": "Unsure how serious it is",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Ask a trusted adult promptly"
+              },
+              {
+                "label": "Avoid handling threats alone"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
       },
       {
-        "label": "Source cards",
-        "note": "Three cards reach the desk. The election office gives a partial tally, a reporter describes a queue and a campaign sends an estimate. Decide what each source can establish.",
-        "object": "book",
+        "label": "Stop the spread",
+        "note": "Separate public responses from private support. Avoid passing the message on.",
         "items": [
           {
-            "label": "Election office",
-            "icon": "documents.text",
-            "children": [
-              { "label": "District totals" },
-              { "label": "Time issued" }
-            ]
-          },
-          {
-            "label": "Reporter",
-            "children": [
-              { "label": "Queue observed" }
-            ]
-          },
-          {
-            "label": "Campaign",
-            "children": [
-              { "label": "Estimate only" }
-            ]
-          },
-          { "label": "Missing confirmation" }
-        ]
-      },
-      {
-        "label": "Read the board",
-        "note": "In this exercise three districts have reported, with 420, 310 and 270 ballots recorded. Three out of eight districts is a count of places. Districts have different numbers of voters.",
-        "object": "chart",
-        "items": [
-          {
-            "label": "Districts",
+            "label": "In the group",
             "icon": "documents.checklist",
+            "box": true,
             "children": [
-              { "label": "Harbor 420" },
-              { "label": "Central 310" },
-              { "label": "Park 270" }
+              {
+                "label": "Do not forward or react to hurtful posts"
+              },
+              {
+                "label": "Avoid public arguments"
+              }
             ]
           },
           {
-            "label": "Reported",
+            "label": "In private",
+            "box": true,
             "children": [
-              { "label": "3 of 8" }
+              {
+                "label": "Check in with the student"
+              },
+              {
+                "label": "Listen without blame"
+              },
+              {
+                "label": "Ask what support they want"
+              }
             ]
           },
           {
-            "label": "Missing",
+            "label": "No reply",
+            "box": true,
             "children": [
-              { "label": "5 districts" }
+              {
+                "label": "Keep the offer of help open"
+              },
+              {
+                "label": "Tell a trusted adult about the concern"
+              }
             ]
-          },
-          { "label": "Unknown share of votes" }
-        ]
-      },
-      {
-        "label": "Pause before air",
-        "note": "Ask a second checker to read the source cards against the script. The words partial and as of need a time. The newsroom leaves the result open until the designated source confirms it.",
-        "object": "clock",
-        "items": [
-          { "label": "Check numbers", "icon": "symbols.tick" },
-          { "label": "Source name" },
-          { "label": "As-of time" },
-          { "label": "Partial count" },
-          {
-            "label": "No outcome yet",
-            "box": true
           }
         ]
       },
       {
-        "label": "Correction",
-        "note": "A revised card says Park reported 207 ballots. The total recorded across the three places changes from 1,000 to 937. Correct the number and explain what was replaced in the next bulletin.",
-        "object": "pencil",
+        "label": "Find help together",
+        "note": "Compare ways to ask for help without sharing the incident more widely.",
         "items": [
-          { "label": "Revised card", "icon": "symbols.bang" },
           {
-            "label": "Park",
+            "label": "Trusted people",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "270 before" },
-              { "label": "207 now" }
+              {
+                "label": "Parent or guardian"
+              },
+              {
+                "label": "Teacher"
+              },
+              {
+                "label": "School counsellor"
+              }
             ]
           },
           {
-            "label": "Combined",
+            "label": "Record what happened privately",
             "children": [
-              { "label": "1,000 before" },
-              { "label": "937 now" }
+              {
+                "label": "Time and place"
+              },
+              {
+                "label": "Ask an adult how to keep appropriate evidence"
+              }
             ]
           },
-          { "label": "Correction log" },
-          { "label": "Read the change" }
+          {
+            "label": "Platform tools",
+            "children": [
+              {
+                "label": "Report hurtful content"
+              },
+              {
+                "label": "Mute or block where helpful"
+              }
+            ]
+          },
+          {
+            "label": "School route",
+            "children": [
+              {
+                "label": "Offer to go with the student"
+              },
+              {
+                "label": "Ask who will follow up"
+              }
+            ]
+          }
         ]
       },
       {
-        "label": "For every listener",
-        "note": "Give the same status and timestamp in the radio update, the large-print sheet and the text transcript. Label any graphic with the places still outstanding.",
-        "object": "envelope",
+        "label": "After reporting",
+        "note": "Plan a private check-in and a next step if the behaviour continues.",
         "items": [
-          { "label": "Radio", "icon": "multimedia.speaker" },
-          { "label": "Text transcript" },
-          { "label": "Printed sheet" },
           {
-            "label": "Graphic key",
+            "label": "Check back privately",
+            "icon": "symbols.tick",
             "children": [
-              { "label": "Reporting" },
-              { "label": "Outstanding" }
+              {
+                "label": "Has it stopped?"
+              },
+              {
+                "label": "Does the student feel supported?"
+              }
             ]
           },
-          { "label": "Next update" }
-        ]
-      },
-      {
-        "label": "Handover",
-        "note": "Keep the old card attached to the correction and mark it superseded. Tell the next team what remains unknown and when the election office expects a new update.",
-        "object": "briefcase",
-        "items": [
-          { "label": "Old card", "icon": "documents.notepad" },
-          { "label": "Correction history" },
-          { "label": "Open questions" },
-          { "label": "Next contact" },
-          { "label": "Shift owner" }
-        ]
+          {
+            "label": "If it continues",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Tell the adult again"
+              },
+              {
+                "label": "Approach another trusted adult if needed"
+              }
+            ]
+          },
+          {
+            "label": "Class discussion later",
+            "children": [
+              {
+                "label": "Agree chat norms with a teacher"
+              },
+              {
+                "label": "Never identify the targeted student"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
       }
-    ],
-    "composition": "columns"
+    ]
   },
   {
-    "id": "access",
+    "id": "vote",
     "field": "society",
-    "title": "A form for everyone",
-    "purpose": "Audit a library sign-up service with disabled residents.",
-    "alt": "A checklist, a red pencil and a blue button bearing an accessibility symbol.",
-    "art": "access",
-    "intro": "A community library is replacing its membership form. Invite disabled residents to test a fictional sign-up from the first question to the confirmation. Give participants a choice of formats and let them set their own pace.",
+    "title": "A class debate on voting at sixteen",
+    "center": "Should we be able to vote at sixteen?",
+    "purpose": "A moderator’s outline with a fair challenge for each side and a neutral closing summary.",
+    "alt": "Two microphones stand behind a ballot box.",
+    "art": "vote",
+    "intro": "I am moderating an eight-minute classroom debate about an imaginary country considering lowering its national voting age from 18 to 16. How can both teams test claims fairly without assuming how teenagers would vote?",
+    "insight": "Use the same questions for both sides. Separate value judgements about representation from claims about participation that can be checked with evidence.",
+    "use": "Writing & content outlines",
+    "reuse": "Change the age proposal. Apply the same tests to supporters and opponents and label any claims you have not yet verified.",
+    "activity": "Rehearse both sides of the debate. Add a counterexample to the argument you find strongest.",
+    "views": [
+      "Bubble Groups",
+      "Presentation"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 2,
     "palette": "Print Studio",
     "typography": "Clear View",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "Plan together",
-        "note": "Let participants choose the task and agree on payment for their time. Plan breaks and an alternative way to send comments after the session.",
-        "object": "calendar",
-        "items": [
-          { "label": "Co-design group", "icon": "people.team" },
-          { "label": "Paid time" },
-          {
-            "label": "Choice of format",
-            "children": [
-              { "label": "Paper" },
-              { "label": "Digital" },
-              { "label": "Spoken" }
-            ]
-          },
-          { "label": "Breaks" },
-          { "label": "Follow-up option" }
-        ]
+        "source": 15,
+        "target": 34,
+        "why": "Follow repeated participation across elections and consider changes in registration or civic education."
       },
       {
-        "label": "The first page",
-        "note": "Give the form to a new reader. Ask what membership offers and which information they think is required. Write down any phrase that needs explaining.",
-        "object": "book",
-        "items": [
-          { "label": "Purpose", "icon": "symbols.question" },
-          { "label": "What is required?" },
-          { "label": "Plain language" },
-          { "label": "Text size" },
-          { "label": "Field labels" }
-        ]
-      },
-      {
-        "label": "Complete a task",
-        "note": "Use imaginary details. Ask participants to try their usual input method. Record the sequence of fields, any vanished instructions and places where a task cannot continue.",
-        "object": "monitor",
-        "items": [
-          {
-            "label": "Keyboard",
-            "icon": "hardware.monitor",
-            "children": [
-              { "label": "Tab order" },
-              { "label": "Visible focus" }
-            ]
-          },
-          {
-            "label": "Speech output",
-            "children": [
-              { "label": "Name" },
-              { "label": "Role" },
-              { "label": "Value" }
-            ]
-          },
-          {
-            "label": "Pointer",
-            "children": [
-              { "label": "Target size" },
-              { "label": "Clear spacing" }
-            ]
-          },
-          { "label": "Saved progress" }
-        ]
-      },
-      {
-        "label": "A mistake",
-        "note": "Put an impossible date into the sample form. Check whether the message names the field, explains the problem and offers a path back. Keep the other answers intact.",
-        "object": "pencil",
-        "items": [
-          { "label": "Invalid date", "icon": "calendar.calendar_blank" },
-          {
-            "label": "Notice",
-            "children": [
-              { "label": "Text cue" },
-              { "label": "Field name" }
-            ]
-          },
-          { "label": "Correction route" },
-          { "label": "Keep other entries" },
-          { "label": "Confirm change" }
-        ]
-      },
-      {
-        "label": "Finish",
-        "note": "Ask a participant to describe what just happened. Can they tell whether the application went through, when to expect a card and how to ask a question?",
-        "object": "envelope",
-        "items": [
-          { "label": "Success message", "icon": "symbols.tick" },
-          { "label": "Reference number" },
-          { "label": "Next step" },
-          { "label": "Contact choice" },
-          { "label": "Accessible copy" }
-        ]
-      },
-      {
-        "label": "Decide together",
-        "note": "Group issues by what people were trying to do. A blocked task gets a named owner and a repeat test with the original participant when possible.",
-        "object": "target",
-        "items": [
-          { "label": "Blocked task", "icon": "symbols.bang" },
-          { "label": "Owner" },
-          { "label": "Test again" },
-          { "label": "Participant verdict" },
-          {
-            "label": "Ready to use?",
-            "box": true
-          }
-        ]
+        "source": 25,
+        "target": 37,
+        "why": "Ask whether the same test of preparation is applied to people already eligible to vote."
       }
     ],
-    "composition": "sequence"
+    "work": [],
+    "sections": [
+      {
+        "label": "Motion and terms • 1 minute",
+        "note": "Agree exactly what the proposed change covers before either team begins.",
+        "items": [
+          {
+            "label": "Proposal",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "National voting age from 18 to 16"
+              }
+            ]
+          },
+          {
+            "label": "Scope",
+            "children": [
+              {
+                "label": "Voting eligibility only"
+              },
+              {
+                "label": "No change to candidacy rules in the scenario"
+              }
+            ]
+          },
+          {
+            "label": "Terms",
+            "children": [
+              {
+                "label": "Eligibility"
+              },
+              {
+                "label": "Registration"
+              },
+              {
+                "label": "Turnout"
+              }
+            ]
+          }
+        ],
+        "finish": "handDrawn",
+        "object": "clock"
+      },
+      {
+        "label": "Case for change • 2 minutes",
+        "note": "Link each reason to evidence and name what could weaken it.",
+        "items": [
+          {
+            "label": "Principle",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "People affected by long-term decisions deserve a voice"
+              }
+            ]
+          },
+          {
+            "label": "Claim to test",
+            "children": [
+              {
+                "label": "Voting while at school may build a habit"
+              }
+            ]
+          },
+          {
+            "label": "Evidence wanted",
+            "children": [
+              {
+                "label": "Several elections"
+              },
+              {
+                "label": "Comparable age groups"
+              }
+            ]
+          },
+          {
+            "label": "Strongest challenge",
+            "children": [
+              {
+                "label": "What about young people outside school?"
+              }
+            ]
+          }
+        ],
+        "object": "bulb"
+      },
+      {
+        "label": "Case for keeping 18 • 2 minutes",
+        "note": "Apply the same standard of evidence to the case for keeping the existing age.",
+        "items": [
+          {
+            "label": "Principle",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "Use a clear common threshold for adult responsibilities"
+              }
+            ]
+          },
+          {
+            "label": "Claim to test",
+            "children": [
+              {
+                "label": "Schools may provide unequal preparation"
+              }
+            ]
+          },
+          {
+            "label": "Evidence wanted",
+            "children": [
+              {
+                "label": "Compare access to civic learning"
+              },
+              {
+                "label": "Include students and non-students"
+              }
+            ]
+          },
+          {
+            "label": "Strongest challenge",
+            "children": [
+              {
+                "label": "Is equal readiness expected of older voters?"
+              }
+            ]
+          }
+        ],
+        "object": "book"
+      },
+      {
+        "label": "Cross-examination • 2 minutes",
+        "note": "Ask a question that tests an assumption on each side.",
+        "items": [
+          {
+            "label": "Test the evidence",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Turnout among whom?"
+              },
+              {
+                "label": "What else changed at the same time?"
+              }
+            ]
+          },
+          {
+            "label": "Test the values",
+            "children": [
+              {
+                "label": "Whose interests are missing?"
+              },
+              {
+                "label": "Which standard applies consistently?"
+              }
+            ]
+          },
+          {
+            "label": "Avoid shortcuts",
+            "children": [
+              {
+                "label": "One class is not a whole country"
+              },
+              {
+                "label": "No assumed party preferences"
+              }
+            ]
+          }
+        ],
+        "object": "target"
+      },
+      {
+        "label": "Moderator’s close • 1 minute",
+        "note": "Summarise what the speakers agree on and identify what the class still needs to know.",
+        "items": [
+          {
+            "label": "Summarise agreement",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Young people should be heard"
+              }
+            ]
+          },
+          {
+            "label": "Name the disagreement",
+            "children": [
+              {
+                "label": "When eligibility should begin"
+              }
+            ]
+          },
+          {
+            "label": "Invite reflection",
+            "children": [
+              {
+                "label": "What evidence would change your mind?"
+              }
+            ]
+          }
+        ],
+        "object": "flag"
+      }
+    ],
+    "presentation": "Rehearse both sides of the debate. Add a counterexample to the argument you find strongest."
   },
   {
-    "id": "memory",
+    "id": "publicSpace",
     "field": "society",
-    "title": "Who owns the story?",
-    "purpose": "Negotiate permission, attribution and withdrawal for a neighborhood oral history.",
-    "alt": "Two speech bubbles overlap a keepsake photograph with a heart in the corner.",
-    "art": "memory",
-    "intro": "An aunt tells a story about the first evening her family opened a food stall. A neighborhood exhibition wants an excerpt. Map three separate choices about the recording, the words on the wall and the contributor’s name.",
+    "title": "Public spaces where teenagers belong",
+    "center": "Where can teenagers belong downtown?",
+    "purpose": "Two complementary uses for underused civic spaces, with ways for quieter and less mobile teens to influence the choice.",
+    "alt": "A folded map shows music, reading and a shared table.",
+    "art": "publicSpace",
+    "intro": "Young people say there is nowhere to meet after school without spending money. Shops worry about blocked entrances, and some teens have trouble reaching the centre. What else could the town try?",
+    "insight": "Explore different reasons to use a place before designing it. A place that suits performers may exclude someone who simply wants to sit quietly.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Mark places in your town that are free at the right hours. Invite people who rarely attend organised activities to add alternatives.",
+    "activity": "Group suggestions by who can use them free of charge. Link a shared space to a bad-weather option.",
+    "views": [
+      "Brainstorm",
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "ribbon",
+    "profile": 3,
     "palette": "Letterpress",
     "typography": "Gallery",
-    "profile": 3,
-    "sections": [
+    "links": [
       {
-        "label": "Listen",
-        "note": "Start with the teller’s own description of the evening. Ask which language she would like to use and whether she wants another person present.",
-        "object": "speaker",
-        "items": [
-          { "label": "Her words", "icon": "people.chat" },
-          { "label": "Language" },
-          { "label": "Who listens?" },
-          {
-            "label": "Memory of the stall",
-            "children": [
-              { "label": "First dish" },
-              { "label": "First customer" }
-            ]
-          }
-        ]
+        "source": 8,
+        "target": 46,
+        "why": "A free space that shuts before the wait begins has missed its purpose."
       },
       {
-        "label": "Keep a record",
-        "note": "Writing, audio and a portrait are separate choices. Ask what the contributor is comfortable keeping and who may use each form. A conversation can remain a conversation.",
-        "object": "book",
-        "items": [
-          { "label": "Written notes", "icon": "documents.notepad" },
-          { "label": "Audio", "icon": "multimedia.speaker" },
-          { "label": "Portrait", "icon": "documents.picture" },
-          { "label": "Who may listen?" },
-          { "label": "Retention choice" }
-        ]
-      },
-      {
-        "label": "Edit with care",
-        "note": "Lay the full passage beside the proposed excerpt. The aunt wants the joke kept in its original language. Invite her to choose a short explanation for visitors.",
-        "object": "pencil",
-        "items": [
-          { "label": "Long version" },
-          { "label": "Short excerpt" },
-          {
-            "label": "The joke",
-            "children": [
-              { "label": "Original words" },
-              { "label": "Translation note" }
-            ]
-          },
-          { "label": "What is missing?" },
-          { "label": "Review together" }
-        ]
-      },
-      {
-        "label": "Choose a credit",
-        "note": "Let the contributor choose the name shown beside the text. A private contact record has a different audience from a public wall label.",
-        "object": "envelope",
-        "items": [
-          { "label": "Full name", "icon": "people.addressbook" },
-          { "label": "First name" },
-          { "label": "Pseudonym" },
-          { "label": "No name" },
-          { "label": "Private contact" }
-        ]
-      },
-      {
-        "label": "If she changes her mind",
-        "note": "Walk through a request to remove the excerpt. Decide who can take down the panel, update the archive copy and respond to the contributor. Explain any limits on recalling printed handouts.",
-        "object": "calendar",
-        "items": [
-          { "label": "Request route", "icon": "hardware.clock" },
-          { "label": "Wall panel" },
-          { "label": "Archive status" },
-          { "label": "Printed copies" },
-          {
-            "label": "Confirm the change",
-            "box": true
-          }
-        ]
+        "source": 17,
+        "target": 33,
+        "why": "Separate the activities early so a successful stage does not displace the quiet users."
       }
     ],
-    "composition": "ribbon"
+    "work": [],
+    "sections": [
+      {
+        "label": "What young people want",
+        "note": "Include a person with no spending money and someone waiting for transport.",
+        "items": [
+          {
+            "label": "Social",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Meet friends"
+              },
+              {
+                "label": "Listen to music"
+              },
+              {
+                "label": "Join in without signing up"
+              }
+            ]
+          },
+          {
+            "label": "Quiet",
+            "children": [
+              {
+                "label": "Read"
+              },
+              {
+                "label": "Wait for a bus"
+              },
+              {
+                "label": "Be alone among people"
+              }
+            ]
+          },
+          {
+            "label": "Creative",
+            "children": [
+              {
+                "label": "Rehearse"
+              },
+              {
+                "label": "Show art"
+              },
+              {
+                "label": "Run a pop-up studio"
+              }
+            ]
+          },
+          {
+            "label": "Barriers",
+            "children": [
+              {
+                "label": "Cost"
+              },
+              {
+                "label": "Transport"
+              },
+              {
+                "label": "Noise"
+              },
+              {
+                "label": "Feeling unwelcome"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil",
+        "object": "tree"
+      },
+      {
+        "label": "Where is there room?",
+        "note": "Look for places that are empty at the time young people need them.",
+        "items": [
+          {
+            "label": "By time",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Empty foyer after 4 pm"
+              },
+              {
+                "label": "Weekend school courtyard"
+              }
+            ]
+          },
+          {
+            "label": "By location",
+            "children": [
+              {
+                "label": "Covered square"
+              },
+              {
+                "label": "Unused shop unit"
+              },
+              {
+                "label": "Space near the bus hub"
+              }
+            ]
+          },
+          {
+            "label": "By partner",
+            "children": [
+              {
+                "label": "Community centre"
+              },
+              {
+                "label": "Arts group"
+              },
+              {
+                "label": "Local cafés willing to lend furniture"
+              }
+            ]
+          }
+        ],
+        "finish": "dots",
+        "object": "house"
+      },
+      {
+        "label": "How could it work?",
+        "note": "Consider access, shade and permission before committing to a location.",
+        "items": [
+          {
+            "label": "Share the space",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Quiet and lively zones"
+              },
+              {
+                "label": "Rotating time slots"
+              }
+            ]
+          },
+          {
+            "label": "Share decisions",
+            "children": [
+              {
+                "label": "Youth hosts"
+              },
+              {
+                "label": "Anonymous suggestion wall"
+              },
+              {
+                "label": "Resident walk-through"
+              }
+            ]
+          },
+          {
+            "label": "Remove barriers",
+            "children": [
+              {
+                "label": "Free entry"
+              },
+              {
+                "label": "Step-free route"
+              },
+              {
+                "label": "No purchase required"
+              }
+            ]
+          }
+        ],
+        "object": "gear"
+      },
+      {
+        "label": "Connect the ideas",
+        "note": "Combine a quiet suggestion with a lively one that could use the same space at a different time.",
+        "items": [
+          {
+            "label": "★ Bus hub + quiet foyer",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Sheltered waiting and study"
+              },
+              {
+                "label": "Open until last school connection"
+              }
+            ]
+          },
+          {
+            "label": "★ Courtyard + open stage",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Bookable rehearsal and drop-in audience"
+              },
+              {
+                "label": "Agreed performance times"
+              }
+            ]
+          },
+          {
+            "label": "Save for later",
+            "children": [
+              {
+                "label": "A permanent youth-run venue"
+              }
+            ]
+          }
+        ],
+        "object": "bridge",
+        "tag": "Explore together"
+      },
+      {
+        "label": "Test before committing",
+        "note": "Plan a short trial and count who was able to join.",
+        "items": [
+          {
+            "label": "Invite different groups",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Regulars"
+              },
+              {
+                "label": "People who left early"
+              },
+              {
+                "label": "Those who never came"
+              }
+            ]
+          },
+          {
+            "label": "Observe",
+            "children": [
+              {
+                "label": "Entrances kept clear?"
+              },
+              {
+                "label": "People able to stay without buying?"
+              }
+            ]
+          },
+          {
+            "label": "Revise",
+            "children": [
+              {
+                "label": "Change location, hours or host arrangement"
+              }
+            ]
+          }
+        ],
+        "object": "calendar"
+      }
+    ]
   },
   {
-    "id": "welcome",
+    "id": "uniform",
     "field": "society",
-    "title": "A volunteer language desk",
-    "purpose": "Design multilingual welcome shifts around people’s actual questions.",
-    "alt": "Two speech balloons hover behind a bell on a welcome counter.",
-    "art": "welcome",
-    "intro": "The town library is opening a language desk on market mornings. Visitors often ask how to find a class, borrow a computer or get a large-print book. Design a two-hour volunteer shift with a way to handle questions the team cannot answer.",
+    "title": "Rethinking our school uniform rules",
+    "center": "What would a fair uniform policy look like?",
+    "purpose": "A student council proposal with a minority concern and a fair way to review the trial.",
+    "alt": "Two school shirts overlap a price tag and a badge.",
+    "art": "uniform",
+    "intro": "Our student council is collecting views about uniform costs, hot classrooms and respectful ways to handle different needs. The school has asked us to present one trial proposal and the strongest objection to it.",
+    "insight": "Separate the reason for a rule from a particular way of meeting it. Discuss costs and practical effects before voting, then preserve the voices that did not win.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Replace the sample prices and current rule. Let pupils respond privately about needs they do not want discussed in a meeting.",
+    "activity": "Add a comment from a family worried about costs. Compare it with the reasons for the council’s vote.",
+    "views": [
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "cards",
+    "profile": 2,
     "palette": "Blueberry",
     "typography": "Humanist",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "What people ask",
-        "note": "Sort a sample of anonymous question cards by the task a person wants to complete. Keep the exact words of one question in each group for the volunteer briefing.",
-        "object": "book",
-        "items": [
-          {
-            "label": "Classes",
-            "icon": "people.graduatemale",
-            "children": [
-              { "label": "Where?" },
-              { "label": "When?" }
-            ]
-          },
-          {
-            "label": "Computer",
-            "children": [
-              { "label": "Reservation" },
-              { "label": "Time limit" }
-            ]
-          },
-          {
-            "label": "Large print",
-            "children": [
-              { "label": "Shelf" },
-              { "label": "Order request" }
-            ]
-          }
-        ]
+        "source": 15,
+        "target": 28,
+        "why": "Compare complete shirts, including the badge, before stating the saving."
       },
       {
-        "label": "Language choice",
-        "note": "Offer a language card and a way to point to common tasks. Give people time to answer for themselves. Ask before inviting someone else into a conversation.",
-        "object": "speaker",
-        "items": [
-          { "label": "Language card", "icon": "documents.alphabet" },
-          { "label": "Picture menu" },
-          { "label": "Written reply" },
-          { "label": "Spoken reply" },
-          { "label": "More time" }
-        ]
-      },
-      {
-        "label": "At the counter",
-        "note": "Plan the first greeting, one clarifying question and a return question in the visitor’s own words. Keep a separate place for conversations that need privacy.",
-        "object": "clock",
-        "items": [
-          { "label": "Welcome", "icon": "people.chat" },
-          { "label": "Clarify the task" },
-          { "label": "Show the route" },
-          { "label": "Check understanding" },
-          { "label": "Private corner" }
-        ]
-      },
-      {
-        "label": "Beyond the desk",
-        "note": "A question about a service decision needs a member of staff. Decide where the volunteer’s role ends and ask before passing along someone’s details.",
-        "object": "bridge",
-        "items": [
-          { "label": "Staff referral", "icon": "people.pair" },
-          { "label": "Permission" },
-          { "label": "Walk together" },
-          { "label": "Return time" },
-          { "label": "Unanswered topic" }
-        ]
-      },
-      {
-        "label": "Two-hour shift",
-        "note": "Two volunteers overlap at the start and end. Use the middle period for one person to visit the shelves while the other stays at the desk.",
-        "object": "calendar",
-        "items": [
-          {
-            "label": "Opening",
-            "icon": "hardware.stopwatch",
-            "children": [
-              { "label": "Ten minutes" }
-            ]
-          },
-          {
-            "label": "Desk and floor",
-            "children": [
-              { "label": "100 minutes" }
-            ]
-          },
-          {
-            "label": "Close",
-            "children": [
-              { "label": "Ten minutes" }
-            ]
-          },
-          { "label": "Swap roles" },
-          { "label": "Cover a break" }
-        ]
-      },
-      {
-        "label": "Improve a card",
-        "note": "At the end of the morning, pick one question no card could answer. Ask a fluent reader to review new wording before making another print run.",
-        "object": "pencil",
-        "items": [
-          { "label": "Question count", "icon": "documents.checklist" },
-          { "label": "New wording" },
-          { "label": "Reader review" },
-          { "label": "Replace old cards" },
-          {
-            "label": "Next market day",
-            "box": true
-          }
-        ]
+        "source": 37,
+        "target": 47,
+        "why": "A cheaper new shirt saves little if families must replace usable clothing immediately."
       }
     ],
-    "composition": "talk"
+    "work": [],
+    "sections": [
+      {
+        "label": "Purpose of the rules",
+        "note": "State the problem each rule is intended to solve.",
+        "items": [
+          {
+            "label": "Belonging",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Recognisable school identity"
+              }
+            ]
+          },
+          {
+            "label": "Practical use",
+            "children": [
+              {
+                "label": "Comfort in lessons"
+              },
+              {
+                "label": "Clothing suited to activities"
+              }
+            ]
+          },
+          {
+            "label": "Fair access",
+            "children": [
+              {
+                "label": "Affordable replacements"
+              },
+              {
+                "label": "Different needs handled respectfully"
+              }
+            ]
+          }
+        ],
+        "finish": "lines",
+        "object": "book"
+      },
+      {
+        "label": "What people raised",
+        "note": "Keep the pupil’s experience and the family’s costs visible together.",
+        "items": [
+          {
+            "label": "Students",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Hot afternoons"
+              },
+              {
+                "label": "Hard-to-find sizes"
+              }
+            ]
+          },
+          {
+            "label": "Families",
+            "children": [
+              {
+                "label": "Branded shirt RM55"
+              },
+              {
+                "label": "Plain equivalent RM30"
+              }
+            ]
+          },
+          {
+            "label": "Teachers",
+            "children": [
+              {
+                "label": "Consistent expectations"
+              },
+              {
+                "label": "Simple communication"
+              }
+            ]
+          },
+          {
+            "label": "Student support lead",
+            "children": [
+              {
+                "label": "Private route for individual requests"
+              }
+            ]
+          }
+        ],
+        "comment": "Could families use the shirts they already own during the change?",
+        "object": "envelope"
+      },
+      {
+        "label": "Options and trade-offs",
+        "note": "Apply every option to a wet day and a limited family budget.",
+        "items": [
+          {
+            "label": "More approved suppliers",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Wider choice"
+              },
+              {
+                "label": "Need consistent specifications"
+              }
+            ]
+          },
+          {
+            "label": "Plain shirt plus badge",
+            "children": [
+              {
+                "label": "RM30 + RM5"
+              },
+              {
+                "label": "RM20 less than branded sample"
+              }
+            ]
+          },
+          {
+            "label": "Retain current design",
+            "children": [
+              {
+                "label": "Familiar look"
+              },
+              {
+                "label": "Need a way to reduce cost"
+              }
+            ]
+          }
+        ],
+        "object": "chart"
+      },
+      {
+        "label": "Vote and amendment",
+        "note": "Record what changed in the proposal after objections were heard.",
+        "items": [
+          {
+            "label": "Plain shirt trial • 9",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "More suppliers • 4"
+              },
+              {
+                "label": "Current design • 2"
+              }
+            ]
+          },
+          {
+            "label": "Concern",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Families already bought branded shirts"
+              }
+            ]
+          },
+          {
+            "label": "Amendment",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Allow existing shirts throughout the trial"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      },
+      {
+        "label": "Follow-up",
+        "note": "Choose a date to hear from families affected by the change.",
+        "items": [
+          {
+            "label": "Council secretary • this week",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Submit both majority and minority views"
+              }
+            ]
+          },
+          {
+            "label": "School leadership",
+            "children": [
+              {
+                "label": "Decide whether to approve the trial"
+              },
+              {
+                "label": "Explain any conditions"
+              }
+            ]
+          },
+          {
+            "label": "Class reps • after one term",
+            "children": [
+              {
+                "label": "Compare actual costs, range of sizes and comfort"
+              },
+              {
+                "label": "Collect private feedback"
+              }
+            ]
+          }
+        ],
+        "object": "calendar",
+        "tag": "Follow up"
+      }
+    ]
   },
   {
-    "id": "stadium",
+    "id": "supplies",
     "field": "society",
-    "title": "After the winter games",
-    "purpose": "Weigh proposals for using an existing arena after a major event.",
-    "alt": "Flags fly over a snow-covered arena ringed by mountain peaks.",
-    "art": "stadium",
-    "intro": "The winter games have ended in the imaginary city of Valora. Its existing arena still has a bus link, an ice surface and rooms that could be shared. Prepare three options for a public workshop about the next five years.",
-    "palette": "Glacier",
-    "typography": "Swiss",
-    "profile": 3,
-    "presentation": "Invite a coach, a resident and a bookkeeper to describe one gain and one risk in the same proposal. Choose a one-season test before discussing a longer commitment.",
-    "sections": [
+    "title": "Access to period supplies at school",
+    "center": "Period supplies without embarrassment",
+    "purpose": "A student proposal for a private, reliable supply point with a school-managed fallback and review.",
+    "alt": "A supply box, a location guide and a restocking calendar.",
+    "art": "supplies",
+    "intro": "Students say they sometimes miss part of a lesson while trying to find a period product. Our student council wants a way to request supplies privately without making anyone disclose personal information to classmates.",
+    "insight": "Follow the experience of someone who needs a product, then separately plan how authorised adults keep the service available. Students can improve access without tracking who uses it.",
+    "use": "Project & event planning",
+    "reuse": "Check local school arrangements with a trusted staff member. Map the gaps in access without naming anyone who has needed supplies.",
+    "activity": "Change the restocking date. Inspect who checks access during the pilot and who reviews feedback.",
+    "views": [
+      "Time Map",
+      "Organisational Chart",
+      "Project Management"
+    ],
+    "refs": [
       {
-        "label": "What remains",
-        "note": "Circle facilities that can reopen quickly. Mark the rooms and equipment that need further assessment. Ask the operator for a dated inventory.",
-        "object": "house",
-        "items": [
-          { "label": "Arena floor", "icon": "places.home" },
-          { "label": "Ice surface" },
-          { "label": "Meeting rooms" },
-          { "label": "Bus stop" },
-          { "label": "Maintenance record" }
-        ]
-      },
-      {
-        "label": "Option one",
-        "note": "The local clubs want dependable evening ice time. Sketch a winter timetable including school sessions and the transport connections needed after the last practice.",
-        "object": "trophy",
-        "items": [
-          { "label": "Club season", "icon": "calendar.calendar_blank" },
-          { "label": "Schools" },
-          {
-            "label": "Training hours",
-            "children": [
-              { "label": "After school" },
-              { "label": "Evenings" }
-            ]
-          },
-          { "label": "Last bus" },
-          { "label": "Equipment access" }
-        ]
-      },
-      {
-        "label": "Option two",
-        "note": "The arts council proposes a hall for music and craft markets. Include the time and staff needed to change between events as well as the performance hours.",
-        "object": "palette",
-        "items": [
-          { "label": "Music", "icon": "multimedia.speaker" },
-          { "label": "Craft market" },
-          {
-            "label": "Changeover",
-            "children": [
-              { "label": "Setup" },
-              { "label": "Pack down" }
-            ]
-          },
-          { "label": "Storage" },
-          { "label": "Evening noise" }
-        ]
-      },
-      {
-        "label": "Option three",
-        "note": "Split the year between ice use and community events. Test a month when both groups want the same weekend. Give the conflict a named decision-maker.",
-        "object": "bridge",
-        "items": [
-          { "label": "Season split", "icon": "industries.piechart" },
-          { "label": "Shared weekend" },
-          { "label": "Booking priority" },
-          { "label": "Transition weeks" },
-          { "label": "Decision meeting" }
-        ]
-      },
-      {
-        "label": "Compare all three",
-        "note": "Use the same categories on each proposal. Record who paid for an estimate, which residents can attend and what happens during the quiet season.",
-        "object": "chart",
-        "items": [
-          {
-            "label": "Operating cost",
-            "icon": "finance.money",
-            "children": [
-              { "label": "Staff" },
-              { "label": "Energy" },
-              { "label": "Upkeep" }
-            ]
-          },
-          {
-            "label": "Attendance",
-            "children": [
-              { "label": "Users" },
-              { "label": "Nonusers" }
-            ]
-          },
-          { "label": "Travel" },
-          { "label": "Off-season use" },
-          { "label": "Missing figures" }
-        ]
-      },
-      {
-        "label": "One-season test",
-        "note": "Give each option a chance to meet the same access and cost goals. Collect turnout and operating records for a full season and invite comments from people who stayed away.",
-        "object": "target",
-        "items": [
-          { "label": "Access goals", "icon": "symbols.tick" },
-          { "label": "Trial calendar" },
-          { "label": "Visitor record" },
-          { "label": "Resident feedback" },
-          {
-            "label": "Return to council",
-            "box": true
-          }
-        ]
+        "title": "UNICEF • Periods and school participation",
+        "url": "https://www.unicef.org/india/stories/silence-strength"
       }
     ],
-    "composition": "cards"
+    "composition": "sequence",
+    "profile": 3,
+    "palette": "Glacier",
+    "typography": "Swiss",
+    "links": [
+      {
+        "source": 7,
+        "target": 20,
+        "why": "The fallback must be available when the first location is closed."
+      },
+      {
+        "source": 17,
+        "target": 33,
+        "why": "A private collection point only helps if it is reliably supplied."
+      }
+    ],
+    "work": [
+      {
+        "node": 2,
+        "owner": "Student representatives",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [],
+        "resource": "Supply point stock log",
+        "notes": "Invite anonymous suggestions about access • No personal health histories"
+      },
+      {
+        "node": 18,
+        "owner": "Welfare lead",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [
+          2
+        ],
+        "resource": "Supply point stock log",
+        "notes": "Primary supply point • Named staff backup"
+      },
+      {
+        "node": 22,
+        "owner": "Welfare lead",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-22 09:00:00",
+        "after": [
+          18
+        ],
+        "resource": "Supply point stock log",
+        "notes": "Confirm suitable products and approved locations • Agree confidential support route"
+      },
+      {
+        "node": 25,
+        "owner": "Facilities staff",
+        "starts": "2027-01-22 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          22
+        ],
+        "resource": "Supply point stock log",
+        "notes": "Check privacy, water, soap and disposal facilities"
+      },
+      {
+        "node": 27,
+        "owner": "Design team",
+        "starts": "2027-01-22 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          22
+        ],
+        "resource": "Supply point stock log",
+        "notes": "Create a clear location guide • Check wording with pupils"
+      },
+      {
+        "node": 31,
+        "owner": "Staff member",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-08 09:00:00",
+        "after": [
+          25,
+          27
+        ],
+        "resource": "Supply point stock log",
+        "notes": "Check stock at agreed times • Order replacements before supplies run out"
+      },
+      {
+        "node": 44,
+        "owner": "Representatives",
+        "starts": "2027-02-08 09:00:00",
+        "ends": "2027-02-11 09:00:00",
+        "after": [
+          31
+        ],
+        "resource": "Supply point stock log",
+        "notes": "Was the route easy to find? • Was privacy respected?"
+      },
+      {
+        "node": 47,
+        "owner": "Welfare lead",
+        "starts": "2027-02-12 09:00:00",
+        "ends": "2027-02-12 09:00:00",
+        "after": [
+          44
+        ],
+        "resource": "Supply point stock log",
+        "notes": "Keep, relocate or add a supply point"
+      }
+    ],
+    "sections": [
+      {
+        "label": "Understand the barriers • week 1",
+        "note": "Give students a way to describe barriers without identifying who uses supplies.",
+        "items": [
+          {
+            "label": "Student representatives",
+            "icon": "people.team",
+            "children": [
+              {
+                "label": "Invite anonymous suggestions about access"
+              },
+              {
+                "label": "No personal health histories"
+              }
+            ]
+          },
+          {
+            "label": "Questions",
+            "children": [
+              {
+                "label": "Where can someone go?"
+              },
+              {
+                "label": "What if the office is shut?"
+              },
+              {
+                "label": "Can they ask privately?"
+              }
+            ]
+          },
+          {
+            "label": "School lead",
+            "children": [
+              {
+                "label": "Confirm who may handle supplies and funding"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "envelope"
+      },
+      {
+        "label": "Compare access options • week 2",
+        "note": "Compare privacy, opening hours and the route to support.",
+        "items": [
+          {
+            "label": "Staffed office",
+            "icon": "calendar.calendar_blank",
+            "children": [
+              {
+                "label": "Known adult available"
+              },
+              {
+                "label": "Possible queue or public request"
+              }
+            ]
+          },
+          {
+            "label": "Discreet supply point",
+            "children": [
+              {
+                "label": "Can collect privately"
+              },
+              {
+                "label": "Needs regular stock checks"
+              }
+            ]
+          },
+          {
+            "label": "Combined approach",
+            "children": [
+              {
+                "label": "Primary supply point"
+              },
+              {
+                "label": "Named staff backup"
+              }
+            ]
+          }
+        ],
+        "object": "house"
+      },
+      {
+        "label": "Plan a pilot • weeks 3–4",
+        "note": "Check access and signage before opening the pilot.",
+        "items": [
+          {
+            "label": "School welfare lead",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Confirm suitable products and approved locations"
+              },
+              {
+                "label": "Agree confidential support route"
+              }
+            ]
+          },
+          {
+            "label": "Facilities staff",
+            "children": [
+              {
+                "label": "Check privacy, water, soap and disposal facilities"
+              }
+            ]
+          },
+          {
+            "label": "Student design team",
+            "children": [
+              {
+                "label": "Create a clear location guide"
+              },
+              {
+                "label": "Check wording with pupils"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "pencil"
+      },
+      {
+        "label": "Keep it running",
+        "note": "Assign a staff owner for stock checks and a backup if the point is empty.",
+        "items": [
+          {
+            "label": "Named staff member",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Check stock at agreed times"
+              },
+              {
+                "label": "Order replacements before supplies run out"
+              }
+            ]
+          },
+          {
+            "label": "If empty or inaccessible",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Show alternative location"
+              },
+              {
+                "label": "Tell the responsible adult privately"
+              }
+            ]
+          },
+          {
+            "label": "Students",
+            "children": [
+              {
+                "label": "Report access problems only"
+              },
+              {
+                "label": "Avoid recording individual use"
+              }
+            ]
+          }
+        ],
+        "object": "calendar"
+      },
+      {
+        "label": "Review • week 6",
+        "note": "Assess the service using anonymous feedback and availability.",
+        "items": [
+          {
+            "label": "Look for",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Times a location was unavailable"
+              },
+              {
+                "label": "Whether pupils know the backup"
+              }
+            ]
+          },
+          {
+            "label": "Invite feedback",
+            "children": [
+              {
+                "label": "Was the route easy to find?"
+              },
+              {
+                "label": "Was privacy respected?"
+              }
+            ]
+          },
+          {
+            "label": "Recommend",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Keep, relocate or add a supply point"
+              }
+            ]
+          }
+        ],
+        "object": "chart"
+      }
+    ]
   }
 ]

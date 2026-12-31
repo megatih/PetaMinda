@@ -33,18 +33,17 @@ enum PaperEdge {
 struct PaperStudio {
     private let port: CGContext
     private let space: CGColorSpace
-    private static let side = 768
 
-    init() throws {
+    init(side: Int = 768) throws {
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
             let port = CGContext(
-                data: nil, width: Self.side, height: Self.side, bitsPerComponent: 8,
+                data: nil, width: side, height: side, bitsPerComponent: 8,
                 bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
         else { throw MapError.limitExceeded }
         self.space = space
         self.port = port
-        port.translateBy(x: 0, y: CGFloat(Self.side))
-        let scale = CGFloat(Self.side) / 200
+        port.translateBy(x: 0, y: CGFloat(side))
+        let scale = CGFloat(side) / 200
         port.scaleBy(x: scale, y: -scale)
         port.setLineJoin(.round)
         port.setLineCap(.round)

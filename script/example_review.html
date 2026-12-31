@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<title>PetaMinda · Student collection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#163445;font:16px/1.48 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+header{padding:16px 3%;background:#112f40;color:white;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header b{font-size:21px}header a{color:#99e2d8;margin-left:auto}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(22px,2vw,33px);line-height:1.16;letter-spacing:-.025em}
+a{color:#006b6b;text-underline-offset:3px}button,input,select{font:inherit;color:inherit;border:1px solid #cbd7d7;border-radius:9px;background:white;padding:7px 10px;min-width:0;max-width:100%}button,select{cursor:pointer}
+button:hover,button[aria-current=true]{background:#e0f3f0;border-color:#17827b}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ee982a;outline-offset:2px}.layout{display:grid;grid-template-columns:clamp(270px,24vw,375px) 1fr}
+aside{background:white;padding:16px;border-right:1px solid #d7e1df;position:sticky;top:0;height:calc(100vh - 63px);display:flex;flex-direction:column;gap:8px}
+#list{overflow-y:auto;scrollbar-gutter:stable}#list button{display:flex;align-items:center;text-align:left;gap:9px;width:100%;margin-bottom:5px;font-size:14px;font-weight:600;line-height:1.3;padding:8px}
+#list img{width:46px;height:46px}small{color:#486573;font-weight:500}small.index{text-transform:uppercase;letter-spacing:.09em;font-size:12px;color:#006d6c;font-weight:700}
+main{min-width:0;padding:20px 3% 40px}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar span{margin-right:auto}
+.hero{margin:18px 0;display:flex;align-items:center;gap:16px}.hero img{width:96px;height:96px}.hero p{margin:0}
+#tabs a,#tabs button{font-size:14px;padding:6px 10px}#paper{display:block;max-height:65vh;width:100%;object-fit:contain}
+.frame{margin:10px 0 8px;background:white;border:1px solid #cfdcda;overflow:auto;border-radius:14px;display:block}
+.frame img{cursor:zoom-in}.frame.zoom img{cursor:zoom-out;max-height:none!important;width:auto!important;max-width:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin:18px 0}
+section,details{background:white;padding:18px;border:1px solid #dbe3e1;border-radius:14px}section:first-child{background:#e1f2ed;border-color:#c1dfd6}
+h3{font-size:16px}summary{cursor:pointer;font-weight:600}details{margin-top:10px}details p,details li{margin:8px 0}
+ol,ul{padding-left:24px}footer{margin-top:20px}#files a{font-size:14px;margin-right:12px}
+.grid{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #dbe3e1}th{background:#edf5f3}
+@media(max-width:780px){.layout{display:block}aside{height:310px;position:static}.hero img{width:68px;height:68px}header{gap:8px}header a{margin:0}header span{display:none}}
+</style>
+<header><b>PetaMinda</b><span>Student collection · 60 maps in 12 fields</span><a href="Editable%20Maps.zip" download>Download editable maps</a></header>
+<div class="layout">
+<aside>
+<input type="search" id="search" placeholder="Find a topic or feature" aria-label="Find a topic or feature">
+<select id="field" aria-label="Field"><option value="">All fields</option></select>
+<select id="workspace" aria-label="Workspace"><option value="">All workspaces</option></select>
+<select id="feature" aria-label="Feature"><option value="">All features</option></select>
+<select id="purpose" aria-label="Purpose"><option value="">All purposes</option></select>
+<div class="bar"><span id="count" aria-live="polite"></span><button id="reset">Reset</button></div><div id="list"></div>
+</aside>
+<main>
+<div class="bar"><span id="number" class="index"></span><button id="prev">← Previous</button><button id="next">Next →</button></div>
+<article id="page"></article>
+<footer><small>Development review · PetaMinda contributors · CC BY-SA 4.0<br>
+Sample dates, people and prices are illustrative. IMX previews come from a local reread. Windows interoperability is unverified.</small></footer>
+</main></div>
+<script>
+const maps=/*EXAMPLES*/[];
+const el=id=>document.getElementById(id);
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=m=>String(maps.indexOf(m)+1).padStart(2,'0');
+let active=maps.find(m=>m.id===location.hash.slice(1))||maps[0],results=maps;
+function options(id,items){for(const item of [...new Set(items)].sort())el(id).add(new Option(item,item))}
+for(const m of maps){
+ const has=key=>m.sections.some(s=>s[key]!=null);
+ m.features=['Icons','Branch artwork','Relationships','Notes'];
+ if(has('sheet'))m.features.push('Worksheet');
+ if(m.work.length)m.features.push('Tasks','Milestones','Dependencies');
+ if(m.presentation)m.features.push('Speaker notes');
+ if(has('sketch'))m.features.push('Sketch');
+ if(has('comment'))m.features.push('Comments');
+ if(has('tag'))m.features.push('Tags');
+ if(m.sections.some(s=>s.items.some(i=>i.decision)))m.features.push('Decision shapes');
+ if(m.views.includes('Brainstorm'))m.features.push('Cards','Boundaries');
+ if(m.refs.length)m.features.push('Sources');
+}
+options('field',maps.map(m=>m.field));options('workspace',maps.flatMap(m=>m.views));options('purpose',maps.map(m=>m.use));
+options('feature',maps.flatMap(m=>m.features));
+function table([headers,...rows]){
+ const cells=(values,tag)=>'<tr>'+values.map(v=>'<'+tag+'>'+esc(v)+'</'+tag+'>').join('')+'</tr>';
+ return '<div class="grid"><table><thead>'+cells(headers,'th')+'</thead><tbody>'+rows.map(row=>cells(row,'td')).join('')+'</tbody></table></div>';
+}
+function choose(m){
+ if(!m)return;
+ active=m;
+ for(const b of el('list').children)b.setAttribute('aria-current',String(b.dataset.key===m.id));
+ const selected=el('list').querySelector('[aria-current=true]');
+ if(selected)el('list').scrollTop=Math.max(0,selected.offsetTop-el('list').offsetTop-el('list').clientHeight/3);
+ const pos=results.indexOf(m);
+ el('prev').disabled=pos<=0;el('next').disabled=pos>=results.length-1;
+ el('number').textContent='Map '+num(m)+' of 60   ·   '+m.field;
+ const labels=[m.center],caption=m.stats;
+ function outline(items){return '<ul>'+items.map(n=>{labels.push(n.label);return '<li>'+esc(n.label)+((n.items||n.children)?outline(n.items||n.children):'')+'</li>'}).join('')+'</ul>'}
+ const tree=outline(m.sections);
+ const sheets=m.sections.filter(s=>s.sheet).map(s=>'<details><summary>Worksheet · '+esc(s.label)+'</summary><p>These are the inputs and formulas. Open the editable copy in PetaMinda to try new values.</p>'+table(s.sheet)+'</details>').join('');
+ const tasks=m.work.map(t=>[labels[t.node],t.owner,t.starts.slice(0,16),t.ends.slice(0,16),t.after.map(n=>labels[n]).join(', ')||'—']);
+ const schedule=tasks.length?'<details><summary>Schedule and dependencies</summary><p>Sample dates for the 2027 school year. A milestone has the same start and finish time.</p>'+table([['Work','Owner','Start','Finish','Depends on'],...tasks])+'</details>':'';
+ const ties=m.links.map(l=>'<li><b>'+esc(labels[l.source])+' → '+esc(labels[l.target])+'</b><br>'+esc(l.why)+'</li>').join('');
+ const note=m.sections.map(s=>'<p><strong>'+esc(s.label)+'</strong><br>'+esc(s.note)+(s.comment?'<br><i>Meeting comment · '+esc(s.comment)+'</i>':'')+'</p>').join('');
+ el('page').innerHTML='<div class="hero"><img src="'+m.id+'.art.png" alt="'+esc(m.alt)+'"><div><small class="index">'+esc(m.use)+'</small><h1>'+esc(m.title)+'</h1><p>'+esc(m.purpose)+'</p></div></div>'+
+ '<div class="bar" id="tabs"></div><div class="frame" id="frame"><img id="paper" alt="'+esc(m.center)+'"></div>'+
+ '<div class="bar"><span><small>'+caption.Branches+' branches · '+caption.Markers+' icons · '+caption.Tasks+' tasks · '+caption.Slides+' slides</small></span><button id="zoom">Actual size</button></div>'+
+ '<div id="files"><a target="_blank" href="'+m.id+'.pdf">Print PDF</a><a href="'+m.id+'.imx" download>IMX copy</a><a id="full" target="_blank">Open image</a><small>Editable file · '+m.id+'.petaminda</small></div>'+
+ '<div class="cards"><section><h3>Try this</h3><p>'+esc(m.activity)+'</p><h3>Make it yours</h3>'+esc(m.reuse)+'</section><section><h3>'+esc(m.center)+'</h3><p>'+esc(m.intro)+'</p>'+esc(m.insight)+'</section></div>'+
+ '<p><small>'+esc(m.features.join(' · '))+'</small></p>'+sheets+schedule+
+ '<details open><summary>Why these branches connect</summary><ol>'+ties+'</ol></details><details><summary>Branch notes</summary>'+note+'</details><details><summary>Full outline</summary>'+tree+'</details>';
+ const frame=el('frame'),img=el('paper');
+ function zoom(v){frame.classList.toggle('zoom',v);el('zoom').textContent=v?'Fit map':'Actual size';if(!v)frame.scrollTo(0,0)}
+ img.onclick=el('zoom').onclick=()=>zoom(!frame.classList.contains('zoom'));
+ function show(view){zoom(false);img.src=m.proof[view];img.alt=m.center+' · '+view;el('full').href=img.src;
+ for(const b of el('tabs').querySelectorAll('button'))b.setAttribute('aria-current',String(b.textContent===view))}
+ for(const [view,path] of Object.entries(m.proof)){
+ const b=document.createElement(path.endsWith('.pdf')?'a':'button');b.textContent=view;
+ if(b.tagName==='A'){b.href=path;b.target='_blank'}else b.onclick=()=>show(view);el('tabs').append(b)}
+ show('Mind Map');
+ if(innerWidth>780)window.scrollTo(0,0);
+}
+function filter(){
+ const q=el('search').value.trim().toLowerCase().split(/\s+/);
+ results=maps.filter(m=>(!el('field').value||m.field===el('field').value)&&(!el('workspace').value||m.views.includes(el('workspace').value))&&(!el('feature').value||m.features.includes(el('feature').value))&&(!el('purpose').value||m.use===el('purpose').value)&&q.every(w=>JSON.stringify(m).toLowerCase().includes(w)));
+ el('count').textContent=results.length+' maps';el('list').replaceChildren();
+ for(const m of results){const b=document.createElement('button');b.dataset.key=m.id;b.innerHTML='<img alt="" loading="lazy" src="'+m.id+'.art.png"><span><small>'+num(m)+' · '+esc(m.field)+'</small><br>'+esc(m.title)+'</span>';b.onclick=()=>choose(m);el('list').append(b)}
+ if(results.length)choose(results.includes(active)?active:results[0]);
+ else{el('prev').disabled=el('next').disabled=true;el('number').textContent='No matches';el('page').textContent='Try another search or reset the filters.'}
+}
+const filterIDs=['search','workspace','feature','purpose','field'];
+for(const id of filterIDs)el(id).oninput=filter;
+el('reset').onclick=()=>{for(const id of filterIDs)el(id).value='';filter()};
+el('prev').onclick=()=>choose(results[results.indexOf(active)-1]);el('next').onclick=()=>choose(results[results.indexOf(active)+1]);
+filter();
+</script></html>

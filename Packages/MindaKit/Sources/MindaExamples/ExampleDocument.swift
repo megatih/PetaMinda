@@ -29,23 +29,32 @@ extension ExampleTopic {
         ]
         var purposeSpan = NoteSpan(purpose)
         purposeSpan.label.bold = true
-        map.ideas[0].content.note = MapNote([purposeSpan, NoteSpan("\n\n" + intro), NoteSpan("\n\n" + credit)])
+        map.ideas[0].content.note = MapNote([
+            purposeSpan, NoteSpan("\n\n" + intro), NoteSpan("\n\n" + insight), NoteSpan("\n\n" + reuse),
+            NoteSpan("\n\n" + credit),
+        ])
+        map.ideas[0].content.links = refs.map(\.link)
         let main = sections.map { _ in UUID().uuidString }
         for (index, section) in sections.enumerated() {
             var item = Idea(id: main[index], parent: root, title: section.label)
             item.order = index + 1
             item.content.note = MapNote(section.note)
             item.spatial.object = section.object
-            if let task = section.work, let range = task.interval {
-                var plan = PlanItem(start: range.lowerBound, finish: range.upperBound)
-                plan.notes = section.note
-                plan.assignee = task.owner
-                plan.predecessors = task.after.map { TaskDependency(source: main[$0 - 1]) }
-                item.task = plan
+            if let comment = section.comment {
+                item.content.comments = [
+                    MapComment(
+                        comment, author: "Meeting recorder", date: Date(timeIntervalSince1970: 1_799_049_600))
+                ]
+            }
+            if let tag = section.tag {
+                let marker = MapTag(name: tag, group: "Review")
+                try map.update(tag: marker)
+                item.content.tagIDs = [marker.id]
             }
             map.ideas.append(item)
             append(section.items, to: item.id, in: &map)
         }
+        try prepare(&map)
         if let conclusion = presentation {
             var opening = MapSlide(nil)
             opening.style.notes = intro
@@ -53,10 +62,16 @@ extension ExampleTopic {
             for (i, section) in sections.enumerated() {
                 var slide = MapSlide(main[i])
                 slide.style.notes = section.note
+                let timing = section.label.components(separatedBy: " • ").last?.split(separator: " ") ?? []
+                if timing.count == 2, let value = Double(timing[0]),
+                    ["minute", "minutes", "seconds"].contains(timing[1])
+                {
+                    slide.style.pause = timing[1] == "seconds" ? value : value * 60
+                }
                 slides.append(slide)
             }
             var end = MapSlide(nil)
-            end.style.notes = conclusion
+            end.style.notes = insight + "\n\n" + conclusion
             slides.append(end)
             var deck = SlideDeck(name: title, slides: slides)
             deck.author = "PetaMinda"
@@ -64,6 +79,14 @@ extension ExampleTopic {
             try map.storeDeck(deck)
         }
         try style(&map)
+        for (index, section) in sections.enumerated() {
+            guard let slot = map.ideas.firstIndex(where: { $0.id == main[index] }) else {
+                throw MapError.invalidGraph
+            }
+            if let raw = section.finish, let finish = BranchFinish(rawValue: raw) {
+                map.ideas[slot].branchFinish = finish
+            }
+        }
         var file = MapFile(map: map)
         let bytes = try artwork(art)
         guard let image = MapImage.decode(bytes), image.width == image.height,
@@ -82,13 +105,24 @@ extension ExampleTopic {
                 try file.map.modifyPicture(id) { $0.alternateText = summary }
                 continue
             }
+            if let drawing = section.sketch {
+                let sketch = drawing.make()
+                let id = try file.saveDrawing(
+                    .sketch, source: sketch.encoded(), render: SketchArtist.png(sketch),
+                    size: sketch.size, placement: .attached(main[index]))
+                try file.map.modifyPicture(id) { $0.alternateText = drawing.description }
+                continue
+            }
             guard let subject = section.object else { continue }
             try file.attach(
                 try secondaryArt(subject), size: 240, at: main[index], width: composition.panel ? 100 : 94,
                 alt: subject.title)
         }
+        try frameDrawings(&file.map)
         try position(&file.map)
         try arrangeIllustrations(in: &file)
+        let baseScene = try MapScene(file)
+        try connect(&file.map, scene: baseScene)
         try file.validate()
         return file
     }
@@ -98,12 +132,15 @@ extension ExampleTopic {
             var idea = Idea(parent: parent, kind: branch.box == true ? .box : .branch, title: branch.label)
             idea.order = rank + 1
             if let symbol = branch.icon { idea.icons = [symbol.rawValue]; idea.iconSize = 26 }
+            if branch.decision == true { idea.style.shape = FlowSymbol.decision.rawValue }
+            if let importance = branch.importance { idea.diagram.importance = importance }
             map.ideas.append(idea)
             if let next = branch.children { append(next, to: idea.id, in: &map) }
         }
     }
 
     private var headline: String {
+        let title = center
         guard title.count > 15 else { return title }
         let words = title.split(separator: " ")
         let choices = words.indices.dropFirst().map { i in
@@ -123,8 +160,32 @@ extension ExampleTopic {
         look.colors = colors
         look.type = type
         composition.configure(&look, profile: profile)
+        let decisions = map.ideas.indices.filter { map.ideas[$0].style.shape == FlowSymbol.decision.rawValue }
         try map.apply(look)
+        for i in decisions { map.ideas[i].style.shape = FlowSymbol.decision.rawValue }
         try composition.finish(&map)
+    }
+
+    // Give a workbook or editable sketch its own sized heading. Reserving its
+    // actual height before layout also leaves the next pair of branches clear.
+    private func frameDrawings(_ map: inout MindMap) throws {
+        let sizes = try MapScene.measuredLabels(map)
+        for i in map.pictures.indices where map.pictures[i].sourceType != nil {
+            let picture = map.pictures[i]
+            guard let owner = picture.owner, let slot = map.ideas.firstIndex(where: { $0.id == owner })
+            else { throw MapError.invalidGraph }
+            let caption = sizes[owner] ?? .zero
+            let width = max(caption.width + 52, picture.frame.width + 26)
+            let top = ceil(picture.frame.height) + 20
+            map.ideas[slot].kind = .box
+            map.ideas[slot].size = CGSize(width: width, height: top + max(62, caption.height + 24))
+            map.ideas[slot].attributes["spacingTop"] = String(Int(top))
+            map.ideas[slot].style.fill = map.theme.paper
+            map.ideas[slot].style.alignment = "center"
+            map.ideas[slot].style.shape = "rectangle"
+            map.pictures[i].relative = false
+            map.pictures[i].frame.origin = CGPoint(x: (width - picture.frame.width) / 2, y: 10)
+        }
     }
 
     private func position(_ map: inout MindMap) throws {
@@ -174,7 +235,7 @@ extension ExampleTopic {
         }
     }
 
-    // There are only 48 subjects, all at a single proof size. Never share an
+    // Cache the spatial objects at a single proof size. Never share an
     // editable graph or a user image between example documents.
     private static let secondary = Mutex<[SpatialObject: Data]>([:])
     private func secondaryArt(_ subject: SpatialObject) throws -> Data {

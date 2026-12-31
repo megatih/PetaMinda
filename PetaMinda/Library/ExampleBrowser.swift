@@ -9,6 +9,7 @@ struct ExampleBrowser: View {
     @State private var loadingError: String?
     @State private var picker = ExampleSelection()
     @State private var thumbnails = ExampleThumbnails()
+    @State private var activityShown = false
     @State private var opening: String?
     @State private var columns: NavigationSplitViewVisibility = .all
     @FocusState private var searching: Bool
@@ -21,7 +22,7 @@ struct ExampleBrowser: View {
                 .navigationSplitViewColumnWidth(min: 242, ideal: 300, max: 392)
         } detail: {
             if let current {
-                ExampleDetail(topic: current, opening: opening != nil) {
+                ExampleDetail(topic: current, opening: opening != nil, guide: $activityShown) {
                     open(current)
                 }.id(current.id)
             } else if let loadingError {
@@ -32,7 +33,7 @@ struct ExampleBrowser: View {
                 ContentUnavailableView {
                     Label("No Matching Examples", systemImage: "magnifyingglass")
                 } description: {
-                    Text("Try another word or choose a different field.")
+                    Text("Try a different search or clear one of the filters.")
                 } actions: {
                     Button("Show All Examples") {
                         picker.reset()
@@ -50,7 +51,9 @@ struct ExampleBrowser: View {
         .focusedSceneValue(\.findExamples, $searching)
         .onSubmit(of: .search) { if let current { open(current) } }
         .onExitCommand {
-            if !picker.query.isEmpty {
+            if activityShown {
+                activityShown = false
+            } else if !picker.query.isEmpty {
                 picker.query = ""
             } else if opening != nil {
                 opening = nil
@@ -58,6 +61,7 @@ struct ExampleBrowser: View {
                 dismissWindow()
             }
         }
+        .onChange(of: current?.id) { _, _ in activityShown = false }
         .onChange(of: picker.scope) { _, _ in picker.id = nil }
         .task {
             guard catalog == nil else { return }
@@ -88,6 +92,15 @@ struct ExampleBrowser: View {
         }
     }
 
+    private func filter(_ name: String, values: [String], selection: Binding<String?>) -> some View {
+        Picker(name, selection: selection) {
+            Text("Any").tag(String?.none)
+            ForEach(Set(values).sorted(), id: \.self) { value in
+                Text(value).tag(Optional(value))
+            }
+        }.pickerStyle(.menu)
+    }
+
     private func open(_ topic: ExampleTopic) {
         guard opening == nil else { return }
         searching = false
@@ -114,6 +127,32 @@ struct ExampleBrowser: View {
             .controlSize(.large)
             .padding(.horizontal, 14).padding(.vertical, 6)
             .accessibilityIdentifier("example-filter")
+            if let catalog {
+                HStack {
+                    Menu {
+                        filter("Purpose", values: catalog.topics.map(\.use), selection: $picker.purpose)
+                        filter(
+                            "Workspace", values: ["Mind Map"] + catalog.topics.flatMap(\.views),
+                            selection: $picker.workspace)
+                        filter("Feature", values: catalog.topics.flatMap(\.features), selection: $picker.feature)
+                    } label: {
+                        Label(
+                            picker.filterCount == 0 ? "Filter Examples" : "Filters (\(picker.filterCount))",
+                            systemImage: "line.3.horizontal.decrease.circle")
+                    }
+                    .accessibilityIdentifier("example-features")
+                    if picker.filterCount > 0 {
+                        Button("Reset") { picker.clearFilters() }.buttonStyle(.link)
+                    }
+                }.padding(.horizontal, 14)
+                if picker.filterCount > 0 {
+                    Text(
+                        [picker.purpose, picker.workspace, picker.feature].compactMap { $0 }.joined(
+                            separator: " · ")
+                    )
+                    .font(.callout).foregroundStyle(.secondary).padding(.horizontal, 14)
+                }
+            }
             ScrollViewReader { proxy in
                 List(selection: Binding<String?>(get: { current?.id }, set: { if let id = $0 { picker.id = id } }))
                 {

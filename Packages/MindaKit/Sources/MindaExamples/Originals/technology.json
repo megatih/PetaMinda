@@ -1,689 +1,1524 @@
 [
   {
-    "id": "grid",
+    "id": "laptops",
     "field": "technology",
-    "title": "Parked power",
-    "purpose": "Trace a vehicle-to-grid pilot from a parked car to the evening peak.",
-    "alt": "A green hatchback is plugged into a street charger outside a house.",
-    "art": "grid",
-    "intro": "A fictional housing co-op is testing whether a fleet of parked cars can supply some electricity during a busy hour. One driver needs an early departure. Use that change to test the plan from the point of view of the driver and the grid operator.",
+    "title": "Choosing a laptop for my schoolwork and creative projects",
+    "center": "Which laptop will last through school?",
+    "purpose": "A shortlist, a repeatable test for each machine and a plan if no offer passes.",
+    "alt": "Laptops show homework, code and a film above a single coin.",
+    "art": "laptops",
+    "intro": "I need one laptop for three years of school, programming club and editing our class videos. My family has RM2,800 for everything I need on day one. How should we compare three offers?",
+    "insight": "Define real school tasks and non-negotiables before reading the advertisements. Price each complete setup and try the same files on every machine.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Replace the prices with real quotes. Use the same assignment, code project and video clip to compare different laptops fairly.",
+    "activity": "Add RM200 to the refurbished laptop’s extras. Compare the new total with the limit and the video requirement.",
+    "views": [
+      "Radial Map"
+    ],
+    "refs": [],
+    "composition": "columns",
+    "profile": 2,
     "palette": "Jade",
     "typography": "Swiss",
-    "profile": 2,
-    "presentation": "Move departure two hours earlier on one car’s card. Ask the group to show what must be recalculated, who can override a decision and what belongs on the final statement.",
-    "sections": [
+    "links": [
       {
-        "label": "Driver promise",
-        "note": "Ask the driver to choose the next departure, an energy reserve and whether to take part today. Put the override where the driver can find it without reading a manual.",
-        "object": "clock",
-        "items": [
-          { "label": "Departure time", "icon": "hardware.alarmclock" },
-          { "label": "Minimum charge" },
-          {
-            "label": "Participation",
-            "children": [
-              { "label": "Join today" },
-              { "label": "Skip session" }
-            ]
-          },
-          {
-            "label": "Unexpected trip",
-            "children": [
-              { "label": "Override" },
-              { "label": "Confirmation" }
-            ]
-          }
-        ]
+        "source": 11,
+        "target": 34,
+        "why": "B’s advertised price fits, but the required extras push the complete setup RM150 over budget."
       },
       {
-        "label": "At the bay",
-        "note": "Trace the path between a compatible vehicle, a bidirectional charger and a meter. A parking space by itself says little about how much energy is available.",
-        "object": "gear",
-        "items": [
-          {
-            "label": "Vehicle",
-            "children": [
-              { "label": "Battery state" },
-              { "label": "Export support" }
-            ]
-          },
-          {
-            "label": "Charging point",
-            "icon": "industries.energy",
-            "children": [
-              { "label": "Two directions" },
-              { "label": "Rated power" }
-            ]
-          },
-          {
-            "label": "Meter",
-            "children": [
-              { "label": "Energy in" },
-              { "label": "Energy out" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Evening peak",
-        "note": "Sketch a demand curve for the whole building. Mark the original peak, then mark a delayed charging session. Add electricity returned by a car as a separate change.",
-        "object": "chart",
-        "items": [
-          { "label": "Building load", "icon": "finance.chart" },
-          {
-            "label": "Baseline",
-            "children": [
-              { "label": "Usual charging" },
-              { "label": "Peak hour" }
-            ]
-          },
-          {
-            "label": "Shift charging",
-            "children": [
-              { "label": "Wait" },
-              { "label": "Resume later" }
-            ]
-          },
-          {
-            "label": "Return energy",
-            "children": [
-              { "label": "Start" },
-              { "label": "Stop" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "One example",
-        "note": "A steady two kilowatts for one hour delivers two kilowatt-hours at the meter. This simplified example ignores conversion losses. Keep the rate and the quantity in separate columns.",
-        "object": "bulb",
-        "items": [
-          {
-            "label": "Power",
-            "children": [
-              { "label": "2 kW" }
-            ]
-          },
-          {
-            "label": "Duration",
-            "icon": "hardware.clock",
-            "children": [
-              { "label": "1 hour" }
-            ]
-          },
-          {
-            "label": "Energy",
-            "children": [
-              { "label": "2 kWh" }
-            ]
-          },
-          {
-            "label": "Losses",
-            "children": [
-              { "label": "Outside the model" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Who decides?",
-        "note": "The driver can opt out. The co-op sets the trial window. The grid coordinator requests a change. Decide how to handle a request that conflicts with the promised reserve.",
-        "object": "house",
-        "items": [
-          { "label": "Driver", "icon": "people.pair" },
-          {
-            "label": "Co-op rules",
-            "children": [
-              { "label": "Hours" },
-              { "label": "Exceptions" }
-            ]
-          },
-          { "label": "Grid request" },
-          {
-            "label": "Reserve comes first",
-            "box": true
-          }
-        ]
-      },
-      {
-        "label": "Check the bill",
-        "note": "Separate the energy the car exported from later charging. Compare the driver’s statement with the meter record. Ask who pays for equipment and who receives any credit.",
-        "object": "book",
-        "items": [
-          { "label": "Meter log", "icon": "documents.checklist" },
-          {
-            "label": "Statement",
-            "children": [
-              { "label": "Export credit" },
-              { "label": "Recharge cost" }
-            ]
-          },
-          { "label": "Equipment" },
-          { "label": "Unresolved item" }
-        ]
-      },
-      {
-        "label": "Pilot verdict",
-        "note": "A successful pilot meets the departure promise as well as the building’s goal. Include a driver who opted out and a household without access to a parking bay in the review.",
-        "object": "target",
-        "items": [
-          { "label": "Trips ready", "icon": "symbols.tick" },
-          { "label": "Peak change" },
-          { "label": "Opt-outs" },
-          { "label": "Access to a bay" },
-          { "label": "Next decision" }
-        ]
+        "source": 49,
+        "target": 58,
+        "why": "A lower price cannot answer whether C can open the teacher’s assignment."
       }
     ],
-    "composition": "sequence"
-  },
-  {
-    "id": "robot",
-    "field": "technology",
-    "title": "Will it clear the door?",
-    "purpose": "Test a delivery robot’s predictions against a changing hallway.",
-    "alt": "A wheeled delivery robot carries a parcel behind its antenna.",
-    "art": "robot",
-    "intro": "Use a paper floor plan and three picture cards to test a delivery robot’s imagined route. Each card reveals something the robot could not see in the previous frame. The exercise ends at a doorway, before any real machine moves.",
-    "palette": "Signal",
-    "typography": "Humanist",
-    "profile": 3,
+    "work": [],
     "sections": [
       {
-        "label": "A short route",
-        "note": "Draw a route from the mail counter to the lift. Mark the blind corner and a door that swings into the corridor. Use a paper rectangle for the robot.",
-        "object": "compass",
-        "items": [
-          { "label": "Mail counter", "icon": "people.addressbook" },
-          { "label": "Blind corner" },
-          { "label": "Doorway" },
-          { "label": "Lift" }
-        ]
-      },
-      {
-        "label": "Frame one",
-        "note": "A parcel cart is parked against the wall. Sketch the space the robot needs and predict where the cart will be in the next frame.",
-        "object": "camera",
-        "items": [
-          { "label": "Free space" },
-          { "label": "Cart at rest" },
-          { "label": "Width estimate", "icon": "industries.mathematics" },
-          { "label": "First prediction" }
-        ]
-      },
-      {
-        "label": "Frame two",
-        "note": "Now the cart is rolling. A half-open door hides its far wheel. List at least two explanations and identify the piece of evidence that would separate them.",
-        "object": "clock",
-        "items": [
-          { "label": "Cart moves" },
-          { "label": "Door swings", "icon": "symbols.bang" },
-          { "label": "Hidden wheel" },
-          {
-            "label": "Possible futures",
-            "children": [
-              { "label": "Stops" },
-              { "label": "Rolls across" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Frame three",
-        "note": "Reveal an image of a blocked doorway. Compare the earlier prediction with the result. Award credit for recognizing uncertainty before the reveal.",
-        "object": "monitor",
-        "items": [
-          { "label": "Prediction vs. result" },
-          { "label": "New obstruction" },
-          { "label": "Missing observation", "icon": "symbols.magnify" },
-          { "label": "Pause the model" }
-        ]
-      },
-      {
-        "label": "Revise the test",
-        "note": "Choose another starting arrangement. Change one detail per trial so that a new error is easier to explain. Record failures as carefully as successes.",
-        "object": "pencil",
-        "items": [
-          { "label": "Different door" },
-          { "label": "Wider cart" },
-          { "label": "Another angle" },
-          {
-            "label": "Record the miss",
-            "box": true,
-            "icon": "documents.notepad"
-          }
-        ]
-      }
-    ],
-    "composition": "cards"
-  },
-  {
-    "id": "signal",
-    "field": "technology",
-    "title": "Signal from orbit",
-    "purpose": "Map the gaps a direct-to-device satellite link might cover.",
-    "alt": "A satellite sends waves toward the signal bars on a phone.",
-    "art": "signal",
-    "intro": "Prepare a display for a fictional island ferry cooperative. Show what a satellite service to ordinary handsets might add between the harbor and two outlying villages. Keep the proposed coverage separate from the service people can test today.",
-    "palette": "Cobalt",
-    "typography": "Humanist",
-    "profile": 1,
-    "sections": [
-      {
-        "label": "Where is the gap?",
-        "note": "Mark a landing, a hillside and the channel. Ask passengers which messages they currently have to delay. Keep their names off the public map.",
-        "object": "boat",
-        "items": [
-          { "label": "Harbor", "icon": "places.home" },
-          { "label": "Channel" },
-          { "label": "North landing" },
-          { "label": "Hill path" },
-          { "label": "Missing messages" }
-        ]
-      },
-      {
-        "label": "A message path",
-        "note": "Follow a short text from a supported handset to a satellite and onward through the network to a recipient. Label the path as a simplified example.",
-        "object": "planet",
-        "items": [
-          { "label": "Handset", "icon": "hardware.mobile" },
-          { "label": "Space link" },
-          { "label": "Ground network" },
-          { "label": "Recipient" },
-          { "label": "Receipt or delay" }
-        ]
-      },
-      {
-        "label": "What could vary?",
-        "note": "Coverage and supported services depend on the provider and device. A clear view, a compatible plan and service at the destination are separate questions.",
-        "object": "cloud",
-        "items": [
-          { "label": "Handset model" },
-          { "label": "Plan details", "icon": "documents.checklist" },
-          {
-            "label": "Sky view",
-            "children": [
-              { "label": "Open deck" },
-              { "label": "Inside cabin" }
-            ]
-          },
-          { "label": "Time of day" },
-          { "label": "Destination" }
-        ]
-      },
-      {
-        "label": "Start small",
-        "note": "Test a fictional low-priority arrival notice. Record whether the text was sent, received and acknowledged. Avoid promising emergency coverage from a small trial.",
-        "object": "envelope",
-        "items": [
-          { "label": "Arrival note", "icon": "symbols.comment" },
-          { "label": "Outbox time" },
-          { "label": "Inbox time" },
-          { "label": "Reply" },
-          { "label": "Retry needed?" }
-        ]
-      },
-      {
-        "label": "Fair comparison",
-        "note": "Compare the same route and message on several trips. Mark missing observations separately from unsuccessful attempts. Include price and accessibility in the discussion.",
-        "object": "chart",
-        "items": [
-          { "label": "Repeat trips", "icon": "calendar.calendar_blank" },
-          {
-            "label": "Outcome",
-            "children": [
-              { "label": "Received" },
-              { "label": "Delayed" },
-              { "label": "Failed" },
-              { "label": "Missing record" }
-            ]
-          },
-          { "label": "Cost per trip" },
-          { "label": "Accessible feedback" }
-        ]
-      },
-      {
-        "label": "Display key",
-        "note": "Give observed and proposed coverage different line patterns and written labels. Date the map and show where the cooperative has yet to collect observations.",
-        "object": "globe",
-        "items": [
-          { "label": "Current coverage" },
-          { "label": "Proposed link" },
-          { "label": "Untested area", "icon": "symbols.question" },
-          {
-            "label": "Last checked",
-            "box": true
-          }
-        ]
-      }
-    ],
-    "composition": "orbit"
-  },
-  {
-    "id": "phone",
-    "field": "technology",
-    "title": "A modular phone",
-    "purpose": "Compare designs for replacing a worn component and extending useful life.",
-    "alt": "A phone separates into a screen, a board with a battery and a camera back.",
-    "art": "phone",
-    "intro": "A product team is considering two fictional handset designs. The charging connector on a three-year-old phone has worn out. Follow the repair decision on paper, from diagnosis to deciding whether the product can serve a second owner.",
-    "palette": "Ceramic",
-    "typography": "Workshop",
-    "profile": 2,
-    "sections": [
-      {
-        "label": "What failed?",
-        "note": "Use a service report that identifies the connector as the faulty part. Keep that diagnosis separate from cosmetic wear and a request for more storage.",
-        "object": "gear",
-        "items": [
-          { "label": "Connector", "icon": "hardware.mobile" },
-          { "label": "Service record" },
-          {
-            "label": "Other wear",
-            "children": [
-              { "label": "Case" },
-              { "label": "Screen marks" }
-            ]
-          },
-          { "label": "Storage request" }
-        ]
-      },
-      {
-        "label": "Option A",
-        "note": "In the first design a repair partner replaces a larger board that includes the connector. List what gets replaced along with it and what the owner needs to know.",
-        "object": "hammer",
-        "items": [
-          { "label": "Shared board", "icon": "hardware.tools" },
-          { "label": "Other components" },
-          {
-            "label": "Quote",
-            "children": [
-              { "label": "Parts" },
-              { "label": "Labor" }
-            ]
-          },
-          { "label": "Turnaround" },
-          { "label": "Returned parts" }
-        ]
-      },
-      {
-        "label": "Option B",
-        "note": "The second design uses a separate connector module. Find out whether the module, documentation and trained service are available over the intended product life.",
-        "object": "pencil",
-        "items": [
-          { "label": "Small module" },
-          {
-            "label": "Availability",
-            "icon": "calendar.calendar_blank",
-            "children": [
-              { "label": "Today" },
-              { "label": "Next year" }
-            ]
-          },
-          { "label": "Documentation" },
-          { "label": "Local service" },
-          { "label": "Part tracking" }
-        ]
-      },
-      {
-        "label": "Beyond parts",
-        "note": "Consider whether supported software, accessible controls and battery condition will let the owner keep using the phone after the repair.",
-        "object": "monitor",
-        "items": [
-          { "label": "Software support" },
-          { "label": "Battery condition" },
-          { "label": "Accessibility", "icon": "people.pair" },
-          { "label": "Data transfer" },
-          { "label": "Accessory fit" }
-        ]
-      },
-      {
-        "label": "Compare outcomes",
-        "note": "Compare total cost, time without the phone and material replaced. Make a recommendation conditional on the priorities of the owner, then test it for a different person.",
-        "object": "chart",
-        "items": [
-          { "label": "Cost", "icon": "finance.cash" },
-          { "label": "Time away" },
-          { "label": "Materials" },
-          { "label": "Second owner" },
-          {
-            "label": "Design decision",
-            "box": true
-          }
-        ]
-      }
-    ],
-    "composition": "cards"
-  },
-  {
-    "id": "power",
-    "field": "technology",
-    "title": "Where the watts go",
-    "purpose": "Sketch an AI data center’s electricity demand and local tradeoffs.",
-    "alt": "A large five-bladed cooling fan turns beside a stack of servers.",
-    "art": "power",
-    "intro": "A town is reviewing a fictional proposal for a computing site that trains and runs AI models. Build a hearing brief from three source cards supplied by the facilitator. One contains an hourly load estimate, one a map and one a statement of unknowns. All sample figures are invented.",
-    "palette": "Inkstone",
-    "typography": "Swiss",
-    "profile": 3,
-    "presentation": "Give each group one minute to explain its biggest unknown and the measurement that would resolve it. Finish by crossing off one claim that the evidence cannot support.",
-    "sections": [
-      {
-        "label": "Define the site",
-        "note": "Draw the property boundary and the proposed grid connection. Mark which equipment sits inside the boundary of the energy estimate. Keep future expansion on a separate layer.",
-        "object": "house",
+        "label": "My checklist",
+        "note": "Decide which school requirements are essential before looking at speed or brand.",
         "items": [
           {
-            "label": "Site plan",
-            "icon": "places.home",
-            "children": [
-              { "label": "Server hall" },
-              { "label": "Cooling yard" },
-              { "label": "Substation" }
-            ]
-          },
-          { "label": "Today’s estimate" },
-          {
-            "label": "Second phase",
-            "children": [
-              { "label": "Extra hall" },
-              { "label": "Unknown timing" }
-            ]
-          },
-          { "label": "Meter location" }
-        ]
-      },
-      {
-        "label": "Computing",
-        "note": "Separate model training from requests served throughout the day. Ask how the estimate treats idle equipment. Processing, storage and internal traffic all need an explicit place in the model.",
-        "object": "monitor",
-        "items": [
-          {
-            "label": "Workload",
-            "icon": "hardware.gear",
+            "label": "Must run",
+            "icon": "symbols.magnify",
             "children": [
               {
-                "label": "Training",
+                "label": "Teacher’s required apps"
+              },
+              {
+                "label": "Coding tools"
+              },
+              {
+                "label": "Video editor"
+              }
+            ]
+          },
+          {
+            "label": "Mobile use",
+            "children": [
+              {
+                "label": "Carry on the bus"
+              },
+              {
+                "label": "Four hours away from a socket"
+              }
+            ]
+          },
+          {
+            "label": "Cost",
+            "children": [
+              {
+                "label": "Laptop and required extras"
+              },
+              {
+                "label": "RM2,800 maximum"
+              }
+            ]
+          },
+          {
+            "label": "Life after purchase",
+            "children": [
+              {
+                "label": "Repair options"
+              },
+              {
+                "label": "Warranty terms"
+              },
+              {
+                "label": "Likely future storage needs"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
+      },
+      {
+        "label": "Three fictional offers",
+        "note": "Add the extras needed on day one to each offer. Compare all three against RM2,800.",
+        "items": [
+          {
+            "label": "A • new lightweight model",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "Price plus extras",
                 "children": [
-                  { "label": "Runs" },
-                  { "label": "Idle time" }
+                  {
+                    "label": "RM2,500 + RM200"
+                  }
                 ]
               },
               {
-                "label": "Serving",
+                "label": "Day-one total",
                 "children": [
-                  { "label": "Requests" },
-                  { "label": "Quiet periods" }
+                  {
+                    "label": "RM2,700"
+                  }
+                ]
+              },
+              {
+                "label": "School software",
+                "children": [
+                  {
+                    "label": "Opens all test files"
+                  }
+                ]
+              },
+              {
+                "label": "Away from power",
+                "children": [
+                  {
+                    "label": "Five hours in trial"
+                  }
+                ]
+              },
+              {
+                "label": "Video task",
+                "children": [
+                  {
+                    "label": "Slow but completes"
+                  }
+                ]
+              },
+              {
+                "label": "Main uncertainty",
+                "children": [
+                  {
+                    "label": "Storage cannot grow internally"
+                  }
                 ]
               }
             ]
           },
           {
-            "label": "Equipment",
+            "label": "B • new performance model",
+            "box": true,
             "children": [
-              { "label": "Processors" },
-              { "label": "Storage" },
-              { "label": "Network" }
+              {
+                "label": "Price plus extras",
+                "children": [
+                  {
+                    "label": "RM2,750 + RM200"
+                  }
+                ]
+              },
+              {
+                "label": "Day-one total",
+                "children": [
+                  {
+                    "label": "RM2,950"
+                  }
+                ]
+              },
+              {
+                "label": "School software",
+                "children": [
+                  {
+                    "label": "Opens all test files"
+                  }
+                ]
+              },
+              {
+                "label": "Away from power",
+                "children": [
+                  {
+                    "label": "Three hours in trial"
+                  }
+                ]
+              },
+              {
+                "label": "Video task",
+                "children": [
+                  {
+                    "label": "Fastest export"
+                  }
+                ]
+              },
+              {
+                "label": "Main uncertainty",
+                "children": [
+                  {
+                    "label": "No charging point in class"
+                  }
+                ]
+              }
             ]
           },
-          { "label": "Shared overhead" }
+          {
+            "label": "C • refurbished model",
+            "box": true,
+            "children": [
+              {
+                "label": "Price plus extras",
+                "children": [
+                  {
+                    "label": "RM2,050 + RM350"
+                  }
+                ]
+              },
+              {
+                "label": "Day-one total",
+                "children": [
+                  {
+                    "label": "RM2,400"
+                  }
+                ]
+              },
+              {
+                "label": "School software",
+                "children": [
+                  {
+                    "label": "One required app untested"
+                  }
+                ]
+              },
+              {
+                "label": "Away from power",
+                "children": [
+                  {
+                    "label": "Four hours in trial"
+                  }
+                ]
+              },
+              {
+                "label": "Video task",
+                "children": [
+                  {
+                    "label": "Smooth playback"
+                  }
+                ]
+              },
+              {
+                "label": "Main uncertainty",
+                "children": [
+                  {
+                    "label": "Battery and warranty cover"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sheet": [
+          [
+            "Laptop",
+            "Base RM",
+            "Extras",
+            "Total RM"
+          ],
+          [
+            "A",
+            "2500",
+            "200",
+            "=B2+C2"
+          ],
+          [
+            "B",
+            "2750",
+            "200",
+            "=B3+C3"
+          ],
+          [
+            "C",
+            "2050",
+            "350",
+            "=B4+C4"
+          ]
         ]
       },
       {
-        "label": "Cooling",
-        "note": "A site operator proposes two cooling concepts. Compare electricity for moving air and liquids, local weather assumptions and any water demand. Label estimates that still need a site study.",
-        "object": "cloud",
+        "label": "Before buying",
+        "note": "Ask for evidence that the required software works. Keep an uncertain offer conditional.",
         "items": [
           {
-            "label": "Air handling",
+            "label": "Take the same test folder",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "Fans" },
-              { "label": "Hot days" }
+              {
+                "label": "Check the missing app"
+              },
+              {
+                "label": "Time the same export"
+              }
             ]
           },
           {
-            "label": "Liquid loops",
+            "label": "Ask for written answers",
             "children": [
-              { "label": "Pump demand" },
-              { "label": "Heat rejection" }
+              {
+                "label": "Warranty exclusions"
+              },
+              {
+                "label": "Repair and battery costs"
+              }
             ]
           },
-          { "label": "Water source", "icon": "industries.nature" },
-          { "label": "Seasonal range" },
-          { "label": "Local study" }
-        ]
+          {
+            "label": "Apply hard limits",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "B fails price and battery tests"
+              },
+              {
+                "label": "C needs verification"
+              }
+            ]
+          },
+          {
+            "label": "Choose among passes",
+            "children": [
+              {
+                "label": "Rank portability, performance and support"
+              },
+              {
+                "label": "Wait if essentials are uncertain"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
+      }
+    ]
+  },
+  {
+    "id": "campus",
+    "field": "technology",
+    "title": "Designing an accessible campus guide with blind students",
+    "center": "A campus guide everyone can use",
+    "purpose": "Two accessible guide prototypes and a fair test with students who opt in.",
+    "alt": "A campus route links school buildings with a speaker for spoken cues.",
+    "art": "campus",
+    "intro": "Our student inventors’ club is working with blind and low-vision students on an orientation guide. How could a new pupil find the correct science room even after a classroom change?",
+    "insight": "Start with the moments a student needs to make a choice. Combine information that can be heard, felt or seen, then invite the people using it to test the prototype.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Use your own campus names and two confusing destinations. Ask the students using the guide which ideas they want to try first.",
+    "activity": "Edit the route sketch to mark a confusing turn. Group nonvisual cues a student could test there.",
+    "views": [
+      "Brainstorm",
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "ribbon",
+    "profile": 3,
+    "palette": "Signal",
+    "typography": "Humanist",
+    "links": [
+      {
+        "source": 7,
+        "target": 25,
+        "why": "A useful direction identifies the block as well as the room number."
       },
       {
-        "label": "Power and time",
-        "note": "At the site boundary, a steady 6 MW for two hours gives 12 MWh. A separate one-hour period at 8 MW adds 8 MWh. The highest rate and the total energy answer two different questions.",
-        "object": "clock",
+        "source": 11,
+        "target": 47,
+        "why": "A fixed notice, tactile model or staffed point can still be part of the solution."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "Where do we get lost?",
+        "note": "Choose a journey from a real entrance to a particular room. Include an unexpected change.",
         "items": [
           {
-            "label": "Two hours",
-            "icon": "hardware.clock",
+            "label": "Before school",
+            "icon": "symbols.question",
             "children": [
-              { "label": "6 MW" },
-              { "label": "12 MWh" }
+              {
+                "label": "Similar block names"
+              },
+              {
+                "label": "Unknown entrances"
+              }
             ]
           },
           {
-            "label": "One hour",
+            "label": "Between lessons",
             "children": [
-              { "label": "8 MW" },
-              { "label": "8 MWh" }
+              {
+                "label": "Crowded junctions"
+              },
+              {
+                "label": "Two labs with similar numbers"
+              }
             ]
           },
           {
-            "label": "Three-hour total",
+            "label": "Changes",
             "children": [
-              { "label": "20 MWh" }
+              {
+                "label": "Room moved"
+              },
+              {
+                "label": "Lift out of use"
+              },
+              {
+                "label": "Phone unavailable"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil"
+      },
+      {
+        "label": "Ideas before arrival",
+        "note": "Ask what could be learnt before arriving, including choices for pupils without phones.",
+        "items": [
+          {
+            "label": "Tactile campus model",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Removable room markers"
+              },
+              {
+                "label": "Large print"
+              }
             ]
           },
           {
-            "label": "Peak of 8 MW",
-            "box": true
+            "label": "Spoken previews",
+            "children": [
+              {
+                "label": "Short descriptions by pupils"
+              },
+              {
+                "label": "Repeat by block"
+              }
+            ]
+          },
+          {
+            "label": "Personal choice",
+            "children": [
+              {
+                "label": "Buddy meeting point"
+              },
+              {
+                "label": "Independent preview"
+              }
+            ]
+          }
+        ],
+        "finish": "dots"
+      },
+      {
+        "label": "Ideas during a change",
+        "note": "Try giving the same change of room through two different senses.",
+        "items": [
+          {
+            "label": "Audio",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Repeatable room notice"
+              },
+              {
+                "label": "Consistent landmark names"
+              }
+            ]
+          },
+          {
+            "label": "Touch",
+            "children": [
+              {
+                "label": "Raised room labels"
+              },
+              {
+                "label": "Tactile key for the model"
+              }
+            ]
+          },
+          {
+            "label": "Visual",
+            "children": [
+              {
+                "label": "High contrast"
+              },
+              {
+                "label": "Large room numbers"
+              }
+            ]
+          },
+          {
+            "label": "People",
+            "children": [
+              {
+                "label": "A named staffed point"
+              },
+              {
+                "label": "An optional guide"
+              }
+            ]
           }
         ]
       },
       {
-        "label": "Supply",
-        "note": "Ask the utility which work would be needed before the first connection and which additions depend on expansion. Request timing, seasonal limits and cost allocation.",
-        "object": "windmill",
+        "label": "Pair the favourites",
+        "note": "Combine independent cues so a missing device does not remove every option.",
         "items": [
           {
-            "label": "Grid connection",
-            "icon": "industries.energy",
+            "label": "★ Model plus spoken notes",
+            "icon": "emotions.thumbup",
+            "box": true,
             "children": [
-              { "label": "Line capacity" },
-              { "label": "Upgrade plan" }
+              {
+                "label": "Match the same landmark names"
+              }
             ]
           },
           {
-            "label": "New generation",
+            "label": "★ Room label plus change notice",
+            "icon": "emotions.thumbup",
+            "box": true,
             "children": [
-              { "label": "Timing" },
-              { "label": "Location" }
+              {
+                "label": "Confirm destination in two ways"
+              }
             ]
           },
-          { "label": "Local storage" },
-          { "label": "Who pays?" },
-          { "label": "Connection date" }
-        ]
+          {
+            "label": "Keep for later",
+            "children": [
+              {
+                "label": "Vibration cues on a wearable"
+              }
+            ]
+          }
+        ],
+        "tag": "Explore together"
       },
       {
-        "label": "Neighbors",
-        "note": "Use the map to identify nearby homes, public services and businesses. Give each group a chance to describe its questions in its own words. Keep disagreements visible.",
-        "object": "bridge",
+        "label": "Prototype with students",
+        "note": "Invite blind students to decide which cues help. Record their feedback privately.",
         "items": [
           {
-            "label": "Residents",
-            "icon": "people.group",
+            "label": "Use a model campus",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "Noise" },
-              { "label": "Water access" }
+              {
+                "label": "Find Lab B2"
+              },
+              {
+                "label": "Move the lesson to C2"
+              }
             ]
           },
           {
-            "label": "Shops",
+            "label": "Try without a phone",
             "children": [
-              { "label": "Reliability" },
-              { "label": "Tariffs" }
+              {
+                "label": "Which information survives?"
+              }
             ]
           },
           {
-            "label": "Schools",
+            "label": "Ask privately",
             "children": [
-              { "label": "Training" },
-              { "label": "Public reporting" }
+              {
+                "label": "Where did the guide fail?"
+              },
+              {
+                "label": "Which assistance felt useful?"
+              }
             ]
           },
-          { "label": "Open questions" }
-        ]
-      },
+          {
+            "label": "Revise before showing the school",
+            "children": [
+              {
+                "label": "Teacher and access review"
+              }
+            ]
+          }
+        ],
+        "sketch": "campus"
+      }
+    ]
+  },
+  {
+    "id": "browser",
+    "field": "technology",
+    "title": "How a browser builds a web page",
+    "center": "How does the browser build our school website?",
+    "purpose": "A revision diagram connecting browser vocabulary to familiar things that happen on a page.",
+    "alt": "A globe and document lead to a coloured browser window.",
+    "art": "browser",
+    "intro": "The class website sometimes shows words before photos and once displayed an old timetable. Which parts of loading a page could explain these observations?",
+    "insight": "Map the jobs of naming, requesting, assembling and reusing. A symptom can have several causes, so trace it back to the resources that matter.",
+    "use": "Studying & book notes",
+    "reuse": "Draw the route for a second visit. Mark what might already be available and which files still need a fresh request.",
+    "activity": "Follow the page from address to screen. Hide one stage and explain what would be missing.",
+    "views": [
+      "Bubble Web",
+      "Presentation"
+    ],
+    "refs": [
       {
-        "label": "Flexibility",
-        "note": "Ask which jobs can move in time. Compare a delayed training run with a user request that needs a quick response. Check whether moving a load creates a second peak.",
-        "object": "calendar",
-        "items": [
-          {
-            "label": "Flexible work",
-            "children": [
-              { "label": "Batch training" },
-              { "label": "Backups" }
-            ]
-          },
-          {
-            "label": "Time critical",
-            "icon": "hardware.stopwatch",
-            "children": [
-              { "label": "Live requests" }
-            ]
-          },
-          { "label": "New peak?" },
-          { "label": "Trial window" },
-          { "label": "Failure case" }
-        ]
-      },
-      {
-        "label": "Hearing brief",
-        "note": "Divide the page into measured, modeled and unknown. Give each disputed number a source and a date for review. Record a next action even if there is no decision today.",
-        "object": "book",
-        "items": [
-          { "label": "Known readings", "icon": "symbols.tick" },
-          { "label": "Model outputs" },
-          {
-            "label": "Missing data",
-            "children": [
-              { "label": "Hourly record" },
-              { "label": "Local constraints" }
-            ]
-          },
-          { "label": "Named reviewer" },
-          { "label": "Public summary" },
-          { "label": "Next meeting" }
-        ]
+        "title": "MDN • How the web works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
       }
     ],
-    "composition": "columns"
+    "composition": "cards",
+    "profile": 1,
+    "palette": "Cobalt",
+    "typography": "Humanist",
+    "links": [
+      {
+        "source": 27,
+        "target": 42,
+        "why": "The document can supply text while the browser is still fetching an image."
+      },
+      {
+        "source": 40,
+        "target": 45,
+        "why": "A saved resource is one explanation. The source itself could also be out of date."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "Find the destination",
+        "note": "Distinguish the readable site name from the address used to reach a server.",
+        "items": [
+          {
+            "label": "URL",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "Scheme"
+              },
+              {
+                "label": "Host name"
+              },
+              {
+                "label": "Path"
+              }
+            ]
+          },
+          {
+            "label": "DNS",
+            "children": [
+              {
+                "label": "Look up a host name"
+              },
+              {
+                "label": "Obtain a network address"
+              }
+            ]
+          },
+          {
+            "label": "Browser contacts the service"
+          }
+        ],
+        "finish": "outlineThick",
+        "object": "globe"
+      },
+      {
+        "label": "Request the document",
+        "note": "Separate the browser’s request from the document returned to it.",
+        "items": [
+          {
+            "label": "HTTP request for a path",
+            "icon": "symbols.magnify"
+          },
+          {
+            "label": "Response",
+            "children": [
+              {
+                "label": "Status"
+              },
+              {
+                "label": "Headers"
+              },
+              {
+                "label": "Document body"
+              }
+            ]
+          },
+          {
+            "label": "Example outcomes",
+            "children": [
+              {
+                "label": "200 • content returned"
+              },
+              {
+                "label": "404 • resource not found"
+              }
+            ]
+          }
+        ],
+        "object": "envelope"
+      },
+      {
+        "label": "Assemble the page",
+        "note": "Explain what changes on screen as structure, appearance and behaviour arrive.",
+        "items": [
+          {
+            "label": "HTML",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Text and structure"
+              },
+              {
+                "label": "References to other files"
+              }
+            ]
+          },
+          {
+            "label": "CSS",
+            "children": [
+              {
+                "label": "Layout rules"
+              },
+              {
+                "label": "Fonts and colours"
+              }
+            ]
+          },
+          {
+            "label": "Images",
+            "children": [
+              {
+                "label": "Separate resources"
+              },
+              {
+                "label": "May finish later"
+              }
+            ]
+          },
+          {
+            "label": "JavaScript",
+            "children": [
+              {
+                "label": "Can update the content"
+              },
+              {
+                "label": "Can request more data"
+              }
+            ]
+          },
+          {
+            "label": "Browser",
+            "children": [
+              {
+                "label": "Calculate positions"
+              },
+              {
+                "label": "Paint visible pixels"
+              }
+            ]
+          }
+        ],
+        "object": "monitor"
+      },
+      {
+        "label": "Return visit",
+        "note": "Ask what the browser can reuse and what it might need to check again.",
+        "items": [
+          {
+            "label": "Cache • saved resource",
+            "icon": "documents.clipboard"
+          },
+          {
+            "label": "Reuse or refresh",
+            "children": [
+              {
+                "label": "Fresh copy may be reused"
+              },
+              {
+                "label": "Check with server when needed"
+              }
+            ]
+          },
+          {
+            "label": "Files can change at different times"
+          }
+        ],
+        "object": "clock"
+      },
+      {
+        "label": "Explain the symptoms",
+        "note": "Identify which stage could account for each symptom before proposing a fix.",
+        "items": [
+          {
+            "label": "Words before pictures",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "Text arrived first"
+              },
+              {
+                "label": "Image request still pending"
+              }
+            ]
+          },
+          {
+            "label": "Old timetable",
+            "children": [
+              {
+                "label": "Possibly a saved copy"
+              },
+              {
+                "label": "Possibly old content at the source"
+              }
+            ]
+          },
+          {
+            "label": "Missing photo • check its own address"
+          }
+        ],
+        "object": "gear"
+      }
+    ],
+    "presentation": "Follow the page from address to screen. Hide one stage and explain what would be missing."
+  },
+  {
+    "id": "offline",
+    "field": "technology",
+    "title": "Building a revision app that works offline",
+    "center": "Can our class revise without Wi-Fi?",
+    "purpose": "A six-week student project with a minimum feature set, ownership and tests for real journeys home.",
+    "alt": "A phone displays a study page in front of two books and a padlock.",
+    "art": "offline",
+    "intro": "Our coding club has six weeks to make a revision app that students can use on the bus. Some share phones at home. A copied wrong answer could spread to the whole class.",
+    "insight": "Connect student needs to a small first version. Give the content team and the coding team separate deadlines and require both to pass before a classroom trial.",
+    "use": "Project & event planning",
+    "reuse": "Replace the subject, time limit and device constraints. Drop optional features before cutting fact checks or offline tests.",
+    "activity": "Delay the code task by three days and inspect which classroom checks depend on the shared deadline.",
+    "views": [
+      "Time Map",
+      "Organisational Chart",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 2,
+    "palette": "Ceramic",
+    "typography": "Workshop",
+    "links": [
+      {
+        "source": 4,
+        "target": 43,
+        "why": "A revision session during a bus ride is likely to be interrupted. Test whether the app remembers the right card."
+      },
+      {
+        "source": 6,
+        "target": 46,
+        "why": "Saving progress once is insufficient on a phone used by two pupils."
+      }
+    ],
+    "work": [
+      {
+        "node": 1,
+        "owner": "Club lead",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-07 09:00:00",
+        "after": [],
+        "resource": "Shared test phone",
+        "notes": "Bus riders • Shared phones • Learners"
+      },
+      {
+        "node": 13,
+        "owner": "Product team",
+        "starts": "2027-01-07 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [
+          1
+        ],
+        "resource": "Shared test phone",
+        "notes": "Two topics • Thirty approved questions • Offline progress"
+      },
+      {
+        "node": 25,
+        "owner": "Fatin",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          13
+        ],
+        "resource": "Shared test phone",
+        "notes": "Draft 15 questions per topic • Teacher checks answers • Record corrections"
+      },
+      {
+        "node": 29,
+        "owner": "Arun",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          13
+        ],
+        "resource": "Shared test phone",
+        "notes": "Read cards locally • Save position per profile • Load corrected cards"
+      },
+      {
+        "node": 33,
+        "owner": "Jo",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-25 09:00:00",
+        "after": [
+          13
+        ],
+        "resource": "Shared test phone",
+        "notes": "Large text mock-up • Test with screen reader • Collect feedback"
+      },
+      {
+        "node": 37,
+        "owner": "Club lead",
+        "starts": "2027-01-29 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          25,
+          29,
+          33
+        ],
+        "resource": "Shared test phone",
+        "notes": "Agree on card format before merging"
+      },
+      {
+        "node": 40,
+        "owner": "Arun",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-05 09:00:00",
+        "after": [
+          37
+        ],
+        "resource": "Shared test phone",
+        "notes": "Start with no network • Finish ten cards • Close and reopen"
+      },
+      {
+        "node": 44,
+        "owner": "Jo",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-05 09:00:00",
+        "after": [
+          37
+        ],
+        "resource": "Shared test phone",
+        "notes": "Switch profiles • Check both positions"
+      },
+      {
+        "node": 47,
+        "owner": "Fatin",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-05 09:00:00",
+        "after": [
+          37
+        ],
+        "resource": "Shared test phone",
+        "notes": "Flag the card • Teacher reviews before replacement"
+      },
+      {
+        "node": 51,
+        "owner": "Club lead",
+        "starts": "2027-02-08 09:00:00",
+        "ends": "2027-02-08 09:00:00",
+        "after": [
+          40,
+          44,
+          47
+        ],
+        "resource": "Shared test phone",
+        "notes": "All 30 cards approved • Offline and profile tests passed"
+      }
+    ],
+    "sections": [
+      {
+        "label": "Who needs what? • week 1",
+        "note": "Turn each learner’s situation into a test the team can repeat.",
+        "items": [
+          {
+            "label": "Bus riders",
+            "icon": "people.team",
+            "children": [
+              {
+                "label": "No connection"
+              },
+              {
+                "label": "Resume where they stopped"
+              }
+            ]
+          },
+          {
+            "label": "Shared phones",
+            "children": [
+              {
+                "label": "Two local profiles"
+              },
+              {
+                "label": "Separate progress"
+              }
+            ]
+          },
+          {
+            "label": "Learners",
+            "children": [
+              {
+                "label": "Short questions"
+              },
+              {
+                "label": "Answer explanations"
+              },
+              {
+                "label": "Readable type"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "monitor"
+      },
+      {
+        "label": "First version",
+        "note": "Protect a small offline lesson before adding nice extras.",
+        "items": [
+          {
+            "label": "Essential",
+            "icon": "calendar.calendar_blank",
+            "children": [
+              {
+                "label": "Two topics"
+              },
+              {
+                "label": "Thirty approved questions"
+              },
+              {
+                "label": "Offline progress"
+              }
+            ]
+          },
+          {
+            "label": "Later",
+            "children": [
+              {
+                "label": "Badges"
+              },
+              {
+                "label": "Custom colours"
+              },
+              {
+                "label": "More subjects"
+              }
+            ]
+          },
+          {
+            "label": "Leave out",
+            "children": [
+              {
+                "label": "Accounts"
+              },
+              {
+                "label": "Public rankings"
+              }
+            ]
+          }
+        ],
+        "object": "bulb"
+      },
+      {
+        "label": "Two teams • weeks 2–4",
+        "note": "Agree a common sample question so design, content and code can be tested together.",
+        "items": [
+          {
+            "label": "Content • Fatin",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Draft 15 questions per topic"
+              },
+              {
+                "label": "Teacher checks answers"
+              },
+              {
+                "label": "Record corrections"
+              }
+            ]
+          },
+          {
+            "label": "Code • Arun",
+            "children": [
+              {
+                "label": "Read cards locally"
+              },
+              {
+                "label": "Save position per profile"
+              },
+              {
+                "label": "Load corrected cards"
+              }
+            ]
+          },
+          {
+            "label": "Design • Jo",
+            "children": [
+              {
+                "label": "Large text mock-up"
+              },
+              {
+                "label": "Test with screen reader"
+              },
+              {
+                "label": "Collect feedback"
+              }
+            ]
+          },
+          {
+            "label": "Shared deadline • week 4",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Agree on card format before merging"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "gear"
+      },
+      {
+        "label": "Classroom test • week 5",
+        "note": "Try the same lesson with no network and after another pupil has used the device.",
+        "items": [
+          {
+            "label": "Offline",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Start with no network"
+              },
+              {
+                "label": "Finish ten cards"
+              },
+              {
+                "label": "Close and reopen"
+              }
+            ]
+          },
+          {
+            "label": "Shared device",
+            "children": [
+              {
+                "label": "Switch profiles"
+              },
+              {
+                "label": "Check both positions"
+              }
+            ]
+          },
+          {
+            "label": "Incorrect answer",
+            "children": [
+              {
+                "label": "Flag the card"
+              },
+              {
+                "label": "Teacher reviews before replacement"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      },
+      {
+        "label": "Release decision • week 6",
+        "note": "Name one failure serious enough to postpone sharing the app.",
+        "items": [
+          {
+            "label": "Club lead",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "All 30 cards approved"
+              },
+              {
+                "label": "Offline and profile tests passed"
+              }
+            ]
+          },
+          {
+            "label": "If behind",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Start with 15 checked cards"
+              },
+              {
+                "label": "Tell classmates what is included"
+              }
+            ]
+          },
+          {
+            "label": "After trial",
+            "children": [
+              {
+                "label": "Collect confusing questions"
+              },
+              {
+                "label": "Plan one improvement"
+              }
+            ]
+          }
+        ],
+        "object": "flag"
+      }
+    ]
+  },
+  {
+    "id": "livestream",
+    "field": "technology",
+    "title": "Why our school livestream went silent",
+    "center": "Why did our livestream go silent?",
+    "purpose": "A replay of the failure, an agreed check and a named person who can call a pause next time.",
+    "alt": "A cable runs from a microphone through a mixer to a muted phone.",
+    "art": "livestream",
+    "intro": "Families watching our awards night online missed the first three speeches, although everyone in the hall could hear. The media club has a week before the next broadcast. What should we change?",
+    "insight": "Place the local sound and the streamed sound on separate paths. Reconstruct the handover before voting on a change so the meeting fixes the process without blaming a student.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Trace a different school broadcast. Keep the audience at home and the audience in the hall on separate branches, then test the weak link.",
+    "activity": "Follow the hall and online sound paths. Comment on the winning fix, then check Friday’s rehearsal in Time Map.",
+    "views": [
+      "Time Map",
+      "Bubble Groups",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "talk",
+    "profile": 3,
+    "palette": "Inkstone",
+    "typography": "Swiss",
+    "links": [
+      {
+        "source": 3,
+        "target": 31,
+        "why": "The music and speech reached the mixer on different inputs. Hearing one did not test the other."
+      },
+      {
+        "source": 23,
+        "target": 36,
+        "why": "A listener at the far end can catch a fault that the on-stage team cannot hear."
+      }
+    ],
+    "work": [
+      {
+        "node": 35,
+        "owner": "Jo",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-06 09:00:00",
+        "after": [],
+        "resource": "Remote listening device",
+        "notes": "Jo checks from a separate device"
+      },
+      {
+        "node": 37,
+        "owner": "Sam",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-07 09:00:00",
+        "after": [],
+        "resource": "Remote listening device",
+        "notes": "Sam adds every speaker change"
+      },
+      {
+        "node": 42,
+        "owner": "Stream team",
+        "starts": "2027-01-08 09:00:00",
+        "ends": "2027-01-08 09:30:00",
+        "after": [
+          35,
+          37
+        ],
+        "resource": "Remote listening device",
+        "notes": "Music to first speech • Speaker to video clip"
+      },
+      {
+        "node": 48,
+        "owner": "Lin",
+        "starts": "2027-01-08 09:30:00",
+        "ends": "2027-01-08 09:30:00",
+        "after": [
+          42
+        ],
+        "resource": "Remote listening device",
+        "notes": "Did every transition reach the listener?"
+      }
+    ],
+    "sections": [
+      {
+        "label": "What we know",
+        "note": "Build a sequence from what listeners actually heard. Leave the missing setting unknown.",
+        "items": [
+          {
+            "label": "Before the show",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Music heard in hall and online"
+              }
+            ]
+          },
+          {
+            "label": "First speech",
+            "children": [
+              {
+                "label": "Hall heard the microphone"
+              },
+              {
+                "label": "Remote viewer reported silence"
+              }
+            ]
+          },
+          {
+            "label": "Third speech",
+            "children": [
+              {
+                "label": "Club changed the stream mix"
+              },
+              {
+                "label": "Remote sound returned"
+              }
+            ]
+          },
+          {
+            "label": "Unknown",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Was the speech channel in the stream mix from the start?"
+              }
+            ]
+          }
+        ],
+        "finish": "lines"
+      },
+      {
+        "label": "Two paths",
+        "note": "Trace the hall and online paths separately until you find where they diverge.",
+        "items": [
+          {
+            "label": "In the hall",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Speech microphone"
+              },
+              {
+                "label": "Hall mixer"
+              },
+              {
+                "label": "Speakers"
+              }
+            ]
+          },
+          {
+            "label": "Online",
+            "children": [
+              {
+                "label": "Speech source"
+              },
+              {
+                "label": "Stream mix"
+              },
+              {
+                "label": "Broadcast software"
+              },
+              {
+                "label": "Viewer’s phone"
+              }
+            ]
+          },
+          {
+            "label": "Shared blind spot",
+            "children": [
+              {
+                "label": "Team monitored only the hall"
+              }
+            ]
+          }
+        ],
+        "comment": "I heard the microphone in the hall. Who checked the sound on a separate device?",
+        "object": "speaker"
+      },
+      {
+        "label": "Keep, drop or try",
+        "note": "Keep a practice only if it would have detected this failure.",
+        "items": [
+          {
+            "label": "Keep",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Written running order"
+              },
+              {
+                "label": "One stage contact"
+              }
+            ]
+          },
+          {
+            "label": "Drop",
+            "children": [
+              {
+                "label": "Assuming music proves every input works"
+              }
+            ]
+          },
+          {
+            "label": "Try",
+            "children": [
+              {
+                "label": "Check each microphone online"
+              },
+              {
+                "label": "Get a remote listener"
+              },
+              {
+                "label": "Record a short rehearsal"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Vote and owners",
+        "note": "Votes choose the next test. They do not establish why the sound failed.",
+        "items": [
+          {
+            "label": "End-to-end sound check • 6",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Jo checks from a separate device"
+              }
+            ]
+          },
+          {
+            "label": "Better cue sheet • 3",
+            "box": true,
+            "icon": "emotions.thumbup",
+            "children": [
+              {
+                "label": "Sam adds every speaker change"
+              }
+            ]
+          },
+          {
+            "label": "More equipment • 1",
+            "box": true,
+            "icon": "emotions.thumbup",
+            "children": [
+              {
+                "label": "Wait for replay evidence"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Rehearsal • Friday",
+        "note": "A listener away from the hall must confirm each transition before the next cue.",
+        "items": [
+          {
+            "label": "Replay the change",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Music to first speech"
+              },
+              {
+                "label": "Speaker to video clip"
+              }
+            ]
+          },
+          {
+            "label": "Lin • student director",
+            "children": [
+              {
+                "label": "Pause until listener confirms"
+              },
+              {
+                "label": "Use an agreed school announcement if delayed"
+              }
+            ]
+          },
+          {
+            "label": "Review",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Did every transition reach the listener?"
+              }
+            ]
+          }
+        ],
+        "tag": "Follow up"
+      }
+    ]
   }
 ]

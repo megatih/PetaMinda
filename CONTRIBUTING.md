@@ -11,10 +11,17 @@ Use Swift 6 and the standard macOS document, undo, menu and accessibility system
 | MindaFiles | Versioned native packages and interchange readers |
 | MindaGeometry | Layout, curves and coordinate transforms |
 | MindaRender | Display lists, typography and image output |
+| MindaExamples | Student map recipes, original illustrations, activities and editable copies |
 | MindaCheck | Optional offline corpus validation |
 | PetaMindaTests and PetaMindaUITests | App and end-to-end tests |
 
 Use synthetic test data you can share. Keep private files, screenshots of third-party content, local paths, credentials, code from other products, recovered assets and signing identities out of issues and patches. Include provenance and license for any new artwork. Submit contributions under the applicable [project licenses](NOTICE.md).
+
+## Changing a student example
+
+Start with the [student collection specification](specs/ExampleRevision.md). Edit the relevant field in [Originals](Packages/MindaKit/Sources/MindaExamples/Originals) and the matching drawing in MindaExamples. Keep the topic key stable for revisions. Give a replacement topic its own key. After rearranging branches, check both ends of every connection and task dependency. Their indices follow the map in preorder, beginning with the centre at zero.
+
+Update the [topic register](specs/Topics.md), [artwork record](specs/Artwork.md) and [per-map checks](specs/qa/Examples.md). Inspect any changed artwork before updating its digest in [Assets.json](specs/qa/Assets.json). Compare with `python3 script/source_check.py --inventory` and run `python3 script/source_check.py`. Generate the [offline gallery](README.md#review-the-student-collection-offline), try the exercise in an editable copy and inspect the print and IMX previews. Keep generated proofs under the ignored `build/` directory.
 
 ## Verification
 

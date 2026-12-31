@@ -1,597 +1,1234 @@
 [
   {
-    "id": "lunar",
+    "id": "plates",
     "field": "science",
-    "title": "Around the Moon",
-    "purpose": "Brief a museum audience on the Artemis II lunar flyby and its evidence.",
-    "alt": "A winged space capsule passes the cratered Moon with Earth in the distance. The orbit and sizes are illustrative.",
-    "art": "lunar",
-    "intro": "The museum has a route diagram, a crew photograph and a timeline. Use all three to explain what happened on the first crewed Artemis flight. Ask visitors what a camera aboard Orion could see that a telescope on Earth could not.",
+    "title": "Reading the Earth’s moving plates",
+    "center": "What shaped this landscape?",
+    "purpose": "A visual key for identifying an unfamiliar plate boundary and explaining the evidence.",
+    "alt": "Arrows point away from an opening ridge on a cutaway globe.",
+    "art": "plates",
+    "intro": "An exam gives me an unfamiliar map of mountain belts, earthquake locations and seafloor ages. Which plate movements would explain the pattern?",
+    "insight": "Use the same three clues for each boundary. A mountain range alone is ambiguous, so combine landforms with movement and earthquake patterns.",
+    "use": "Studying & book notes",
+    "reuse": "Hide the boundary names. Draw two arrows and one landform, then add a second observation that could confirm or change the answer.",
+    "activity": "Rotate the 3D Map to find the mountain. Follow the plate movements that could build one.",
+    "views": [
+      "3D Map",
+      "Bubble Web",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "USGS • Understanding plate motions",
+        "url": "https://pubs.usgs.gov/gip/dynamic/understanding.html"
+      }
+    ],
+    "composition": "cards",
+    "profile": 2,
     "palette": "Cobalt",
     "typography": "Stage",
-    "profile": 2,
-    "presentation": "Return to the photograph of Earth disappearing behind the Moon. Invite a visitor to point out the horizon and describe the observer’s position without looking at the diagram.",
-    "sections": [
+    "links": [
       {
-        "label": "Three dates",
-        "note": "Place three event cards in order. NASA records launch on 1 April 2026, the lunar flyby on 6 April and splashdown on 10 April. Use the dates as milestones on the route.",
-        "object": "calendar",
-        "items": [
-          { "label": "April 2026", "icon": "calendar.calendar_blank" },
-          {
-            "label": "Launch",
-            "children": [
-              { "label": "1 April" }
-            ]
-          },
-          {
-            "label": "Flyby",
-            "children": [
-              { "label": "6 April" }
-            ]
-          },
-          {
-            "label": "Splashdown",
-            "children": [
-              { "label": "10 April" }
-            ]
-          }
-        ]
+        "source": 4,
+        "target": 47,
+        "why": "Shallow events appear in more than one setting. Check how the surface has changed."
       },
       {
-        "label": "Four explorers",
-        "note": "Invite pairs to introduce the flight crew. Reid Wiseman, Victor Glover and Christina Koch flew with NASA. Jeremy Hansen represented the Canadian Space Agency.",
-        "object": "cap",
-        "items": [
-          {
-            "label": "NASA",
-            "icon": "people.team",
-            "children": [
-              { "label": "Reid Wiseman" },
-              { "label": "Victor Glover" },
-              { "label": "Christina Koch" }
-            ]
-          },
-          {
-            "label": "Canada",
-            "children": [
-              { "label": "Jeremy Hansen" }
-            ]
-          },
-          { "label": "One crew" },
-          { "label": "Life inside Orion" }
-        ]
-      },
-      {
-        "label": "The route",
-        "note": "Trace a path from Earth around the Moon and home. Artemis II carried a crew past the far side without landing. The illustration shows the idea and uses exaggerated sizes.",
-        "object": "rocket",
-        "items": [
-          { "label": "Lift off", "icon": "industries.energy" },
-          { "label": "Leave Earth orbit" },
-          {
-            "label": "Pass the Moon",
-            "children": [
-              { "label": "Near side" },
-              { "label": "Far side" }
-            ]
-          },
-          { "label": "Return to Earth" },
-          {
-            "label": "Flyby",
-            "box": true
-          }
-        ]
-      },
-      {
-        "label": "An Earthset",
-        "note": "NASA’s Earthset photograph shows Earth at the lunar horizon from Orion. Point to the nearer object and the more distant one. Act out the changing view with two balls and a moving paper frame.",
-        "object": "camera",
-        "items": [
-          {
-            "label": "Viewing point",
-            "icon": "documents.picture",
-            "children": [
-              { "label": "Orion window" }
-            ]
-          },
-          {
-            "label": "Foreground",
-            "children": [
-              { "label": "Lunar horizon" }
-            ]
-          },
-          {
-            "label": "Background",
-            "children": [
-              { "label": "Crescent Earth" }
-            ]
-          },
-          { "label": "Move the frame" },
-          { "label": "What vanishes?" }
-        ]
-      },
-      {
-        "label": "Compare evidence",
-        "note": "A camera captures a view, a route diagram explains changing positions and a timeline tells you when. Ask visitors to find one question each exhibit cannot answer alone.",
-        "object": "telescope",
-        "items": [
-          {
-            "label": "Photo",
-            "children": [
-              { "label": "Light" },
-              { "label": "Surface detail" }
-            ]
-          },
-          {
-            "label": "Route diagram",
-            "children": [
-              { "label": "Position" },
-              { "label": "Direction" }
-            ]
-          },
-          {
-            "label": "Timeline",
-            "icon": "hardware.clock",
-            "children": [
-              { "label": "Sequence" },
-              { "label": "Duration" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Visitor challenge",
-        "note": "Offer a blank card for an exhibit label. Ask for one sentence describing the picture, one inference about the route and one question for the next mission.",
-        "object": "moon",
-        "items": [
-          { "label": "Describe", "icon": "documents.notepad" },
-          { "label": "Infer" },
-          { "label": "Ask a question" },
-          { "label": "Mark the source" },
-          { "label": "Share aloud" }
-        ]
+        "source": 17,
+        "target": 45,
+        "why": "The age pattern on both sides is the clue that new seafloor is forming at the centre."
       }
     ],
-    "composition": "orbit"
+    "work": [],
+    "sections": [
+      {
+        "label": "Map key",
+        "note": "Trace a boundary with your finger and use the symbols to predict its motion.",
+        "items": [
+          {
+            "label": "Arrows",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "Relative plate motion"
+              }
+            ]
+          },
+          {
+            "label": "Dots",
+            "children": [
+              {
+                "label": "Earthquake locations and depths"
+              }
+            ]
+          },
+          {
+            "label": "Bands",
+            "children": [
+              {
+                "label": "Ages of ocean floor"
+              }
+            ]
+          },
+          {
+            "label": "Triangles",
+            "children": [
+              {
+                "label": "Volcanoes"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThick",
+        "object": "globe"
+      },
+      {
+        "label": "Moving apart",
+        "note": "Look for clues on both sides of a ridge. Similar patterns on opposite sides matter.",
+        "items": [
+          {
+            "label": "Motion",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Arrows diverge"
+              }
+            ]
+          },
+          {
+            "label": "Landscape",
+            "children": [
+              {
+                "label": "Seafloor ridge or continental rift"
+              }
+            ]
+          },
+          {
+            "label": "Evidence",
+            "children": [
+              {
+                "label": "New ocean floor at ridge"
+              },
+              {
+                "label": "Older crust farther away"
+              },
+              {
+                "label": "Shallow earthquakes"
+              }
+            ]
+          }
+        ],
+        "object": "mountain"
+      },
+      {
+        "label": "Moving together",
+        "note": "Explain why two continents colliding look different from one plate descending beneath another.",
+        "items": [
+          {
+            "label": "Oceanic plate descends",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Motion",
+                "children": [
+                  {
+                    "label": "One plate sinks beneath another"
+                  }
+                ]
+              },
+              {
+                "label": "Landscape",
+                "children": [
+                  {
+                    "label": "Trench and volcanic arc"
+                  }
+                ]
+              },
+              {
+                "label": "Evidence",
+                "children": [
+                  {
+                    "label": "Earthquakes deepen inland"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Continents collide",
+            "children": [
+              {
+                "label": "Motion",
+                "children": [
+                  {
+                    "label": "Crust shortens and thickens"
+                  }
+                ]
+              },
+              {
+                "label": "Landscape",
+                "children": [
+                  {
+                    "label": "Large mountain belt"
+                  }
+                ]
+              },
+              {
+                "label": "Evidence",
+                "children": [
+                  {
+                    "label": "Folded rocks and earthquakes"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "object": "mountain"
+      },
+      {
+        "label": "Sliding past",
+        "note": "Compare the sideways arrows with the direction of a ridge spreading apart.",
+        "items": [
+          {
+            "label": "Motion",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "Sideways along a fault"
+              }
+            ]
+          },
+          {
+            "label": "Landscape",
+            "children": [
+              {
+                "label": "Offset streams and roads"
+              }
+            ]
+          },
+          {
+            "label": "Evidence",
+            "children": [
+              {
+                "label": "Shallow earthquakes along fault"
+              },
+              {
+                "label": "No new seafloor from sliding"
+              }
+            ]
+          }
+        ],
+        "object": "gear"
+      },
+      {
+        "label": "Read a mystery map",
+        "note": "Give two independent clues for your answer and one reason to be cautious.",
+        "items": [
+          {
+            "label": "Trench plus deepening earthquakes",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "Look for a descending plate"
+              }
+            ]
+          },
+          {
+            "label": "Ridge plus matching age bands",
+            "children": [
+              {
+                "label": "Look for spreading"
+              }
+            ]
+          },
+          {
+            "label": "Shallow quakes alone",
+            "children": [
+              {
+                "label": "Check for sideways offsets or new crust"
+              }
+            ]
+          }
+        ],
+        "object": "compass"
+      }
+    ],
+    "presentation": "Rotate the 3D Map to find the mountain. Follow the plate movements that could build one."
   },
   {
-    "id": "cosmos",
+    "id": "coaster",
     "field": "science",
-    "title": "A map of galaxies",
-    "purpose": "Explain how the Euclid survey turns image points into a cosmic map.",
-    "alt": "A space telescope with two blue solar panels points toward a spiral galaxy.",
-    "art": "cosmos",
-    "intro": "Two galaxies look like neighbors in a photograph. Do they share a neighborhood in space? Use a transparent sheet for sky position and a strip of card for estimated distance. Make a model of what a survey can reveal.",
+    "title": "Energy on a roller coaster",
+    "center": "Can the coaster reach the next hill?",
+    "purpose": "A revision map linking equations, a worked energy budget and a prediction that changes when energy leaves the moving car.",
+    "alt": "A red coaster car reaches a valley above two sets of changing energy bars.",
+    "art": "coaster",
+    "intro": "A 500 kg model car starts from rest 20 m above a low point. The next hill is 17 m high. How can I predict whether the car reaches it, and why might the real result differ?",
+    "insight": "Separate the energy rules from the journey and then compare two models of the same track. Keep the zero height and starting conditions fixed.",
+    "use": "Studying & book notes",
+    "reuse": "Change only the next hill’s height or the energy transferred to heat. Predict the result before calculating it.",
+    "activity": "Change the starting height and predict the speed change. Check the energy left at the second hill.",
+    "views": [
+      "Bubble Web",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "OpenStax • Mechanical energy and conservation",
+        "url": "https://openstax.org/books/physics/pages/9-2-mechanical-energy-and-conservation-of-energy"
+      }
+    ],
+    "composition": "wings",
+    "profile": 1,
     "palette": "Plum Dusk",
     "typography": "Humanist",
-    "profile": 1,
-    "presentation": "Show two points that overlap when seen from the front. Turn the model sideways, describe the gap and ask what measurement would make your estimate more convincing.",
+    "links": [
+      {
+        "source": 26,
+        "target": 38,
+        "why": "The car lacks 5,000 J even before allowing for more friction on the climb."
+      },
+      {
+        "source": 7,
+        "target": 42,
+        "why": "The speed is squared. Use that to explain why doubling speed changes energy so much."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "Survey frame",
-        "note": "ESA’s Euclid release combines wide-area pictures, spectra and catalog entries. Begin with a small patch and keep its position in the larger survey visible on paper.",
-        "object": "telescope",
+        "label": "Symbols and rules",
+        "note": "State the units before substituting numbers into either energy formula.",
         "items": [
-          { "label": "Patch of sky", "icon": "art.image" },
-          { "label": "Survey area" },
-          { "label": "Visible light" },
-          { "label": "Near infrared" },
-          { "label": "Image mosaic" }
+          {
+            "label": "Height energy",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "Gravitational potential energy"
+              },
+              {
+                "label": "E = mgh"
+              }
+            ]
+          },
+          {
+            "label": "Motion energy",
+            "children": [
+              {
+                "label": "Kinetic energy"
+              },
+              {
+                "label": "E = ½mv²"
+              }
+            ]
+          },
+          {
+            "label": "Units",
+            "children": [
+              {
+                "label": "m in kilograms"
+              },
+              {
+                "label": "h in metres"
+              },
+              {
+                "label": "v in metres per second"
+              },
+              {
+                "label": "Energy in joules"
+              }
+            ]
+          },
+          {
+            "label": "Model choices",
+            "children": [
+              {
+                "label": "g ≈ 10 m/s²"
+              },
+              {
+                "label": "Valley is zero height"
+              },
+              {
+                "label": "No motor after release"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThick"
+      },
+      {
+        "label": "Journey without losses",
+        "note": "Use the valley as zero height. A negative kinetic result means the car cannot reach the proposed hill without more energy.",
+        "items": [
+          {
+            "label": "Start at 20 m",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "500 × 10 × 20"
+              },
+              {
+                "label": "100,000 J potential"
+              },
+              {
+                "label": "Zero kinetic"
+              }
+            ]
+          },
+          {
+            "label": "Valley",
+            "children": [
+              {
+                "label": "100,000 J kinetic"
+              },
+              {
+                "label": "Speed 20 m/s"
+              }
+            ]
+          },
+          {
+            "label": "Next hill at 17 m",
+            "children": [
+              {
+                "label": "85,000 J needed"
+              },
+              {
+                "label": "15,000 J still kinetic"
+              }
+            ]
+          }
+        ],
+        "sheet": [
+          [
+            "Quantity",
+            "Value"
+          ],
+          [
+            "Mass kg",
+            "500"
+          ],
+          [
+            "Gravity",
+            "10"
+          ],
+          [
+            "Start m",
+            "20"
+          ],
+          [
+            "Hill m",
+            "17"
+          ],
+          [
+            "Start J",
+            "=B2*B3*B4"
+          ],
+          [
+            "Hill J",
+            "=B2*B3*B5"
+          ],
+          [
+            "Kinetic J",
+            "=B6-B7"
+          ]
         ]
       },
       {
-        "label": "Find objects",
-        "note": "List detections before assigning a type. Two faint neighboring smudges may blend. A foreground star can be brighter than a distant galaxy.",
-        "object": "star",
+        "label": "Where energy can go",
+        "note": "The total still includes energy transferred to the surroundings.",
         "items": [
-          { "label": "Bright point" },
-          { "label": "Faint patch" },
-          { "label": "Blended pair", "icon": "symbols.magnify" },
           {
-            "label": "Possible types",
+            "label": "Friction warms wheels and track",
+            "icon": "symbols.question"
+          },
+          {
+            "label": "Air moves and warms up"
+          },
+          {
+            "label": "Sound carries energy away"
+          }
+        ],
+        "object": "mountain"
+      },
+      {
+        "label": "Two predictions",
+        "note": "Predict the direction of the change before calculating it.",
+        "items": [
+          {
+            "label": "Ideal track",
+            "icon": "documents.clipboard",
             "children": [
-              { "label": "Star" },
-              { "label": "Galaxy" },
-              { "label": "Artifact" }
+              {
+                "label": "100,000 J available"
+              },
+              {
+                "label": "Reaches 17 m with speed left"
+              }
+            ]
+          },
+          {
+            "label": "Example with losses",
+            "children": [
+              {
+                "label": "20,000 J transferred by valley"
+              },
+              {
+                "label": "80,000 J remains"
+              },
+              {
+                "label": "At most 16 m on next climb"
+              }
             ]
           }
         ]
       },
       {
-        "label": "Two coordinates",
-        "note": "Use grid squares on the classroom sheet to stand for viewing directions. Put two dots close together and keep their paper identifiers visible.",
-        "object": "globe",
-        "items": [
-          { "label": "Row and column" },
-          { "label": "Object A", "icon": "numbers.n1" },
-          { "label": "Object B", "icon": "numbers.n2" },
-          { "label": "Apparent pair" },
-          { "label": "No depth yet" }
-        ]
-      },
-      {
-        "label": "Add distance",
-        "note": "Redshift is a shift of spectral features toward longer wavelengths. In a cosmological model it helps estimate distance. A color-based estimate and a well-measured spectrum may carry different uncertainties.",
-        "object": "crystal",
+        "label": "Recall check",
+        "note": "Cover the worked figures and explain why the return hill matters.",
         "items": [
           {
-            "label": "Spectrum",
+            "label": "Higher second hill needs more energy",
+            "icon": "symbols.tick"
+          },
+          {
+            "label": "Double the speed",
             "children": [
-              { "label": "Recognizable feature" },
-              { "label": "Shifted wavelength" }
+              {
+                "label": "Four times the kinetic energy at fixed mass"
+              }
             ]
           },
           {
-            "label": "Colors",
+            "label": "Explain the difference",
             "children": [
-              { "label": "Several bands" }
+              {
+                "label": "Total energy conserved"
+              },
+              {
+                "label": "Less remains as motion and height"
+              }
             ]
-          },
-          { "label": "Redshift", "icon": "finance.chart" },
-          { "label": "Model choice" },
-          { "label": "Distance range" }
-        ]
-      },
-      {
-        "label": "Turn the model",
-        "note": "Put A and B on separate distance strips behind the sheet. View the dots from the front and side. Slide one along its range and decide whether the pair stays close.",
-        "object": "planet",
-        "items": [
-          {
-            "label": "Front view",
-            "children": [
-              { "label": "Close on paper" }
-            ]
-          },
-          {
-            "label": "Side view",
-            "children": [
-              { "label": "Gap in depth" }
-            ]
-          },
-          { "label": "Change one estimate" },
-          { "label": "True neighbors?", "icon": "symbols.question" }
-        ]
-      },
-      {
-        "label": "What to report",
-        "note": "A blank area could mean empty space or a missing observation. Include a coverage key and an uncertainty note before circling any cluster.",
-        "object": "book",
-        "items": [
-          { "label": "Dense groups", "icon": "people.group" },
-          {
-            "label": "Empty patches",
-            "children": [
-              { "label": "Coverage gap" },
-              { "label": "Faint sources" }
-            ]
-          },
-          { "label": "Confidence" },
-          {
-            "label": "Map caption",
-            "box": true
           }
         ]
       }
     ],
-    "composition": "orbit"
+    "presentation": "Change the starting height and predict the speed change. Check the energy left at the second hill."
   },
   {
-    "id": "ice",
+    "id": "transit",
     "field": "science",
-    "title": "A moving glacier",
-    "purpose": "Compare repeat photographs of a glacier without confusing seasons and trends.",
-    "alt": "A blue-white glacier winds down a mountain valley to the sea.",
-    "art": "ice",
-    "intro": "A class finds a pair of valley photographs taken years apart. One was made in spring snow and the other at the end of summer. Prepare an honest caption and a request for the next photograph.",
+    "title": "Finding a planet we cannot see",
+    "center": "How do we find a hidden planet?",
+    "purpose": "A video outline that explains a discovery, a competing explanation and the observation that could settle it.",
+    "alt": "A planet crosses a star’s light above a brightness curve and coloured spectral lines.",
+    "art": "transit",
+    "intro": "Write a five-minute science video about a star that dims every twelve days. How do I take viewers from a curious signal to a careful claim about a possible planet?",
+    "insight": "Give two independent measurements separate scenes. Then let the audience see why agreeing periods are useful and what else could produce a dip.",
+    "use": "Writing & content outlines",
+    "reuse": "Replace the sample light curve or leave out the second measurement. Rewrite the final claim to fit the remaining evidence.",
+    "activity": "Edit the brightness sketch to add a fourth dip. Present your prediction before explaining it.",
+    "views": [
+      "3D Map",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "NASA • Finding and confirming exoplanets",
+        "url": "https://science.nasa.gov/universe/exoplanets/how-do-you-find-and-confirm-a-planet-10-things-about-the-search-for-exoplanets/"
+      },
+      {
+        "title": "NASA • What’s a transit?",
+        "url": "https://science.nasa.gov/exoplanets/whats-a-transit/"
+      }
+    ],
+    "composition": "orbit",
+    "profile": 3,
     "palette": "Glacier",
     "typography": "Folio",
-    "profile": 3,
+    "links": [
+      {
+        "source": 3,
+        "target": 35,
+        "why": "Ask whether the motion of the star repeats on the same twelve-day cycle as the dips."
+      },
+      {
+        "source": 31,
+        "target": 45,
+        "why": "A regular dip is still a candidate signal while an eclipsing pair of stars could explain it."
+      }
+    ],
+    "work": [],
     "sections": [
       {
-        "label": "Read each image",
-        "note": "Copy dates and viewpoints from the image records. Note where the photographer stood and how much of the valley is included. Keep guessed dates separate.",
-        "object": "camera",
-        "items": [
-          { "label": "Date", "icon": "calendar.calendar_blank" },
-          { "label": "Season" },
-          {
-            "label": "Viewpoint",
-            "children": [
-              { "label": "Height" },
-              { "label": "Direction" }
-            ]
-          },
-          { "label": "Crop and scale" }
-        ]
-      },
-      {
-        "label": "Align landmarks",
-        "note": "Use a ridge and two stable rock outcrops to compare frames. Trace the glacier margin on a separate sheet so the original photograph remains visible.",
-        "object": "mountain",
-        "items": [
-          { "label": "Ridge crest", "icon": "art.image" },
-          {
-            "label": "Rock faces",
-            "children": [
-              { "label": "West ledge" },
-              { "label": "East outcrop" }
-            ]
-          },
-          { "label": "Outline visible ice" },
-          { "label": "Mark obscured edge" }
-        ]
-      },
-      {
-        "label": "Two motions",
-        "note": "A marker in the ice can move downhill even when the glacier front moves back up the valley. Put the marker and the edge on separate tracing layers and give each its own arrow.",
-        "object": "compass",
+        "label": "Opening puzzle • 30 seconds",
+        "note": "Let the audience predict a fourth dip from days 2, 14 and 26 before revealing the interval.",
         "items": [
           {
-            "label": "Ice motion",
+            "label": "Show a brightness graph",
+            "icon": "documents.book",
             "children": [
-              { "label": "Moving marker" },
-              { "label": "Down valley" }
+              {
+                "label": "Dips on days 2, 14 and 26"
+              },
+              {
+                "label": "Invite a prediction for day 38"
+              }
             ]
           },
           {
-            "label": "Front position",
+            "label": "Ask",
             "children": [
-              { "label": "Valley coordinate" },
-              { "label": "Change over time" }
+              {
+                "label": "What could block the light?"
+              }
+            ]
+          }
+        ],
+        "finish": "handDrawn",
+        "sketch": "transit"
+      },
+      {
+        "label": "First clue • 75 seconds",
+        "note": "Explain why a repeating dip gives a period, while a single dip does not.",
+        "items": [
+          {
+            "label": "Transit model",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Ball crosses a lamp"
+              },
+              {
+                "label": "Brightness falls and recovers"
+              }
             ]
           },
-          { "label": "Two arrows", "icon": "symbols.right" }
-        ]
-      },
-      {
-        "label": "Check uncertainty",
-        "note": "Seasonal snow, clouds, shadow and the camera angle all affect what appears white. Try a pair of images from the same month before drawing a trend line.",
-        "object": "cloud",
-        "items": [
-          { "label": "Snow cover" },
-          { "label": "Shadow", "icon": "symbols.magnify" },
-          { "label": "Cloud" },
-          { "label": "Image angle" },
-          { "label": "Same month?" }
-        ]
-      },
-      {
-        "label": "Ask for more",
-        "note": "Request repeat views in the same season, a fixed camera position and a dated survey of the front. A long record lets the class test whether the pair is typical.",
-        "object": "calendar",
-        "items": [
-          { "label": "Fixed position" },
-          { "label": "Repeat dates", "icon": "hardware.clock" },
-          { "label": "Field survey" },
-          { "label": "Longer record" },
           {
-            "label": "Revise caption",
-            "box": true
+            "label": "What to measure",
+            "children": [
+              {
+                "label": "Time between dips"
+              },
+              {
+                "label": "Fraction of light lost"
+              }
+            ]
+          },
+          {
+            "label": "What it suggests",
+            "children": [
+              {
+                "label": "Possible orbital period"
+              },
+              {
+                "label": "Planet size relative to the star"
+              }
+            ]
+          },
+          {
+            "label": "Limitation",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Needs the right viewing angle"
+              }
+            ]
+          }
+        ],
+        "object": "planet"
+      },
+      {
+        "label": "Second clue • 75 seconds",
+        "note": "Demonstrate the change in spectral lines as a star moves towards and away from us.",
+        "items": [
+          {
+            "label": "Gravity",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "Star and planet tug on each other"
+              }
+            ]
+          },
+          {
+            "label": "Light pattern",
+            "children": [
+              {
+                "label": "Lines shift as the star moves towards or away"
+              }
+            ]
+          },
+          {
+            "label": "What to compare",
+            "children": [
+              {
+                "label": "Repeat time of the wobble"
+              },
+              {
+                "label": "Strength of the signal"
+              }
+            ]
+          },
+          {
+            "label": "What it adds",
+            "children": [
+              {
+                "label": "A constraint on the planet’s mass"
+              }
+            ]
+          }
+        ],
+        "object": "star"
+      },
+      {
+        "label": "Challenge • 75 seconds",
+        "note": "Try to explain both clues with the same alternative. Which observations still need checking?",
+        "items": [
+          {
+            "label": "Other explanations",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Two stars eclipsing"
+              },
+              {
+                "label": "Activity on the star"
+              }
+            ]
+          },
+          {
+            "label": "Cross-check",
+            "children": [
+              {
+                "label": "Repeat the observations"
+              },
+              {
+                "label": "Compare both periods"
+              },
+              {
+                "label": "Inspect nearby stars"
+              }
+            ]
+          },
+          {
+            "label": "If the clues disagree",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Keep the object as a candidate"
+              },
+              {
+                "label": "Show what is still uncertain"
+              }
+            ]
+          }
+        ],
+        "object": "telescope"
+      },
+      {
+        "label": "Ending • 45 seconds",
+        "note": "Return to the audience’s prediction. Separate what was measured from what was inferred.",
+        "items": [
+          {
+            "label": "Return to day 38",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Did the next dip appear?"
+              }
+            ]
+          },
+          {
+            "label": "Use a careful caption",
+            "children": [
+              {
+                "label": "Repeated signal"
+              },
+              {
+                "label": "Candidate planet"
+              },
+              {
+                "label": "Further checks needed"
+              }
+            ]
           }
         ]
       }
     ],
-    "composition": "ribbon"
+    "presentation": "Edit the brightness sketch to add a fourth dip. Present your prediction before explaining it."
   },
   {
-    "id": "shells",
+    "id": "ions",
     "field": "science",
-    "title": "Shells and seawater",
-    "purpose": "Link an ocean chemistry question to observations of shell-building animals.",
-    "alt": "Bubbles rise from a ribbed scallop shell on the sandy seabed.",
-    "art": "shells",
-    "intro": "A visitor to a coastal exhibit asks whether a broken shell proves that seawater chemistry has changed. Build a reply using a mechanism, a set of measurements and a list of alternative explanations.",
+    "title": "Predicting compounds from the periodic table",
+    "center": "From an element to a formula",
+    "purpose": "A method for reconstructing simple ionic formulas and finding mistakes in the subscripts.",
+    "alt": "Three small tiles surround a model atom.",
+    "art": "ions",
+    "intro": "I can memorise NaCl but I keep writing MgCl. How can the table, electron arrangements and charge balance help me work out unfamiliar ionic formulas?",
+    "insight": "Separate the charge on one ion from the count of ions in a compound. Use the same prediction steps for three elements before building neutral combinations.",
+    "use": "Studying & book notes",
+    "reuse": "Try calcium and oxygen. Predict their common charges, form the smallest whole-number ratio and check the total charge.",
+    "activity": "Collapse the worked compounds. Predict a formula from the ion charges before expanding it again.",
+    "views": [
+      "Bubble Groups",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "OpenStax • Ionic bonding",
+        "url": "https://openstax.org/books/chemistry-atoms-first-2e/pages/4-1-ionic-bonding"
+      }
+    ],
+    "composition": "cards",
+    "profile": 1,
     "palette": "Tide Pool",
     "typography": "Book Club",
-    "profile": 1,
-    "sections": [
+    "links": [
       {
-        "label": "The observation",
-        "note": "A damaged shell records an outcome. The photograph alone cannot tell us where the animal lived or how the break occurred.",
-        "object": "camera",
-        "items": [
-          { "label": "Broken edge", "icon": "documents.picture" },
-          { "label": "Shell type" },
-          { "label": "Place and date" },
-          { "label": "Missing history" }
-        ]
+        "source": 18,
+        "target": 40,
+        "why": "One chloride balances only half the charge on a magnesium ion."
       },
       {
-        "label": "Seawater",
-        "note": "When seawater takes up carbon dioxide, chemical reactions increase hydrogen ion concentration and lower pH. The word acidification describes a direction of change.",
-        "object": "atom",
-        "items": [
-          { "label": "Carbon dioxide" },
-          { "label": "Dissolved gas" },
-          {
-            "label": "Hydrogen ions",
-            "children": [
-              { "label": "More in solution" }
-            ]
-          },
-          {
-            "label": "pH",
-            "icon": "finance.decline",
-            "children": [
-              { "label": "Lower reading" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Building material",
-        "note": "Many shell-building animals use calcium and carbonate. Added hydrogen ions can reduce the amount of carbonate available. Different species and life stages may respond differently.",
-        "object": "crystal",
-        "items": [
-          { "label": "Calcium" },
-          {
-            "label": "Carbonate",
-            "children": [
-              { "label": "Availability" },
-              { "label": "Local conditions" }
-            ]
-          },
-          { "label": "Calcium carbonate", "icon": "industries.testtubes" },
-          { "label": "Shell or skeleton" }
-        ]
-      },
-      {
-        "label": "Compare records",
-        "note": "Choose published monitoring records from the same region and time of year. Put water chemistry and shell observations on separate axes and retain the units.",
-        "object": "chart",
-        "items": [
-          { "label": "Station location", "icon": "places.earth" },
-          { "label": "pH record" },
-          { "label": "Sampling date" },
-          { "label": "Temperature" },
-          {
-            "label": "Shell observations",
-            "children": [
-              { "label": "Species" },
-              { "label": "Life stage" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Other causes",
-        "note": "A shell can break in waves, during predation or after reaching a beach. Evidence of several processes can appear on the same specimen.",
-        "object": "microscope",
-        "items": [
-          { "label": "Wave action" },
-          { "label": "Predators" },
-          { "label": "Beach wear" },
-          { "label": "Handling" },
-          { "label": "More than one?", "icon": "symbols.question" }
-        ]
-      },
-      {
-        "label": "Exhibit reply",
-        "note": "Begin with what the photograph shows. Explain the chemistry in one sentence and finish with a local measurement the visitor could look up. Be explicit about what remains unknown.",
-        "object": "speaker",
-        "items": [
-          { "label": "One observation" },
-          { "label": "One mechanism" },
-          { "label": "One limitation", "icon": "symbols.bang" },
-          {
-            "label": "Ask for local data",
-            "box": true
-          }
-        ]
+        "source": 35,
+        "target": 44,
+        "why": "Change how many chloride ions are present while keeping the charge of each ion the same."
       }
     ],
-    "composition": "wings"
+    "work": [],
+    "sections": [
+      {
+        "label": "Read the table",
+        "note": "Keep element identity separate from the number of electrons in an ion.",
+        "items": [
+          {
+            "label": "Atomic number",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "Number of protons"
+              },
+              {
+                "label": "Electrons in a neutral atom"
+              }
+            ]
+          },
+          {
+            "label": "Main groups in these examples",
+            "children": [
+              {
+                "label": "Outer electrons follow a pattern"
+              }
+            ]
+          },
+          {
+            "label": "Limits",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Use common simple ions here"
+              },
+              {
+                "label": "Other elements can have several charges"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThick",
+        "object": "book"
+      },
+      {
+        "label": "Predict the ions",
+        "note": "Use the main group pattern for these examples. Check where the shortcut stops applying.",
+        "items": [
+          {
+            "label": "Sodium • group 1",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Shells 2,8,1"
+              },
+              {
+                "label": "Loses one electron"
+              },
+              {
+                "label": "Na⁺"
+              }
+            ]
+          },
+          {
+            "label": "Magnesium • group 2",
+            "children": [
+              {
+                "label": "Shells 2,8,2"
+              },
+              {
+                "label": "Loses two electrons"
+              },
+              {
+                "label": "Mg²⁺"
+              }
+            ]
+          },
+          {
+            "label": "Chlorine • group 17",
+            "children": [
+              {
+                "label": "Shells 2,8,7"
+              },
+              {
+                "label": "Gains one electron"
+              },
+              {
+                "label": "Cl⁻"
+              }
+            ]
+          }
+        ],
+        "object": "atom"
+      },
+      {
+        "label": "Build neutral groups",
+        "note": "Count total positive and negative charge before writing a formula.",
+        "items": [
+          {
+            "label": "Sodium chloride",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "One Na⁺ and one Cl⁻"
+              },
+              {
+                "label": "+1 − 1 = 0"
+              },
+              {
+                "label": "NaCl"
+              }
+            ]
+          },
+          {
+            "label": "Magnesium chloride",
+            "children": [
+              {
+                "label": "One Mg²⁺ and two Cl⁻"
+              },
+              {
+                "label": "+2 − 1 − 1 = 0"
+              },
+              {
+                "label": "MgCl₂"
+              }
+            ]
+          }
+        ],
+        "object": "gear"
+      },
+      {
+        "label": "Read the notation",
+        "note": "Compare a raised charge with a lowered count using the same element.",
+        "items": [
+          {
+            "label": "Superscript",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "Charge of one ion"
+              }
+            ]
+          },
+          {
+            "label": "Subscript",
+            "children": [
+              {
+                "label": "How many of that ion in the ratio"
+              }
+            ]
+          },
+          {
+            "label": "No subscript",
+            "children": [
+              {
+                "label": "One implied"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      },
+      {
+        "label": "Find the error",
+        "note": "Test the proposed formula by adding charges. Then change the smallest number of ions needed.",
+        "items": [
+          {
+            "label": "MgCl",
+            "icon": "symbols.tick",
+            "children": [
+              {
+                "label": "+2 − 1 = +1"
+              },
+              {
+                "label": "Still charged"
+              }
+            ]
+          },
+          {
+            "label": "Fix the count",
+            "children": [
+              {
+                "label": "Add a second chloride"
+              },
+              {
+                "label": "Check charge again"
+              }
+            ]
+          },
+          {
+            "label": "Final check",
+            "children": [
+              {
+                "label": "Smallest neutral ratio"
+              }
+            ]
+          }
+        ],
+        "object": "bulb"
+      }
+    ],
+    "presentation": "Collapse the worked compounds. Predict a formula from the ion charges before expanding it again."
   },
   {
-    "id": "cooling",
+    "id": "lake",
     "field": "science",
-    "title": "A cooler roof",
-    "purpose": "Design a fair comparison of roofing samples under the same sky.",
-    "alt": "An arrow shows sunlight bouncing off pale roof tiles.",
-    "art": "cooling",
-    "intro": "A design class wants to compare two roof finishes without visiting a roof. Use paired tabletop models and a fictional data sheet. The question concerns the sample surface temperature during this test.",
+    "title": "Our science club investigates falling fish counts",
+    "center": "Where did the lake fish go?",
+    "purpose": "A plan to distinguish a counting problem, a change of habitat and a possible decline before choosing an intervention.",
+    "alt": "A fishing net hangs over a lone fish beside a lakeside tree.",
+    "art": "lake",
+    "intro": "Our science club has been given two lake surveys. We counted 48 fish sightings last year and 24 this year. A classmate says the lake needs restocking. What can our report actually support?",
+    "insight": "Separate the count from the population it is meant to represent. Make competing explanations predict different patterns in the next survey.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Replace the counts, survey hours and locations. Add a fourth explanation with a prediction that the others do not make.",
+    "activity": "Follow the evidence links. Mark the observation that would best distinguish two competing explanations.",
+    "views": [
+      "Bubble Web"
+    ],
+    "refs": [],
+    "composition": "orbit",
+    "profile": 2,
     "palette": "Sandbar",
     "typography": "Swiss",
-    "profile": 2,
-    "sections": [
+    "links": [
       {
-        "label": "Sample pair",
-        "note": "Give identical model rooms different roof finishes. Photograph each and record its orientation. Keep a material label on the underside so the samples stay identifiable.",
-        "object": "house",
-        "items": [
-          {
-            "label": "Tile A",
-            "children": [
-              { "label": "Light finish" }
-            ]
-          },
-          {
-            "label": "Tile B",
-            "children": [
-              { "label": "Dark finish" }
-            ]
-          },
-          { "label": "Same base", "icon": "symbols.tick" },
-          { "label": "Same area" },
-          { "label": "Direction" }
-        ]
+        "source": 5,
+        "target": 12,
+        "why": "Halving the observation time could halve the count even if the rate stayed constant."
       },
       {
-        "label": "Measure fairly",
-        "note": "Use the same reading times and matching instruments for each model. Record clouds and wind. Swap the positions for a second run to catch a patch of shade.",
-        "object": "clock",
-        "items": [
-          { "label": "Start together", "icon": "hardware.stopwatch" },
-          { "label": "Measure in pairs" },
-          { "label": "Cloud cover" },
-          { "label": "Air movement" },
-          { "label": "Switch positions" }
-        ]
-      },
-      {
-        "label": "Read the sheet",
-        "note": "Here are imaginary surface readings in degrees Celsius. At noon the dark tile is six degrees warmer. At three the gap is four. Ask the class to plot both samples on the same scale.",
-        "object": "chart",
-        "items": [
-          {
-            "label": "Noon",
-            "icon": "hardware.clock",
-            "children": [
-              { "label": "Light 34 °C" },
-              { "label": "Dark 40 °C" }
-            ]
-          },
-          {
-            "label": "Three o’clock",
-            "children": [
-              { "label": "Light 33 °C" },
-              { "label": "Dark 37 °C" }
-            ]
-          },
-          {
-            "label": "Gaps",
-            "children": [
-              { "label": "6 °C" },
-              { "label": "4 °C" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Interpret",
-        "note": "A reflective finish can return more incoming sunlight. Surface temperature is only one measurement. Conditions indoors also depend on the layers below the roof and the rest of the building.",
-        "object": "bulb",
-        "items": [
-          { "label": "Reflected light", "icon": "industries.energy" },
-          { "label": "Heat absorbed" },
-          { "label": "Indoor readings?" },
-          {
-            "label": "Other layers",
-            "children": [
-              { "label": "Insulation" },
-              { "label": "Ceiling" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Next round",
-        "note": "Write a conclusion limited to the trial. Add another finish or weather condition. Make one change at a time and record any difference between the paired instruments.",
-        "object": "pencil",
-        "items": [
-          { "label": "Repeat", "icon": "symbols.right" },
-          { "label": "New finish" },
-          { "label": "Different weather" },
-          { "label": "Instrument check" },
-          {
-            "label": "Limited conclusion",
-            "box": true
-          }
-        ]
+        "source": 9,
+        "target": 26,
+        "why": "Poor visibility can lower the count even on a survey of equal length."
       }
     ],
-    "composition": "columns"
+    "work": [],
+    "sections": [
+      {
+        "label": "Audit the counts",
+        "note": "Compare effort and places sampled before calling a lower count a smaller population.",
+        "items": [
+          {
+            "label": "Last year • 48 in 12 hours = 4 per hour",
+            "icon": "symbols.magnify"
+          },
+          {
+            "label": "This year",
+            "children": [
+              {
+                "label": "24 sightings"
+              },
+              {
+                "label": "6 observer-hours"
+              },
+              {
+                "label": "4 per hour"
+              }
+            ]
+          },
+          {
+            "label": "Comparability gaps",
+            "children": [
+              {
+                "label": "Different shoreline sections"
+              },
+              {
+                "label": "Cloudier water"
+              },
+              {
+                "label": "One season only"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
+      },
+      {
+        "label": "Three explanations",
+        "note": "Give a separate prediction for each explanation. Look for one that separates two causes.",
+        "items": [
+          {
+            "label": "Less observation",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "Prediction",
+                "children": [
+                  {
+                    "label": "Similar rate with equal effort"
+                  }
+                ]
+              },
+              {
+                "label": "Check",
+                "children": [
+                  {
+                    "label": "Repeat the same route and duration"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Fish moved",
+            "box": true,
+            "children": [
+              {
+                "label": "Prediction",
+                "children": [
+                  {
+                    "label": "Fewer at shore, more in sheltered zones"
+                  }
+                ]
+              },
+              {
+                "label": "Check",
+                "children": [
+                  {
+                    "label": "Compare shallow, deep and planted areas"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Population fell",
+            "box": true,
+            "children": [
+              {
+                "label": "Prediction",
+                "children": [
+                  {
+                    "label": "Lower rates across matched zones"
+                  }
+                ]
+              },
+              {
+                "label": "Check",
+                "children": [
+                  {
+                    "label": "Repeat across dates with similar visibility"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "What else to record",
+        "note": "Repeat comparable observations and note conditions that could hide fish.",
+        "items": [
+          {
+            "label": "Habitat",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Plant cover"
+              },
+              {
+                "label": "Shade"
+              },
+              {
+                "label": "Recent construction"
+              }
+            ]
+          },
+          {
+            "label": "Conditions",
+            "children": [
+              {
+                "label": "Water clarity"
+              },
+              {
+                "label": "Temperature"
+              },
+              {
+                "label": "Oxygen records from lake team"
+              }
+            ]
+          },
+          {
+            "label": "Observation",
+            "children": [
+              {
+                "label": "Time of day"
+              },
+              {
+                "label": "Observer experience"
+              }
+            ]
+          }
+        ],
+        "object": "microscope"
+      },
+      {
+        "label": "Decision after resurvey",
+        "note": "Say what evidence would make the club revise its explanation.",
+        "items": [
+          {
+            "label": "Rates stable",
+            "icon": "symbols.tick",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Improve survey records"
+              },
+              {
+                "label": "Avoid claiming a decline"
+              }
+            ]
+          },
+          {
+            "label": "Changed location → investigate habitat"
+          },
+          {
+            "label": "Widespread fall repeats",
+            "children": [
+              {
+                "label": "Ask a lake ecologist to investigate"
+              },
+              {
+                "label": "Keep restocking on hold"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
+      }
+    ]
   }
 ]

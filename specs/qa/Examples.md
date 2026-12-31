@@ -1,137 +1,72 @@
-# M12 example review
+# Student example verification
 
-30 December 2026 UTC · English · macOS 27.3.1 · Apple silicon
+31 December 2026 · English · Source preview 0.2.0 (2)
 
-All 60 [topics](../Topics.md) passed the [example checks](../Examples.md). The original [illustrations](../Artwork.md) include 12 cutouts and 48 individual drawings made with Core Graphics. The suite covers 2,579 branches, 405 pictures, 356 markers, 36 scheduled tasks and 152 slides in 18 decks. Branch counts range from 18 to 82, with a median of 44. All five Economics exercises include editable worksheets.
+Each row was compared to the approved central label, ordered tree and two relationship endpoints and explanations. The development proof opens the native package, makes an independent edit, rereads an IMX copy, exports a one-page PDF and renders the recommended workspaces. The numbers count branches below the centre. Work counts include milestones and exclude swimlane headings. The reading check describes an exercise to try in an independent copy.
 
-The reading pass covered the contact sheet, the 60 individual renderings at reading size and the revised versions after layout and text corrections. Reviewed the central illustration, purpose, ordering, wording, legibility, visible lines, note and task badges, contrast and clipping in each. The final pass retained 59 byte-identical map images. Rechecked the changed count in the Society section. Catalog tests also checked the text alternatives, bounds, color and separation of labels, illustrations and paths.
+The collection has 3,048 branches, 120 cross-links, 273 main notes, 15 editable worksheets, three editable sketches, 18 schedules and 18 prepared presentations. The signed personal build matched the reviewed collection. The 60 Mind Map previews and 115 additional workspace previews cover all ten workspaces. Windows interoperability remains unverified. See the [build record](Progress.md).
 
-## Reproduce the checks
+For fresh evidence run `swift run --package-path Packages/MindaKit minda-check --examples build/MapProofs` with an unused output directory, followed by `python3 script/example_review.py build/MapProofs`. See the [feature matrix](../Topics.md), [artwork](../Artwork.md) and [acceptance criteria](../ExampleRevision.md).
 
-Run `swift run --package-path Packages/MindaKit -c release minda-check --examples /tmp/example-proofs` with an unused destination on a Mac. This writes the contact sheet, CSV index and a 376 × 244 thumbnail, large PNG, native copy, IMX and one-page PDF for each row. For each document the checker opens the native package, compares it with the source, adds a branch and checks persistence. A local IMX reread compares all titles and picture counts and checks that images resolve. The editor tests separately cover cancellation, insertion, undo and saving a fresh copy of every entry. Windows interoperability remains unverified.
-
-An additional print check used Poppler's pdfinfo and pdftoppm at 144 dpi. All 60 exports had one A4 page, no encryption or JavaScript, clear white outer margins and matching map paper. The print column compares the distribution of ink in the page image and the large screen proof. Exclude margins and footer, center and scale the two renderings in map units, then count pixels more than 36 values from the paper in any RGB channel on a 66 × 66 grid spanning ±1,550 units. Normalize both histograms and sum the square roots of products of corresponding bins. Require more than 0.95. The minimum was 0.99761 and the median 0.99935. Scale-adjusted ink ratios ranged from 0.96881 to 1.09009 against an allowed range of 0.82–1.30. This measures coarse placement and density. The separate [import checks](../VisualFidelity.md) compare legacy detail and color.
-
-## Review ledger
-
-Levels count edges from the central idea. Tasks and slides show counts in that order. Each row uses the stable source key in the English recipe.
-
-### Education
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Test an AI tutor (`tutor`) | wings | 49 / 3 | 7 | 0 / 8 | 0.9993 | The pencil, target and green tick separate the attempt from the worked answer of 12. |
-| Words we share (`voices`) | talk | 21 / 2 | 5 | 0 / 0 | 0.9995 | Speech bubbles and the reply envelope distinguish listening from returning a copy to the speaker. |
-| Follow the shadow (`eclipse`) | orbit | 49 / 3 | 7 | 0 / 8 | 0.9992 | Dark sky, visible gold and mint type, distinct eclipse track and model limits. |
-| Check a viral photo (`evidence`) | columns | 32 / 3 | 6 | 0 / 0 | 0.9994 | The photo and comparison steps are distinct from publication choices. Separated the first turns beside the title. |
-| Flower visitors (`visitors`) | petals | 46 / 3 | 6 | 0 / 0 | 0.9995 | The bee and flower lead to two timed plots. The worked counts total ten and eight. |
-
-### Business
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| A second life for lamps (`repair`) | cards | 55 / 3 | 7 | 0 / 8 | 0.9992 | Lamp repair tickets, review and return steps fit the six illustrated panels. |
-| Harvest box co-op (`harvest`) | ribbon | 47 / 3 | 7 | 0 / 0 | 0.9994 | Crates and orders connect the box contents to a split of 16 pickups and eight deliveries. |
-| A human handoff (`desk`) | talk | 26 / 2 | 6 | 0 / 0 | 0.9997 | The headset and message make the handoff clear. The uncertainty prompt remains a live callout. |
-| A delayed shipment (`freight`) | sequence | 49 / 3 | 7 | 0 / 8 | 0.9977 | Outlined steps retain a readable count of 24 on hand, ten reserved, 14 available. |
-| An artisan walk (`walk`) | petals | 34 / 3 | 6 | 0 / 0 | 0.9997 | Two studio visits, access checks and costs lead to an oval review question. |
-
-### Science
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Around the Moon (`lunar`) | orbit | 50 / 3 | 7 | 0 / 8 | 0.9995 | Spacecraft and dates read together. The flight record and four crew names occupy the left column. |
-| A map of galaxies (`cosmos`) | orbit | 43 / 3 | 7 | 0 / 8 | 0.9994 | Paired points and the telescope lead into the distinction between projected and physical separation. |
-| A moving glacier (`ice`) | ribbon | 34 / 3 | 6 | 0 / 0 | 0.9997 | The glacier image anchors a distinction between ice motion and front position. |
-| Shells and seawater (`shells`) | wings | 38 / 3 | 7 | 0 / 0 | 0.9995 | The broken edge and pH questions are separate from other possible causes of wear. |
-| A cooler roof (`cooling`) | columns | 37 / 3 | 6 | 0 / 0 | 0.9992 | The two roof tiles lead to sample differences of six and four degrees, with the limit on interpretation boxed. |
-
-### Technology
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Parked power (`grid`) | sequence | 59 / 3 | 8 | 0 / 9 | 0.9978 | A parked car and the meter link the rules to one hour at two kilowatts. The result is two kilowatt-hours. |
-| Will it clear the door? (`robot`) | cards | 27 / 3 | 6 | 0 / 0 | 0.9997 | Three frames follow the robot through the doorway in order. A boxed prompt captures an error. |
-| Signal from orbit (`signal`) | orbit | 40 / 3 | 7 | 0 / 0 | 0.9992 | Space-link illustration, uncertainty and comparison plan stay distinct against navy. |
-| A modular phone (`phone`) | cards | 35 / 3 | 6 | 0 / 0 | 0.9994 | Exploded phone drawing, two repair options and wider support questions lead to a decision. |
-| Where the watts go (`power`) | columns | 82 / 4 | 9 | 0 / 10 | 0.9979 | The server illustration sits between the load and supply columns. Peak power and energy totals use distinct units. |
-
-### Environment
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| The grazing commons (`commons`) | petals | 49 / 3 | 7 | 0 / 8 | 0.9991 | Mountain pastures and water access lead to a review of crossings that different groups can use. |
-| Shade at three (`shade`) | cards | 40 / 3 | 6 | 0 / 0 | 0.9994 | A bench beneath a tree introduces a comparison of two waiting places at a chosen hour. |
-| Beyond the shore (`highseas`) | orbit | 46 / 3 | 7 | 0 / 8 | 0.9996 | Whale records and gaps in observation precede the choice between offshore shapes. |
-| A river of wrappers (`river`) | ribbon | 35 / 3 | 6 | 0 / 0 | 0.9992 | Follow the wrapper from the stall to the river. Mark observed and inferred paths separately. |
-| Who gets the water? (`rain`) | wings | 46 / 3 | 7 | 0 / 0 | 0.9993 | Two families’ outward, wait and return times sum to the illustrated 55 and 60 minutes. |
-
-### Health
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Room at the table (`club`) | cards | 46 / 3 | 7 | 0 / 0 | 0.9993 | The dinner setting introduces invitation, arrival and return. Guests can pass or ask in private. |
-| Read a health headline (`claims`) | columns | 41 / 3 | 7 | 0 / 8 | 0.9993 | Study size and a one-point gap are separate from causal questions on the right. |
-| An age-friendly block (`streets`) | talk | 32 / 3 | 6 | 0 / 0 | 0.9996 | The trolley and bench tie access checks to an outward and return journey. |
-| A better shift change (`shift`) | sequence | 32 / 3 | 6 | 0 / 0 | 0.9985 | The two badges and clock mark the handover. The last column includes time and follow-up questions. |
-| A city on two wheels (`cycle`) | petals | 33 / 3 | 6 | 0 / 0 | 0.9997 | Child seat, handcycle and loaded basket inform a rack test. The group can add another rider. |
-
-### Personal development
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Proof of a skill (`portfolio`) | cards | 50 / 3 | 7 | 0 / 8 | 0.9993 | The folder and illustrated panels distinguish the author’s contribution from help drafting the text. |
-| A month of jazz (`practice`) | ribbon | 40 / 3 | 6 | 0 / 0 | 0.9995 | Four numbered branches match the four weeks around the saxophone. Listening follows the exchange. |
-| A quieter evening (`boundaries`) | orbit | 34 / 3 | 6 | 0 / 0 | 0.9995 | The muted phone introduces a shared trial with exceptions and access to devices. |
-| First day as a mentor (`mentor`) | talk | 37 / 3 | 6 | 0 / 0 | 0.9992 | The chairs and speech bubble introduce a first conversation with clear roles and next steps. |
-| Try a new trade (`pivot`) | wings | 49 / 3 | 7 | 0 / 0 | 0.9997 | The signpost leads into two Saturday experiments. The last branch includes staying in the current job. |
-
-### Project management
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Solar on the school roof (`sun`) | wings | 65 / 3 | 9 | 8 / 10 | 0.9990 | Solar panels, a classroom display and handover have clear roles. All eight dated tasks carry two indicators. |
-| The alert rehearsal (`drill`) | sequence | 51 / 3 | 8 | 7 / 0 | 0.9976 | The radio and correction cards describe a closed practice session. The printed roles and revision branches are visible. |
-| An open football day (`field`) | petals | 59 / 3 | 9 | 8 / 0 | 0.9990 | The pitch, quiet space, go-ahead decision and review have separate headings around the football. |
-| Save the local tapes (`archive`) | cards | 55 / 3 | 8 | 7 / 9 | 0.9992 | The tape and archive copy stay distinct from permissions. The selection and welcome labels are adjacent but legible. |
-| The empty-bin trial (`canteen`) | columns | 45 / 3 | 7 | 6 / 0 | 0.9987 | Four weeks separate baseline and trial. The rates fall from twelve to eight in a hundred. |
-
-### Creative work
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| The last ferry (`film`) | ribbon | 60 / 3 | 8 | 0 / 9 | 0.9987 | The ferry and reel introduce the shot list. Keep the red scarf in both story and continuity branches. |
-| Post office in the clouds (`game`) | talk | 43 / 3 | 7 | 0 / 0 | 0.9988 | Three numbered moves and a route choice explain the island mail game before the playtest. |
-| A market in stereo (`sound`) | wings | 34 / 3 | 6 | 0 / 0 | 0.9995 | The recorder and market lead to a 45-second cut comprising ten, twenty and fifteen seconds. |
-| Four seasons on a wall (`mural`) | petals | 46 / 3 | 7 | 0 / 0 | 0.9994 | The brush and wall signal a shared mural. The two view directions lead to the scale test. |
-| The traveling stage (`stage`) | cards | 45 / 3 | 7 | 0 / 0 | 0.9993 | The stage and caption cards support a show lasting four, twelve and four minutes in sequence. |
-
-### Economics
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| The price of a cup (`coffee`) | petals | 45 / 3 | 7 | 0 / 8 | 0.9994 | Cup and beans introduce a 50-cup yield. The two balances of 35 and 25 agree with the branch arithmetic. |
-| Why does gold move? (`gold`) | orbit | 38 / 3 | 6 | 0 / 0 | 0.9990 | Gold scales accompany a rate example with 240, 256 and a final 268 after the added cost. |
-| Rent and the commute (`rent`) | columns | 46 / 3 | 7 | 0 / 0 | 0.9994 | Homes and bus introduce monthly figures of 850 and 920. The time comparison uses twenty days. |
-| A transfer across borders (`remit`) | wings | 42 / 3 | 7 | 0 / 0 | 0.9994 | The two purses cue a recipient comparison. The collection charge reverses which quote pays more. |
-| The weekly basket (`basket`) | ribbon | 41 / 3 | 6 | 0 / 0 | 0.9995 | Groceries and a worksheet show the rise from 13 to 15, about 15.4 percent. |
-
-### Society
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| Election night desk (`report`) | columns | 58 / 3 | 8 | 0 / 9 | 0.9988 | The ballot box marks a fictional count. Rejoined the split thousands label and checked the change from 1,000 to 937. |
-| A form for everyone (`access`) | sequence | 47 / 3 | 7 | 0 / 0 | 0.9982 | The clipboard and form controls separate input, error recovery and a participant decision. |
-| Who owns the story? (`memory`) | ribbon | 33 / 3 | 6 | 0 / 0 | 0.9994 | A photo and speech bubbles connect consent, the edit, credit choice and a later change of mind. |
-| A volunteer language desk (`welcome`) | talk | 43 / 3 | 7 | 0 / 0 | 0.9992 | The counter bell introduces language choices. The shift adds up to two hours with time to open and close. |
-| After the winter games (`stadium`) | cards | 45 / 3 | 7 | 0 / 8 | 0.9996 | Three venue options follow the stadium illustration. Shared usage and a one-season test precede the final review. |
-
-### Lifestyle
-
-| Example | Composition | Branches / levels | Pictures | Tasks / slides | Print | Reading check |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| An overnight train (`rail`) | ribbon | 57 / 3 | 8 | 0 / 0 | 0.9991 | Departure at 21:40 and arrival at 07:10 next day give the stated nine and a half hours. |
-| One bag, three dinners (`supper`) | petals | 35 / 3 | 6 | 0 / 0 | 0.9996 | Three meals account for two leeks and three potatoes, with a shopping review after dinner. |
-| The clothes exchange (`wardrobe`) | cards | 45 / 3 | 7 | 0 / 0 | 0.9994 | The two jackets lead to sorting, accessible space, three guests and a plan for unclaimed items. |
-| Cup final at home (`watch`) | talk | 20 / 2 | 5 | 0 / 0 | 0.9998 | TV, captions and a quiet room leave a clear choice for guests as well as a departure plan. |
-| A village sketch walk (`village`) | wings | 18 / 2 | 5 | 0 / 0 | 0.9997 | The sketchbook opens three page prompts. The finished walk includes a place, date and sound. |
+| Example | Branches | Levels | Icons | Tasks | Slides | Reading check |
+|---|---:|---:|---:|---:|---:|---|
+| My path after SPM (`spm`) | 62 | 4 | 3 | 0 | 0 | Compare all three paths. Change the confirmed aid in the worksheet and check which routes fit the family limit. |
+| Catching up after a missed school term (`catchup`) | 48 | 3 | 6 | 5 | 0 | Move the second study block back by one day in Time Map and check what happens to revision week. |
+| Power and guilt in Macbeth (`macbeth`) | 46 | 3 | 4 | 0 | 6 | Follow the links between guilt and power. Present the scene that best supports your interpretation. |
+| A science roadshow for schools without labs (`roadshow`) | 54 | 3 | 7 | 6 | 7 | Group two more experiments on the board. Tag the pair you could test at a school without a lab. |
+| AI in our assignments • student council meeting (`assignments`) | 44 | 3 | 7 | 0 | 0 | Read the council’s comments. Add one example of AI assistance you would want a classmate to disclose. |
+| A student business to fund our debate trip (`debateTrip`) | 58 | 4 | 3 | 0 | 0 | Change the batch budget. Check which product can meet both the upfront limit and the fundraising target. |
+| Keeping the student magazine free and independent (`magazine`) | 52 | 3 | 6 | 0 | 0 | Move a funding idea into a new group and link it to the editorial risk it might create. |
+| Why our student design studio lost customers (`studio`) | 38 | 3 | 6 | 0 | 0 | Compare the votes with lost enquiries. Add a comment explaining which change you would try first. |
+| Running a second-hand textbook exchange as a business (`bookSwap`) | 44 | 3 | 5 | 9 | 0 | Move the catalogue deadline in Project Management. Check whether buyers could still collect books on sale day. |
+| Pitching a calculator rental service (`calculators`) | 44 | 3 | 5 | 0 | 7 | Change the number of paid loans. Rehearse the pitch using the revised break-even point. |
+| Reading the Earth’s moving plates (`plates`) | 48 | 4 | 5 | 0 | 7 | Rotate the 3D Map to find the mountain. Follow the plate movements that could build one. |
+| Energy on a roller coaster (`coaster`) | 46 | 3 | 5 | 0 | 7 | Change the starting height and predict the speed change. Check the energy left at the second hill. |
+| Finding a planet we cannot see (`transit`) | 46 | 3 | 7 | 0 | 7 | Edit the brightness sketch to add a fourth dip. Present your prediction before explaining it. |
+| Predicting compounds from the periodic table (`ions`) | 47 | 3 | 6 | 0 | 7 | Collapse the worked compounds. Predict a formula from the ion charges before expanding it again. |
+| Our science club investigates falling fish counts (`lake`) | 46 | 4 | 4 | 0 | 0 | Follow the evidence links. Mark the observation that would best distinguish two competing explanations. |
+| Choosing a laptop for my schoolwork and creative projects (`laptops`) | 68 | 4 | 4 | 0 | 0 | Add RM200 to the refurbished laptop’s extras. Compare the new total with the limit and the video requirement. |
+| Designing an accessible campus guide with blind students (`campus`) | 52 | 3 | 6 | 0 | 0 | Edit the route sketch to mark a confusing turn. Group nonvisual cues a student could test there. |
+| How a browser builds a web page (`browser`) | 48 | 3 | 5 | 0 | 7 | Follow the page from address to screen. Hide one stage and explain what would be missing. |
+| Building a revision app that works offline (`offline`) | 59 | 3 | 7 | 10 | 0 | Delay the code task by three days and inspect which classroom checks depend on the shared deadline. |
+| Why our school livestream went silent (`livestream`) | 49 | 3 | 9 | 4 | 0 | Follow the hall and online sound paths. Comment on the winning fix, then check Friday’s rehearsal in Time Map. |
+| Geography challenge • our disappearing beach (`beach`) | 58 | 4 | 3 | 0 | 0 | Trace the links from shoreline evidence to a proposed response. Flag what the next survey must check. |
+| Eco-club challenge • reconnecting a divided forest (`corridor`) | 48 | 3 | 6 | 0 | 0 | Connect two habitat ideas across the road. Explain how an animal could reach the other forest. |
+| How El Niño reshapes Pacific weather (`pacific`) | 57 | 4 | 5 | 0 | 6 | Use the 3D objects to locate rain and ocean branches. Present the chain from winds to rainfall. |
+| Turning unused school grounds into a wildlife garden (`garden`) | 45 | 3 | 7 | 11 | 0 | Move planting after approval. Check how many weeks remain for observations before handover. |
+| Sports practice and stargazing on one campus (`stargazing`) | 44 | 3 | 7 | 0 | 0 | Add an objection from each club and mark the compromise both could test on the same evening. |
+| Why students are dropping out of school sport (`sport`) | 44 | 4 | 6 | 0 | 0 | Group reasons for leaving sport. Mark a possible cause and link it to evidence that would test it. |
+| Sleep, attention and long-term memory (`sleep`) | 46 | 3 | 6 | 0 | 7 | Follow the links from attention to recall. Hide the explanation and rehearse it from memory. |
+| An exam-pressure support week run by students (`support`) | 47 | 3 | 6 | 8 | 0 | Inspect the Wednesday session and its staff dependency. Decide what can go ahead if that room closes. |
+| A student workshop on body image and online advertising (`bodyImage`) | 46 | 3 | 5 | 0 | 7 | Use the speaker notes to pause before the advertising reveal. Invite the audience to identify a crop. |
+| A canteen that works for more students (`canteen`) | 57 | 3 | 7 | 0 | 0 | Sort suggestions by who benefits. Tag one combination that helps two groups at lunch. |
+| My first term as a club president (`president`) | 56 | 3 | 7 | 7 | 0 | Open Organisational Chart to review shared duties. In Time Map check who will handle the showcase. |
+| Choosing a school-holiday work placement (`placement`) | 52 | 4 | 5 | 0 | 0 | Change the importance of reliable travel in Radial Map and reconsider both placements using the same criteria. |
+| Giving my first whole-school talk (`speech`) | 47 | 3 | 6 | 9 | 0 | Move the venue rehearsal and check the remaining time before the whole-school talk. |
+| My career interests and my family’s expectations (`career`) | 50 | 3 | 5 | 0 | 0 | Connect a family concern to a small experiment that could give both sides evidence. |
+| Writing a scholarship essay with evidence (`scholarship`) | 44 | 3 | 4 | 0 | 6 | Move a piece of evidence in the outline. Present the revised argument without reading the whole essay. |
+| Producing our school yearbook (`yearbook`) | 51 | 3 | 6 | 11 | 0 | Delay photography by three days. Check the proof deadline and rebalance the 64 pages in the worksheet. |
+| Planning a two-day geography field trip (`fieldTrip`) | 51 | 3 | 8 | 8 | 0 | Change the bus quotation. Check the remaining funds before moving the booking milestone. |
+| Our graduation celebration lost its sponsor (`graduation`) | 56 | 4 | 7 | 4 | 0 | Recalculate the funding gap. Find the vote and follow the tasks that must wait for approval. |
+| How should we spend our student council grant? (`grant`) | 67 | 4 | 5 | 5 | 0 | Increase the volunteer hours needed by one proposal. Check the pairs against 100 hours before the vote. |
+| Co-hosting an interschool robotics league (`robotics`) | 48 | 3 | 8 | 12 | 0 | Check the equipment deadline and practice dependencies. Find who handles appeals in the organisational chart. |
+| A world where people trade memories (`memories`) | 46 | 3 | 8 | 0 | 0 | Connect a rule about copying memories to a contradiction. Turn the conflict into a new story seed. |
+| A mystery told across three generations (`mystery`) | 48 | 3 | 5 | 0 | 7 | Compare the real sequence with the order of the acts. Follow the clue that makes the reveal fair. |
+| Our student documentary about the last cinema in town (`cinema`) | 55 | 3 | 5 | 0 | 7 | Reorder two scenes in the presentation and check when the audience learns why the cinema matters. |
+| Designing our school’s multicultural arts festival identity (`festival`) | 65 | 4 | 6 | 0 | 0 | Change the festival sketch, then group possible designs by how well they work on small tickets. |
+| Our band’s first audition went badly (`band`) | 46 | 3 | 8 | 0 | 0 | Read the rehearsal comments and add one listening test that would tell the band if its timing improved. |
+| Why trade when one country makes both goods faster? (`trade`) | 44 | 4 | 4 | 0 | 6 | Change the exchange price from three desks to four. Compare both islands’ gains before presenting. |
+| Can we reduce the morning traffic outside school? (`traffic`) | 60 | 4 | 5 | 0 | 0 | Change the overlap from 20 to 30 trips. Check whether the gate still meets its target. |
+| Why interest rates matter to students and families (`rates`) | 44 | 3 | 5 | 0 | 7 | Change the borrower’s new rate. Compare the change in interest with the fixed-rate example. |
+| Automation and the jobs awaiting school leavers (`automation`) | 46 | 3 | 5 | 0 | 7 | Restore paid hours to 1,000 and compare productivity. Revise the claim in your presentation. |
+| Does hosting an interschool championship pay off? (`championship`) | 50 | 3 | 8 | 0 | 0 | Change sponsorship in the worksheet. Compare the school balance with extra sales before voting. |
+| Cyberbullying in our class group chat (`groupChat`) | 42 | 3 | 5 | 0 | 0 | Follow the support and reporting routes. Mark the point where a trusted adult should help. |
+| A class debate on voting at sixteen (`vote`) | 47 | 3 | 5 | 0 | 7 | Rehearse both sides of the debate. Add a counterexample to the argument you find strongest. |
+| Public spaces where teenagers belong (`publicSpace`) | 61 | 3 | 6 | 0 | 0 | Group suggestions by who can use them free of charge. Link a shared space to a bad-weather option. |
+| Rethinking our school uniform rules (`uniform`) | 48 | 3 | 7 | 0 | 0 | Add a comment from a family worried about costs. Compare it with the reasons for the council’s vote. |
+| Access to period supplies at school (`supplies`) | 48 | 3 | 7 | 8 | 0 | Change the restocking date. Inspect who checks access during the pilot and who reviews feedback. |
+| A family move abroad before my exams (`moving`) | 63 | 4 | 5 | 0 | 0 | Compare the three options against exam dates. Mark one question your family must settle before deciding. |
+| Running a charity esports tournament with friends (`esports`) | 57 | 3 | 7 | 11 | 0 | Extend the group rounds by 20 minutes. Check the four-hour window and recalculate the donation target. |
+| Starting a creative channel without giving up my private life (`channel`) | 52 | 3 | 5 | 9 | 0 | Move the editing block and its review together. Check what stays private before sharing. |
+| A family agreement on chores during exam season (`chores`) | 58 | 3 | 9 | 5 | 0 | Change the laundry assignment for one week and use comments to record a fair swap. |
+| Finding study space in a crowded home (`studySpace`) | 55 | 3 | 6 | 0 | 0 | Group ideas by space and time. Link two that let family members share the same room. |

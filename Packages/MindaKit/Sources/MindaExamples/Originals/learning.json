@@ -1,568 +1,1400 @@
 [
   {
-    "id": "tutor",
+    "id": "spm",
     "field": "learning",
-    "title": "Test an AI tutor",
-    "purpose": "Compare hints with an independent attempt at the same math problem.",
-    "alt": "A small teal robot peers over a workbook as a pencil adds a branch to a colorful mind map.",
-    "art": "tutor",
-    "intro": "A jar holds 24 buttons. Three quarters are blue. Jo takes away one third of the blue buttons. How many blue buttons remain? Try this on paper before reading the hints. Work with a partner who can keep the answer covered.",
+    "title": "My path after SPM",
+    "center": "Which path after SPM?",
+    "purpose": "An affordable shortlist, unanswered questions and a backup application.",
+    "alt": "Three paths lead from a graduation cap to two schools and a design pencil.",
+    "art": "spm",
+    "intro": "I like both engineering and product design. My family can contribute RM12,000 towards my next qualification. Which of the three routes I am considering keeps a future I actually want open?",
+    "insight": "Write down my limits before I see a glossy prospectus. Use one set of questions for all three routes. A course that fails a must-have cannot win on points for other features.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Replace the sample routes and costs with your own offers. Add a fourth route by copying the same six questions.",
+    "activity": "Compare all three paths. Change the confirmed aid in the worksheet and check which routes fit the family limit.",
+    "views": [
+      "Radial Map"
+    ],
+    "refs": [
+      {
+        "title": "Malaysian Qualifications Register",
+        "url": "https://www2.mqa.gov.my/Mqr/English/ecarianakr.cfm"
+      },
+      {
+        "title": "Kementerian Pendidikan Malaysia • Tingkatan 6",
+        "url": "https://www.moe.gov.my/latar-belakang"
+      }
+    ],
+    "composition": "columns",
+    "profile": 2,
     "palette": "Boardwalk",
     "typography": "Humanist",
-    "profile": 2,
-    "presentation": "Ask each pair to name a hint they would keep and one they would rewrite. End with a different fraction problem, without a tutor.",
-    "sections": [
+    "links": [
       {
-        "label": "First attempt",
-        "note": "Draw the jar. Give the buttons two shapes so the diagram also works without color. Keep your first attempt even if you change your mind.",
-        "object": "pencil",
-        "items": [
-          { "label": "24 buttons", "icon": "industries.mathematics" },
-          {
-            "label": "Four groups",
-            "children": [
-              { "label": "Six in each" },
-              { "label": "Three blue groups" }
-            ]
-          },
-          { "label": "First answer" },
-          {
-            "label": "Confidence",
-            "children": [
-              { "label": "Sure" },
-              { "label": "Unsure" }
-            ]
-          }
-        ]
+        "source": 5,
+        "target": 35,
+        "why": "Until there is a written award, the foundation route exceeds the family limit."
       },
       {
-        "label": "Ask for a hint",
-        "note": "Use this sample request on a card. Let a partner play the tutor and decide how much to reveal. No online service is needed.",
-        "object": "monitor",
-        "items": [
-          { "label": "One question", "icon": "people.chat" },
-          { "label": "No result yet" },
-          { "label": "Show the groups" },
-          { "label": "Wait for my turn" },
-          {
-            "label": "Second clue",
-            "children": [
-              { "label": "What is the whole?" },
-              { "label": "Which set shrinks?" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Spot the trap",
-        "note": "A sample reply says to remove eight because one third of 24 is eight. Ask what that calculation measures. A true statement can answer the wrong question.",
-        "object": "bulb",
-        "items": [
-          {
-            "label": "Sample reply",
-            "icon": "symbols.bang",
-            "children": [
-              { "label": "Remove eight" },
-              { "label": "From which set?" }
-            ]
-          },
-          {
-            "label": "List the sets",
-            "children": [
-              { "label": "All buttons" },
-              { "label": "Blue buttons" }
-            ]
-          },
-          { "label": "Circle the noun" },
-          { "label": "Rewrite the hint" }
-        ]
-      },
-      {
-        "label": "Check the result",
-        "note": "The blue set starts at 18. Taking one third of 18 removes six blue buttons. Check the remaining twelve by grouping the blue buttons in three equal piles.",
-        "object": "target",
-        "items": [
-          {
-            "label": "Blue at first",
-            "children": [
-              { "label": "18 buttons" }
-            ]
-          },
-          {
-            "label": "Remove one pile",
-            "children": [
-              { "label": "Six buttons" }
-            ]
-          },
-          {
-            "label": "12 remain",
-            "box": true,
-            "icon": "symbols.tick"
-          },
-          {
-            "label": "Check backwards",
-            "children": [
-              { "label": "12 plus 6" },
-              { "label": "18 blue" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Compare routes",
-        "note": "Put the two sheets side by side. Mark the step where a clue changed the strategy. A faster finish by itself does not show that the idea stuck.",
-        "object": "book",
-        "items": [
-          { "label": "First drawing" },
-          { "label": "New step", "icon": "documents.notepad" },
-          { "label": "Time spent" },
-          {
-            "label": "What helped?",
-            "children": [
-              { "label": "A question" },
-              { "label": "A diagram" },
-              { "label": "Extra practice" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Try it alone",
-        "note": "Start with 30 beads. Two fifths are red. Give away half of the red beads. Explain why six red beads are left and invent a problem where the whole changes twice.",
-        "object": "cap",
-        "items": [
-          { "label": "30 beads" },
-          { "label": "Two fifths red" },
-          { "label": "Half given away" },
-          { "label": "Explain six", "icon": "people.graduatemale" },
-          { "label": "Trade problems" }
-        ]
+        "source": 2,
+        "target": 46,
+        "why": "Entry and credit transfer are different questions. Ask separately how far the diploma would take me."
       }
     ],
-    "composition": "wings"
-  },
-  {
-    "id": "voices",
-    "field": "learning",
-    "title": "Words we share",
-    "purpose": "Make a bilingual, intergenerational dictionary of one street.",
-    "alt": "Two speech bubbles meet over the pages of a pocket dictionary.",
-    "art": "voices",
-    "intro": "At the morning market a grandparent and a child use different names for the same soft bread roll. Design a pocket dictionary that lets both voices be heard. You can start with a word you use at home.",
-    "palette": "Spice Market",
-    "typography": "Book Club",
-    "profile": 1,
+    "work": [],
     "sections": [
       {
-        "label": "Collect",
-        "note": "Walk the length of one street with someone from another generation. Each person points out one thing they would like to name in both languages.",
-        "object": "book",
-        "items": [
-          { "label": "Bakery", "icon": "places.home" },
-          { "label": "Bus stop" },
-          { "label": "Fruit cart" },
-          { "label": "Corner café" }
-        ]
-      },
-      {
-        "label": "Listen",
-        "note": "Ask for a sentence in context. Get permission before saving a voice or name. A handwritten example works just as well as a recording.",
-        "object": "speaker",
-        "items": [
-          { "label": "Who says it?", "icon": "people.pair" },
-          { "label": "Everyday phrase" },
-          { "label": "Tone of voice" },
-          { "label": "Local spelling" }
-        ]
-      },
-      {
-        "label": "Pair the words",
-        "note": "Put the two versions beside a small drawing. Leave room for a word that needs a sentence of explanation. Try a card for the bread roll first.",
-        "object": "pencil",
-        "items": [
-          { "label": "Bread roll" },
-          { "label": "Home language" },
-          { "label": "Street language" },
-          { "label": "Sketch", "icon": "art.brush" },
-          { "label": "Extra meaning" }
-        ]
-      },
-      {
-        "label": "Give it back",
-        "note": "Let each speaker correct their card and choose a credit. Share a paper copy with the people who contributed. Keep a list of changes for a second edition.",
-        "object": "envelope",
-        "items": [
-          { "label": "Read it aloud" },
-          { "label": "Correct together", "icon": "symbols.tick" },
-          { "label": "Credit line" },
-          { "label": "One copy each" }
-        ]
-      }
-    ],
-    "composition": "talk"
-  },
-  {
-    "id": "eclipse",
-    "field": "learning",
-    "title": "Follow the shadow",
-    "purpose": "Reconstruct the August 2026 eclipse using a classroom globe and published images.",
-    "alt": "A dark disc covers the Sun and leaves a bright rim above a small globe.",
-    "art": "eclipse",
-    "intro": "Rebuild the path of the 12 August 2026 total solar eclipse on a tabletop. Use a globe, a model Moon and archived images from the day. The aim is to explain why people in different places saw different things.",
-    "palette": "Night Train",
-    "typography": "Swiss",
-    "profile": 2,
-    "presentation": "Invite one group to move the model Moon while another group predicts what changes for an observer at a fixed location. End with a limitation of the model.",
-    "sections": [
-      {
-        "label": "Locate the event",
-        "note": "Find the track on a published eclipse map. Pick three places along it and one place outside it. Keep an empty space for local time at each point.",
-        "object": "globe",
-        "items": [
-          { "label": "12 August 2026", "icon": "calendar.calendar_blank" },
-          {
-            "label": "Track",
-            "children": [
-              { "label": "Greenland" },
-              { "label": "Iceland" },
-              { "label": "Spain" }
-            ]
-          },
-          { "label": "Atlantic crossing" },
-          { "label": "Comparison site", "icon": "places.earth" }
-        ]
-      },
-      {
-        "label": "Build a model",
-        "note": "Use a small ball between a desk lamp and a globe in a dim classroom. Try different distances until the shadow has a dark core and a lighter edge.",
-        "object": "moon",
+        "label": "What must the route do?",
+        "note": "Treat a limit as a reason to rule a route out before ranking it.",
         "items": [
           {
-            "label": "Lamp",
-            "children": [
-              { "label": "Light source" }
-            ]
-          },
-          {
-            "label": "Small ball",
-            "children": [
-              { "label": "Model Moon" }
-            ]
-          },
-          {
-            "label": "Globe",
-            "children": [
-              { "label": "Observer dots" }
-            ]
-          },
-          {
-            "label": "Shadow",
+            "label": "Future study",
             "icon": "symbols.magnify",
             "children": [
-              { "label": "Dark core" },
-              { "label": "Soft edge" }
+              {
+                "label": "At least one degree I want"
+              },
+              {
+                "label": "Required maths and science subjects"
+              }
+            ]
+          },
+          {
+            "label": "Money",
+            "children": [
+              {
+                "label": "RM12,000 family limit"
+              },
+              {
+                "label": "Count fees, travel and materials"
+              },
+              {
+                "label": "Exclude unconfirmed aid"
+              }
+            ]
+          },
+          {
+            "label": "How I learn",
+            "children": [
+              {
+                "label": "Projects or exams?"
+              },
+              {
+                "label": "Time for independent work"
+              }
+            ]
+          },
+          {
+            "label": "Flexibility",
+            "children": [
+              {
+                "label": "Can I change subject?"
+              },
+              {
+                "label": "What if I pause my studies?"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
+      },
+      {
+        "label": "Three possible routes",
+        "note": "Count only aid already confirmed in writing. Negative amounts in the last column mean money left over.",
+        "items": [
+          {
+            "label": "Form Six • STPM",
+            "icon": "documents.checklist",
+            "box": true,
+            "children": [
+              {
+                "label": "Cost to next qualification",
+                "children": [
+                  {
+                    "label": "RM4,000 estimate"
+                  }
+                ]
+              },
+              {
+                "label": "Progression",
+                "children": [
+                  {
+                    "label": "Check both target degrees"
+                  }
+                ]
+              },
+              {
+                "label": "Learning style",
+                "children": [
+                  {
+                    "label": "Subject study and exams"
+                  }
+                ]
+              },
+              {
+                "label": "Main uncertainty",
+                "children": [
+                  {
+                    "label": "Available subject combination"
+                  }
+                ]
+              },
+              {
+                "label": "Current status",
+                "children": [
+                  {
+                    "label": "Within budget, check subjects"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Foundation programme",
+            "box": true,
+            "children": [
+              {
+                "label": "Cost to next qualification",
+                "children": [
+                  {
+                    "label": "RM15,000 estimate"
+                  }
+                ]
+              },
+              {
+                "label": "Progression",
+                "children": [
+                  {
+                    "label": "Linked degree to confirm"
+                  }
+                ]
+              },
+              {
+                "label": "Learning style",
+                "children": [
+                  {
+                    "label": "Focused preparation"
+                  }
+                ]
+              },
+              {
+                "label": "Main uncertainty",
+                "children": [
+                  {
+                    "label": "RM3,000 aid pending"
+                  }
+                ]
+              },
+              {
+                "label": "Current status",
+                "children": [
+                  {
+                    "label": "Over budget without aid"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Diploma programme",
+            "box": true,
+            "children": [
+              {
+                "label": "Cost to next qualification",
+                "children": [
+                  {
+                    "label": "RM11,500 estimate"
+                  }
+                ]
+              },
+              {
+                "label": "Progression",
+                "children": [
+                  {
+                    "label": "Check entry and credit transfer"
+                  }
+                ]
+              },
+              {
+                "label": "Learning style",
+                "children": [
+                  {
+                    "label": "Studio and practical work"
+                  }
+                ]
+              },
+              {
+                "label": "Main uncertainty",
+                "children": [
+                  {
+                    "label": "Time remaining to degree"
+                  }
+                ]
+              },
+              {
+                "label": "Current status",
+                "children": [
+                  {
+                    "label": "Within budget, check progression"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sheet": [
+          [
+            "Route",
+            "Cost RM",
+            "Aid RM",
+            "Over 12000"
+          ],
+          [
+            "Form Six",
+            "4000",
+            "0",
+            "=B2-C2-12000"
+          ],
+          [
+            "Foundation",
+            "15000",
+            "0",
+            "=B3-C3-12000"
+          ],
+          [
+            "Diploma",
+            "11500",
+            "0",
+            "=B4-C4-12000"
+          ]
+        ]
+      },
+      {
+        "label": "Before I accept",
+        "note": "Keep a backup application open while a college confirms credit transfer.",
+        "items": [
+          {
+            "label": "This week",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Ask both universities about accepted routes"
+              },
+              {
+                "label": "Check the qualifications register if relevant"
+              }
+            ]
+          },
+          {
+            "label": "Family review",
+            "children": [
+              {
+                "label": "Compare total time and cost to degree"
+              },
+              {
+                "label": "Include any extra year"
+              }
+            ]
+          },
+          {
+            "label": "Decide",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Remove routes that fail a must-have"
+              },
+              {
+                "label": "Rank the remaining choices"
+              },
+              {
+                "label": "Keep one backup"
+              }
+            ]
+          },
+          {
+            "label": "Before each deadline",
+            "children": [
+              {
+                "label": "Record required documents"
+              },
+              {
+                "label": "Apply while answers are pending if allowed"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
+      }
+    ]
+  },
+  {
+    "id": "catchup",
+    "field": "learning",
+    "title": "Catching up after a missed school term",
+    "center": "Eight weeks to catch up",
+    "purpose": "A weekly recovery plan with a way to recover from a bad week.",
+    "alt": "A clock and a calendar mark time beside a tilted study notebook.",
+    "art": "catchup",
+    "intro": "I missed most of a term. I have eight extra hours each week, three subjects at risk and current homework that cannot wait. Where should I start?",
+    "insight": "The biggest pile of missed work may have little bearing on next week’s lesson. Trace which gaps block later topics before dividing up the hours.",
+    "use": "Personal & career planning",
+    "reuse": "Enter your available time, one recent test per subject and the next topics your teachers plan to cover.",
+    "activity": "Move the second study block back by one day in Time Map and check what happens to revision week.",
+    "views": [
+      "Time Map",
+      "Radial Map"
+    ],
+    "refs": [],
+    "composition": "wings",
+    "profile": 1,
+    "palette": "Spice Market",
+    "typography": "Book Club",
+    "links": [
+      {
+        "source": 4,
+        "target": 31,
+        "why": "The same maths gap is holding back two subjects. Clearing it makes two later tasks possible."
+      },
+      {
+        "source": 23,
+        "target": 43,
+        "why": "Leave this hour unbooked until the Friday check reveals where it helps most."
+      }
+    ],
+    "work": [
+      {
+        "node": 25,
+        "owner": "Me",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [],
+        "resource": "Catch-up notebook",
+        "notes": "Rebuild equations • Check units • Sketch a history timeline"
+      },
+      {
+        "node": 29,
+        "owner": "Me",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-02-05 09:00:00",
+        "after": [
+          25
+        ],
+        "resource": "Catch-up notebook",
+        "notes": "Plot real data • Interpret speed graphs • Write cause-and-effect paragraphs"
+      },
+      {
+        "node": 33,
+        "owner": "Me",
+        "starts": "2027-02-08 09:00:00",
+        "ends": "2027-02-19 09:00:00",
+        "after": [
+          29
+        ],
+        "resource": "Catch-up notebook",
+        "notes": "Timed mixed questions • Review errors with teachers"
+      },
+      {
+        "node": 36,
+        "owner": "Me",
+        "starts": "2027-02-22 09:00:00",
+        "ends": "2027-02-26 09:00:00",
+        "after": [
+          33
+        ],
+        "resource": "Catch-up notebook",
+        "notes": "Redo the hardest questions unaided • Finish outstanding work"
+      },
+      {
+        "node": 40,
+        "owner": "Study partner",
+        "starts": "2027-02-26 09:00:00",
+        "ends": "2027-02-26 09:00:00",
+        "after": [
+          36
+        ],
+        "resource": "Catch-up notebook",
+        "notes": "Two new questions per weak skill • Explain errors in my own words"
+      }
+    ],
+    "sections": [
+      {
+        "label": "What is blocking me?",
+        "note": "Start with a missed skill. A percentage alone cannot tell you which lesson to repeat.",
+        "items": [
+          {
+            "label": "Maths • 42%",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Algebra gaps"
+              },
+              {
+                "label": "Equations needed for graphs"
+              }
+            ]
+          },
+          {
+            "label": "Physics • 51%",
+            "children": [
+              {
+                "label": "Units and graphs"
+              },
+              {
+                "label": "Struggling with speed problems"
+              }
+            ]
+          },
+          {
+            "label": "History • 58%",
+            "children": [
+              {
+                "label": "Know dates"
+              },
+              {
+                "label": "Cannot explain causes"
+              }
+            ]
+          }
+        ],
+        "finish": "road"
+      },
+      {
+        "label": "Where the hours come from",
+        "note": "Protect rest and fixed commitments before dividing the hours that really remain.",
+        "items": [
+          {
+            "label": "Fixed commitments",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Current classes"
+              },
+              {
+                "label": "Homework"
+              },
+              {
+                "label": "Saturday family duties"
+              }
+            ]
+          },
+          {
+            "label": "Extra time",
+            "children": [
+              {
+                "label": "Four one-hour afternoons"
+              },
+              {
+                "label": "Two two-hour weekend blocks"
+              }
+            ]
+          },
+          {
+            "label": "Allocation",
+            "children": [
+              {
+                "label": "Maths 3 hours"
+              },
+              {
+                "label": "Physics 2 hours"
+              },
+              {
+                "label": "History 2 hours"
+              },
+              {
+                "label": "One hour in reserve"
+              }
             ]
           }
         ]
       },
       {
-        "label": "Change seats",
-        "note": "Hold the globe still. Move the small ball slowly and follow where its shadow lands. Sketch what a camera at each observer dot might have recorded.",
-        "object": "compass",
+        "label": "Eight-week route",
+        "note": "Show a classmate what you can solve unaided at the end of each block.",
         "items": [
-          { "label": "Under the core" },
-          { "label": "Near the edge" },
-          { "label": "Outside the shadow" },
-          { "label": "First sketch", "icon": "documents.picture" },
-          { "label": "Compare partners" }
-        ]
-      },
-      {
-        "label": "Read the archive",
-        "note": "Choose photographs with a location, a timestamp and a named photographer. Put each image beside the relevant sketch. Label illustrations separately.",
-        "object": "camera",
-        "items": [
-          { "label": "Photo credit" },
-          { "label": "Place" },
           {
-            "label": "Timestamp",
+            "label": "Weeks 1–2",
             "icon": "hardware.clock",
             "children": [
-              { "label": "Time zone" },
-              { "label": "Same time scale" }
+              {
+                "label": "Rebuild equations"
+              },
+              {
+                "label": "Check units"
+              },
+              {
+                "label": "Sketch a history timeline"
+              }
             ]
           },
           {
-            "label": "Sun’s shape",
+            "label": "Weeks 3–5",
             "children": [
-              { "label": "Disc" },
-              { "label": "Crescent" },
-              { "label": "Bright rim" }
+              {
+                "label": "Plot real data"
+              },
+              {
+                "label": "Interpret speed graphs"
+              },
+              {
+                "label": "Write cause-and-effect paragraphs"
+              }
+            ]
+          },
+          {
+            "label": "Weeks 6–7",
+            "children": [
+              {
+                "label": "Timed mixed questions"
+              },
+              {
+                "label": "Review errors with teachers"
+              }
+            ]
+          },
+          {
+            "label": "Week 8",
+            "children": [
+              {
+                "label": "Redo the hardest questions unaided"
+              },
+              {
+                "label": "Finish outstanding work"
+              }
             ]
           }
-        ]
+        ],
+        "finish": "road",
+        "object": "calendar"
       },
       {
-        "label": "Explain variation",
-        "note": "The apparent positions of the Moon and Sun vary with the observer’s position. Use the model to distinguish a site with totality from a site with only partial coverage.",
-        "object": "bulb",
-        "items": [
-          { "label": "Line of sight" },
-          {
-            "label": "Coverage",
-            "children": [
-              { "label": "Total" },
-              { "label": "Partial" }
-            ]
-          },
-          { "label": "Changing position" },
-          { "label": "Time in shadow", "icon": "hardware.stopwatch" }
-        ]
-      },
-      {
-        "label": "Test the limits",
-        "note": "The desk lamp is nearby and the sizes and distances are distorted. Name one prediction the model supports and one measurement that needs better evidence.",
-        "object": "target",
+        "label": "Friday check",
+        "note": "Use Friday’s work to change next week’s plan. Do not fill every spare hour to repay a lost day.",
         "items": [
           {
-            "label": "Scale",
-            "icon": "symbols.bang",
+            "label": "Evidence",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "Sizes" },
-              { "label": "Distances" }
+              {
+                "label": "Two new questions per weak skill"
+              },
+              {
+                "label": "Explain errors in my own words"
+              }
             ]
           },
-          { "label": "Nearby lamp" },
-          { "label": "Weather in photos" },
-          { "label": "Better evidence" },
           {
-            "label": "Exit sketch",
-            "box": true
+            "label": "If still stuck",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Use the reserve hour"
+              },
+              {
+                "label": "Take one worked attempt to class"
+              }
+            ]
+          },
+          {
+            "label": "If I lose a day",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Protect the next prerequisite"
+              },
+              {
+                "label": "Move extra practice to next week"
+              }
+            ]
           }
-        ]
+        ],
+        "tag": "Review"
       }
-    ],
-    "composition": "orbit"
+    ]
   },
   {
-    "id": "evidence",
+    "id": "macbeth",
     "field": "learning",
-    "title": "Check a viral photo",
-    "purpose": "Walk a class through a surprising image before sharing it.",
-    "alt": "A magnifying glass enlarges the peaks in a photograph of snow-capped mountains.",
-    "art": "evidence",
-    "intro": "A group chat claims a mountain outside town turned blue overnight. The attached picture is dramatic. Your class has ten minutes to decide whether the caption is ready for the school paper. Treat the scenario as fictional.",
+    "title": "Power and guilt in Macbeth",
+    "center": "Why does Macbeth fall?",
+    "purpose": "A revision index of scenes, recurring images and competing interpretations.",
+    "alt": "A crown and a dagger lie on a page beside a red handprint.",
+    "art": "macbeth",
+    "intro": "My literature exam may ask about ambition, guilt or fate. I need to find the right scene quickly and explain how it supports more than one interpretation.",
+    "insight": "One index follows events, another follows ideas. The same scene can serve two essay questions, so keep its location and link it to the relevant themes.",
+    "use": "Studying & book notes",
+    "reuse": "Choose a different character. Add a scene that challenges your interpretation before planning the answer.",
+    "activity": "Follow the links between guilt and power. Present the scene that best supports your interpretation.",
+    "views": [
+      "Bubble Web",
+      "Presentation"
+    ],
+    "refs": [
+      {
+        "title": "Folger Shakespeare Library • Macbeth",
+        "url": "https://www.folger.edu/explore/shakespeares-works/macbeth/read/"
+      }
+    ],
+    "composition": "cards",
+    "profile": 2,
+    "palette": "Night Train",
+    "typography": "Swiss",
+    "links": [
+      {
+        "source": 4,
+        "target": 41,
+        "why": "His hesitation supplies evidence that he can imagine another course of action."
+      },
+      {
+        "source": 14,
+        "target": 27,
+        "why": "Read the hand-washing gesture beside the earlier murder scene to track how guilt changes."
+      }
+    ],
+    "work": [],
+    "sections": [
+      {
+        "label": "Turning points",
+        "note": "Mark where a prediction turns into a choice Macbeth makes himself.",
+        "items": [
+          {
+            "label": "Act 1 • temptation",
+            "icon": "documents.book",
+            "children": [
+              {
+                "label": "1.3 Predictions"
+              },
+              {
+                "label": "1.7 Macbeth considers refusing"
+              }
+            ]
+          },
+          {
+            "label": "Act 2 • murder",
+            "children": [
+              {
+                "label": "2.1 Imagined dagger"
+              },
+              {
+                "label": "2.2 Duncan is dead"
+              }
+            ]
+          },
+          {
+            "label": "Act 3 • insecurity",
+            "children": [
+              {
+                "label": "3.1 Banquo seen as a threat"
+              },
+              {
+                "label": "3.4 Banquet ghost"
+              }
+            ]
+          },
+          {
+            "label": "Act 4 • certainty",
+            "children": [
+              {
+                "label": "4.1 Apparitions and warnings"
+              }
+            ]
+          },
+          {
+            "label": "Act 5 • collapse",
+            "children": [
+              {
+                "label": "5.1 Sleepwalking"
+              },
+              {
+                "label": "5.8 Final confrontation"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThick",
+        "object": "book"
+      },
+      {
+        "label": "Character contrasts",
+        "note": "Use two reactions to similar pressures to test your interpretation of ambition.",
+        "items": [
+          {
+            "label": "Macbeth",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Hesitates over Duncan"
+              },
+              {
+                "label": "Later arranges violence himself"
+              }
+            ]
+          },
+          {
+            "label": "Lady Macbeth",
+            "children": [
+              {
+                "label": "Urges action"
+              },
+              {
+                "label": "Later relives the crime"
+              }
+            ]
+          },
+          {
+            "label": "Banquo",
+            "children": [
+              {
+                "label": "Also hears predictions"
+              },
+              {
+                "label": "Does not follow Macbeth’s path"
+              }
+            ]
+          }
+        ],
+        "object": "pencil"
+      },
+      {
+        "label": "Images to remember",
+        "note": "Track the meaning of blood from physical evidence to guilt that will not wash away.",
+        "items": [
+          {
+            "label": "Red hand • blood",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "A physical trace"
+              },
+              {
+                "label": "Guilt that seems impossible to wash away"
+              }
+            ]
+          },
+          {
+            "label": "Closed eye • sleep",
+            "children": [
+              {
+                "label": "Peace lost after murder"
+              },
+              {
+                "label": "Disturbed sleep returns in Act 5"
+              }
+            ]
+          },
+          {
+            "label": "Crown • power",
+            "children": [
+              {
+                "label": "Wanted before the murder"
+              },
+              {
+                "label": "Feared lost afterwards"
+              }
+            ]
+          }
+        ],
+        "object": "moon"
+      },
+      {
+        "label": "Build an exam answer",
+        "note": "Choose a short quotation and explain what one of its words adds to your claim.",
+        "items": [
+          {
+            "label": "Question",
+            "icon": "documents.clipboard",
+            "children": [
+              {
+                "label": "Does fate control Macbeth?"
+              }
+            ]
+          },
+          {
+            "label": "Claim",
+            "children": [
+              {
+                "label": "Predictions shape his expectations"
+              }
+            ]
+          },
+          {
+            "label": "Challenge",
+            "children": [
+              {
+                "label": "He can imagine refusing"
+              },
+              {
+                "label": "Banquo responds differently"
+              }
+            ]
+          },
+          {
+            "label": "Judgement",
+            "children": [
+              {
+                "label": "Choose two scenes"
+              },
+              {
+                "label": "Explain how the choices connect them"
+              }
+            ]
+          }
+        ],
+        "object": "cap"
+      }
+    ],
+    "presentation": "Follow the links between guilt and power. Present the scene that best supports your interpretation."
+  },
+  {
+    "id": "roadshow",
+    "field": "learning",
+    "title": "A science roadshow for schools without labs",
+    "center": "Can our science club bring a lab to three schools?",
+    "purpose": "Two linked ideas to test for reach, learning time and cost.",
+    "alt": "A yellow bus carries a book between three schools.",
+    "art": "roadshow",
+    "intro": "Our secondary school science club has six weeks to run hands-on lessons for three nearby schools without labs. Not every student can travel. How could we reach all three?",
+    "insight": "Collect many ways to move equipment, people and ideas. Only after that do we combine proposals and ask which students might still be left out.",
+    "use": "Brainstorming & ideation",
+    "reuse": "Redraw the school routes. Change the number of teachers or available vehicles and build a different pairing.",
+    "activity": "Group two more experiments on the board. Tag the pair you could test at a school without a lab.",
+    "views": [
+      "Brainstorm",
+      "Time Map",
+      "Presentation"
+    ],
+    "refs": [],
+    "composition": "cards",
+    "profile": 3,
     "palette": "Print Studio",
     "typography": "Headline",
-    "profile": 3,
-    "sections": [
+    "links": [
       {
-        "label": "Describe",
-        "note": "Cover the caption first. Write down three details people can point to in the picture. Let a second student describe the same details independently.",
-        "object": "camera",
-        "items": [
-          { "label": "Snow line", "icon": "art.image" },
-          { "label": "Blue slope" },
-          { "label": "Cloud shadow" },
-          { "label": "What is missing?" }
-        ]
+        "source": 3,
+        "target": 29,
+        "why": "A shared calendar tells every school which equipment will arrive before it plans a lesson."
       },
       {
-        "label": "Trace",
-        "note": "Work from a prepared pack of printouts. One shows a travel brochure from last year with a wider version. Decide what that changes about the word overnight.",
-        "object": "clock",
-        "items": [
-          { "label": "Earliest print", "icon": "calendar.calendar_blank" },
-          { "label": "Full frame" },
-          {
-            "label": "Who posted it?",
-            "children": [
-              { "label": "Author" },
-              { "label": "Forwarder" }
-            ]
-          },
-          { "label": "Date conflict", "icon": "symbols.bang" }
-        ]
-      },
-      {
-        "label": "Compare",
-        "note": "Two plausible explanations can fit one blue slope. Look for evidence that could distinguish a color adjustment from lighting, weather or a different location.",
-        "object": "mountain",
-        "items": [
-          { "label": "Ridge outline" },
-          { "label": "Seasonal clues" },
-          {
-            "label": "Possible edits",
-            "children": [
-              { "label": "Crop" },
-              { "label": "Color shift" }
-            ]
-          },
-          { "label": "Matching landmarks", "icon": "symbols.magnify" }
-        ]
-      },
-      {
-        "label": "Question",
-        "note": "Write the first two questions you would ask the photographer. Decide which statements require a person who was actually there.",
-        "object": "speaker",
-        "items": [
-          { "label": "Original file" },
-          { "label": "Where and when?", "icon": "symbols.question" },
-          { "label": "Other witnesses" },
-          {
-            "label": "What changed?",
-            "children": [
-              { "label": "Landscape" },
-              { "label": "Caption" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Publish?",
-        "note": "The old brochure weakens the claim that the color appeared overnight. Write a cautious caption, a reason to hold the story and a visible correction if the claim has already spread.",
-        "object": "flag",
-        "items": [
-          {
-            "label": "Hold the claim",
-            "box": true
-          },
-          { "label": "Explain the gap", "icon": "symbols.comment" },
-          { "label": "Credit the source" },
-          { "label": "Next check" },
-          { "label": "Correction plan" }
-        ]
+        "source": 11,
+        "target": 49,
+        "why": "A shared project succeeds only if each school has a real measurement to contribute."
       }
     ],
-    "composition": "columns"
+    "work": [
+      {
+        "node": 28,
+        "owner": "Host schools",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [],
+        "resource": "Travelling experiment kit",
+        "notes": "Rotating weeks • Theme months • One joint science day"
+      },
+      {
+        "node": 37,
+        "owner": "Roadshow team",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-02-05 09:00:00",
+        "after": [
+          28
+        ],
+        "resource": "Travelling experiment kit",
+        "notes": "Loan trunks + teacher workshop • Teacher hosts, club members demonstrate"
+      },
+      {
+        "node": 40,
+        "owner": "Partner school",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-02-05 09:00:00",
+        "after": [
+          28
+        ],
+        "resource": "Travelling experiment kit",
+        "notes": "Local tools + shared sky observations • Compare three schools’ records"
+      },
+      {
+        "node": 47,
+        "owner": "Attendance lead",
+        "starts": "2027-02-06 09:00:00",
+        "ends": "2027-02-09 09:00:00",
+        "after": [
+          37,
+          40
+        ],
+        "resource": "Travelling experiment kit",
+        "notes": "Who handled equipment? • Who only watched?"
+      },
+      {
+        "node": 50,
+        "owner": "Treasurer",
+        "starts": "2027-02-06 09:00:00",
+        "ends": "2027-02-09 09:00:00",
+        "after": [
+          37,
+          40
+        ],
+        "resource": "Travelling experiment kit",
+        "notes": "Travel per class • Replacement parts"
+      },
+      {
+        "node": 53,
+        "owner": "Teachers",
+        "starts": "2027-02-12 09:00:00",
+        "ends": "2027-02-12 09:00:00",
+        "after": [
+          50,
+          47
+        ],
+        "resource": "Travelling experiment kit",
+        "notes": "Can each group explain its measurements?"
+      }
+    ],
+    "sections": [
+      {
+        "label": "What could travel?",
+        "note": "Test each idea against what would fit on one bus.",
+        "items": [
+          {
+            "label": "Equipment",
+            "icon": "symbols.question",
+            "children": [
+              {
+                "label": "Loan trunks"
+              },
+              {
+                "label": "A mobile observatory"
+              },
+              {
+                "label": "Phone sensor kits"
+              }
+            ]
+          },
+          {
+            "label": "People",
+            "children": [
+              {
+                "label": "Visiting teacher"
+              },
+              {
+                "label": "College volunteers"
+              },
+              {
+                "label": "Travelling technician"
+              }
+            ]
+          },
+          {
+            "label": "Experiences",
+            "children": [
+              {
+                "label": "Shared sky observations"
+              },
+              {
+                "label": "Live demonstrations"
+              },
+              {
+                "label": "Local field sketches"
+              }
+            ]
+          }
+        ],
+        "finish": "pencil",
+        "object": "rocket"
+      },
+      {
+        "label": "What could stay?",
+        "note": "After the bus leaves, what could the next class still use?",
+        "items": [
+          {
+            "label": "At each school",
+            "icon": "people.group",
+            "children": [
+              {
+                "label": "Reusable measuring tools"
+              },
+              {
+                "label": "Locked kit shelf"
+              },
+              {
+                "label": "Student science journal"
+              }
+            ]
+          },
+          {
+            "label": "At a shared centre",
+            "children": [
+              {
+                "label": "Expensive equipment"
+              },
+              {
+                "label": "Spare parts"
+              },
+              {
+                "label": "Teacher and student workshops"
+              }
+            ]
+          },
+          {
+            "label": "In the community",
+            "children": [
+              {
+                "label": "Borrow a hall"
+              },
+              {
+                "label": "Local experts"
+              },
+              {
+                "label": "Parents’ transport ideas"
+              }
+            ]
+          }
+        ],
+        "finish": "dots",
+        "object": "book"
+      },
+      {
+        "label": "Ways to share",
+        "note": "Plan how a teacher would book an activity when two schools want the same day.",
+        "items": [
+          {
+            "label": "Booking",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Rotating weeks"
+              },
+              {
+                "label": "Theme months"
+              },
+              {
+                "label": "One joint science day"
+              }
+            ]
+          },
+          {
+            "label": "When travel fails",
+            "children": [
+              {
+                "label": "Offline activity cards"
+              },
+              {
+                "label": "Shared observation records"
+              },
+              {
+                "label": "Classroom backup kit"
+              }
+            ]
+          }
+        ],
+        "object": "globe"
+      },
+      {
+        "label": "Choose combinations",
+        "note": "Link what travels with what stays. Keep a promising expensive idea for a later trial.",
+        "items": [
+          {
+            "label": "★ Rotation",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Loan trunks + teacher workshop"
+              },
+              {
+                "label": "Teacher hosts, club members demonstrate"
+              }
+            ]
+          },
+          {
+            "label": "★ Remote partner",
+            "icon": "emotions.thumbup",
+            "box": true,
+            "children": [
+              {
+                "label": "Local tools + shared sky observations"
+              },
+              {
+                "label": "Compare three schools’ records"
+              }
+            ]
+          },
+          {
+            "label": "Park for later",
+            "children": [
+              {
+                "label": "Specialist vehicle"
+              },
+              {
+                "label": "Needs a driver and upkeep"
+              }
+            ]
+          }
+        ],
+        "object": "bulb",
+        "tag": "Explore together"
+      },
+      {
+        "label": "Six-week test",
+        "note": "Check what pupils can explain afterwards as well as how many came.",
+        "items": [
+          {
+            "label": "Reach",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Who handled equipment?"
+              },
+              {
+                "label": "Who only watched?"
+              }
+            ]
+          },
+          {
+            "label": "Cost",
+            "children": [
+              {
+                "label": "Travel per class"
+              },
+              {
+                "label": "Replacement parts"
+              }
+            ]
+          },
+          {
+            "label": "Learning",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Can each group explain its measurements?"
+              }
+            ]
+          }
+        ],
+        "object": "calendar"
+      }
+    ],
+    "presentation": "Group two more experiments on the board. Tag the pair you could test at a school without a lab."
   },
   {
-    "id": "visitors",
+    "id": "assignments",
     "field": "learning",
-    "title": "Flower visitors",
-    "purpose": "Turn a pollinator count into a small graph and a fairer question.",
-    "alt": "A bumblebee follows a winding path to the center of a red flower.",
-    "art": "visitors",
-    "intro": "Compare visits to two flower patches during equal observation periods. The tally below is invented for a graphing lesson. Tally each visit. An insect that returns can be counted twice.",
+    "title": "AI in our assignments • student council meeting",
+    "center": "What counts as my own work?",
+    "purpose": "A draft classroom agreement, a recorded objection and a date to review real examples.",
+    "alt": "A comment bubble floats above a student draft and a marked page.",
+    "art": "assignments",
+    "intro": "As student representatives, we want a fair school policy for using AI on essays, language exercises and group projects. What could we propose to our teachers?",
+    "insight": "Start with what each assignment is measuring. Keep people’s concerns separate from the class examples, then vote on a trial the school can review.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Replace the assignments with your own. Ask which skill a teacher must see the student demonstrate.",
+    "activity": "Read the council’s comments. Add one example of AI assistance you would want a classmate to disclose.",
+    "views": [
+      "Bubble Groups"
+    ],
+    "refs": [],
+    "composition": "talk",
+    "profile": 1,
     "palette": "Linden",
     "typography": "Field Notes",
-    "profile": 1,
-    "sections": [
+    "links": [
       {
-        "label": "Set a question",
-        "note": "Which patch received more landings in the chosen ten minutes? Define a visit as a landing on an open flower, then use that definition consistently.",
-        "object": "flower",
-        "items": [
-          {
-            "label": "Patch A",
-            "children": [
-              { "label": "Sunny border" }
-            ]
-          },
-          {
-            "label": "Patch B",
-            "children": [
-              { "label": "Shaded bed" }
-            ]
-          },
-          { "label": "Ten minutes", "icon": "hardware.stopwatch" },
-          { "label": "One landing" },
-          { "label": "One tally" }
-        ]
+        "source": 4,
+        "target": 27,
+        "why": "An assignment must remain possible for the student who cannot buy a tool."
       },
       {
-        "label": "Make a record",
-        "note": "Give each observer a sheet with a start time, a weather box and the same visitor categories. Leave a column for anything uncertain.",
-        "object": "pencil",
-        "items": [
-          { "label": "Time", "icon": "hardware.clock" },
-          { "label": "Weather" },
-          { "label": "Open flowers" },
-          {
-            "label": "Visitor groups",
-            "children": [
-              { "label": "Bee" },
-              { "label": "Butterfly" },
-              { "label": "Other" },
-              { "label": "Unsure" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Count together",
-        "note": "In this sample the sunny border had seven bee visits, two butterfly visits and one other. The shaded bed had three, four and one. Both unsure columns were empty.",
-        "object": "star",
-        "items": [
-          {
-            "label": "Sunny border",
-            "icon": "numbers.n1",
-            "children": [
-              { "label": "7 bees" },
-              { "label": "2 butterflies" },
-              { "label": "1 other" }
-            ]
-          },
-          {
-            "label": "Shaded bed",
-            "icon": "numbers.n2",
-            "children": [
-              { "label": "3 bees" },
-              { "label": "4 butterflies" },
-              { "label": "1 other" }
-            ]
-          },
-          {
-            "label": "Unsure",
-            "children": [
-              { "label": "Zero for both" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Draw the graph",
-        "note": "Use the same scale for both bars, starting at zero. Write the totals beside the bars and label the units. Compare the butterfly counts separately.",
-        "object": "chart",
-        "items": [
-          { "label": "Two bars", "icon": "finance.chart" },
-          { "label": "Visits per period" },
-          { "label": "Start at zero" },
-          {
-            "label": "Totals",
-            "children": [
-              { "label": "10 in A" },
-              { "label": "8 in B" }
-            ]
-          },
-          {
-            "label": "Difference",
-            "children": [
-              { "label": "Two visits" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Improve the test",
-        "note": "One short count cannot settle what pollinators prefer. The patches may have different numbers or kinds of flowers. Repeat at other times and swap observers.",
-        "object": "sprout",
-        "items": [
-          { "label": "Count flowers", "icon": "industries.nature" },
-          { "label": "Match plant types" },
-          { "label": "Swap observers" },
-          {
-            "label": "Repeat",
-            "children": [
-              { "label": "Morning" },
-              { "label": "Afternoon" },
-              { "label": "Another day" }
-            ]
-          },
-          { "label": "New question" }
-        ]
+        "source": 17,
+        "target": 39,
+        "why": "A short discussion about a sentence can reveal what the student understands."
       }
     ],
-    "composition": "petals"
+    "work": [],
+    "sections": [
+      {
+        "label": "Whose concerns?",
+        "note": "Listen for the difference between getting help and handing over the thinking.",
+        "items": [
+          {
+            "label": "Students",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Rules change by class"
+              },
+              {
+                "label": "Some lack paid tools"
+              }
+            ]
+          },
+          {
+            "label": "Teachers",
+            "children": [
+              {
+                "label": "Whose reasoning is this?"
+              },
+              {
+                "label": "How can I check fairly?"
+              }
+            ]
+          },
+          {
+            "label": "Learning support team",
+            "children": [
+              {
+                "label": "Keep agreed supports available"
+              },
+              {
+                "label": "Avoid forced public disclosure"
+              }
+            ]
+          }
+        ],
+        "finish": "lines"
+      },
+      {
+        "label": "Three test cases",
+        "note": "Apply one proposed rule to all three cases. Where does the boundary get unclear?",
+        "items": [
+          {
+            "label": "History essay",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Skill • argument"
+              },
+              {
+                "label": "Possible help • topic questions"
+              },
+              {
+                "label": "Evidence • outline and source notes"
+              }
+            ]
+          },
+          {
+            "label": "Language exercise",
+            "children": [
+              {
+                "label": "Skill • original sentences"
+              },
+              {
+                "label": "Possible help • vocabulary hints"
+              },
+              {
+                "label": "Evidence • short independent sample"
+              }
+            ]
+          },
+          {
+            "label": "Group presentation",
+            "children": [
+              {
+                "label": "Skill • joint reasoning"
+              },
+              {
+                "label": "Possible help • rehearsal questions"
+              },
+              {
+                "label": "Evidence • each member explains a choice"
+              }
+            ]
+          }
+        ],
+        "comment": "Would a classmate reading this draft know which ideas came from the student?",
+        "object": "pencil"
+      },
+      {
+        "label": "Proposals and vote",
+        "note": "Write down the strongest objection before counting votes.",
+        "items": [
+          {
+            "label": "Label permitted help per assignment",
+            "icon": "people.chat",
+            "box": true,
+            "children": [
+              {
+                "label": "8 votes"
+              },
+              {
+                "label": "Provide a no-cost alternative"
+              }
+            ]
+          },
+          {
+            "label": "One rule across subjects",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "3 votes"
+              }
+            ]
+          },
+          {
+            "label": "More consultation first",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "1 vote"
+              },
+              {
+                "label": "Concern about workload"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Four-week trial",
+        "note": "Ask whether students and teachers reached the same judgement on similar work.",
+        "items": [
+          {
+            "label": "Department leads • Monday",
+            "icon": "emotions.thumbup",
+            "children": [
+              {
+                "label": "Mark allowed uses before work starts"
+              }
+            ]
+          },
+          {
+            "label": "Students • submission",
+            "children": [
+              {
+                "label": "Describe any assistance"
+              },
+              {
+                "label": "Keep one draft"
+              }
+            ]
+          },
+          {
+            "label": "If authorship is unclear",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Teacher asks privately about a choice"
+              },
+              {
+                "label": "Student can provide further evidence"
+              }
+            ]
+          },
+          {
+            "label": "Council • week 4",
+            "children": [
+              {
+                "label": "Review disputes and teacher time"
+              },
+              {
+                "label": "Revise the agreement"
+              }
+            ]
+          }
+        ],
+        "tag": "Follow up"
+      }
+    ]
   }
 ]

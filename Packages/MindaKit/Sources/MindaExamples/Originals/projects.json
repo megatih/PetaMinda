@@ -1,1003 +1,1917 @@
 [
   {
-    "id": "sun",
+    "id": "yearbook",
     "field": "projects",
-    "title": "Solar on the school roof",
-    "purpose": "Plan a fictional school solar project with dependencies, owners and a handover.",
-    "alt": "Sunlight falls on the solar panels of a red brick schoolhouse.",
-    "art": "sun",
-    "intro": "A fictional primary school is assessing a solar project for one building. The team wants a reliable energy record and an accessible classroom display. The dates in this 2027 rehearsal assume a site already approved in principle. Only the appointed professionals assess the site and perform technical work.",
+    "title": "Producing our school yearbook",
+    "center": "Can we print the yearbook on time?",
+    "purpose": "A print deadline, a page budget and a clear decision for late or unapproved material.",
+    "alt": "Photos, a clock and a stack of illustrated yearbook pages.",
+    "art": "yearbook",
+    "intro": "Our student editors have ten weeks to deliver a 64-page yearbook to 180 classmates. Three clubs have missing photos, some students prefer not to appear and the printer needs three full weeks.",
+    "insight": "Plan backwards from delivery. A page can be designed while a photo is pending, but a page cannot be released simply because it looks finished.",
+    "use": "Project & event planning",
+    "reuse": "Change the page count and print lead time. Find the last possible sign-off and mark which work can run at the same time.",
+    "activity": "Delay photography by three days. Check the proof deadline and rebalance the 64 pages in the worksheet.",
+    "views": [
+      "Time Map",
+      "Organisational Chart",
+      "Radial Map",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "wings",
+    "profile": 2,
     "palette": "Lagoon",
     "typography": "Stage",
-    "profile": 2,
-    "presentation": "Ask the group what happens to installation if the proposal review moves a week later. Compare that path with the classroom work the teachers can still do.",
+    "links": [
+      {
+        "source": 5,
+        "target": 51,
+        "why": "If final approval slips past week six, the printer no longer has the agreed three weeks."
+      },
+      {
+        "source": 26,
+        "target": 38,
+        "why": "An empty approval box is a reason to use a different layout, even if a photograph has arrived."
+      }
+    ],
+    "work": [
+      {
+        "node": 10,
+        "owner": "Section editors",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-05 09:00:00",
+        "after": [],
+        "resource": "64-page proof",
+        "notes": "Classes • Hana • Clubs and teams • Kai • School events • Jo • Opening, credits and index • Arif"
+      },
+      {
+        "node": 21,
+        "owner": "Writers",
+        "starts": "2027-01-05 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          10
+        ],
+        "resource": "64-page proof",
+        "notes": "Collect memories and captions • Verify names with each class"
+      },
+      {
+        "node": 24,
+        "owner": "Photo team",
+        "starts": "2027-01-05 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          10
+        ],
+        "resource": "64-page proof",
+        "notes": "Use approved photos only • Track permission with teacher"
+      },
+      {
+        "node": 27,
+        "owner": "Design team",
+        "starts": "2027-01-05 09:00:00",
+        "ends": "2027-01-29 09:00:00",
+        "after": [
+          10
+        ],
+        "resource": "64-page proof",
+        "notes": "Set two page templates • Keep space for long names"
+      },
+      {
+        "node": 30,
+        "owner": "Treasurer",
+        "starts": "2027-01-05 09:00:00",
+        "ends": "2027-01-25 09:00:00",
+        "after": [
+          10
+        ],
+        "resource": "64-page proof",
+        "notes": "Confirm print price and order count • Agree who can authorise extras"
+      },
+      {
+        "node": 44,
+        "owner": "Section editors",
+        "starts": "2027-01-29 09:00:00",
+        "ends": "2027-02-05 09:00:00",
+        "after": [
+          21,
+          24,
+          27
+        ],
+        "resource": "64-page proof",
+        "notes": "Check captions and page numbers"
+      },
+      {
+        "node": 46,
+        "owner": "Teacher",
+        "starts": "2027-02-05 09:00:00",
+        "ends": "2027-02-09 09:00:00",
+        "after": [
+          44
+        ],
+        "resource": "64-page proof",
+        "notes": "Check permissions and school requirements"
+      },
+      {
+        "node": 48,
+        "owner": "Lead editor",
+        "starts": "2027-02-09 09:00:00",
+        "ends": "2027-02-12 09:00:00",
+        "after": [
+          46,
+          30
+        ],
+        "resource": "64-page proof",
+        "notes": "Open the exact print file • Check names against the index • Send the approved version"
+      },
+      {
+        "node": 6,
+        "owner": "Lead editor",
+        "starts": "2027-02-12 09:00:00",
+        "ends": "2027-02-12 09:00:00",
+        "after": [
+          48
+        ],
+        "resource": "64-page proof",
+        "notes": "Teacher and editor approve the proof"
+      },
+      {
+        "node": 4,
+        "owner": "Printer",
+        "starts": "2027-02-15 09:00:00",
+        "ends": "2027-03-05 09:00:00",
+        "after": [
+          6
+        ],
+        "resource": "64-page proof",
+        "notes": "Printer produces and delivers 180 copies"
+      },
+      {
+        "node": 2,
+        "owner": "Distribution team",
+        "starts": "2027-03-08 09:00:00",
+        "ends": "2027-03-08 09:00:00",
+        "after": [
+          4
+        ],
+        "resource": "64-page proof",
+        "notes": "Hand out books and resolve damaged copies"
+      }
+    ],
     "sections": [
       {
-        "label": "Agree the brief",
-        "note": "The school council chooses one building and a question for the class. Name the person who can approve each later change. Record anything outside the project in a separate list.",
-        "object": "book",
-        "work": {
-          "owner": "Council chair",
-          "starts": "2027-01-04 09:00:00",
-          "ends": "2027-01-06 16:00:00",
-          "after": []
-        },
+        "label": "Work backwards",
+        "note": "Count back from delivery. Printing starts only after the final proof is accepted.",
         "items": [
-          { "label": "One building", "icon": "places.home" },
           {
-            "label": "Project goals",
+            "label": "Week 10",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "Energy record" },
-              { "label": "Class display" }
+              {
+                "label": "Hand out books and resolve damaged copies"
+              }
             ]
           },
           {
-            "label": "Decision makers",
+            "label": "Weeks 7–9",
             "children": [
-              { "label": "School" },
-              { "label": "Facilities partner" }
+              {
+                "label": "Printer produces and delivers 180 copies"
+              }
             ]
           },
-          { "label": "Spending limit" },
-          { "label": "Success test" }
+          {
+            "label": "End of week 6",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Teacher and editor approve the proof"
+              }
+            ]
+          },
+          {
+            "label": "Week 5",
+            "children": [
+              {
+                "label": "All sections ready for final checks"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow"
+      },
+      {
+        "label": "Allocate 64 pages",
+        "note": "The cover is outside the 64 pages. If clubs need two more pages, find two elsewhere.",
+        "items": [
+          {
+            "label": "Classes • Hana",
+            "icon": "calendar.calendar_blank",
+            "importance": 7,
+            "children": [
+              {
+                "label": "28 pages"
+              }
+            ]
+          },
+          {
+            "label": "Clubs and teams • Kai",
+            "importance": 4,
+            "children": [
+              {
+                "label": "16 pages"
+              }
+            ]
+          },
+          {
+            "label": "School events • Jo",
+            "importance": 3,
+            "children": [
+              {
+                "label": "12 pages"
+              }
+            ]
+          },
+          {
+            "label": "Opening, credits and index • Arif",
+            "importance": 2,
+            "children": [
+              {
+                "label": "8 pages"
+              },
+              {
+                "label": "Confirm cover counted separately"
+              }
+            ]
+          }
+        ],
+        "sheet": [
+          [
+            "Section",
+            "Pages"
+          ],
+          [
+            "Classes",
+            "28"
+          ],
+          [
+            "Clubs",
+            "16"
+          ],
+          [
+            "Events",
+            "12"
+          ],
+          [
+            "Other",
+            "8"
+          ],
+          [
+            "Used",
+            "=SUM(B2:B5)"
+          ],
+          [
+            "Spare",
+            "=64-B6"
+          ]
         ]
       },
       {
-        "label": "Establish a baseline",
-        "note": "Ask the office for a year of monthly use and a week of hourly readings. Remove account and personal details. Mark holidays and missing hours on a copy for the class.",
-        "object": "chart",
-        "work": {
-          "owner": "School office",
-          "starts": "2027-01-07 09:00:00",
-          "ends": "2027-01-15 15:00:00",
-          "after": [
-            1
-          ]
-        },
+        "label": "Parallel work • weeks 1–4",
+        "note": "Open the Gantt chart to see which teams can work at the same time.",
         "items": [
-          { "label": "Monthly totals", "icon": "finance.chart" },
           {
-            "label": "Hourly sample",
+            "label": "Writers",
+            "icon": "documents.checklist",
             "children": [
-              { "label": "School day" },
-              { "label": "Weekend" }
+              {
+                "label": "Collect memories and captions"
+              },
+              {
+                "label": "Verify names with each class"
+              }
             ]
           },
           {
-            "label": "Odd readings",
+            "label": "Photo team",
             "children": [
-              { "label": "Holiday" },
-              { "label": "Missing hour" }
+              {
+                "label": "Use approved photos only"
+              },
+              {
+                "label": "Track permission with teacher"
+              }
             ]
           },
-          { "label": "Anonymous class copy" }
+          {
+            "label": "Design team",
+            "children": [
+              {
+                "label": "Set two page templates"
+              },
+              {
+                "label": "Keep space for long names"
+              }
+            ]
+          },
+          {
+            "label": "Treasurer",
+            "children": [
+              {
+                "label": "Confirm print price and order count"
+              },
+              {
+                "label": "Agree who can authorise extras"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow"
+      },
+      {
+        "label": "Late entries",
+        "note": "Protect the print date without publishing an image that lacks permission.",
+        "items": [
+          {
+            "label": "Missing club photo",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Request a replacement by week 4"
+              },
+              {
+                "label": "Use an illustrated timeline if absent"
+              }
+            ]
+          },
+          {
+            "label": "Permission missing",
+            "children": [
+              {
+                "label": "Leave the image out"
+              },
+              {
+                "label": "Offer an approved alternative"
+              }
+            ]
+          },
+          {
+            "label": "Extra pages requested",
+            "children": [
+              {
+                "label": "Trade pages within 64"
+              },
+              {
+                "label": "Reconfirm any price change before approval"
+              }
+            ]
+          }
         ]
       },
       {
-        "label": "Site review",
-        "note": "The facilities partner commissions an assessment and brings the result to the council. The teacher records school access constraints and dates when classes use the building.",
-        "object": "house",
-        "work": {
-          "owner": "Facilities lead",
-          "starts": "2027-01-07 09:00:00",
-          "ends": "2027-01-20 16:00:00",
-          "after": [
-            1
-          ]
-        },
+        "label": "Final proof • weeks 5–6",
+        "note": "Follow a correction from the section editor to the person who releases the final copy.",
         "items": [
-          { "label": "Professional report", "icon": "hardware.tools" },
           {
-            "label": "Access needs",
+            "label": "Section editors",
+            "icon": "flags.greenflag",
             "children": [
-              { "label": "School hours" },
-              { "label": "Site boundary" }
+              {
+                "label": "Check captions and page numbers"
+              }
             ]
           },
-          { "label": "Room calendar" },
-          { "label": "Open questions" },
-          { "label": "Proposed window" }
-        ]
-      },
-      {
-        "label": "Choose a proposal",
-        "note": "Compare two fictional offers against the same demand record. Separate expected generation, the display cost and the maintenance commitment. Discuss what would change the choice.",
-        "object": "target",
-        "work": {
-          "owner": "Council chair",
-          "starts": "2027-01-21 09:00:00",
-          "ends": "2027-01-28 16:00:00",
-          "after": [
-            2,
-            3
-          ]
-        },
-        "items": [
-          { "label": "Energy estimate", "icon": "industries.energy" },
           {
-            "label": "Two offers",
+            "label": "Teacher",
             "children": [
-              { "label": "Scope" },
-              { "label": "Price" },
-              { "label": "Support" }
+              {
+                "label": "Check permissions and school requirements"
+              }
             ]
           },
-          { "label": "Display features" },
-          { "label": "Long-term care" },
-          { "label": "Recommendation" }
-        ]
-      },
-      {
-        "label": "Approval",
-        "note": "This is the school’s go or pause meeting. Record the decision, its scope and remaining conditions before opening the two delivery tasks.",
-        "object": "flag",
-        "work": {
-          "owner": "Head teacher",
-          "starts": "2027-01-29 10:00:00",
-          "ends": "2027-01-29 10:00:00",
-          "after": [
-            4
-          ]
-        },
-        "items": [
           {
-            "label": "Council decision",
-            "box": true
-          },
-          { "label": "Signed record", "icon": "symbols.tick" },
-          { "label": "Conditions" },
-          { "label": "Release work" }
-        ]
-      },
-      {
-        "label": "Professional delivery",
-        "note": "Follow the partner’s agreed timetable. Give staff one contact for schedule changes and retain the completion records for the handover. Technical procedures stay with the qualified contractor.",
-        "object": "gear",
-        "work": {
-          "owner": "Site partner",
-          "starts": "2027-02-01 09:00:00",
-          "ends": "2027-02-19 16:00:00",
-          "after": [
-            5
-          ]
-        },
-        "items": [
-          { "label": "Contractor dates", "icon": "calendar.calendar_blank" },
-          {
-            "label": "Staff notices",
+            "label": "Lead editor",
             "children": [
-              { "label": "Arrival" },
-              { "label": "Access changes" }
+              {
+                "label": "Open the exact print file"
+              },
+              {
+                "label": "Check names against the index"
+              },
+              {
+                "label": "Send the approved version"
+              }
             ]
-          },
-          { "label": "Completion record" },
-          { "label": "Open items" },
-          { "label": "Support contact" }
-        ]
-      },
-      {
-        "label": "Classroom display",
-        "note": "Build the lesson with a clearly marked sample week while the site work proceeds. Students compare two days and explain what further readings they would want.",
-        "object": "monitor",
-        "work": {
-          "owner": "Science teacher",
-          "starts": "2027-02-01 09:00:00",
-          "ends": "2027-02-15 16:00:00",
-          "after": [
-            5
-          ]
-        },
-        "items": [
-          { "label": "Sample chart", "icon": "hardware.monitor" },
-          {
-            "label": "Units",
-            "children": [
-              { "label": "Power" },
-              { "label": "Energy" }
-            ]
-          },
-          { "label": "Compare days" },
-          { "label": "Large text" },
-          { "label": "Student question" }
-        ]
-      },
-      {
-        "label": "Handover",
-        "note": "The school receives the records and staff training. Demonstrate a sample lesson, then agree on who checks the first month of data and where to report a missing reading.",
-        "object": "envelope",
-        "work": {
-          "owner": "Facilities lead",
-          "starts": "2027-02-22 09:00:00",
-          "ends": "2027-02-24 17:00:00",
-          "after": [
-            6,
-            7
-          ]
-        },
-        "items": [
-          { "label": "Records", "icon": "documents.checklist" },
-          { "label": "Staff walkthrough" },
-          {
-            "label": "First month",
-            "children": [
-              { "label": "Data check" },
-              { "label": "Class review" }
-            ]
-          },
-          { "label": "Who follows up?" },
-          {
-            "label": "Accept or revisit",
-            "box": true
           }
         ]
       }
-    ],
-    "composition": "wings"
+    ]
   },
   {
-    "id": "drill",
+    "id": "fieldTrip",
     "field": "projects",
-    "title": "The alert rehearsal",
-    "purpose": "Coordinate a tabletop flood-warning exercise and document communication gaps.",
-    "alt": "Golden and blue transmission arcs radiate from an orange handheld radio.",
-    "art": "drill",
-    "intro": "A town is rehearsing how fictional flood notices move between a coordination desk and community groups. Use printed cards inside one room. All names, times and messages belong to the exercise. No public alert is sent.",
+    "title": "Planning a two-day geography field trip",
+    "center": "Two days of geography beyond the classroom",
+    "purpose": "A student itinerary with a learning purpose, an inclusive cost plan and an alternative way to collect evidence.",
+    "alt": "A route map, a bus and a coin rest against a field notebook.",
+    "art": "fieldTrip",
+    "intro": "Our geography class has been invited to plan a two-day field trip for 36 students and four teachers. The question is how a riverside town has changed. What can we learn within RM150 per person?",
+    "insight": "Let the enquiry determine the stops. Link the timetable and cost of each stop to the evidence the class needs, and leave travel, accommodation and safety approval with staff.",
+    "use": "Project & event planning",
+    "reuse": "Substitute local sites and actual quotations. Remove one stop and check which research question would lose its evidence.",
+    "activity": "Change the bus quotation. Check the remaining funds before moving the booking milestone.",
+    "views": [
+      "Time Map",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "wings",
+    "profile": 1,
     "palette": "Sapphire",
     "typography": "Swiss",
-    "profile": 1,
-    "sections": [
+    "links": [
       {
-        "label": "Define the exercise",
-        "note": "Agree on a single question for this tabletop session. Can the group trace who received the practice notice, which version they have and who is still waiting?",
-        "object": "flag",
-        "work": {
-          "owner": "Exercise lead",
-          "starts": "2027-03-01 09:00:00",
-          "ends": "2027-03-02 15:00:00",
-          "after": []
-        },
-        "items": [
-          { "label": "Practice label", "icon": "symbols.bang" },
-          { "label": "Room only" },
-          {
-            "label": "Roles",
-            "children": [
-              { "label": "Desk" },
-              { "label": "Community group" },
-              { "label": "Observer" }
-            ]
-          },
-          { "label": "Receipt record" },
-          { "label": "End condition" }
-        ]
+        "source": 5,
+        "target": 36,
+        "why": "Choose the two streets before booking so the observations answer the enquiry."
       },
       {
-        "label": "Make the cards",
-        "note": "Prepare three paper cards marked Exercise. The update changes the meeting time in the fictional story. Keep one copy with the observer as a reference.",
-        "object": "pencil",
-        "work": {
-          "owner": "Writer",
-          "starts": "2027-03-03 09:00:00",
-          "ends": "2027-03-05 16:00:00",
-          "after": [
-            1
-          ]
-        },
-        "items": [
-          { "label": "Initial notice", "icon": "documents.text" },
-          { "label": "Changed time" },
-          { "label": "Correction card" },
-          {
-            "label": "Version marks",
-            "children": [
-              { "label": "Time" },
-              { "label": "Sequence" }
-            ]
-          },
-          { "label": "Observer copy" }
-        ]
-      },
-      {
-        "label": "Plan access",
-        "note": "Ask participants which paper formats and language versions they want. Arrange the seating so every participant can follow the discussion and pass a card to a facilitator.",
-        "object": "speaker",
-        "work": {
-          "owner": "Access host",
-          "starts": "2027-03-03 09:00:00",
-          "ends": "2027-03-08 16:00:00",
-          "after": [
-            1
-          ]
-        },
-        "items": [
-          { "label": "Languages", "icon": "documents.alphabet" },
-          { "label": "Large type" },
-          { "label": "Reader available" },
-          { "label": "Seat layout" },
-          { "label": "Extra response time" }
-        ]
-      },
-      {
-        "label": "Dry run",
-        "note": "Two facilitators play every part once. Check that an observer can reconstruct the sequence from the cards alone. Revise any version label that could be confused with a real notice.",
-        "object": "clock",
-        "work": {
-          "owner": "Exercise lead",
-          "starts": "2027-03-09 10:00:00",
-          "ends": "2027-03-09 12:00:00",
-          "after": [
-            2,
-            3
-          ]
-        },
-        "items": [
-          { "label": "Walk the cards", "icon": "documents.checklist" },
-          {
-            "label": "Observer log",
-            "children": [
-              { "label": "Sent" },
-              { "label": "Received" },
-              { "label": "Understood" }
-            ]
-          },
-          { "label": "Missing reply" },
-          { "label": "Change one label" }
-        ]
-      },
-      {
-        "label": "Session opens",
-        "note": "Count in the participants, confirm the room-only boundary and display the exercise title. This milestone marks the start of the fictional scenario.",
-        "object": "calendar",
-        "work": {
-          "owner": "Facilitator",
-          "starts": "2027-03-10 10:00:00",
-          "ends": "2027-03-10 10:00:00",
-          "after": [
-            4
-          ]
-        },
-        "items": [
-          {
-            "label": "Practice begins",
-            "box": true
-          },
-          { "label": "Printed cards", "icon": "calendar.calendar_blank" },
-          { "label": "Role check" }
-        ]
-      },
-      {
-        "label": "Run and observe",
-        "note": "Give the second group the older card after the update is read. Record how the discrepancy is spotted and how long it takes to agree on the current version.",
-        "object": "book",
-        "work": {
-          "owner": "Observers",
-          "starts": "2027-03-10 10:00:00",
-          "ends": "2027-03-10 11:00:00",
-          "after": [
-            5
-          ]
-        },
-        "items": [
-          { "label": "First delivery", "icon": "hardware.clock" },
-          {
-            "label": "Two versions",
-            "children": [
-              { "label": "Old time" },
-              { "label": "Revised time" }
-            ]
-          },
-          { "label": "Who notices?" },
-          { "label": "Time to resolve" },
-          { "label": "End the story" }
-        ]
-      },
-      {
-        "label": "Debrief",
-        "note": "Ask each participant which handoff was hardest. Assign one revision to the card designer and another to the log keeper. Keep the lessons separate from any operational emergency plan.",
-        "object": "chart",
-        "work": {
-          "owner": "Exercise lead",
-          "starts": "2027-03-10 11:00:00",
-          "ends": "2027-03-12 14:00:00",
-          "after": [
-            6
-          ]
-        },
-        "items": [
-          { "label": "Two gaps", "icon": "people.chat" },
-          {
-            "label": "Actions",
-            "children": [
-              { "label": "Revise card" },
-              { "label": "Revise log" }
-            ]
-          },
-          { "label": "Named owners" },
-          { "label": "Retest date" },
-          { "label": "Archive the exercise" }
-        ]
+        "source": 43,
+        "target": 51,
+        "why": "An archive can show changes in buildings without revealing how people use the street today."
       }
     ],
-    "composition": "sequence"
+    "work": [
+      {
+        "node": 1,
+        "owner": "Geography class",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [],
+        "resource": "Trip permission pack",
+        "notes": "Map team • Observation team • Interview team • Deliverable"
+      },
+      {
+        "node": 14,
+        "owner": "Treasurer",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [
+          1
+        ],
+        "resource": "Trip permission pack",
+        "notes": "40 people × RM150 = RM6,000"
+      },
+      {
+        "node": 25,
+        "owner": "Teachers",
+        "starts": "2027-01-18 09:00:00",
+        "ends": "2027-01-22 09:00:00",
+        "after": [
+          14
+        ],
+        "resource": "Trip permission pack",
+        "notes": "Approve sites, access and supervision • Confirm school permissions and contingency plans"
+      },
+      {
+        "node": 28,
+        "owner": "Class reps",
+        "starts": "2027-01-22 09:00:00",
+        "ends": "2027-01-25 09:00:00",
+        "after": [
+          25
+        ],
+        "resource": "Trip permission pack",
+        "notes": "Gather access requests privately • Check travel times with teachers"
+      },
+      {
+        "node": 34,
+        "owner": "Map team",
+        "starts": "2027-02-15 09:00:00",
+        "ends": "2027-02-15 17:00:00",
+        "after": [
+          28
+        ],
+        "resource": "Trip permission pack",
+        "notes": "Orient the maps • Compare two streets • Sketch changes"
+      },
+      {
+        "node": 38,
+        "owner": "Interview team",
+        "starts": "2027-02-16 09:00:00",
+        "ends": "2027-02-16 17:00:00",
+        "after": [
+          34
+        ],
+        "resource": "Trip permission pack",
+        "notes": "Hear local accounts • Check conflicting evidence • Compile group findings"
+      },
+      {
+        "node": 46,
+        "owner": "Pairs",
+        "starts": "2027-02-17 09:00:00",
+        "ends": "2027-02-22 09:00:00",
+        "after": [
+          38
+        ],
+        "resource": "Trip permission pack",
+        "notes": "Use only approved material"
+      },
+      {
+        "node": 48,
+        "owner": "Class",
+        "starts": "2027-02-23 09:00:00",
+        "ends": "2027-02-23 09:00:00",
+        "after": [
+          46
+        ],
+        "resource": "Trip permission pack",
+        "notes": "Show a change • Explain the evidence • Name a question left open"
+      }
+    ],
+    "sections": [
+      {
+        "label": "Enquiry • six weeks before",
+        "note": "Choose a question that photographs, observations and an interview could answer together.",
+        "items": [
+          {
+            "label": "Map team",
+            "icon": "people.team",
+            "children": [
+              {
+                "label": "Compare an older town plan with a current one"
+              }
+            ]
+          },
+          {
+            "label": "Observation team",
+            "children": [
+              {
+                "label": "Classify land use on two streets"
+              }
+            ]
+          },
+          {
+            "label": "Interview team",
+            "children": [
+              {
+                "label": "Prepare optional questions for willing participants"
+              },
+              {
+                "label": "Teacher checks consent process"
+              }
+            ]
+          },
+          {
+            "label": "Deliverable",
+            "children": [
+              {
+                "label": "Annotated map"
+              },
+              {
+                "label": "Evidence for two changes"
+              },
+              {
+                "label": "One limitation"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow"
+      },
+      {
+        "label": "Budget • five weeks before",
+        "note": "Use the same headcount for every quote and preserve a small reserve.",
+        "items": [
+          {
+            "label": "Treasurer",
+            "icon": "calendar.calendar_blank",
+            "children": [
+              {
+                "label": "40 people × RM150 = RM6,000"
+              }
+            ]
+          },
+          {
+            "label": "Group quotes",
+            "children": [
+              {
+                "label": "Bus RM1,600"
+              },
+              {
+                "label": "Accommodation RM2,000"
+              },
+              {
+                "label": "Meals RM1,600"
+              },
+              {
+                "label": "Entry RM400"
+              }
+            ]
+          },
+          {
+            "label": "Balance",
+            "children": [
+              {
+                "label": "RM400 for agreed extras"
+              },
+              {
+                "label": "Ask privately about cost barriers"
+              }
+            ]
+          }
+        ],
+        "sheet": [
+          [
+            "Trip RM",
+            "Budget"
+          ],
+          [
+            "Students",
+            "40"
+          ],
+          [
+            "Fee",
+            "150"
+          ],
+          [
+            "Bus",
+            "1600"
+          ],
+          [
+            "Stay",
+            "2000"
+          ],
+          [
+            "Meals",
+            "1600"
+          ],
+          [
+            "Entry",
+            "400"
+          ],
+          [
+            "Spare",
+            "=B2*B3-SUM(B4:B7)"
+          ]
+        ]
+      },
+      {
+        "label": "Approval before booking",
+        "note": "Confirm the route with teachers before representatives commit to a booking.",
+        "items": [
+          {
+            "label": "Teachers",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Approve sites, access and supervision"
+              },
+              {
+                "label": "Confirm school permissions and contingency plans"
+              }
+            ]
+          },
+          {
+            "label": "Class representatives",
+            "children": [
+              {
+                "label": "Gather access requests privately"
+              },
+              {
+                "label": "Check travel times with teachers"
+              }
+            ]
+          },
+          {
+            "label": "If a stop is unsuitable",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Use a comparable accessible location"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow"
+      },
+      {
+        "label": "Fieldwork plan",
+        "note": "Pair a place observed on the first day with something to check on the second.",
+        "items": [
+          {
+            "label": "Day 1",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Orient the maps"
+              },
+              {
+                "label": "Compare two streets"
+              },
+              {
+                "label": "Sketch changes"
+              }
+            ]
+          },
+          {
+            "label": "Day 2",
+            "children": [
+              {
+                "label": "Hear local accounts"
+              },
+              {
+                "label": "Check conflicting evidence"
+              },
+              {
+                "label": "Compile group findings"
+              }
+            ]
+          },
+          {
+            "label": "If visits are cancelled",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Use archived street views and maps"
+              },
+              {
+                "label": "Note what could not be observed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "After return • one week",
+        "note": "Connect each photograph to a location and a claim the class can support.",
+        "items": [
+          {
+            "label": "Pair photographs and maps",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Use only approved material"
+              }
+            ]
+          },
+          {
+            "label": "Class presentation",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Show a change"
+              },
+              {
+                "label": "Explain the evidence"
+              },
+              {
+                "label": "Name a question left open"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
-    "id": "field",
+    "id": "graduation",
     "field": "projects",
-    "title": "An open football day",
-    "purpose": "Coordinate a community pitch, volunteers, accessible sessions and a review.",
-    "alt": "A football and a training cone sit in front of a goal.",
-    "art": "field",
-    "intro": "The local football club has a pitch for a Saturday in April 2027. Families asked for a quiet welcome, a choice of ways to play and a place to watch. Use the dependency arrows to trace what needs to be ready before the first game.",
+    "title": "Our graduation celebration lost its sponsor",
+    "center": "Save our graduation celebration",
+    "purpose": "Meeting minutes with a balanced option, a recorded objection, action owners and a deadline.",
+    "alt": "A graduation cap balances an event programme against a banknote.",
+    "art": "graduation",
+    "intro": "Six weeks before our celebration for 120 school leavers, a sponsor withdraws RM2,400. We promised an accessible venue and a ticket price everyone could plan around. What can our committee change?",
+    "insight": "Separate promises, signed costs and optional extras. Vote on complete packages and check cancellation charges before telling classmates the budget is fixed.",
+    "use": "Meetings & retrospectives",
+    "reuse": "Replace the shortfall with your event’s numbers. Count a saving only after the teacher adviser verifies the change.",
+    "activity": "Recalculate the funding gap. Find the vote and follow the tasks that must wait for approval.",
+    "views": [
+      "Time Map",
+      "Bubble Groups",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "talk",
+    "profile": 3,
     "palette": "Meadow",
     "typography": "Humanist",
-    "profile": 3,
-    "sections": [
+    "links": [
       {
-        "label": "Confirm the pitch",
-        "note": "Check which parts of the site are included, who opens them and what happens if the booking changes. Ask the venue to confirm the arrangements in writing.",
-        "object": "flag",
-        "work": {
-          "owner": "Club secretary",
-          "starts": "2027-04-05 09:00:00",
-          "ends": "2027-04-06 16:00:00",
-          "after": []
-        },
-        "items": [
-          { "label": "Saturday slot", "icon": "calendarweek.sat_cal" },
-          {
-            "label": "Venue map",
-            "children": [
-              { "label": "Pitch" },
-              { "label": "Indoor room" }
-            ]
-          },
-          { "label": "Key contact" },
-          { "label": "Change policy" }
-        ]
+        "source": 10,
+        "target": 26,
+        "why": "Raising ticket prices would break an existing promise. Check whether the package covers the shortfall first."
       },
       {
-        "label": "Listen first",
-        "note": "Invite potential players, spectators and carers to review the sample timetable. Include people who would prefer to join at a less crowded time.",
-        "object": "speaker",
-        "work": {
-          "owner": "Community host",
-          "starts": "2027-04-06 09:00:00",
-          "ends": "2027-04-08 16:00:00",
-          "after": []
-        },
-        "items": [
-          { "label": "Players", "icon": "people.team" },
-          { "label": "Carers" },
-          { "label": "Spectators" },
-          {
-            "label": "Access questions",
-            "children": [
-              { "label": "Arrival" },
-              { "label": "Facilities" },
-              { "label": "Quiet times" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Make the timetable",
-        "note": "Offer a walk-through before the main activities. Alternate small-sided games with skill stations. Let people join a shorter session or watch from the shade.",
-        "object": "clock",
-        "work": {
-          "owner": "Coaching lead",
-          "starts": "2027-04-09 09:00:00",
-          "ends": "2027-04-12 16:00:00",
-          "after": [
-            1,
-            2
-          ]
-        },
-        "items": [
-          { "label": "Early welcome", "icon": "hardware.clock" },
-          {
-            "label": "Activities",
-            "children": [
-              { "label": "Passing games" },
-              { "label": "Skill stations" },
-              { "label": "Watch and chat" }
-            ]
-          },
-          { "label": "Breaks" },
-          { "label": "Shorter session" },
-          { "label": "Closing circle" }
-        ]
-      },
-      {
-        "label": "Build a rota",
-        "note": "The rota needs someone at the entrance throughout the day. Each session gets a lead, an assistant and a named backup. Record who introduces a new volunteer to the venue team.",
-        "object": "calendar",
-        "work": {
-          "owner": "Volunteer lead",
-          "starts": "2027-04-13 09:00:00",
-          "ends": "2027-04-16 16:00:00",
-          "after": [
-            3
-          ]
-        },
-        "items": [
-          { "label": "Door team", "icon": "people.group" },
-          {
-            "label": "Session roles",
-            "children": [
-              { "label": "Lead" },
-              { "label": "Assistant" },
-              { "label": "Backup" }
-            ]
-          },
-          { "label": "Briefing" },
-          { "label": "Break cover" },
-          { "label": "Venue liaison" }
-        ]
-      },
-      {
-        "label": "Share the plan",
-        "note": "Publish a simple timetable and a written description of the step-free approach. Give people a way to ask privately about access and explain how a venue change would be announced.",
-        "object": "envelope",
-        "work": {
-          "owner": "Communications team",
-          "starts": "2027-04-13 09:00:00",
-          "ends": "2027-04-19 16:00:00",
-          "after": [
-            3
-          ]
-        },
-        "items": [
-          { "label": "Invitation", "icon": "documents.text" },
-          { "label": "Arrival guide" },
-          {
-            "label": "Contact options",
-            "children": [
-              { "label": "Phone" },
-              { "label": "In person" }
-            ]
-          },
-          { "label": "Venue update" },
-          { "label": "Final reminder" }
-        ]
-      },
-      {
-        "label": "Opening check",
-        "note": "Meet the venue lead, confirm who is present and review the plan for the day. This milestone leaves a separate decision if conditions require changing the event.",
-        "object": "target",
-        "work": {
-          "owner": "Club secretary",
-          "starts": "2027-04-24 09:00:00",
-          "ends": "2027-04-24 09:00:00",
-          "after": [
-            4,
-            5
-          ]
-        },
-        "items": [
-          { "label": "Room ready", "icon": "symbols.tick" },
-          { "label": "Roster checked" },
-          {
-            "label": "Event decision",
-            "box": true
-          }
-        ]
-      },
-      {
-        "label": "Match day",
-        "note": "Use a paper tally for the sessions and invite a one-sentence response from visitors. Count the people who chose to watch as well as those who played.",
-        "object": "trophy",
-        "work": {
-          "owner": "Coaching lead",
-          "starts": "2027-04-24 10:00:00",
-          "ends": "2027-04-24 16:00:00",
-          "after": [
-            6
-          ]
-        },
-        "items": [
-          { "label": "Welcome" },
-          { "label": "Play sessions", "icon": "symbols.star" },
-          { "label": "Quiet space" },
-          { "label": "Spectator seats" },
-          {
-            "label": "Tally",
-            "children": [
-              { "label": "Playing" },
-              { "label": "Watching" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "After the whistle",
-        "note": "Compare the turnout at different times and read the suggestions aloud. Ask volunteers which duties need a second person. Set one improvement for the next open day.",
-        "object": "chart",
-        "work": {
-          "owner": "Community host",
-          "starts": "2027-04-26 09:00:00",
-          "ends": "2027-04-28 16:00:00",
-          "after": [
-            7
-          ]
-        },
-        "items": [
-          { "label": "Turnout", "icon": "finance.chart" },
-          { "label": "Volunteer notes" },
-          { "label": "Guest feedback" },
-          { "label": "One improvement" },
-          { "label": "Next booking" }
-        ]
+        "source": 43,
+        "target": 51,
+        "why": "The objection changes how the winning idea is organised."
       }
     ],
-    "composition": "petals"
+    "work": [
+      {
+        "node": 48,
+        "owner": "Adviser",
+        "starts": "2027-01-08 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [],
+        "resource": "Revised programme",
+        "notes": "Check cancellation charges and real savings"
+      },
+      {
+        "node": 50,
+        "owner": "Music team",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-14 09:00:00",
+        "after": [
+          48
+        ],
+        "resource": "Revised programme",
+        "notes": "Prepare short sets • Protect time for performers to join friends"
+      },
+      {
+        "node": 53,
+        "owner": "Treasurer",
+        "starts": "2027-01-14 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [
+          50
+        ],
+        "resource": "Revised programme",
+        "notes": "Reopen the budget if the gap remains"
+      },
+      {
+        "node": 55,
+        "owner": "Class reps",
+        "starts": "2027-01-15 09:00:00",
+        "ends": "2027-01-15 09:00:00",
+        "after": [
+          53
+        ],
+        "resource": "Revised programme",
+        "notes": "Share the programme and revised spending"
+      }
+    ],
+    "sections": [
+      {
+        "label": "Facts at the meeting",
+        "note": "Separate confirmed money from offers that have yet to arrive.",
+        "items": [
+          {
+            "label": "Planned cost",
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "RM12,000"
+              }
+            ]
+          },
+          {
+            "label": "Confirmed funds",
+            "children": [
+              {
+                "label": "RM9,600"
+              }
+            ]
+          },
+          {
+            "label": "Gap",
+            "children": [
+              {
+                "label": "RM2,400"
+              }
+            ]
+          },
+          {
+            "label": "Protect",
+            "children": [
+              {
+                "label": "Access arrangements"
+              },
+              {
+                "label": "Agreed ticket price"
+              },
+              {
+                "label": "All 120 places"
+              }
+            ]
+          }
+        ],
+        "finish": "lines",
+        "sheet": [
+          [
+            "Event RM",
+            "Budget"
+          ],
+          [
+            "Planned",
+            "12000"
+          ],
+          [
+            "Confirmed",
+            "9600"
+          ],
+          [
+            "Gap",
+            "=B2-B3"
+          ],
+          [
+            "Music",
+            "1600"
+          ],
+          [
+            "Decor",
+            "800"
+          ],
+          [
+            "Still due",
+            "=B4-B5-B6"
+          ]
+        ]
+      },
+      {
+        "label": "Three packages",
+        "note": "Count extra travel as a cost of changing venues. Compare the remaining gap for all three plans.",
+        "items": [
+          {
+            "label": "Student-led entertainment",
+            "icon": "symbols.magnify",
+            "children": [
+              {
+                "label": "Change",
+                "children": [
+                  {
+                    "label": "Student performances save RM1,600"
+                  },
+                  {
+                    "label": "Simple decorations save RM800"
+                  }
+                ]
+              },
+              {
+                "label": "Gap left",
+                "children": [
+                  {
+                    "label": "RM0 if confirmed"
+                  }
+                ]
+              },
+              {
+                "label": "Trade-off",
+                "children": [
+                  {
+                    "label": "More rehearsal work"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Change the venue",
+            "children": [
+              {
+                "label": "Change",
+                "children": [
+                  {
+                    "label": "Cheaper hall saves RM2,800"
+                  },
+                  {
+                    "label": "Extra transport costs RM600"
+                  }
+                ]
+              },
+              {
+                "label": "Gap left",
+                "children": [
+                  {
+                    "label": "RM200"
+                  }
+                ]
+              },
+              {
+                "label": "Trade-off",
+                "children": [
+                  {
+                    "label": "Recheck access and travel"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "Replace the sponsor",
+            "children": [
+              {
+                "label": "Change",
+                "children": [
+                  {
+                    "label": "Two possible supporters"
+                  },
+                  {
+                    "label": "No written promises yet"
+                  }
+                ]
+              },
+              {
+                "label": "Gap left",
+                "children": [
+                  {
+                    "label": "RM2,400"
+                  }
+                ]
+              },
+              {
+                "label": "Trade-off",
+                "children": [
+                  {
+                    "label": "Less time to change bookings"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "comment": "Please confirm the saving in writing before the music team makes any promises."
+      },
+      {
+        "label": "Vote and objections",
+        "note": "Record the minority concern alongside the winning option.",
+        "items": [
+          {
+            "label": "Twelve representatives",
+            "icon": "people.chat",
+            "box": true,
+            "children": [
+              {
+                "label": "Student-led • 8"
+              },
+              {
+                "label": "New venue • 3"
+              },
+              {
+                "label": "Seek sponsor first • 1"
+              }
+            ]
+          },
+          {
+            "label": "Concern",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Performers deserve time to celebrate"
+              }
+            ]
+          },
+          {
+            "label": "Compromise",
+            "box": true,
+            "icon": "people.chat",
+            "children": [
+              {
+                "label": "Short rotating acts"
+              },
+              {
+                "label": "Invite non-performing hosts"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Decision log",
+        "note": "Trace the approval before announcing the revised programme.",
+        "items": [
+          {
+            "label": "Adviser • Friday",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Check cancellation charges and real savings"
+              }
+            ]
+          },
+          {
+            "label": "Music team • next week",
+            "children": [
+              {
+                "label": "Prepare short sets"
+              },
+              {
+                "label": "Protect time for performers to join friends"
+              }
+            ]
+          },
+          {
+            "label": "Treasurer • before any new order",
+            "children": [
+              {
+                "label": "Reopen the budget if the gap remains"
+              }
+            ]
+          },
+          {
+            "label": "Class reps • after approval",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Share the programme and revised spending"
+              }
+            ]
+          }
+        ],
+        "tag": "Follow up"
+      }
+    ]
   },
   {
-    "id": "archive",
+    "id": "grant",
     "field": "projects",
-    "title": "Save the local tapes",
-    "purpose": "Plan an archive sprint with consent, cataloguing and a public listening day.",
-    "alt": "An audio cassette with two spools rests against its case.",
-    "art": "archive",
-    "intro": "The fictional River Lane Archive has 20 donated interview tapes and a room for a listening day. One speaker wants the recording kept private. The team needs an inventory, a permission record and a public selection that can change until the event.",
+    "title": "How should we spend our student council grant?",
+    "center": "How should we spend RM7,000?",
+    "purpose": "A funding recommendation that names what to deliver now, what to defer and why.",
+    "alt": "Three proposals compete for one money box and a limited amount of time.",
+    "art": "grant",
+    "intro": "Our student council has RM7,000, 100 volunteer hours and one term to improve learning support. The most popular proposal depends on training that was left out of its price.",
+    "insight": "Apply the same money, time and prerequisite checks to whole project combinations. Decide what outcome matters before using a popularity vote to break a tie.",
+    "use": "Decision trees & problem solving",
+    "reuse": "Change the cash, hours and project cards. Check all combinations, including a smaller project on its own.",
+    "activity": "Increase the volunteer hours needed by one proposal. Check the pairs against 100 hours before the vote.",
+    "views": [
+      "Time Map",
+      "Radial Map",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "columns",
+    "profile": 2,
     "palette": "Letterpress",
     "typography": "Folio",
-    "profile": 2,
-    "presentation": "Choose a tape whose speaker withdraws permission during the week of the event. Trace which lists, captions and listening copies need to change.",
+    "links": [
+      {
+        "source": 20,
+        "target": 53,
+        "why": "A vote for B and C would skip the step that makes the sessions possible."
+      },
+      {
+        "source": 6,
+        "target": 51,
+        "why": "The price of B plus C fits exactly. The volunteer time still exceeds the limit."
+      }
+    ],
+    "work": [
+      {
+        "node": 62,
+        "owner": "Class reps",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-06 09:00:00",
+        "after": [],
+        "resource": "Council minutes",
+        "notes": "Ask who each option misses"
+      },
+      {
+        "node": 63,
+        "owner": "Secretary",
+        "starts": "2027-01-06 09:00:00",
+        "ends": "2027-01-08 09:00:00",
+        "after": [
+          62
+        ],
+        "resource": "Council minutes",
+        "notes": "Do not count the same pupil twice"
+      },
+      {
+        "node": 65,
+        "owner": "Chair",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-11 09:00:00",
+        "after": [
+          63
+        ],
+        "resource": "Council minutes",
+        "notes": "Name the funded projects"
+      },
+      {
+        "node": 66,
+        "owner": "Communications team",
+        "starts": "2027-01-11 09:00:00",
+        "ends": "2027-01-13 09:00:00",
+        "after": [
+          65
+        ],
+        "resource": "Council minutes",
+        "notes": "Explain what must wait"
+      },
+      {
+        "node": 67,
+        "owner": "Council",
+        "starts": "2027-03-22 09:00:00",
+        "ends": "2027-03-22 09:00:00",
+        "after": [
+          66
+        ],
+        "resource": "Council minutes",
+        "notes": "Review after one term"
+      }
+    ],
     "sections": [
       {
-        "label": "Log arrivals",
-        "note": "Assign each carrier a number and note the description on the box separately from what a donor remembers. Keep personal contact details in the archive’s restricted records.",
-        "object": "book",
-        "work": {
-          "owner": "Collections lead",
-          "starts": "2027-05-03 09:00:00",
-          "ends": "2027-05-05 16:00:00",
-          "after": []
-        },
-        "items": [
-          { "label": "Twenty tapes", "icon": "documents.checklist" },
-          { "label": "Local ID" },
-          { "label": "Box label" },
-          { "label": "Donor’s account" },
-          { "label": "Condition notes" },
-          { "label": "Restricted contacts" }
-        ]
-      },
-      {
-        "label": "Ask the speakers",
-        "note": "Give each contributor a choice of uses, credit and contact route. Mark unresolved cases for follow-up. The public selection only uses recordings the team has cleared for that purpose.",
-        "object": "envelope",
-        "work": {
-          "owner": "Rights coordinator",
-          "starts": "2027-05-06 09:00:00",
-          "ends": "2027-05-12 16:00:00",
-          "after": [
-            1
-          ]
-        },
+        "label": "Council limits",
+        "note": "Reserve RM500 before comparing options. The council also has a limit on volunteer time.",
         "items": [
           {
-            "label": "Options",
-            "icon": "people.pair",
+            "label": "Money",
+            "icon": "symbols.magnify",
             "children": [
-              { "label": "Private" },
-              { "label": "Research room" },
-              { "label": "Listening day" }
+              {
+                "label": "Keep RM500 in reserve"
+              },
+              {
+                "label": "Spend at most RM6,500"
+              }
             ]
           },
           {
-            "label": "Credit",
+            "label": "People",
             "children": [
-              { "label": "Name" },
-              { "label": "Alias" },
-              { "label": "No credit" }
+              {
+                "label": "100 hours this term"
+              },
+              {
+                "label": "Teacher approval for supervised work"
+              }
             ]
           },
-          { "label": "Review date" },
-          { "label": "Withdrawal route" }
-        ]
+          {
+            "label": "Goals",
+            "children": [
+              {
+                "label": "More direct help"
+              },
+              {
+                "label": "Reach students without extra books"
+              }
+            ]
+          }
+        ],
+        "finish": "outlineThin",
+        "tag": "Criteria"
       },
       {
-        "label": "Catalog the set",
-        "note": "Create a short description for each tape. Mark uncertain dates and difficult passages instead of guessing. Keep the approved public description alongside the longer internal note.",
-        "object": "pencil",
-        "work": {
-          "owner": "Cataloger",
-          "starts": "2027-05-06 09:00:00",
-          "ends": "2027-05-14 16:00:00",
-          "after": [
-            1
-          ]
-        },
+        "label": "Project cards",
+        "note": "Find the proposal that relies on another project to work.",
         "items": [
-          { "label": "People", "icon": "people.group" },
-          { "label": "Place" },
-          { "label": "Approximate year" },
           {
-            "label": "Description",
+            "label": "A • train peer tutors",
+            "icon": "documents.checklist",
+            "box": true,
             "children": [
-              { "label": "Internal" },
-              { "label": "Public" }
+              {
+                "label": "RM2,000"
+              },
+              {
+                "label": "30 hours"
+              },
+              {
+                "label": "Prepare twelve tutors"
+              }
             ]
           },
-          { "label": "Language" },
-          { "label": "Uncertain passages" }
-        ]
-      },
-      {
-        "label": "Prepare copies",
-        "note": "The archive technician handles the source carriers. Link each digital copy to its local number. Listen to the beginning and end and record any gaps for the next reviewer.",
-        "object": "speaker",
-        "work": {
-          "owner": "Archive technician",
-          "starts": "2027-05-17 09:00:00",
-          "ends": "2027-05-20 16:00:00",
-          "after": [
-            2,
-            3
-          ]
-        },
-        "items": [
-          { "label": "Carrier number", "icon": "hardware.key" },
-          { "label": "Archive copy" },
-          { "label": "Listening version" },
           {
-            "label": "Review",
+            "label": "B • run tutoring sessions",
+            "box": true,
             "children": [
-              { "label": "Start" },
-              { "label": "End" },
-              { "label": "Gaps" }
+              {
+                "label": "RM4,000"
+              },
+              {
+                "label": "60 hours"
+              },
+              {
+                "label": "Reach 80 learners"
+              },
+              {
+                "label": "Requires A"
+              }
             ]
           },
-          { "label": "Record duration" }
-        ]
-      },
-      {
-        "label": "Approve selection",
-        "note": "The curators review the proposed clips against current permission records and speaker preferences. A confirmed private item stays off the public list.",
-        "object": "flag",
-        "work": {
-          "owner": "Rights coordinator",
-          "starts": "2027-05-21 14:00:00",
-          "ends": "2027-05-21 14:00:00",
-          "after": [
-            4
-          ]
-        },
-        "items": [
-          { "label": "Clip list", "icon": "symbols.tick" },
-          { "label": "Permission check" },
-          { "label": "Private item" },
           {
-            "label": "Selection ready",
-            "box": true
+            "label": "C • reference book loans",
+            "box": true,
+            "children": [
+              {
+                "label": "RM2,500"
+              },
+              {
+                "label": "45 hours"
+              },
+              {
+                "label": "Reach up to 120 readers"
+              }
+            ]
+          },
+          {
+            "label": "All three",
+            "box": true,
+            "children": [
+              {
+                "label": "RM8,500 and 135 hours"
+              },
+              {
+                "label": "Exceeds both limits"
+              }
+            ]
           }
         ]
       },
       {
-        "label": "Host the session",
-        "note": "Provide a printed guide and a transcript where available. Invite visitors to offer corrections on cards so the team can check them with contributors later.",
-        "object": "house",
-        "work": {
-          "owner": "Community host",
-          "starts": "2027-05-28 10:00:00",
-          "ends": "2027-05-28 16:00:00",
-          "after": [
-            5
-          ]
-        },
+        "label": "Compare pairs",
+        "note": "Check the money and hours columns together. A pair can fit the budget and still need too many volunteers.",
         "items": [
-          { "label": "Welcome", "icon": "people.chat" },
-          { "label": "Listening stations" },
-          { "label": "Printed guide" },
-          { "label": "Transcript table" },
-          { "label": "Correction cards" }
+          {
+            "label": "A plus B",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Spend",
+                "children": [
+                  {
+                    "label": "RM6,000"
+                  }
+                ]
+              },
+              {
+                "label": "Time",
+                "children": [
+                  {
+                    "label": "90 hours"
+                  }
+                ]
+              },
+              {
+                "label": "Dependencies",
+                "children": [
+                  {
+                    "label": "Training first"
+                  }
+                ]
+              },
+              {
+                "label": "Result",
+                "children": [
+                  {
+                    "label": "Supervised tutoring this term"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "A plus C",
+            "children": [
+              {
+                "label": "Spend",
+                "children": [
+                  {
+                    "label": "RM4,500"
+                  }
+                ]
+              },
+              {
+                "label": "Time",
+                "children": [
+                  {
+                    "label": "75 hours"
+                  }
+                ]
+              },
+              {
+                "label": "Dependencies",
+                "children": [
+                  {
+                    "label": "Can start together"
+                  }
+                ]
+              },
+              {
+                "label": "Result",
+                "children": [
+                  {
+                    "label": "Book access now, tutors ready for later"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "B plus C",
+            "children": [
+              {
+                "label": "Spend",
+                "children": [
+                  {
+                    "label": "RM6,500"
+                  }
+                ]
+              },
+              {
+                "label": "Time",
+                "children": [
+                  {
+                    "label": "105 hours"
+                  }
+                ]
+              },
+              {
+                "label": "Dependencies",
+                "children": [
+                  {
+                    "label": "No tutor training"
+                  }
+                ]
+              },
+              {
+                "label": "Result",
+                "children": [
+                  {
+                    "label": "Cannot deliver as promised"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "sheet": [
+          [
+            "Option",
+            "RM",
+            "Hours"
+          ],
+          [
+            "A",
+            "2000",
+            "30"
+          ],
+          [
+            "B",
+            "4000",
+            "60"
+          ],
+          [
+            "C",
+            "2500",
+            "45"
+          ],
+          [
+            "A + B",
+            "=B2+B3",
+            "=C2+C3"
+          ],
+          [
+            "A + C",
+            "=B2+B4",
+            "=C2+C4"
+          ],
+          [
+            "B + C",
+            "=B3+B4",
+            "=C3+C4"
+          ],
+          [
+            "Limits",
+            "=7000-500",
+            "100"
+          ]
         ]
       },
       {
-        "label": "Revisit the record",
-        "note": "Pair every correction with a reviewer and a response date. Record any change of permission in the working catalog and on the copies list.",
-        "object": "calendar",
-        "work": {
-          "owner": "Collections lead",
-          "starts": "2027-05-31 09:00:00",
-          "ends": "2027-06-02 16:00:00",
-          "after": [
-            6
-          ]
-        },
+        "label": "How to decide",
+        "note": "Count distinct pupils reached and publish what the council had to leave out.",
         "items": [
-          { "label": "Visitor comments", "icon": "documents.notepad" },
-          { "label": "Speaker follow-up" },
           {
-            "label": "New permissions",
+            "label": "If students need live help",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
             "children": [
-              { "label": "Catalog" },
-              { "label": "Copies list" }
+              {
+                "label": "Prefer A plus B if the timetable works"
+              }
             ]
           },
-          { "label": "Response date" },
-          { "label": "Next review" }
-        ]
+          {
+            "label": "If access to books is urgent",
+            "icon": "symbols.alert",
+            "box": true,
+            "decision": true,
+            "children": [
+              {
+                "label": "Compare C alone with A plus C"
+              }
+            ]
+          },
+          {
+            "label": "Before the vote",
+            "children": [
+              {
+                "label": "Ask who each option misses"
+              },
+              {
+                "label": "Do not count the same pupil twice"
+              }
+            ]
+          },
+          {
+            "label": "Publish",
+            "children": [
+              {
+                "label": "Name the funded projects"
+              },
+              {
+                "label": "Explain what must wait"
+              },
+              {
+                "label": "Review after one term"
+              }
+            ]
+          }
+        ],
+        "tag": "Check"
       }
-    ],
-    "composition": "cards"
+    ]
   },
   {
-    "id": "canteen",
+    "id": "robotics",
     "field": "projects",
-    "title": "The empty-bin trial",
-    "purpose": "Run a school canteen food-waste measurement project over four weeks.",
-    "alt": "A caddy of vegetables and fruit sits beside a kitchen scale.",
-    "art": "canteen",
-    "intro": "The school canteen wants to understand untouched side dishes over four school weeks in June 2027. All values in this teaching example are fictional. The canteen team provides daily totals and students work from a paper dataset.",
+    "title": "Co-hosting an interschool robotics league",
+    "center": "A robotics league every school can enter",
+    "purpose": "A first-season plan with access for new teams, tested scoring and a fallback for equipment delays.",
+    "alt": "Twelve school badges circle a robot and a shared box of parts.",
+    "art": "robotics",
+    "intro": "Our school robotics club is co-hosting the first district league with teachers. Twelve teams want to enter. Four lack kits and some have never competed. How can we give beginners a fair start and still finish on time?",
+    "insight": "Work backwards from match day. Equipment access, practice time, scoring and venue capacity need separate checks before the fixtures become promises.",
+    "use": "Project & event planning",
+    "reuse": "Replace team numbers, loan kits and venue capacity. Recalculate practice access and match time before publishing a schedule.",
+    "activity": "Check the equipment deadline and practice dependencies. Find who handles appeals in the organisational chart.",
+    "views": [
+      "Time Map",
+      "Organisational Chart",
+      "Project Management"
+    ],
+    "refs": [],
+    "composition": "sequence",
+    "profile": 1,
     "palette": "Bamboo",
     "typography": "Humanist",
-    "profile": 1,
-    "sections": [
+    "links": [
       {
-        "label": "Week one",
-        "note": "Agree on a unit that everyone can count the same way. Keep untouched side dishes separate from kitchen leftovers. The canteen lead reports the daily number served and returned untouched.",
-        "object": "book",
-        "work": {
-          "owner": "Canteen lead",
-          "starts": "2027-06-07 09:00:00",
-          "ends": "2027-06-11 16:00:00",
-          "after": []
-        },
-        "items": [
-          { "label": "What counts?", "icon": "symbols.question" },
-          {
-            "label": "Side dishes",
-            "children": [
-              { "label": "Served" },
-              { "label": "Untouched" }
-            ]
-          },
-          { "label": "Exclude kitchen waste" },
-          { "label": "Counting sheet" },
-          { "label": "Brief the class" }
-        ]
+        "source": 15,
+        "target": 22,
+        "why": "Starting the practice clock early would disadvantage the newest teams."
       },
       {
-        "label": "Week two",
-        "note": "Use five days with a total of 500 sides served and 60 returned untouched. Record the menu and turnout for each day before combining the totals.",
-        "object": "chart",
-        "work": {
-          "owner": "Class recorder",
-          "starts": "2027-06-14 09:00:00",
-          "ends": "2027-06-18 16:00:00",
-          "after": [
-            1
-          ]
-        },
-        "items": [
-          { "label": "Five lunches", "icon": "calendar.calendar_blank" },
-          { "label": "500 served" },
-          { "label": "60 returned" },
-          {
-            "label": "Baseline",
-            "children": [
-              { "label": "12 per 100" }
-            ]
-          },
-          {
-            "label": "Record context",
-            "children": [
-              { "label": "Menu" },
-              { "label": "Attendance" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Choose one change",
-        "note": "Try offering a choice between two sides. Keep the counting method fixed and ask the team which other changes are likely during the trial week.",
-        "object": "bulb",
-        "work": {
-          "owner": "Student council",
-          "starts": "2027-06-18 16:00:00",
-          "ends": "2027-06-18 16:00:00",
-          "after": [
-            2
-          ]
-        },
-        "items": [
-          { "label": "Two options", "icon": "people.pair" },
-          { "label": "Same unit" },
-          { "label": "Possible confounders" },
-          {
-            "label": "Trial agreed",
-            "box": true
-          }
-        ]
-      },
-      {
-        "label": "Week three",
-        "note": "The second fictional sheet has 450 servings and 36 untouched sides. Ask each class group to find the rate independently, then compare their methods.",
-        "object": "sprout",
-        "work": {
-          "owner": "Canteen lead",
-          "starts": "2027-06-21 09:00:00",
-          "ends": "2027-06-25 16:00:00",
-          "after": [
-            3
-          ]
-        },
-        "items": [
-          { "label": "Offer a choice", "icon": "places.food" },
-          { "label": "450 served" },
-          { "label": "36 returned" },
-          {
-            "label": "Trial rate",
-            "children": [
-              { "label": "8 per 100" }
-            ]
-          },
-          { "label": "Daily notes" }
-        ]
-      },
-      {
-        "label": "Week four",
-        "note": "The rate fell from 12 to eight per hundred, a difference of four percentage points. Talk through the different menus, attendance and size of each serving before assigning a cause.",
-        "object": "target",
-        "work": {
-          "owner": "Class recorder",
-          "starts": "2027-06-28 09:00:00",
-          "ends": "2027-06-30 12:00:00",
-          "after": [
-            4
-          ]
-        },
-        "items": [
-          {
-            "label": "Rate comparison",
-            "icon": "industries.mathematics",
-            "children": [
-              { "label": "12 per 100" },
-              { "label": "8 per 100" }
-            ]
-          },
-          {
-            "label": "Change",
-            "children": [
-              { "label": "4 percentage points" }
-            ]
-          },
-          {
-            "label": "Other changes",
-            "children": [
-              { "label": "Menu" },
-              { "label": "Turnout" },
-              { "label": "Portions" }
-            ]
-          }
-        ]
-      },
-      {
-        "label": "Report back",
-        "note": "Prepare a chart and a one-sentence explanation for the cooks and pupils. Invite the kitchen team to suggest a repeat week and choose one practical improvement.",
-        "object": "speaker",
-        "work": {
-          "owner": "Student council",
-          "starts": "2027-06-30 13:00:00",
-          "ends": "2027-06-30 16:00:00",
-          "after": [
-            5
-          ]
-        },
-        "items": [
-          { "label": "Chart", "icon": "finance.chart" },
-          { "label": "Explain the gap" },
-          { "label": "Pupil comments" },
-          { "label": "Kitchen response" },
-          {
-            "label": "Repeat decision",
-            "box": true
-          }
-        ]
+        "source": 4,
+        "target": 39,
+        "why": "Losing one arena doubles the minimum running time at the same pace."
       }
     ],
-    "composition": "columns"
+    "work": [
+      {
+        "node": 2,
+        "owner": "Iman",
+        "starts": "2026-12-29 09:00:00",
+        "ends": "2027-01-01 09:00:00",
+        "after": [],
+        "resource": "Shared robotics kit",
+        "notes": "One team per school • Twelve teams • Equal practice window"
+      },
+      {
+        "node": 6,
+        "owner": "Teacher panel",
+        "starts": "2027-01-01 09:00:00",
+        "ends": "2027-01-04 09:00:00",
+        "after": [
+          2
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Publish a common challenge • Separate beginner coaching from judging"
+      },
+      {
+        "node": 9,
+        "owner": "Student panel",
+        "starts": "2027-01-04 09:00:00",
+        "ends": "2027-01-05 09:00:00",
+        "after": [
+          6
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Explain the rules back • Identify confusing terms"
+      },
+      {
+        "node": 13,
+        "owner": "Equipment lead",
+        "starts": "2027-01-05 09:00:00",
+        "ends": "2027-01-12 09:00:00",
+        "after": [
+          9
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Check existing kits at eight schools"
+      },
+      {
+        "node": 14,
+        "owner": "Loan coordinator",
+        "starts": "2027-01-12 09:00:00",
+        "ends": "2027-01-19 09:00:00",
+        "after": [
+          13
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Allocate four loan kits • Confirm a teacher for each"
+      },
+      {
+        "node": 21,
+        "owner": "Coaches",
+        "starts": "2027-02-01 09:00:00",
+        "ends": "2027-02-26 16:00:00",
+        "after": [
+          14
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Four shared practice weeks after access is confirmed"
+      },
+      {
+        "node": 23,
+        "owner": "Judges",
+        "starts": "2027-02-19 09:00:00",
+        "ends": "2027-02-19 13:00:00",
+        "after": [
+          14
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Score the same sample run • Resolve scoring differences"
+      },
+      {
+        "node": 30,
+        "owner": "Venue lead",
+        "starts": "2027-02-28 09:00:00",
+        "ends": "2027-03-05 09:00:00",
+        "after": [
+          21,
+          23
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Two arenas • Six runs per arena per round • Ten minutes per run including reset"
+      },
+      {
+        "node": 34,
+        "owner": "Iman",
+        "starts": "2027-03-06 09:00:00",
+        "ends": "2027-03-06 17:00:00",
+        "after": [
+          30
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "60 minutes per round • Three rounds plus breaks • Reserve time for approved reruns"
+      },
+      {
+        "node": 42,
+        "owner": "Scorekeeper",
+        "starts": "2027-03-07 09:00:00",
+        "ends": "2027-03-10 09:00:00",
+        "after": [
+          34
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Scorekeeper settles appeals before results"
+      },
+      {
+        "node": 43,
+        "owner": "Team leads",
+        "starts": "2027-03-07 09:00:00",
+        "ends": "2027-03-11 09:00:00",
+        "after": [
+          34
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Return loan kits • Review practice access"
+      },
+      {
+        "node": 46,
+        "owner": "Coordinator",
+        "starts": "2027-03-12 09:00:00",
+        "ends": "2027-03-12 09:00:00",
+        "after": [
+          42,
+          43
+        ],
+        "resource": "Shared robotics kit",
+        "notes": "Check participation by experience level • Agree next season’s changes"
+      }
+    ],
+    "sections": [
+      {
+        "label": "League rules • by 5 January",
+        "note": "Ask the student panel to explain the challenge back before the rules are final.",
+        "items": [
+          {
+            "label": "Student coordinator Iman",
+            "icon": "people.team",
+            "children": [
+              {
+                "label": "One team per school"
+              },
+              {
+                "label": "Twelve teams"
+              },
+              {
+                "label": "Equal practice window"
+              }
+            ]
+          },
+          {
+            "label": "Teacher panel",
+            "children": [
+              {
+                "label": "Publish a common challenge"
+              },
+              {
+                "label": "Separate beginner coaching from judging"
+              }
+            ]
+          },
+          {
+            "label": "Student panel",
+            "children": [
+              {
+                "label": "Explain the rules back"
+              },
+              {
+                "label": "Identify confusing terms"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "book"
+      },
+      {
+        "label": "Equipment • by 19 January",
+        "note": "Check whether every team can practise for the same length of time.",
+        "items": [
+          {
+            "label": "Check existing kits at eight schools",
+            "icon": "calendar.calendar_blank"
+          },
+          {
+            "label": "Four new teams",
+            "children": [
+              {
+                "label": "Allocate four loan kits"
+              },
+              {
+                "label": "Confirm a teacher for each"
+              }
+            ]
+          },
+          {
+            "label": "If the loan kits arrive late",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "Use common practice simulators"
+              },
+              {
+                "label": "Shift scored rounds for everyone if needed"
+              }
+            ]
+          }
+        ],
+        "object": "gear"
+      },
+      {
+        "label": "Practice and judging",
+        "note": "Keep the people helping beginners separate from the people scoring them.",
+        "items": [
+          {
+            "label": "Coaches • 1–26 February",
+            "icon": "documents.checklist",
+            "children": [
+              {
+                "label": "Four shared practice weeks after access is confirmed"
+              }
+            ]
+          },
+          {
+            "label": "Judges • 19 February",
+            "children": [
+              {
+                "label": "Score the same sample run"
+              },
+              {
+                "label": "Resolve scoring differences"
+              }
+            ]
+          },
+          {
+            "label": "Appeals lead",
+            "children": [
+              {
+                "label": "Publish evidence needed"
+              },
+              {
+                "label": "Name an independent reviewer"
+              }
+            ]
+          }
+        ],
+        "finish": "oneArrow",
+        "object": "clock"
+      },
+      {
+        "label": "Match day • 6 March",
+        "note": "Walk through the single-arena backup before teams arrive.",
+        "items": [
+          {
+            "label": "Venue lead",
+            "icon": "hardware.clock",
+            "children": [
+              {
+                "label": "Two arenas"
+              },
+              {
+                "label": "Six runs per arena per round"
+              },
+              {
+                "label": "Ten minutes per run including reset"
+              }
+            ]
+          },
+          {
+            "label": "Schedule",
+            "children": [
+              {
+                "label": "60 minutes per round"
+              },
+              {
+                "label": "Three rounds plus breaks"
+              },
+              {
+                "label": "Reserve time for approved reruns"
+              }
+            ]
+          },
+          {
+            "label": "If one arena fails",
+            "icon": "symbols.alert",
+            "children": [
+              {
+                "label": "One round takes 120 minutes"
+              },
+              {
+                "label": "Use the reserve date for remaining rounds"
+              }
+            ]
+          }
+        ],
+        "object": "trophy"
+      },
+      {
+        "label": "Close the season • 12 March",
+        "note": "Settle appeals before announcing results and record what the next host should change.",
+        "items": [
+          {
+            "label": "Scorekeeper settles appeals before results",
+            "icon": "flags.greenflag"
+          },
+          {
+            "label": "Team leads",
+            "children": [
+              {
+                "label": "Return loan kits"
+              },
+              {
+                "label": "Review practice access"
+              }
+            ]
+          },
+          {
+            "label": "Coordinator",
+            "icon": "flags.greenflag",
+            "children": [
+              {
+                "label": "Check participation by experience level"
+              },
+              {
+                "label": "Agree next season’s changes"
+              }
+            ]
+          }
+        ],
+        "object": "flag"
+      }
+    ]
   }
 ]

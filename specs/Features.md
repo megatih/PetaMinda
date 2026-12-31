@@ -87,7 +87,7 @@ Use this index to find a command or to trace a change to its checks. The [releas
 | LB01 | 36 | 0 | local | Styles and themes. Design, choose or import palettes, graphic rules, fonts and layout. | Map → Themes. Use the editor to make a reusable local design. | C.Design F.ThemeFile A.Design X.themeChooser |
 | LB02 | 8 | 0 | local | Read and save templates, parts, reusable pictures and categories | File → Map Library. Choose Save as Template, Save Map Part or Save Image to Library. | F.Library A.LibrarySession X.personalLibrary X.protectedTemplate |
 | LB03 | 2 | 0 | local | Guided map creation, saved answers and cancellation | File → Guided Map. Complete the prompts to create an editable document. | F.GuidedMap A.LibrarySession X.guidedMap |
-| LB04 | 0 | 0 | local | English example library, original artwork, previews, local editing and independent copies | File → Example Maps. Choose a field or search, preview and open an untitled copy. | E.Catalog E.ExampleLayout E.Illustration A.ExampleBrowser X.exampleBrowser |
+| LB04 | 0 | 0 | local | English example library, original artwork, previews, local editing and independent copies | File → Example Maps. Combine field and search with purpose, workspace and feature filters. Preview the map, choose Try This and open an independent copy. | E.Catalog E.ExampleLayout E.Illustration A.ExampleBrowser X.exampleBrowser |
 
 ## Additional diagrams
 

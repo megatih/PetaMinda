@@ -6,11 +6,13 @@
 * Read typed legacy task dependencies and offsets expressed in seconds. Expand worksheet functions and anchored references.
 * Give the replacement canteen example and artwork their own identity. Fix the tournament weekend, rental break-even exercise and whole-unit sales calculation. Find 3D objects and sectors in both galleries.
 * Improve contrast and presentation labels. Exercise all ten workspaces at compact and larger sizes and check credits in a continuous gallery session.
-* Continue to read native versions 1 and 2 and write version 2. Windows, hardware and live accessibility checks have separate status in the [qualification checklist](specs/qa/Qualification.md).
+* Continue to read native versions 1 and 2 and write version 2, as in 0.2.0.
+
+Both source verification runs passed all 49 isolated window scenarios, including the continuous gallery walkthrough. The separate paired gallery session also passed. The five live checks for VoiceOver, Full Keyboard Access, the Japanese input method, microphone recording and an extended display were skipped. This build remains a [source preview](README.md#what-was-verified). See the [qualification checklist](specs/qa/Qualification.md) for evidence and compatibility limits.
 
 ## 0.2.0 · Build 2
 
-The English interface and 60 illustrated examples target macOS 27.3 or later. This is a source preview for local builds. The full window and accessibility checks are still pending. See [building PetaMinda](README.md#build-and-run) and [what the checks cover](specs/qa/Progress.md).
+The English interface and 60 illustrated examples targeted macOS 27.3 or later. The 0.2.0 source preview shipped before the full window and accessibility rerun. See [building PetaMinda](README.md#build-and-run) and the [historical test record](specs/qa/Progress.md).
 
 ### Student collection · 31 December 2026
 

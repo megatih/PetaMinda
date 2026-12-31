@@ -4,7 +4,7 @@ A native, offline mind mapping app for macOS. Start a map, press Shift-Command-B
 
 **Source preview · 0.3.0 (build 3)**
 
-Personal release qualification is still open. Live VoiceOver, Full Keyboard Access, Japanese input, microphone recording and extended-display checks remain outstanding. The [audit checklist](specs/qa/Qualification.md) separates the automated results from the live checks.
+Build 3 passed all 49 automated window scenarios on both the candidate and an independent source export. Five live checks were skipped on both runs, so personal release qualification remains open. See [what was verified](#what-was-verified) before relying on assistive technology, Japanese input, recording or a second display.
 
 Draw branches and flowcharts, arrange ideas automatically, schedule tasks or turn a map into a narrated presentation. The editor has ten workspaces, split editing, 3D maps, movie export, rich notes, media, search and an offline guide. Start with one of [60 illustrated student maps](#inside-the-examples), five guided activities, 44 themes or a personal template.
 
@@ -39,7 +39,20 @@ Use `./script/install-local.sh "$HOME/Applications"` to choose your own Applicat
 
 To upgrade, save your work, quit the installed copy, update the source, then run the same command with the same destination. An update retains the previous app in a uniquely named `PetaMinda-….backup` folder. To restore it, quit the app, move the current copy aside, duplicate the backup in Finder and rename that duplicate to `PetaMinda.app`. Choose the copy you want to open. Check the version in **PetaMinda → About PetaMinda**.
 
-**Before editing older maps**, use Finder to duplicate any you still need in the first preview. This version reads both native formats. Saving or autosaving an edit writes version 2. The earlier preview can’t open those new files, including new protected maps and travel copies. Keep independent backups of your maps and personal library. The app backup only contains the program. The installer never updates your documents or personal library.
+**Before editing older maps**, duplicate any documents you still need to open with a version 1 reader. PetaMinda 0.2.0 and 0.3.0 both read versions 1 and 2. Saving or autosaving an edit writes version 2, including for protected maps and native maps in travel copies. Keep separate backups of your documents and personal library. The installer backs up only the program.
+
+### What was verified
+
+The [0.3.0 source preview](https://github.com/megatih/PetaMinda/commit/3e17b6795ee5bab59918a77e11eb056182f1b63b) was tested on Apple silicon running macOS 27.3.1. Both runs passed the build, document recovery, performance and disposable installation checks. All 60 English and Japanese reference maps met the visual thresholds at 1× and 2× after removing stored previews.
+
+| Feature | Verified locally | Live check skipped |
+| --- | --- | --- |
+| Accessibility | Labels, control actions, focus and resizing across ten workspaces | VoiceOver speech and actions, Full Keyboard Access traversal |
+| Japanese text | Marked text, conversion, cancellation and reopening native and IMX copies | Composition with the macOS Japanese input method |
+| Audio | File import and playback | Recording with a microphone |
+| Presentations | Playback and simulated output routing | Presenter and audience views on separate physical displays |
+
+See the [qualification matrix](specs/qa/Qualification.md#final-evidence-matrix) and [measurements](specs/qa/Progress.md#final-candidate-and-independent-source-export). The [60 worked activities](specs/qa/Activities.md) cover the separate student collection included in the app.
 
 ## Try it
 
